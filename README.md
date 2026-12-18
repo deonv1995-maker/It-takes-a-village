@@ -1,7 +1,7 @@
 # It Takes a Village
 
 ## Project status
-Blank-slate preproduction. Art direction is the first approved decision. No game engine, camera perspective, platform-specific rendering pipeline, world layout, or gameplay system has been committed yet.
+Blank-slate preproduction. Art direction and the three master concept artworks are approved. No game engine, camera perspective, platform-specific rendering pipeline, world layout, or gameplay system has been committed yet.
 
 ## Art direction — approved 2026-12-18
 
@@ -50,4 +50,7 @@ No concept image or benchmark is considered a verified in-engine result until im
 
 ## Visual development
 
-[Master concept artwork — v1](art/concepts/README.md): original woodland, inhabited village and open river valley studies, including generation briefs. These are preproduction visual references, pending review and in-engine validation.
+[Master concept artwork — v1](art/concepts/README.md): original woodland, inhabited village and open river valley studies, including generation briefs. Approved by the project owner on 18 December 2026 as our shared visual reference; pending in-engine validation.
+
+### Next proposed milestone — Visual Development Kit
+Define the visual asset standard, select camera and deployment targets before specifying technical budgets, and produce a limited representative asset set covering trees, ground materials, rocks, foliage, a small architectural kit and props. Validate them together in a dedicated interactive benchmark before scaling production. Platform, engine, camera and numerical asset budgets remain open decisions.

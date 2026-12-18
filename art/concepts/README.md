@@ -1,8 +1,8 @@
 # Master concept artwork — v1
 
-Created 18 December 2026 using built-in image generation from original prompts.
+Created and approved by the project owner on 18 December 2026. Generated using built-in image generation from original prompts.
 
-Three visual studies for the approved art direction: painterly stylised realism. These are original preproduction references, not engine screenshots, production-ready assets, or a locked world map.
+Three approved master visual references for the art direction: painterly stylised realism. These are original preproduction references, not engine screenshots, production-ready assets, or a locked world map.
 
 ## 1. Dense atmospheric woodland
 
