@@ -1,32 +1,30 @@
-# Tree Pack 01 — Initial 3D asset pass
+# Tree Pack 01 — V2 refinement
 
-Approved target: **mobile browser**, selected by the project owner on 18 December 2026. This pack uses renderer-independent glTF 2.0 binary assets (GLB); no game renderer or gameplay architecture is locked.
+Approved target: mobile browser. Renderer-independent glTF 2.0 binary assets; no final game renderer or camera is locked.
 
-## Original concept
-
+## Original tree concept
 ![Tree family concept](source/tree-family-concept.png)
 
-## Rendered models
+## Rendered V2 models
+![Rendered model lineup](previews/lineup.png)
 
-![First pass rendered 3D models](previews/lineup.png)
-
-This is an actual rendered lineup, not the original concept. The model silhouettes and foliage are initial approximations; bark texture fidelity and branch/root shapes still need further refinement against the master artwork. Generated leaf artwork provides a reusable cutout atlas; geometry and bark texture production are deterministic.
-
-| Tree | LOD0 triangles | LOD1 triangles |
+| Tree | Near LOD0 triangles | Far LOD1 triangles |
 | --- | ---: | ---: |
-| Oak | 5,387 | 2,218 |
-| Birch | 6,545 | 2,683 |
-| Scots pine | 8,089 | 3,303 |
+| Oak | 5,485 | 2,258 |
+| Birch | 6,643 | 2,723 |
+| Scots pine | 8,187 | 3,343 |
 
-Each species includes two GLBs in `models/`, with embedded bark and alpha-masked foliage textures, and separate reusable texture files in `textures/`. Material design limits each model to two primitives. Y-up with metre-scale coordinates and root origin at the soil. The manifest includes nominal size, triangle counts, exact file sizes, checksum and a provisional trunk collider hint. Collider hints are not implemented collisions. Numerical budgets and LOD distances are provisional and require profiling; this pack is not a validated dense-forest performance result.
+V2 refinement: added original painted bark source art, three repeat-conditioned JPEG bark textures, scale-aware bark UVs, roots that taper below the soil, and 16-bit indices. Major foliage clusters use stable individual seeds so lower LODs reduce the same cluster distribution rather than rerolling the crown. Artistic fidelity and mobile performance remain subject to testing; neither render is a screenshot of the full game.
 
-## Source and reproducible preview
+## Reproducible asset and preview workflow
 
-- Run `python tools/build_trees.py` at repo root with numpy and Pillow installed to regenerate meshes, textures and manifest.
-- Run `python tools/build_tree_preview.py` to generate an offline single-file WebGL 2 asset viewer named `tree-studio.html`. It uses the actual GLB bytes and provides orbit, zoom, species and LOD controls. No external libraries or network calls.
-- Source artwork is in `source/`; do not overwrite it when iterating.
-- Verification: all six GLBs imported in Blender 4.3.2 with expected triangle counts, and all three near-detail models rendered together. Preview JavaScript passes Node syntax check. Browser runtime verification was blocked because the available Chromium executable could not launch. Mobile device profiling and an interactive forest benchmark remain open.
-- Next: refine models against our approved concept, add variants only after visual review, then profile representative foliage density, GPU memory, alpha overdraw, batching and LOD transitions before the production asset budget is fixed.
+- Run `python tools/build_trees.py` with numpy/Pillow to rebuild GLBs, textures and manifest.
+- Run `blender -b -t 4 --python tools/render_trees.py` to import/validate all six GLBs and render the per-model and lineup previews.
+- Run `python tools/build_tree_preview.py` for an offline viewer, or `python tools/build_tree_preview.py dist --hosting` for a static deployment loading individual model files on demand.
+- Browser viewer automatically displays a real offline-rendered image while a model loads or when WebGL 2 fails, with a manually selectable Rendered View.
+- Original generation artwork is in `source/`; canonical game assets are in `models/`; the manifest records exact size, hashes, triangle counts and provisional trunk collider hints.
+- Verification: all six V2 GLBs imported into Blender with expected triangle counts, per-model renders created, browser JavaScript syntax checked, and private asset studio published successfully. The environment could not execute the actual browser preview, so phone/WebGL functionality and forest-scale performance still require device verification. 
+- Next proposed milestone: a walkable forest performance benchmark with mixed species, visual density and LOD testing. Additional game systems and procedural variants remain pending.
 
 ## Original image generation briefs
 
@@ -37,3 +35,8 @@ Use case: stylized-concept. Original game asset concept artwork sheet for It Tak
 foliage_atlas:
 
 Use case: stylized-concept. Asset type: production cutout texture atlas for an original painterly stylized realistic mobile 3D game. On genuine transparent background, a clean horizontal strip of exactly three fully isolated separate flat foliage sprigs, equally spaced and each occupying one third of canvas with generous transparent margins on all sides, no overlap: left, mature oak broad leaf spray with 15-25 overlapping lobed leaves of sage, olive and warm green seen face-on, leaves tightly grouped in naturally irregular oval silhouette; center, birch spray with many smaller pointed triangular leaves of fresh lime and pale fern green, subtle twig, airy irregular silhouette; right, layered rich green Scots pine needle bough seen face-on with broad tapered silhouette and discernible elongated needle sprays. Soft hand-painted texture and mild natural shade variations, no dramatic specular, no cast shadows, no ground, no backdrop, no text, no logos, no frame, true transparent pixels around and between clusters. These will be individually cropped and placed many times as alpha-tested foliage cards in a 3D game. Wide horizontal 3:1 style composition.
+
+
+### V2 bark artwork source
+
+Use case: stylized-concept. Asset type: a production texture source atlas for original painterly stylized realism 3D trees in It Takes a Village. Create one wide rectangular image of three equal-width seamless-looking trunks' bark texture swatches, each filling its entire third of the image edge to edge with no labels or borders: LEFT, deeply furrowed weathered mature oak bark in earthy muted brown and grey with irregular vertical fissures and subtle mossy accents near crevices; MIDDLE, silvery creamy white birch bark with sparse black horizontal lenticels, peeling silver-grey plates and dark scarring; RIGHT, rusty copper-brown Scots pine bark with layered irregular scales, charcoal crevices, and muted ochre. Flat straight-on macro material reference, diffuse neutral lighting, no shadows or highlights, no trees as objects, no perspective, no edges of trunk, consistent texel scale, painterly handcrafted texture with believable natural material variation, no text, no logo, no watermark. Each value and pattern should read at distance and up close, game material reference.

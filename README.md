@@ -55,5 +55,5 @@ No concept image or benchmark is considered a verified in-engine result until im
 ### Next proposed milestone — Visual Development Kit
 Define the visual asset standard, select camera and deployment targets before specifying technical budgets, and produce a limited representative asset set covering trees, ground materials, rocks, foliage, a small architectural kit and props. Validate them together in a dedicated interactive benchmark before scaling production. Mobile browser is approved; renderer, camera and final numerical asset budgets remain open decisions.
 
-### Tree Pack 01 — initial models
-[Original tree family](art/trees/README.md): oak, birch and Scots pine with two portable GLB detail levels each. The initial models, source texture artwork, deterministic mesh generator, browser preview source, manifest and rendered lineup are included. This is an authored first pass, pending in-browser visual and forest-scale performance validation.
+### Tree Pack 01 — refined v2 models
+[Original tree family](art/trees/README.md): oak, birch and Scots pine with two portable GLB detail levels each. The initial models, source texture artwork, deterministic mesh generator, browser preview source, manifest and rendered lineup are included. V2 adds original painted bark textures, edge-conditioned texture repeats, 16-bit mesh indices, more consistent LOD foliage distribution, recessed root tips, and rendered-image fallback views. A separate private mobile browser asset preview has been published; in-browser runtime and forest-scale performance remain unverified.

@@ -1,4 +1,5 @@
 {
+  "version": 2,
   "units": "metres",
   "upAxis": "Y",
   "lodPolicy": "Distance thresholds provisional; choose after browser profiling.",
@@ -14,17 +15,17 @@
       "lods": [
         {
           "path": "art/trees/models/oak-lod0.glb",
-          "triangles": 5387,
-          "vertices": 7922,
-          "bytes": 978324,
-          "sha256": "1ff2792c5be4a1ab17a03e3f32c1a4aa0fb6ddae660a8ea1d5366864af56c0a2"
+          "triangles": 5485,
+          "vertices": 7978,
+          "bytes": 993376,
+          "sha256": "5f0fa6ab59d2ff2d528eb93a2c7644722a4b6c59a9ba33cc94b841df61e2671e"
         },
         {
           "path": "art/trees/models/oak-lod1.glb",
-          "triangles": 2218,
-          "vertices": 3039,
-          "bytes": 725436,
-          "sha256": "4050367d54e966651f09f9a809cd2f25c1872b629306856ab54e239d11288ae0"
+          "triangles": 2258,
+          "vertices": 3063,
+          "bytes": 757748,
+          "sha256": "141e41a95b5cdd434ca25b469e506beb81f03e8897b305b8d6dfbb22477551c1"
         }
       ]
     },
@@ -39,17 +40,17 @@
       "lods": [
         {
           "path": "art/trees/models/birch-lod0.glb",
-          "triangles": 6545,
-          "vertices": 9671,
-          "bytes": 1039580,
-          "sha256": "a834cbf359d2f355acf53b4fbd734b3cf754f344b703a19d90fe4e07101b7231"
+          "triangles": 6643,
+          "vertices": 9727,
+          "bytes": 1025932,
+          "sha256": "c6b9daf2979ee3f6adb21e8b715e98d081ee9cbc86f379b85ef37e82e46ee904"
         },
         {
           "path": "art/trees/models/birch-lod1.glb",
-          "triangles": 2683,
-          "vertices": 3690,
-          "bytes": 730072,
-          "sha256": "86b7cca29198c78a1009703201a54e95e0f066b53e9036acd116fb6a34ca37ac"
+          "triangles": 2723,
+          "vertices": 3714,
+          "bytes": 737832,
+          "sha256": "467f546a73bac881eca3dc2f9f64b47d765ed051df6746d1352e6e3b2c60939d"
         }
       ]
     },
@@ -64,17 +65,17 @@
       "lods": [
         {
           "path": "art/trees/models/pine-lod0.glb",
-          "triangles": 8089,
-          "vertices": 12003,
-          "bytes": 1229796,
-          "sha256": "85b97b91b3976add1d76b47f1a2732e9af4dce0c884a899821f65d86b4ea35b0"
+          "triangles": 8187,
+          "vertices": 12059,
+          "bytes": 1217416,
+          "sha256": "5dca96e532b406f72f5df79d9738af06569001a559b6cf67849119c5ccd67327"
         },
         {
           "path": "art/trees/models/pine-lod1.glb",
-          "triangles": 3303,
-          "vertices": 4558,
-          "bytes": 844784,
-          "sha256": "48fbe385dd78402c90e00e22d7e574966af0c48390cb0f4899399fa7e918f89b"
+          "triangles": 3343,
+          "vertices": 4582,
+          "bytes": 859356,
+          "sha256": "b64941b413b2ee7431c2468b207195095528e0f9e95a4f186c0dc2499021379c"
         }
       ]
     }

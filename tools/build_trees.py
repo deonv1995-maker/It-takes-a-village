@@ -5,7 +5,7 @@ Dependencies: numpy, Pillow. Units: metres. Coordinate system: Y-up.
 from pathlib import Path
 import numpy as np
 from PIL import Image
-import math, random, struct, json, base64, hashlib
+import math, random, struct, json, hashlib
 
 ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/'art/trees'; (OUT/'textures').mkdir(exist_ok=True); (OUT/'models').mkdir(exist_ok=True)
@@ -26,11 +26,13 @@ class Mesh:
   i=len(self.p);self.p.append(p.tolist());self.n.append(n.tolist());self.uv.append(uv);self.c.append(c);return i
  def tri(self,a,b,c):self.i.extend([a,b,c])
  def arrays(self):
-  return (np.array(self.p,'<f4'),np.array(self.n,'<f4'),np.array(self.uv,'<f4'),np.array(self.c,'<f4'),np.array(self.i,'<u4'))
+  return (np.array(self.p,'<f4'),np.array(self.n,'<f4'),np.array(self.uv,'<f4'),np.array(self.c,'<f4'),np.array(self.i,'<u2'))
 def tube(mesh, pts, radii, sides, rng, bark_kind):
  start=len(mesh.p); total=0
  # preserve a consistent angular phase along the tube
  phase=val(rng,0,math.tau)
+ tile_u=max(1,round(2*math.pi*radii[0]/1.7))
+ offset_v=val(rng,0,1)
  rough=[val(rng,.83,1.15) for j in range(sides)]
  for k,p in enumerate(pts):
   tangent=unit(pts[min(k+1,len(pts)-1)]-pts[max(0,k-1)])
@@ -43,7 +45,7 @@ def tube(mesh, pts, radii, sides, rng, bark_kind):
    ridge=rough[j%sides]
    color=[.82+0.18*ridge]*3
    if k==0 and p[1]<.2 and bark_kind!='birch':color=[.8,.9,.65]
-   mesh.vert(p+n*radii[k]*ridge,n,[j/sides,total*.55],color)
+   mesh.vert(p+n*radii[k]*ridge,n,[j/sides*tile_u,offset_v+total*.68],color)
  for k in range(len(pts)-1):
   for j in range(sides):
    a=start+k*(sides+1)+j;b=a+1;c=a+sides+1;d=c+1
@@ -73,7 +75,7 @@ def cluster(mesh,center,scale,cards,rng,shape,base_y):
 def create(name,cfg,lod):
  # Geometry and foliage streams use separate seeds; lower detail retains primary branch structure.
  shape=cfg['shape']; h=cfg['height']; rad=cfg['radius']; spread=cfg['spread']; trunk=Mesh(); leaves=Mesh()
- rng=random.Random(cfg['seed']); mesh_rng=random.Random(cfg['seed']+700); foliage_rng=random.Random(cfg['seed']+1000+lod)
+ rng=random.Random(cfg['seed']); mesh_rng=random.Random(cfg['seed']+700); foliage_rng=random.Random(cfg['seed']+1000)
  opt=LOD[lod]; n=opt['sides']
  lean=vec(val(rng,-.8,.8),0,val(rng,-.8,.8))
  main=[]
@@ -88,7 +90,7 @@ def create(name,cfg,lod):
  for j in range(7):
   a=j*math.tau/7+val(rootplan,-.25,.25);d=vec(math.cos(a),0,math.sin(a)); l=rad*val(rootplan,2.1,3.5)
   if j<opt['root']:
-   tube(trunk,[d*rad*.35+vec(0,rad*.76,0),d*rad*1.15+vec(0,.18,0),d*l+vec(0,-.07,0)],[rad*.51,rad*.31,.03],max(5,n-3),mesh_rng,shape)
+   tube(trunk,[d*rad*.35+vec(0,rad*.76,0),d*rad*1.15+vec(0,.14,0),d*l*.74+vec(0,-.03,0),d*l+vec(0,-.32,0)],[rad*.51,rad*.31,rad*.18,.015],max(5,n-3),mesh_rng,shape)
  def mainat(f):
   u=f*9;i=min(8,int(u));return weighted(main[i],main[i+1],u-i)
  for j in range(cfg['arms']):
@@ -114,41 +116,40 @@ def create(name,cfg,lod):
     tube(trunk,[b,mid,e],[r*.48,r*.24,r*.045],max(4,n-4),mesh_rng,shape)
    sc=({'oak':1.70,'birch':1.02,'pine':1.25}[shape])*val(foliage_rng,.83,1.18)*(1-.27*t)
    # retain major foliage masses in both levels; cards reduce with distance
-   cluster(leaves,e,sc,opt['cards'],foliage_rng,shape,e[1])
-   if lod==0:cluster(leaves,weighted(mid,e,.5),sc*.86,12,foliage_rng,shape,e[1])
+   cluster(leaves,e,sc,opt['cards'],random.Random(cfg['seed']*10000+j*100+k*10),shape,e[1])
+   if lod==0:cluster(leaves,weighted(mid,e,.5),sc*.86,12,random.Random(cfg['seed']*10000+j*100+k*10+1),shape,e[1])
   sc=({'oak':2.00,'birch':1.20,'pine':1.30}[shape])*(1-.30*t)
-  cluster(leaves,points[-1],sc,opt['cards']+4,foliage_rng,shape,points[-1][1])
+  cluster(leaves,points[-1],sc,opt['cards']+4,random.Random(cfg['seed']*10000+j*100+80),shape,points[-1][1])
  # top crown, no spherical solid blobs
  for j in range(8):
   a=j*2.4; s=({'oak':1.8,'birch':1.0,'pine':.9}[shape])*(1-j*.05)
   c=mainat(.78+j*.025)+vec(math.cos(a)*s*.8,s*.15,math.sin(a)*s*.8)
-  cluster(leaves,c,s,opt['cards'],foliage_rng,shape,c[1])
+  cluster(leaves,c,s,opt['cards'],random.Random(cfg['seed']*10000+9000+j),shape,c[1])
  return trunk,leaves
 
+def repeat_edges(img,width=18):
+ # Blend corresponding edge pixels into a shared value at the boundary.
+ # This is technical texture conditioning for repeated UVs, not a new source image.
+ pixels=np.asarray(img,dtype=np.float32).copy()
+ for axis in (0,1):
+  a=np.moveaxis(pixels,axis,0); n=len(a)
+  for q in range(width):
+   t=(1-q/width)**2*.5
+   left=a[q].copy();right=a[n-1-q].copy()
+   a[q]=left*(1-t)+right*t;a[n-1-q]=right*(1-t)+left*t
+ return Image.fromarray(np.clip(pixels,0,255).astype(np.uint8))
 def textures():
  src=Image.open(OUT/'source/foliage-atlas.png').convert('RGBA');w,h=src.size
+ bark=Image.open(OUT/'source/bark-atlas.png').convert('RGB');bw,bh=bark.size
  for key,cfg in SPECIES.items():
-  i=cfg['foliage'];im=src.crop((round(w*i/3),0,round(w*(i+1)/3),h)).resize((512,512),Image.Resampling.LANCZOS)
+  i=cfg['foliage']
+  im=src.crop((round(w*i/3),0,round(w*(i+1)/3),h)).resize((512,512),Image.Resampling.LANCZOS)
   im.save(OUT/'textures'/f'{key}-foliage.png',optimize=True)
-  # Repeatable hand-styled bark texture using layered vertical ridges and irregular lenticels.
-  rr=np.random.default_rng(cfg['seed']); n=256
-  x,y=np.meshgrid(np.arange(n),np.arange(n))
-  phases=rr.uniform(0,math.tau,6)
-  ridge=(np.sin(x*.31+np.sin(y*.032)*1.4+phases[0])+.55*np.sin(x*.73+np.sin(y*.07)*1.8+phases[1])+.28*np.sin(x*1.24+y*.025+phases[2]))
-  mottled=np.sin(x*.06+y*.038+phases[3])*np.sin(y*.15+phases[4])*.35
-  noise=rr.normal(0,.13,(n,n))
-  if key=='birch':
-   factor=.92+.05*ridge+.06*mottled+.05*noise
-   for k in range(50):
-    cx=rr.uniform(0,n);cy=rr.uniform(0,n);width=rr.uniform(4,26);height=rr.uniform(.7,3.0)
-    dx=np.minimum(np.abs(x-cx),n-np.abs(x-cx));dy=np.minimum(np.abs(y-cy),n-np.abs(y-cy))
-    mask=(dx/width)**2+(dy/height)**2<1
-    factor[mask]*=rr.uniform(.28,.58)
-  else:factor=.84+.155*ridge+.12*mottled+noise*.18
-  color=np.clip(np.array(cfg['bark'])[None,None,:]*factor[:,:,None],0,255).astype(np.uint8)
-  Image.fromarray(color).save(OUT/'textures'/f'{key}-bark.png',optimize=True)
+  tile=bark.crop((round(bw*i/3)+6,6,round(bw*(i+1)/3)-6,bh-6)).resize((512,512),Image.Resampling.LANCZOS)
+  repeat_edges(tile).save(OUT/'textures'/f'{key}-bark.jpg',quality=88,optimize=True,subsampling=0)
 
 def glb(name,cfg,meshes,lod):
+ assert all(len(m.p)<65536 for m in meshes), 'Mesh exceeds 16-bit index limit'
  binbuf=bytearray();views=[];acc=[]
  def blob(data,target=None):
   while len(binbuf)%4:binbuf.append(0)
@@ -162,19 +163,19 @@ def glb(name,cfg,meshes,lod):
  primitives=[]
  for m,mat in zip(meshes,[0,1]):
   p,n,uv,c,idx=m.arrays()
-  primitives.append({'attributes':{'POSITION':accessor(p,'VEC3',5126,34962),'NORMAL':accessor(n,'VEC3',5126,34962),'TEXCOORD_0':accessor(uv,'VEC2',5126,34962),'COLOR_0':accessor(c,'VEC3',5126,34962)},'indices':accessor(idx,'SCALAR',5125,34963),'material':mat,'mode':4})
+  primitives.append({'attributes':{'POSITION':accessor(p,'VEC3',5126,34962),'NORMAL':accessor(n,'VEC3',5126,34962),'TEXCOORD_0':accessor(uv,'VEC2',5126,34962),'COLOR_0':accessor(c,'VEC3',5126,34962)},'indices':accessor(idx,'SCALAR',5123,34963),'material':mat,'mode':4})
  imgs=[]
- for t in ['bark','foliage']:
-  raw=(OUT/'textures'/f'{name}-{t}.png').read_bytes();imgs.append({'bufferView':blob(raw),'mimeType':'image/png','name':f'{name}-{t}'})
+ for t,extension,mime in [('bark','jpg','image/jpeg'),('foliage','png','image/png')]:
+  raw=(OUT/'textures'/f'{name}-{t}.{extension}').read_bytes();imgs.append({'bufferView':blob(raw),'mimeType':mime,'name':f'{name}-{t}'})
  materials=[{'name':'Bark','pbrMetallicRoughness':{'baseColorTexture':{'index':0},'metallicFactor':0,'roughnessFactor':.92}},
  {'name':'Foliage cutout','doubleSided':True,'alphaMode':'MASK','alphaCutoff':cfg['cutoff'],'pbrMetallicRoughness':{'baseColorTexture':{'index':1},'metallicFactor':0,'roughnessFactor':.92}}]
- d={'asset':{'version':'2.0','generator':'It Takes a Village tree authoring kit v1'},'scene':0,'scenes':[{'nodes':[0]}],'nodes':[{'mesh':0,'name':f'{name}_LOD{lod}'}],'meshes':[{'primitives':primitives}],'materials':materials,'textures':[{'source':0,'sampler':0},{'source':1,'sampler':1}],'samplers':[{'wrapS':10497,'wrapT':10497,'minFilter':9987,'magFilter':9729},{'wrapS':33071,'wrapT':33071,'minFilter':9987,'magFilter':9729}],'images':imgs,'accessors':acc,'bufferViews':views,'buffers':[{'byteLength':len(binbuf)}]}
+ d={'asset':{'version':'2.0','generator':'It Takes a Village tree authoring kit v2'},'scene':0,'scenes':[{'nodes':[0]}],'nodes':[{'mesh':0,'name':f'{name}_LOD{lod}'}],'meshes':[{'primitives':primitives}],'materials':materials,'textures':[{'source':0,'sampler':0},{'source':1,'sampler':1}],'samplers':[{'wrapS':10497,'wrapT':10497,'minFilter':9987,'magFilter':9729},{'wrapS':33071,'wrapT':33071,'minFilter':9987,'magFilter':9729}],'images':imgs,'accessors':acc,'bufferViews':views,'buffers':[{'byteLength':len(binbuf)}]}
  j=json.dumps(d,separators=(',',':')).encode();j+=b' '*((-len(j))%4);binbuf+=b'\0'*((-len(binbuf))%4)
  data=struct.pack('<4sII',b'glTF',2,12+8+len(j)+8+len(binbuf))+struct.pack('<I4s',len(j),b'JSON')+j+struct.pack('<I4s',len(binbuf),b'BIN\0')+binbuf
  path=OUT/'models'/f'{name}-lod{lod}.glb';path.write_bytes(data)
  return {'path':str(path.relative_to(ROOT)),'triangles':sum(len(m.i)//3 for m in meshes),'vertices':sum(len(m.p) for m in meshes),'bytes':len(data),'sha256':hashlib.sha256(data).hexdigest()}
 def main():
- textures(); manifest={'units':'metres','upAxis':'Y','lodPolicy':'Distance thresholds provisional; choose after browser profiling.','trees':{}}
+ textures(); manifest={'version':2,'units':'metres','upAxis':'Y','lodPolicy':'Distance thresholds provisional; choose after browser profiling.','trees':{}}
  for name,cfg in SPECIES.items():
   manifest['trees'][name]={'label':cfg['name'],'nominalHeight':cfg['height'],'colliderHint':{'type':'trunk-cylinder','radius':cfg['radius'],'height':cfg['height']*.52},'lods':[glb(name,cfg,create(name,cfg,lod),lod) for lod in range(2)]}
  (OUT/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
