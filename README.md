@@ -47,3 +47,7 @@ These are working proposals to validate through art tests, not additional locked
 Create a representative scene with a small settlement, varied terrain, vegetation, water, material transitions and atmospheric lighting. Test the same representative assets under day/night or weather variations where applicable. Its purpose is to validate the art direction before bulk asset production.
 
 No concept image or benchmark is considered a verified in-engine result until implemented and profiled on the chosen target.
+
+## Visual development
+
+[Master concept artwork — v1](art/concepts/README.md): original woodland, inhabited village and open river valley studies, including generation briefs. These are preproduction visual references, pending review and in-engine validation.
