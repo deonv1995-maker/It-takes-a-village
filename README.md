@@ -1,0 +1,49 @@
+# It Takes a Village
+
+## Project status
+Blank-slate preproduction. Art direction is the first approved decision. No game engine, camera perspective, platform-specific rendering pipeline, world layout, or gameplay system has been committed yet.
+
+## Art direction — approved 2026-12-18
+
+**Stylised realism with a painterly, adventurous fairytale atmosphere.**
+
+- **A / Stylised realism:** believable proportions, functional architecture, convincing scale, immersive environments, and grounded material behaviour.
+- **B / Painterly realism:** deliberately simplified geometry and surface detail, expressive colour, atmospheric lighting, handcrafted textures, and a sense of discovery.
+- The goal is a world that feels inhabited and believable without requiring photorealistic rendering or excessive asset complexity.
+- Performance must be designed into visual production. Painterly styling is a creative choice, not a substitute for profiling.
+
+### Proposed visual language
+These are working proposals to validate through art tests, not additional locked decisions.
+
+| Element | Direction |
+| --- | --- |
+| Architecture | Plausible structural forms, varied silhouettes, imperfect handcrafted surfaces; visible construction logic. |
+| Terrain | Organic elevation, layered ground cover, believable material transitions and readable pathways. |
+| Vegetation | Natural proportions, distinct silhouettes and species variation; layered foliage with distance-based simplification. |
+| Materials | Earthy, tactile, hand-painted colour variation supported by restrained roughness and normal detail where beneficial. |
+| Lighting and atmosphere | Warm and cool contrast, soft atmospheric depth, legible silhouettes, occasional fairytale-like moments of light and colour. |
+| Characters and creatures | Believable anatomy, readable shapes and expressive animation; not exaggerated or cartoonish unless approved through tests. |
+| Interface | Clear, unobtrusive and readable; visual design to be established alongside the camera and control scheme. |
+
+### Asset production principles
+- Establish an original, cohesive visual identity. Do not reproduce another game's distinctive artwork or assets.
+- Develop a shared palette, material library, scale convention, naming scheme and asset validation rules before bulk production.
+- Build modular, reusable environmental and architectural pieces, with deliberate variation rather than repetitive identical forms.
+- Retain source assets and produce engine-ready versions separately.
+- Test representative assets in context before expanding the asset library.
+- Define measurable geometry, texture, shader, memory and draw-call budgets after target devices and rendering technology are chosen.
+- Prefer reusable materials, instancing or batching where supported, level-of-detail strategies and sensible culling; verify performance with profiling rather than visual assumptions.
+- Preserve clear boundaries between visual assets, gameplay definitions, simulation, input, UI, persistence and deployment.
+
+## Production order
+1. Visual exploration and original concept studies.
+2. Choose camera, platform targets and technical rendering constraints before finalising the asset specifications.
+3. Build an interactive art-direction benchmark and evaluate it for readability, immersion, visual cohesion and performance.
+4. Approve the asset standards and produce modular asset families incrementally.
+5. Define the world and core gameplay loop; develop gameplay systems around a stable, tested core.
+6. Expand, polish, profile and verify playable builds.
+
+## Milestone 01 — Visual benchmark
+Create a representative scene with a small settlement, varied terrain, vegetation, water, material transitions and atmospheric lighting. Test the same representative assets under day/night or weather variations where applicable. Its purpose is to validate the art direction before bulk asset production.
+
+No concept image or benchmark is considered a verified in-engine result until implemented and profiled on the chosen target.
