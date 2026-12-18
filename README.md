@@ -57,3 +57,7 @@ Define the visual asset standard, select camera and deployment targets before sp
 
 ### Tree Pack 01 — refined v2 models
 [Original tree family](art/trees/README.md): oak, birch and Scots pine with two portable GLB detail levels each. The initial models, source texture artwork, deterministic mesh generator, browser preview source, manifest and rendered lineup are included. V2 adds original painted bark textures, edge-conditioned texture repeats, 16-bit mesh indices, more consistent LOD foliage distribution, recessed root tips, and rendered-image fallback views. A separate private mobile browser asset preview has been published; in-browser runtime and forest-scale performance remain unverified.
+
+### Woodland Testing Ground — Alpha 01
+
+[Benchmark notes and build instructions](docs/woodland-benchmark.md). A separately hosted, walkable visual test using the same V2 GLB tree assets, with density selection, terrain, touch controls, instanced rendering and diagnostic counters. Mocked loading/control tests passed; mobile browser GPU performance is pending device review.
