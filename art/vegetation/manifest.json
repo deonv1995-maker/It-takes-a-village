@@ -1,0 +1,169 @@
+{
+  "version": 1,
+  "units": "metres",
+  "upAxis": "Y",
+  "assets": {
+    "fern": {
+      "label": "Woodland fern",
+      "habitat": "shade",
+      "height": 0.73,
+      "scale": [
+        0.65,
+        1.35
+      ],
+      "weight": 1.15,
+      "range": 27,
+      "model": {
+        "path": "art/vegetation/models/fern.glb",
+        "triangles": 16,
+        "vertices": 24,
+        "bytes": 279116,
+        "sha256": "ae27c1a6947ea21497223fd42618bf216c3799fec6fe1697ecc0f0e04153dcbc"
+      }
+    },
+    "grass": {
+      "label": "Forest grass tuft",
+      "habitat": "edge",
+      "height": 0.48,
+      "scale": [
+        0.46,
+        1.22
+      ],
+      "weight": 2.5,
+      "range": 22,
+      "model": {
+        "path": "art/vegetation/models/grass.glb",
+        "triangles": 12,
+        "vertices": 18,
+        "bytes": 329356,
+        "sha256": "190803be0f3eef472d9f1e9d28cd2d13e248e2cccf3f5886aa460b025610652e"
+      }
+    },
+    "wildflower": {
+      "label": "Woodland wildflowers",
+      "habitat": "light",
+      "height": 0.48,
+      "scale": [
+        0.65,
+        1.18
+      ],
+      "weight": 0.4,
+      "range": 21,
+      "model": {
+        "path": "art/vegetation/models/wildflower.glb",
+        "triangles": 8,
+        "vertices": 12,
+        "bytes": 274340,
+        "sha256": "a28ebccd84dbac30983af5cd1a4e2f19277ab0dc9850a41ca0e3bcc069464282"
+      }
+    },
+    "berry-bush": {
+      "label": "Berry bush",
+      "habitat": "shade",
+      "height": 1.02,
+      "scale": [
+        0.72,
+        1.35
+      ],
+      "weight": 0.48,
+      "range": 38,
+      "model": {
+        "path": "art/vegetation/models/berry-bush.glb",
+        "triangles": 20,
+        "vertices": 30,
+        "bytes": 290228,
+        "sha256": "18f4617ab5c9ea9153a4bbc1b679af26c0083d77511523cdca73f07470758cf0"
+      }
+    },
+    "moss": {
+      "label": "Moss and leaf litter",
+      "habitat": "damp",
+      "height": 0.03,
+      "scale": [
+        0.65,
+        1.45
+      ],
+      "weight": 0.85,
+      "range": 21,
+      "model": {
+        "path": "art/vegetation/models/moss.glb",
+        "triangles": 2,
+        "vertices": 4,
+        "bytes": 292116,
+        "sha256": "1700e04fb88bb7eb79450115d7ad33ed613e8662fb3189ddc03b49a972df868e"
+      }
+    },
+    "mushrooms": {
+      "label": "Mushroom cluster",
+      "habitat": "damp",
+      "height": 0.25,
+      "scale": [
+        0.65,
+        1.15
+      ],
+      "weight": 0.13,
+      "range": 16,
+      "model": {
+        "path": "art/vegetation/models/mushrooms.glb",
+        "triangles": 444,
+        "vertices": 306,
+        "bytes": 25876,
+        "sha256": "04133bcc480408239e2b1db68a0284d20fc431bad9c4a420e93c12d84dc31b66"
+      }
+    },
+    "sapling": {
+      "label": "Young birch",
+      "habitat": "edge",
+      "height": 2.25,
+      "scale": [
+        0.7,
+        1.22
+      ],
+      "weight": 0.15,
+      "range": 44,
+      "model": {
+        "path": "art/vegetation/models/sapling.glb",
+        "triangles": 246,
+        "vertices": 234,
+        "bytes": 569836,
+        "sha256": "0655456a818a2666ac5a452f7a169a1ab0f46f71e340342b5178030419dbbb1a"
+      }
+    },
+    "fallen-log": {
+      "label": "Fallen log",
+      "habitat": "shade",
+      "height": 0.45,
+      "scale": [
+        0.75,
+        1.2
+      ],
+      "weight": 0.09,
+      "range": 35,
+      "model": {
+        "path": "art/vegetation/models/fallen-log.glb",
+        "triangles": 120,
+        "vertices": 91,
+        "bytes": 130012,
+        "sha256": "f2448201f48fe277d98762ffd023a350a0c84fad478c982a6b63580330e3acb8"
+      }
+    },
+    "branch-litter": {
+      "label": "Fallen twigs and branches",
+      "habitat": "shade",
+      "height": 0.09,
+      "scale": [
+        0.7,
+        1.25
+      ],
+      "weight": 0.3,
+      "range": 19,
+      "model": {
+        "path": "art/vegetation/models/branch-litter.glb",
+        "triangles": 135,
+        "vertices": 105,
+        "bytes": 122400,
+        "sha256": "097984924fe94787c105ec45556c313214ae6a727bd91c8220e0d27c23843131"
+      }
+    }
+  }
+}

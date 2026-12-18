@@ -1,18 +1,33 @@
-"""Build a portable static woodland benchmark alongside the existing hosted asset studio."""
+"""Build the static woodland benchmark alongside the existing hosted asset studio."""
 from pathlib import Path
-import json,sys
+import json,sys,shutil,html
 root=Path(__file__).resolve().parents[1]
-dist=Path(sys.argv[1]); (dist/'forest').mkdir(parents=True,exist_ok=True)
+dist=Path(sys.argv[1]);(dist/'forest').mkdir(parents=True,exist_ok=True)
 manifest=json.loads((root/'art/trees/manifest.json').read_text())
 data={}
 for key,v in manifest['trees'].items():
  data[key]={'radius':v['colliderHint']['radius'],'lods':[{'url':'../models/'+Path(l['path']).name,'triangles':l['triangles']} for l in v['lods']]}
  (dist/'models').is_dir() or exit('Build the hosted Tree Studio first.')
+vegetation=json.loads((root/'art/vegetation/manifest.json').read_text())['assets']
+(dist/'vegetation').mkdir(exist_ok=True);(dist/'vegetation-previews').mkdir(exist_ok=True)
+veg={}
+for key,v in vegetation.items():
+ model=root/v['model']['path'];shutil.copy2(model,dist/'vegetation'/model.name)
+ veg[key]=dict(v,model={'url':'../vegetation/'+model.name,'triangles':v['model']['triangles']})
+for file in (root/'art/vegetation/previews').glob('*.jpg'):shutil.copy2(file,dist/'vegetation-previews'/file.name)
 template=(root/'tools/forest_benchmark_template.html').read_text()
-(dist/'forest/index.html').write_text(template.replace('__FOREST_DATA__',json.dumps(data,separators=(',',':'))))
-studio=dist/'index.html'
-s=studio.read_text()
+(dist/'forest/index.html').write_text(template.replace('__FOREST_DATA__',json.dumps(data,separators=(',',':'))).replace('__VEG_DATA__',json.dumps(veg,separators=(',',':'))))
+studio=dist/'index.html';s=studio.read_text()
 if 'href="forest/"' not in s:
  s=s.replace('<div class="version">Asset pack 01 · v2</div>','<a href="forest/" style="color:#e6eddb;background:#344938;border:1px solid #758771;padding:10px;border-radius:7px;text-decoration:none;font-size:13px">Woodland Test</a>')
  studio.write_text(s)
+# Rendered assets remain reviewable without WebGL.
+gallery=dist/'vegetation-gallery';gallery.mkdir(exist_ok=True)
+tiles=''.join(f'<article><img loading="lazy" src="../vegetation-previews/{html.escape(key)}.jpg" alt="{html.escape(v["label"])} rendered from actual GLB"><div><h2>{html.escape(v["label"])}</h2><p>{v["model"]["triangles"]:,} triangles</p></div></article>' for key,v in vegetation.items())
+gallery.joinpath('index.html').write_text("""<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Vegetation Pack 01</title><style>
+*{box-sizing:border-box}body{margin:0;background:#18271f;color:#ecf1e2;font:16px system-ui,sans-serif}header,main{max-width:1040px;margin:auto;padding:18px}header{display:flex;justify-content:space-between;flex-wrap:wrap;align-items:center;gap:12px}h1{font:500 clamp(24px,5vw,36px) Georgia;margin:0}a{display:inline-block;color:#e6ecdc;background:#344938;border:1px solid #789273;border-radius:8px;text-decoration:none;padding:11px 14px}main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}article{overflow:hidden;border:1px solid #5d705c;border-radius:10px;background:#26392c}img{width:100%;aspect-ratio:1;object-fit:cover;display:block}article div{padding:10px}h2{font-size:15px;font-weight:600;margin:0}p{font-size:13px;color:#c1d1b9;margin:5px 0 0}@media(min-width:760px){main{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}} </style><header><div><h1>Forest Floor</h1><p>Vegetation Pack 01 · rendered models</p></div><a href="../forest/">Walk through woodland</a></header><main>"""+tiles+"</main></html>")
+studio_text=studio.read_text()
+if 'href="vegetation-gallery/"' not in studio_text:
+ studio_text=studio_text.replace('<a href="forest/"','<a href="vegetation-gallery/" style="color:#e6eddb;background:#344938;border:1px solid #758771;padding:10px;border-radius:7px;text-decoration:none;font-size:13px">Vegetation</a><a href="forest/"',1)
+ studio.write_text(studio_text)
 print('Built',dist/'forest/index.html')
