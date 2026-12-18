@@ -1,7 +1,7 @@
 # It Takes a Village
 
 ## Project status
-Blank-slate preproduction. Art direction and the three master concept artworks are approved. No game engine, camera perspective, platform-specific rendering pipeline, world layout, or gameplay system has been committed yet.
+Blank-slate preproduction. Art direction and the three master concept artworks are approved. The project owner selected mobile browser as the deployment target on 18 December 2026. No final renderer, camera perspective, world layout, or gameplay system has been committed yet.
 
 ## Art direction — approved 2026-12-18
 
@@ -53,4 +53,7 @@ No concept image or benchmark is considered a verified in-engine result until im
 [Master concept artwork — v1](art/concepts/README.md): original woodland, inhabited village and open river valley studies, including generation briefs. Approved by the project owner on 18 December 2026 as our shared visual reference; pending in-engine validation.
 
 ### Next proposed milestone — Visual Development Kit
-Define the visual asset standard, select camera and deployment targets before specifying technical budgets, and produce a limited representative asset set covering trees, ground materials, rocks, foliage, a small architectural kit and props. Validate them together in a dedicated interactive benchmark before scaling production. Platform, engine, camera and numerical asset budgets remain open decisions.
+Define the visual asset standard, select camera and deployment targets before specifying technical budgets, and produce a limited representative asset set covering trees, ground materials, rocks, foliage, a small architectural kit and props. Validate them together in a dedicated interactive benchmark before scaling production. Mobile browser is approved; renderer, camera and final numerical asset budgets remain open decisions.
+
+### Tree Pack 01 — initial models
+[Original tree family](art/trees/README.md): oak, birch and Scots pine with two portable GLB detail levels each. The initial models, source texture artwork, deterministic mesh generator, browser preview source, manifest and rendered lineup are included. This is an authored first pass, pending in-browser visual and forest-scale performance validation.

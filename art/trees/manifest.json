@@ -1,0 +1,82 @@
+{
+  "units": "metres",
+  "upAxis": "Y",
+  "lodPolicy": "Distance thresholds provisional; choose after browser profiling.",
+  "trees": {
+    "oak": {
+      "label": "Mature oak",
+      "nominalHeight": 12.8,
+      "colliderHint": {
+        "type": "trunk-cylinder",
+        "radius": 0.84,
+        "height": 6.656000000000001
+      },
+      "lods": [
+        {
+          "path": "art/trees/models/oak-lod0.glb",
+          "triangles": 5387,
+          "vertices": 7922,
+          "bytes": 978324,
+          "sha256": "1ff2792c5be4a1ab17a03e3f32c1a4aa0fb6ddae660a8ea1d5366864af56c0a2"
+        },
+        {
+          "path": "art/trees/models/oak-lod1.glb",
+          "triangles": 2218,
+          "vertices": 3039,
+          "bytes": 725436,
+          "sha256": "4050367d54e966651f09f9a809cd2f25c1872b629306856ab54e239d11288ae0"
+        }
+      ]
+    },
+    "birch": {
+      "label": "Silver birch",
+      "nominalHeight": 14.2,
+      "colliderHint": {
+        "type": "trunk-cylinder",
+        "radius": 0.38,
+        "height": 7.3839999999999995
+      },
+      "lods": [
+        {
+          "path": "art/trees/models/birch-lod0.glb",
+          "triangles": 6545,
+          "vertices": 9671,
+          "bytes": 1039580,
+          "sha256": "a834cbf359d2f355acf53b4fbd734b3cf754f344b703a19d90fe4e07101b7231"
+        },
+        {
+          "path": "art/trees/models/birch-lod1.glb",
+          "triangles": 2683,
+          "vertices": 3690,
+          "bytes": 730072,
+          "sha256": "86b7cca29198c78a1009703201a54e95e0f066b53e9036acd116fb6a34ca37ac"
+        }
+      ]
+    },
+    "pine": {
+      "label": "Scots pine",
+      "nominalHeight": 16.5,
+      "colliderHint": {
+        "type": "trunk-cylinder",
+        "radius": 0.48,
+        "height": 8.58
+      },
+      "lods": [
+        {
+          "path": "art/trees/models/pine-lod0.glb",
+          "triangles": 8089,
+          "vertices": 12003,
+          "bytes": 1229796,
+          "sha256": "85b97b91b3976add1d76b47f1a2732e9af4dce0c884a899821f65d86b4ea35b0"
+        },
+        {
+          "path": "art/trees/models/pine-lod1.glb",
+          "triangles": 3303,
+          "vertices": 4558,
+          "bytes": 844784,
+          "sha256": "48fbe385dd78402c90e00e22d7e574966af0c48390cb0f4899399fa7e918f89b"
+        }
+      ]
+    }
+  }
+}
