@@ -9,6 +9,7 @@ function villageAvoid(x,z,pad=0){return villageActive&&(SCENE.layout.some(t=>foo
 function villageTreeAvoid(x,z){return villageActive&&(((x/15)**2+((z-14)/21)**2<1)||villageAvoid(x,z,3.2))}
 function villageGround(x,z,base){
  if(!villageActive)return base;
+ if(SCENE.grade){const g=SCENE.grade;let d=Math.max(0,Math.abs(x-g.x)-g.width/2,Math.abs(z-g.z)-g.depth/2),f=Math.min(1,d/g.blend);f=f*f*(3-2*f);return g.height*(1-f)+base*f;}
  let nearest=null,dist=Infinity;
  for(let t of SCENE.layout){if(t.grounding===false||(!SCENE.assets[t.asset].floorHeight&&!SCENE.assets[t.asset].agricultural&&!SCENE.assets[t.asset].production))continue;let d=footprintDistance(x,z,t);if(d<dist){nearest=t;dist=d}}
  let farm=nearestParcel(x,z),isField=farm.parcel&&farm.distance<dist;

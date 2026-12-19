@@ -3362,6 +3362,1475 @@
         "bytes": 227152,
         "sha256": "f98af7499da59ffd1b6e9614bc1b0a95c480160f075bee32c7018a6b55650cc4"
       }
+    },
+    "tavern": {
+      "label": "The Lantern Rest tavern",
+      "description": "A broad thatched common room with a smaller shingle-roofed kitchen wing, timber terrace, hearth, long serving bar, dining tables and hanging sign.",
+      "width": 12,
+      "depth": 6,
+      "floorHeight": 0.2,
+      "floorZones": [
+        {
+          "x": -2,
+          "z": 0,
+          "width": 8,
+          "depth": 6,
+          "height": 0.2
+        },
+        {
+          "x": 4,
+          "z": -1,
+          "width": 4,
+          "depth": 4,
+          "height": 0.2
+        },
+        {
+          "x": -2.7,
+          "z": 3.592,
+          "width": 4.9,
+          "depth": 1.58,
+          "height": 0.24
+        }
+      ],
+      "colliders": [
+        {
+          "x": -5.0,
+          "z": 3.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": -3.7649999999999997,
+          "z": 3.0,
+          "halfX": 0.235,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": -2.235,
+          "z": 3.0,
+          "halfX": 0.235,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": -1.0,
+          "z": 3.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": 1.0,
+          "z": 3.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": 1.0,
+          "z": -3.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 3.141592653589793
+        },
+        {
+          "x": -1.0,
+          "z": -3.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 3.141592653589793
+        },
+        {
+          "x": -3.0,
+          "z": -3.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 3.141592653589793
+        },
+        {
+          "x": -5.0,
+          "z": -3.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 3.141592653589793
+        },
+        {
+          "x": -6.0,
+          "z": -2.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": -1.5707963267948966
+        },
+        {
+          "x": -6.0,
+          "z": 0.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": -1.5707963267948966
+        },
+        {
+          "x": -6.0,
+          "z": 2.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": -1.5707963267948966
+        },
+        {
+          "x": 2.0,
+          "z": 2.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 1.5707963267948966
+        },
+        {
+          "x": 2.0,
+          "z": 0.765,
+          "halfX": 0.235,
+          "halfZ": 0.13,
+          "yaw": 1.5707963267948966
+        },
+        {
+          "x": 2.0,
+          "z": -0.765,
+          "halfX": 0.235,
+          "halfZ": 0.13,
+          "yaw": 1.5707963267948966
+        },
+        {
+          "x": 2.0,
+          "z": -2.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 1.5707963267948966
+        },
+        {
+          "x": 3.0,
+          "z": 1.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": 5.0,
+          "z": 1.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": 5.0,
+          "z": -3.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 3.141592653589793
+        },
+        {
+          "x": 3.0,
+          "z": -3.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 3.141592653589793
+        },
+        {
+          "x": 6.0,
+          "z": 0.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 1.5707963267948966
+        },
+        {
+          "x": 6.0,
+          "z": -1.235,
+          "halfX": 0.235,
+          "halfZ": 0.13,
+          "yaw": 1.5707963267948966
+        },
+        {
+          "x": 6.0,
+          "z": -2.765,
+          "halfX": 0.235,
+          "halfZ": 0.13,
+          "yaw": 1.5707963267948966
+        },
+        {
+          "x": -5.07,
+          "z": 4.2700000000000005,
+          "halfX": 0.09,
+          "halfZ": 0.09,
+          "yaw": 0
+        },
+        {
+          "x": -0.33000000000000007,
+          "z": 4.2700000000000005,
+          "halfX": 0.09,
+          "halfZ": 0.09,
+          "yaw": 0
+        },
+        {
+          "x": -1.75,
+          "z": 4.2700000000000005,
+          "halfX": 0.09,
+          "halfZ": 0.09,
+          "yaw": 0
+        },
+        {
+          "x": -4.6,
+          "z": -2.46,
+          "halfX": 0.825,
+          "halfZ": 0.52,
+          "yaw": 0
+        },
+        {
+          "x": -0.10000000000000009,
+          "z": -2.17,
+          "halfX": 1.67,
+          "halfZ": 0.4,
+          "yaw": 0
+        },
+        {
+          "x": -4.46,
+          "z": 0.15,
+          "halfX": 0.825,
+          "halfZ": 0.375,
+          "yaw": 0
+        },
+        {
+          "x": -4.46,
+          "z": -0.71,
+          "halfX": 0.8,
+          "halfZ": 0.17,
+          "yaw": 0
+        },
+        {
+          "x": -4.46,
+          "z": 1.0,
+          "halfX": 0.8,
+          "halfZ": 0.17,
+          "yaw": 0
+        },
+        {
+          "x": -0.5800000000000001,
+          "z": 0.15,
+          "halfX": 0.825,
+          "halfZ": 0.375,
+          "yaw": 0
+        },
+        {
+          "x": -0.5800000000000001,
+          "z": -0.71,
+          "halfX": 0.8,
+          "halfZ": 0.17,
+          "yaw": 0
+        },
+        {
+          "x": -0.5800000000000001,
+          "z": 1.0,
+          "halfX": 0.8,
+          "halfZ": 0.17,
+          "yaw": 0
+        },
+        {
+          "x": 4.38,
+          "z": -2.31,
+          "halfX": 0.935,
+          "halfZ": 0.325,
+          "yaw": 0
+        }
+      ],
+      "components": [
+        "floor",
+        "wall-window",
+        "wall-doorway",
+        "door",
+        "wall-window",
+        "wall-window",
+        "wall-solid",
+        "wall-window",
+        "wall-solid",
+        "wall-window",
+        "wall-window",
+        "wall-window",
+        "wall-solid",
+        "wall-solid",
+        "wall-doorway",
+        "wall-solid",
+        "floor",
+        "wall-window",
+        "wall-solid",
+        "wall-solid",
+        "wall-window",
+        "wall-window",
+        "wall-doorway",
+        "door",
+        "terrace",
+        "hearth",
+        "serving-bar",
+        "dining-tables",
+        "kitchen"
+      ],
+      "height": 6.25,
+      "stories": 1,
+      "civic": true,
+      "stations": [
+        {
+          "kind": "serving-counter",
+          "x": -0.10000000000000009,
+          "z": -2.17
+        },
+        {
+          "kind": "common-room",
+          "x": -2,
+          "z": 0.15
+        },
+        {
+          "kind": "hearth",
+          "x": -4.6,
+          "z": -2.46
+        },
+        {
+          "kind": "kitchen",
+          "x": 4.38,
+          "z": -2.31
+        }
+      ],
+      "model": {
+        "path": "art/architecture/models/tavern.glb",
+        "triangles": 19424,
+        "vertices": 34652,
+        "bytes": 2152252,
+        "sha256": "c8724e34b01b6b6a6bfd545d99200bdd6ff18dcf5cf2a4168fb1c118abacece4"
+      }
+    },
+    "marketplace": {
+      "label": "Market court",
+      "description": "Open market with three separately modelled timber stalls, striped fabric awnings, produce baskets, pottery, dry-goods sacks and a clear central aisle.",
+      "width": 8.5,
+      "depth": 7.5,
+      "floorHeight": 0,
+      "floorZones": [
+        {
+          "x": 0,
+          "z": 0,
+          "width": 8.5,
+          "depth": 7.5,
+          "height": 0
+        }
+      ],
+      "colliders": [
+        {
+          "x": -2.52,
+          "z": -1.46,
+          "halfX": 1.275,
+          "halfZ": 0.375,
+          "yaw": 0
+        },
+        {
+          "x": -3.8200000000000003,
+          "z": -2.6,
+          "halfX": 0.065,
+          "halfZ": 0.065,
+          "yaw": 0
+        },
+        {
+          "x": -3.8200000000000003,
+          "z": -1.0,
+          "halfX": 0.065,
+          "halfZ": 0.065,
+          "yaw": 0
+        },
+        {
+          "x": -1.22,
+          "z": -2.6,
+          "halfX": 0.065,
+          "halfZ": 0.065,
+          "yaw": 0
+        },
+        {
+          "x": -1.22,
+          "z": -1.0,
+          "halfX": 0.065,
+          "halfZ": 0.065,
+          "yaw": 0
+        },
+        {
+          "x": 2.52,
+          "z": -1.46,
+          "halfX": 1.275,
+          "halfZ": 0.375,
+          "yaw": 0
+        },
+        {
+          "x": 1.22,
+          "z": -2.6,
+          "halfX": 0.065,
+          "halfZ": 0.065,
+          "yaw": 0
+        },
+        {
+          "x": 1.22,
+          "z": -1.0,
+          "halfX": 0.065,
+          "halfZ": 0.065,
+          "yaw": 0
+        },
+        {
+          "x": 3.8200000000000003,
+          "z": -2.6,
+          "halfX": 0.065,
+          "halfZ": 0.065,
+          "yaw": 0
+        },
+        {
+          "x": 3.8200000000000003,
+          "z": -1.0,
+          "halfX": 0.065,
+          "halfZ": 0.065,
+          "yaw": 0
+        },
+        {
+          "x": -2.52,
+          "z": 1.44,
+          "halfX": 1.275,
+          "halfZ": 0.375,
+          "yaw": 3.141592653589793
+        },
+        {
+          "x": -1.22,
+          "z": 2.58,
+          "halfX": 0.065,
+          "halfZ": 0.065,
+          "yaw": 3.141592653589793
+        },
+        {
+          "x": -1.22,
+          "z": 0.9800000000000002,
+          "halfX": 0.065,
+          "halfZ": 0.065,
+          "yaw": 3.141592653589793
+        },
+        {
+          "x": -3.8200000000000003,
+          "z": 2.58,
+          "halfX": 0.065,
+          "halfZ": 0.065,
+          "yaw": 3.141592653589793
+        },
+        {
+          "x": -3.8200000000000003,
+          "z": 0.9799999999999998,
+          "halfX": 0.065,
+          "halfZ": 0.065,
+          "yaw": 3.141592653589793
+        },
+        {
+          "x": 3.0,
+          "z": 2.32,
+          "halfX": 0.775,
+          "halfZ": 0.42,
+          "yaw": 0
+        }
+      ],
+      "components": [
+        "market-stalls",
+        "awnings",
+        "produce",
+        "pottery",
+        "dry-goods"
+      ],
+      "height": 2.5,
+      "stories": 1,
+      "civic": true,
+      "stations": [
+        {
+          "kind": "market-stall-food",
+          "x": -2.52,
+          "z": -1.8
+        },
+        {
+          "kind": "market-stall-pottery",
+          "x": 2.52,
+          "z": -1.8
+        },
+        {
+          "kind": "market-stall-dry-goods",
+          "x": -2.52,
+          "z": 1.78
+        }
+      ],
+      "model": {
+        "path": "art/architecture/models/marketplace.glb",
+        "triangles": 3820,
+        "vertices": 7142,
+        "bytes": 527796,
+        "sha256": "5a06e3813ee39e721de48e4cb00c7e13bb31c98c7584bea3122e259b7dad106d"
+      }
+    },
+    "trading-post": {
+      "label": "Caravan trading post",
+      "description": "A stout raised timber-and-masonry trading house with wide open counter bays, double storage doors, cargo crates, barrels and displayed goods.",
+      "width": 8.0,
+      "depth": 6.0,
+      "floorHeight": 0.2,
+      "floorZones": [
+        {
+          "x": 0,
+          "z": 0,
+          "width": 8.0,
+          "depth": 6.0,
+          "height": 0.2
+        }
+      ],
+      "colliders": [
+        {
+          "x": -3.92,
+          "z": 3.0,
+          "halfX": 0.08,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": -2.08,
+          "z": 3.0,
+          "halfX": 0.08,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": -1.92,
+          "z": 3.0,
+          "halfX": 0.08,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": -0.08,
+          "z": 3.0,
+          "halfX": 0.08,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": 0.235,
+          "z": 3.0,
+          "halfX": 0.235,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": 1.765,
+          "z": 3.0,
+          "halfX": 0.235,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": 3.0,
+          "z": 3.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": 3.0,
+          "z": -3.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 3.141592653589793
+        },
+        {
+          "x": 1.0,
+          "z": -3.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 3.141592653589793
+        },
+        {
+          "x": -1.0,
+          "z": -3.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 3.141592653589793
+        },
+        {
+          "x": -3.0,
+          "z": -3.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 3.141592653589793
+        },
+        {
+          "x": -4.0,
+          "z": -2.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": -1.5707963267948966
+        },
+        {
+          "x": -4.0,
+          "z": 0.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": -1.5707963267948966
+        },
+        {
+          "x": -4.0,
+          "z": 2.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": -1.5707963267948966
+        },
+        {
+          "x": 4.0,
+          "z": 2.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 1.5707963267948966
+        },
+        {
+          "x": 4.0,
+          "z": 0.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 1.5707963267948966
+        },
+        {
+          "x": 4.0,
+          "z": -1.235,
+          "halfX": 0.235,
+          "halfZ": 0.13,
+          "yaw": 1.5707963267948966
+        },
+        {
+          "x": 4.0,
+          "z": -2.765,
+          "halfX": 0.235,
+          "halfZ": 0.13,
+          "yaw": 1.5707963267948966
+        },
+        {
+          "x": -2.9,
+          "z": 2.25,
+          "halfX": 0.935,
+          "halfZ": 0.325,
+          "yaw": 0
+        },
+        {
+          "x": -2.9,
+          "z": -2.48,
+          "halfX": 0.825,
+          "halfZ": 0.215,
+          "yaw": 0
+        },
+        {
+          "x": 2.7,
+          "z": -2.48,
+          "halfX": 0.825,
+          "halfZ": 0.215,
+          "yaw": 0
+        },
+        {
+          "x": 2.85,
+          "z": -0.75,
+          "halfX": 0.375,
+          "halfZ": 0.86,
+          "yaw": 0
+        },
+        {
+          "x": 2.78,
+          "z": 1.2,
+          "halfX": 0.32,
+          "halfZ": 0.32,
+          "yaw": 0
+        }
+      ],
+      "components": [
+        "floor",
+        "wall-open",
+        "wall-open",
+        "wall-doorway",
+        "door",
+        "wall-window",
+        "wall-solid",
+        "wall-window",
+        "wall-solid",
+        "wall-window",
+        "wall-solid",
+        "wall-window",
+        "wall-solid",
+        "wall-solid",
+        "wall-window",
+        "wall-doorway",
+        "door",
+        "civic-furnishings"
+      ],
+      "height": 4.91,
+      "stories": 1,
+      "civic": true,
+      "stations": [
+        {
+          "kind": "trade-counter",
+          "x": -2.9,
+          "z": 2.25
+        },
+        {
+          "kind": "goods-storage",
+          "x": 2.7,
+          "z": -2.48
+        },
+        {
+          "kind": "cargo-drop",
+          "x": 0,
+          "z": -0.6
+        }
+      ],
+      "model": {
+        "path": "art/architecture/models/trading-post.glb",
+        "triangles": 13012,
+        "vertices": 23456,
+        "bytes": 1462364,
+        "sha256": "5fab171b154ca152dfa9636b874a0e88d6036094d89dd0053ee50c4fd9b12a08"
+      }
+    },
+    "bakery": {
+      "label": "Stone bakehouse",
+      "description": "Compact rubble-stone bakery with a distinct domed masonry oven and tall flue, preparation table, cooling shelves and baked loaves.",
+      "width": 6.0,
+      "depth": 4.0,
+      "floorHeight": 0.2,
+      "floorZones": [
+        {
+          "x": 0,
+          "z": 0,
+          "width": 6.0,
+          "depth": 4.0,
+          "height": 0.2
+        }
+      ],
+      "colliders": [
+        {
+          "x": -2.0,
+          "z": 2.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": -0.765,
+          "z": 2.0,
+          "halfX": 0.235,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": 0.765,
+          "z": 2.0,
+          "halfX": 0.235,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": 1.08,
+          "z": 2.0,
+          "halfX": 0.08,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": 2.92,
+          "z": 2.0,
+          "halfX": 0.08,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": 2.0,
+          "z": -2.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 3.141592653589793
+        },
+        {
+          "x": 0.0,
+          "z": -2.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 3.141592653589793
+        },
+        {
+          "x": -2.0,
+          "z": -2.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 3.141592653589793
+        },
+        {
+          "x": -3.0,
+          "z": -1.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": -1.5707963267948966
+        },
+        {
+          "x": -3.0,
+          "z": 1.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": -1.5707963267948966
+        },
+        {
+          "x": 3.0,
+          "z": 1.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 1.5707963267948966
+        },
+        {
+          "x": 3.0,
+          "z": -1.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 1.5707963267948966
+        },
+        {
+          "x": -1.87,
+          "z": -1.1,
+          "halfX": 0.875,
+          "halfZ": 0.75,
+          "yaw": 0
+        },
+        {
+          "x": 1.79,
+          "z": -1.38,
+          "halfX": 0.935,
+          "halfZ": 0.325,
+          "yaw": 0
+        },
+        {
+          "x": 1.95,
+          "z": 0.28,
+          "halfX": 0.66,
+          "halfZ": 0.215,
+          "yaw": 0
+        }
+      ],
+      "components": [
+        "floor",
+        "wall-window",
+        "wall-doorway",
+        "door",
+        "wall-open",
+        "wall-solid",
+        "wall-solid",
+        "wall-window",
+        "wall-solid",
+        "wall-window",
+        "wall-window",
+        "wall-solid",
+        "civic-furnishings"
+      ],
+      "height": 5.06,
+      "stories": 1,
+      "civic": true,
+      "stations": [
+        {
+          "kind": "baking-oven",
+          "x": -1.87,
+          "z": -1.1
+        },
+        {
+          "kind": "kneading-table",
+          "x": 1.79,
+          "z": -1.38
+        },
+        {
+          "kind": "bread-shelves",
+          "x": 1.95,
+          "z": 0.28
+        }
+      ],
+      "model": {
+        "path": "art/architecture/models/bakery.glb",
+        "triangles": 10736,
+        "vertices": 19076,
+        "bytes": 1254608,
+        "sha256": "c88632c9f4928ec70c0e4bc50781d666707f1aa0e4abe0123aa2565a6532d80b"
+      }
+    },
+    "village-hall": {
+      "label": "Village meeting hall",
+      "description": "A tall, dignified timber-and-stone assembly hall with a cross-gabled entrance, stone steps, long council table, benches and a raised speaking platform.",
+      "width": 10.0,
+      "depth": 8.0,
+      "floorHeight": 0.2,
+      "floorZones": [
+        {
+          "x": 0,
+          "z": 0,
+          "width": 10.0,
+          "depth": 8.0,
+          "height": 0.2
+        },
+        {
+          "x": 0,
+          "z": 4.67,
+          "width": 3.28,
+          "depth": 1.58,
+          "height": 0.24
+        },
+        {
+          "x": 0,
+          "z": -2.98,
+          "width": 5.1,
+          "depth": 1.53,
+          "height": 0.46
+        }
+      ],
+      "colliders": [
+        {
+          "x": -4.0,
+          "z": 4.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": -2.0,
+          "z": 4.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": -0.765,
+          "z": 4.0,
+          "halfX": 0.235,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": 0.765,
+          "z": 4.0,
+          "halfX": 0.235,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": 2.0,
+          "z": 4.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": 4.0,
+          "z": 4.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": 4.0,
+          "z": -4.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 3.141592653589793
+        },
+        {
+          "x": 2.0,
+          "z": -4.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 3.141592653589793
+        },
+        {
+          "x": 0.0,
+          "z": -4.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 3.141592653589793
+        },
+        {
+          "x": -2.0,
+          "z": -4.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 3.141592653589793
+        },
+        {
+          "x": -4.0,
+          "z": -4.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 3.141592653589793
+        },
+        {
+          "x": -5.0,
+          "z": -3.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": -1.5707963267948966
+        },
+        {
+          "x": -5.0,
+          "z": -1.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": -1.5707963267948966
+        },
+        {
+          "x": -5.0,
+          "z": 1.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": -1.5707963267948966
+        },
+        {
+          "x": -5.0,
+          "z": 3.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": -1.5707963267948966
+        },
+        {
+          "x": 5.0,
+          "z": 3.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 1.5707963267948966
+        },
+        {
+          "x": 5.0,
+          "z": 1.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 1.5707963267948966
+        },
+        {
+          "x": 5.0,
+          "z": -1.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 1.5707963267948966
+        },
+        {
+          "x": 5.0,
+          "z": -3.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 1.5707963267948966
+        },
+        {
+          "x": -1.43,
+          "z": 5.32,
+          "halfX": 0.19,
+          "halfZ": 0.19,
+          "yaw": 0
+        },
+        {
+          "x": 1.43,
+          "z": 5.32,
+          "halfX": 0.19,
+          "halfZ": 0.19,
+          "yaw": 0
+        },
+        {
+          "x": 0,
+          "z": -3.1,
+          "halfX": 1.955,
+          "halfZ": 0.43,
+          "yaw": 0
+        },
+        {
+          "x": -1.37,
+          "z": -3.7,
+          "halfX": 0.42,
+          "halfZ": 0.17,
+          "yaw": 0
+        },
+        {
+          "x": 0,
+          "z": -3.7,
+          "halfX": 0.42,
+          "halfZ": 0.17,
+          "yaw": 0
+        },
+        {
+          "x": 1.37,
+          "z": -3.7,
+          "halfX": 0.42,
+          "halfZ": 0.17,
+          "yaw": 0
+        },
+        {
+          "x": -2.57,
+          "z": -0.37,
+          "halfX": 1.12,
+          "halfZ": 0.2,
+          "yaw": 0
+        },
+        {
+          "x": -2.57,
+          "z": 1.03,
+          "halfX": 1.12,
+          "halfZ": 0.2,
+          "yaw": 0
+        },
+        {
+          "x": -2.57,
+          "z": 2.38,
+          "halfX": 1.12,
+          "halfZ": 0.2,
+          "yaw": 0
+        },
+        {
+          "x": 2.57,
+          "z": -0.37,
+          "halfX": 1.12,
+          "halfZ": 0.2,
+          "yaw": 0
+        },
+        {
+          "x": 2.57,
+          "z": 1.03,
+          "halfX": 1.12,
+          "halfZ": 0.2,
+          "yaw": 0
+        },
+        {
+          "x": 2.57,
+          "z": 2.38,
+          "halfX": 1.12,
+          "halfZ": 0.2,
+          "yaw": 0
+        },
+        {
+          "x": 0,
+          "z": -0.99,
+          "halfX": 0.345,
+          "halfZ": 0.245,
+          "yaw": 0
+        }
+      ],
+      "components": [
+        "floor",
+        "wall-window",
+        "wall-window",
+        "wall-doorway",
+        "door",
+        "wall-window",
+        "wall-window",
+        "wall-window",
+        "wall-solid",
+        "wall-window",
+        "wall-solid",
+        "wall-window",
+        "wall-window",
+        "wall-solid",
+        "wall-window",
+        "wall-window",
+        "wall-window",
+        "wall-window",
+        "wall-solid",
+        "wall-window",
+        "civic-furnishings"
+      ],
+      "height": 6.55,
+      "stories": 1,
+      "civic": true,
+      "stations": [
+        {
+          "kind": "council-table",
+          "x": 0,
+          "z": -3.1
+        },
+        {
+          "kind": "speaker-lectern",
+          "x": 0,
+          "z": -0.99
+        },
+        {
+          "kind": "public-seating",
+          "x": 2.57,
+          "z": 1.03
+        }
+      ],
+      "model": {
+        "path": "art/architecture/models/village-hall.glb",
+        "triangles": 17670,
+        "vertices": 31254,
+        "bytes": 1867592,
+        "sha256": "ab7c85b06a9368c2a9c26fbbc7b7377cdf482875eb42835d5eedeb21aba8a983"
+      }
+    },
+    "chapel": {
+      "label": "Wayside bell chapel",
+      "description": "Tall stone nave with real arched entrance, steep shingle roof and an open timber belfry; inside are simple pews and a stone altar.",
+      "width": 6.0,
+      "depth": 8.0,
+      "floorHeight": 0.2,
+      "floorZones": [
+        {
+          "x": 0,
+          "z": 0,
+          "width": 6.0,
+          "depth": 8.0,
+          "height": 0.2
+        },
+        {
+          "x": 0,
+          "z": -3.03,
+          "width": 2.68,
+          "depth": 1.38,
+          "height": 0.445
+        }
+      ],
+      "colliders": [
+        {
+          "x": -2.0,
+          "z": 4.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": 2.0,
+          "z": 4.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": 2.0,
+          "z": -4.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 3.141592653589793
+        },
+        {
+          "x": 0.0,
+          "z": -4.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 3.141592653589793
+        },
+        {
+          "x": -2.0,
+          "z": -4.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 3.141592653589793
+        },
+        {
+          "x": -3.0,
+          "z": -3.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": -1.5707963267948966
+        },
+        {
+          "x": -3.0,
+          "z": -1.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": -1.5707963267948966
+        },
+        {
+          "x": -3.0,
+          "z": 1.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": -1.5707963267948966
+        },
+        {
+          "x": -3.0,
+          "z": 3.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": -1.5707963267948966
+        },
+        {
+          "x": 3.0,
+          "z": 3.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 1.5707963267948966
+        },
+        {
+          "x": 3.0,
+          "z": 1.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 1.5707963267948966
+        },
+        {
+          "x": 3.0,
+          "z": -1.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 1.5707963267948966
+        },
+        {
+          "x": 3.0,
+          "z": -3.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 1.5707963267948966
+        },
+        {
+          "x": -0.89,
+          "z": 4.0,
+          "halfX": 0.11,
+          "halfZ": 0.15,
+          "yaw": 0
+        },
+        {
+          "x": 0.89,
+          "z": 4.0,
+          "halfX": 0.11,
+          "halfZ": 0.15,
+          "yaw": 0
+        },
+        {
+          "x": -1.57,
+          "z": -0.72,
+          "halfX": 0.93,
+          "halfZ": 0.21,
+          "yaw": 0
+        },
+        {
+          "x": -1.57,
+          "z": 0.48,
+          "halfX": 0.93,
+          "halfZ": 0.21,
+          "yaw": 0
+        },
+        {
+          "x": -1.57,
+          "z": 1.68,
+          "halfX": 0.93,
+          "halfZ": 0.21,
+          "yaw": 0
+        },
+        {
+          "x": -1.57,
+          "z": 2.65,
+          "halfX": 0.93,
+          "halfZ": 0.21,
+          "yaw": 0
+        },
+        {
+          "x": 1.57,
+          "z": -0.72,
+          "halfX": 0.93,
+          "halfZ": 0.21,
+          "yaw": 0
+        },
+        {
+          "x": 1.57,
+          "z": 0.48,
+          "halfX": 0.93,
+          "halfZ": 0.21,
+          "yaw": 0
+        },
+        {
+          "x": 1.57,
+          "z": 1.68,
+          "halfX": 0.93,
+          "halfZ": 0.21,
+          "yaw": 0
+        },
+        {
+          "x": 1.57,
+          "z": 2.65,
+          "halfX": 0.93,
+          "halfZ": 0.21,
+          "yaw": 0
+        },
+        {
+          "x": 0,
+          "z": -3.0,
+          "halfX": 0.89,
+          "halfZ": 0.435,
+          "yaw": 0
+        }
+      ],
+      "components": [
+        "floor",
+        "wall-solid",
+        "wall-solid",
+        "wall-window",
+        "wall-solid",
+        "wall-window",
+        "wall-solid",
+        "wall-window",
+        "wall-window",
+        "wall-solid",
+        "wall-solid",
+        "wall-window",
+        "wall-window",
+        "wall-solid",
+        "civic-furnishings"
+      ],
+      "height": 10.27,
+      "stories": 1,
+      "civic": true,
+      "stations": [
+        {
+          "kind": "altar",
+          "x": 0,
+          "z": -3.0
+        },
+        {
+          "kind": "pews",
+          "x": 1.57,
+          "z": 0.48
+        },
+        {
+          "kind": "bell-tower",
+          "x": 0,
+          "z": -1.62
+        }
+      ],
+      "model": {
+        "path": "art/architecture/models/chapel.glb",
+        "triangles": 12936,
+        "vertices": 22848,
+        "bytes": 1427476,
+        "sha256": "cd885ba932af12fd617a0afc20341cdf8e95705373517074626fb617a8c21fd8"
+      }
+    },
+    "civic-square": {
+      "label": "Weathered flagstone square",
+      "description": "Hand-shaped staggered stone paving with varied tones, a rough perimeter and clear pedestrian space. Separate from the six buildings.",
+      "width": 18,
+      "depth": 22,
+      "floorHeight": 0.052,
+      "floorZones": [
+        {
+          "x": 0,
+          "z": 0,
+          "width": 18,
+          "depth": 22,
+          "height": 0.052
+        }
+      ],
+      "colliders": [],
+      "components": [
+        "flagstones"
+      ],
+      "height": 0.052,
+      "stories": 1,
+      "civic": true,
+      "stations": [],
+      "model": {
+        "path": "art/architecture/models/civic-square.glb",
+        "triangles": 24828,
+        "vertices": 45144,
+        "bytes": 2218160,
+        "sha256": "5ae6d3e10c93e73c40c583c0da9b17cad4bd18dce4b887332be0fc9a99ccb1b9"
+      }
     }
   },
   "residential": [
@@ -3523,6 +4992,84 @@
     "bankWidth": 4.4,
     "meander": 1.1,
     "extent": 60
+  },
+  "civic": [
+    "tavern",
+    "marketplace",
+    "trading-post",
+    "bakery",
+    "village-hall",
+    "chapel",
+    "civic-square"
+  ],
+  "civicScene": [
+    {
+      "id": "square",
+      "asset": "civic-square",
+      "x": 0,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "id": "tavern-west",
+      "asset": "tavern",
+      "x": -16,
+      "z": 12,
+      "yaw": 1.57079632679
+    },
+    {
+      "id": "market-east",
+      "asset": "marketplace",
+      "x": 15,
+      "z": -2,
+      "yaw": -1.57079632679
+    },
+    {
+      "id": "trading-east",
+      "asset": "trading-post",
+      "x": 15,
+      "z": 15,
+      "yaw": -1.57079632679
+    },
+    {
+      "id": "bakery-west",
+      "asset": "bakery",
+      "x": -15,
+      "z": -8,
+      "yaw": 1.57079632679
+    },
+    {
+      "id": "hall-northwest",
+      "asset": "village-hall",
+      "x": -7,
+      "z": -20,
+      "yaw": 0
+    },
+    {
+      "id": "chapel-northeast",
+      "asset": "chapel",
+      "x": 8,
+      "z": -20,
+      "yaw": 0
+    },
+    {
+      "id": "well-square",
+      "asset": "well",
+      "x": -5.7,
+      "z": 4.3,
+      "yaw": 0,
+      "radius": 1.0,
+      "width": 2.25,
+      "depth": 2.1
+    }
+  ],
+  "civicGrade": {
+    "x": 0,
+    "z": -1,
+    "width": 45,
+    "depth": 48,
+    "height": 0.0,
+    "blend": 6.0
   },
   "scene": [
     {

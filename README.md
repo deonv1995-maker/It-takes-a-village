@@ -90,3 +90,7 @@ Four residential silhouettes share the original architectural materials: the exi
 ### Production & River Pack — Alpha 07
 
 [Production and waterside architecture](art/architecture/README.md): eight function-specific workshop models plus a fishing dock; shared procedural iron, ceramic, linen and leather textures; visual workstations and semantic station anchors, no actual crafting or jobs. The standalone production benchmark adds an optional terrain-carved river with a single animated opaque water draw and traversable raised dock. The existing woodland, village and agricultural routes preserve their original models, layouts and startup asset counts. Model imports and hashes, all four mocked runtime checks and native shader link passed. Gallery includes inspection cutaways and a separate illustrative riverside model render. Actual mobile GPU behavior, distant architecture LOD, interactive props, swimming, fishing, NPCs and economy are pending. Next: commercial and community architecture.
+
+### Civic and commercial pack — Village Alpha 08
+
+Six distinctive commercial/community structures and a separate stone plaza: tavern, market court, trading post, bakehouse, meeting hall and bell chapel. [Civic assets and assembly recipes](art/architecture/README.md) document original models, visual station anchors and a separate level town-square benchmark using the existing shared renderer and well model. Mocked entry, floor, collision, placement and shortcut tests pass; native GPU and real phone performance remain open. Next: infrastructure pack.

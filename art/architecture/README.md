@@ -87,3 +87,31 @@ python tools/test_forest_shaders.py dist/production/index.html
 ```
 
 Gallery shows actual model renders, roof cutaways for inspection (not separate game assets), and an illustrative riverside render using the actual hut/dock and tree assets, not a browser screenshot. Landmark selector permits inspection of the workshop lane and dock. Native GLES 3 shader compilation and mocked browser startup/input, entrances, prop-anchor presence, river carve, water blocking, traversable raised dock, land cover exclusion, and location shortcut checks passed. Existing forest, village, farm benchmarks remain available and preserve their asset loads (25/34/41 respectively); production loads 34. No true WebGL or measured phone FPS has been verified in this environment.
+
+## Civic and commercial structures — Alpha 08
+
+Seven original models assembled by `tools/civic_geometry.py` from `civic_recipes.json` reuse the existing ten material textures. The six distinct structures and separate plaza are art assets, not final construction or job definitions.
+
+| Asset | Triangles | Interior / layout features |
+|---|---:|---|
+| Tavern | 19,424 | Dining room, bar, hearth, smaller kitchen wing and terrace |
+| Marketplace | 3,820 | Three striped stalls, produce, pottery, dry goods and aisle |
+| Trading post | 13,012 | Open counter bays, cargo shelves, crates and barrels |
+| Bakery | 10,736 | Domed oven, workbench, bread shelves and chimney |
+| Village hall | 17,670 | Cross-gabled portico, public benches, council table, lectern |
+| Chapel | 12,936 | Arched doorway, pews, altar, belfry and bell |
+| Civic square | 24,828 | Individual irregular flagstones, separate walkable 18 × 22 m surface |
+
+The authored benchmark uses eight placements (the seven assets and existing well). A single optional scene-grade rectangle provides a level platform blended into the procedural terrain, keeping the plaza, entrances and floors aligned. Previous scenes have no grade descriptor and retain their prior terrain logic. The tavern footprint is a nonrectangular union with an open internal passage. The market has a walk-through aisle, and the chapel's arch is actual geometry. Props are baked and station anchors are descriptive local positions only; no interactions, trading, jobs or NPCs yet. Architecture distance LOD and real phone profiling remain required; the fully geometric flagstones are a near-detail art test and will need a low-detail surface variant for large maps.
+
+```sh
+python tools/build_architecture.py
+blender -b -t 4 --python tools/render_architecture.py -- tavern marketplace trading-post bakery village-hall chapel civic-square
+blender -b -t 4 --python tools/render_civic.py
+python tools/build_tree_preview.py dist --hosting
+python tools/build_forest_benchmark.py dist
+node tools/test_forest_benchmark.cjs dist town
+python tools/test_forest_shaders.py dist/town/index.html
+```
+
+The new town route loads 33 model/texture requests. The rendered gallery includes model views, interior cutaways and an illustrative layout render from actual GLBs. Cutaways are for inspection only. The same shared runtime supplies touch controls, woodland and collision; a location selector jumps to the square, hall and chapel. Footprint, grade, doorway, tavern passage, floor and clearance checks pass in the mocked renderer; genuine WebGL2 and phone frame-time testing remain open.

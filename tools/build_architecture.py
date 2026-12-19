@@ -126,6 +126,11 @@ def main():
  for key,r in production['buildings'].items():
   part,m=build_production(key,r);manifest['buildings'][key]={'label':r['label'],'description':r['description'],**m,'model':export(part,key)}
  manifest['production']=list(production['buildings']);manifest['productionScene']=production['scene'];manifest['productionWater']=production['water'];manifest['materials'].extend(EXTRA)
+ from civic_geometry import build_civic
+ civic=json.loads((OUT/'civic_recipes.json').read_text())
+ for key,r in civic['buildings'].items():
+  part,m=build_civic(key,r);manifest['buildings'][key]={'label':r['label'],'description':r['description'],**m,'model':export(part,key)}
+ manifest['civic']=list(civic['buildings']);manifest['civicScene']=civic['scene'];manifest['civicGrade']=civic['grade']
  # All positions in metres, local +Z faces the village lane.
  manifest['scene']=[
   {'id':'cottage-west','asset':'cottage','x':-6.8,'z':18,'yaw':1.37},

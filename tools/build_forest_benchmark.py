@@ -66,3 +66,6 @@ from build_farm_benchmark import build_farm
 build_farm(dist,template)
 from build_production_benchmark import build_production
 build_production(dist,template)
+
+from build_town_benchmark import build_town
+build_town(dist,template)

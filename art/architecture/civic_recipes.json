@@ -1,0 +1,22 @@
+{
+ "buildings":{
+  "tavern":{"label":"The Lantern Rest tavern","description":"A broad thatched common room with a smaller shingle-roofed kitchen wing, timber terrace, hearth, long serving bar, dining tables and hanging sign.","kind":"tavern","main":{"widthBays":4,"depthBays":3,"wallHeight":2.85,"fill":"plaster","roof":"thatch","roofAxis":"x","rise":2.65,"ridgeOffset":-0.42,"walls":{"front":["window","doorway","window","window"],"back":["solid","window","solid","window"],"left":["window","window","solid"],"right":["solid","passage","solid"]}},"wing":{"x":6,"z":-1,"widthBays":2,"depthBays":2,"wallHeight":2.48,"fill":"planks","roof":"shingle","roofAxis":"z","rise":1.5,"walls":{"front":["window","solid"],"back":["solid","window"],"left":["none","none"],"right":["window","doorway"]}}},
+  "marketplace":{"label":"Market court","description":"Open market with three separately modelled timber stalls, striped fabric awnings, produce baskets, pottery, dry-goods sacks and a clear central aisle.","kind":"market"},
+  "trading-post":{"label":"Caravan trading post","description":"A stout raised timber-and-masonry trading house with wide open counter bays, double storage doors, cargo crates, barrels and displayed goods.","kind":"trading","widthBays":4,"depthBays":3,"wallHeight":2.88,"fill":"masonry","roof":"shingle","roofAxis":"z","rise":1.83,"walls":{"front":["open","open","doorway","window"],"back":["solid","window","solid","window"],"left":["solid","window","solid"],"right":["solid","window","doorway"]}},
+  "bakery":{"label":"Stone bakehouse","description":"Compact rubble-stone bakery with a distinct domed masonry oven and tall flue, preparation table, cooling shelves and baked loaves.","kind":"bakery","widthBays":3,"depthBays":2,"wallHeight":2.58,"fill":"masonry","roof":"thatch","roofAxis":"x","rise":1.73,"walls":{"front":["window","doorway","open"],"back":["solid","solid","window"],"left":["solid","window"],"right":["window","solid"]}},
+  "village-hall":{"label":"Village meeting hall","description":"A tall, dignified timber-and-stone assembly hall with a cross-gabled entrance, stone steps, long council table, benches and a raised speaking platform.","kind":"hall","widthBays":5,"depthBays":4,"wallHeight":3.55,"fill":"plaster","roof":"shingle","roofAxis":"x","rise":2.8,"walls":{"front":["window","window","doorway","window","window"],"back":["window","solid","window","solid","window"],"left":["window","solid","window","window"],"right":["window","window","solid","window"]}},
+  "chapel":{"label":"Wayside bell chapel","description":"Tall stone nave with real arched entrance, steep shingle roof and an open timber belfry; inside are simple pews and a stone altar.","kind":"chapel","widthBays":3,"depthBays":4,"wallHeight":3.65,"fill":"masonry","roof":"shingle","roofAxis":"z","rise":3.25,"walls":{"front":["solid","none","solid"],"back":["window","solid","window"],"left":["solid","window","window","solid"],"right":["solid","window","window","solid"]}},
+  "civic-square":{"label":"Weathered flagstone square","description":"Hand-shaped staggered stone paving with varied tones, a rough perimeter and clear pedestrian space. Separate from the six buildings.","kind":"square","width":18,"depth":22}
+ },
+ "scene":[
+  {"id":"square","asset":"civic-square","x":0,"z":0,"yaw":0},
+  {"id":"tavern-west","asset":"tavern","x":-16,"z":12,"yaw":1.57079632679},
+  {"id":"market-east","asset":"marketplace","x":15,"z":-2,"yaw":-1.57079632679},
+  {"id":"trading-east","asset":"trading-post","x":15,"z":15,"yaw":-1.57079632679},
+  {"id":"bakery-west","asset":"bakery","x":-15,"z":-8,"yaw":1.57079632679},
+  {"id":"hall-northwest","asset":"village-hall","x":-7,"z":-20,"yaw":0},
+  {"id":"chapel-northeast","asset":"chapel","x":8,"z":-20,"yaw":0},
+  {"id":"well-square","asset":"well","x":-5.7,"z":4.3,"yaw":0,"radius":1.0,"width":2.25,"depth":2.1}
+ ],
+ "grade":{"x":0,"z":-1,"width":45,"depth":48,"height":0.0,"blend":6.0}
+}
