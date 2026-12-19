@@ -87,3 +87,7 @@ The /wildlife/ route provides fourteen authored static instances across eight mo
 ## Alpha 11B — livestock observation farm
 
 The /livestock/ route has 19 posed livestock instances and six reused agricultural building instances (5 unique structure types). It shares the animal catalogue, preview and validation helpers with the /wildlife/ route; existing wildlife assets and manifest regenerate byte-identically. With both LODs for 11 livestock variants + the 5 building GLBs, the scene has 52 startup downloads. Both animal scenes use the existing 12m distance switch and instanced rendering. The shared runtime checks all species at near and distant positions, ground clearance, non-solid exhibit poses, and access to the six building entrances. Six observation shortcuts set camera pose while preserving normal touch movement. No new gameplay architecture, rigging, dynamic animal behavior or actual mobile GPU profiling is implied. The /livestock-gallery/ mobile gallery offers actual model renders, side profile and both GLB detail levels, even without WebGL2. See [livestock pack](../art/livestock/README.md).
+
+### Alpha 11C — Character inspection yard
+
+The character yard adds twelve static world meshes, each with near/far LOD and a non-solid authored ground placement. The same mobile input, scene startup, terrain, vegetation, renderer and distance LOD system are reused; hands are gallery-only, not world submissions. Image previews and download links are independently available without WebGL; real mobile GPU measurement remains outstanding.

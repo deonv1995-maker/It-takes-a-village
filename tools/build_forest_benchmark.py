@@ -90,3 +90,6 @@ build_wildlife_benchmark(dist,template)
 
 from animal_benchmark import build_animal_benchmark
 build_animal_benchmark(dist,template,'livestock')
+
+from build_character_benchmark import build_character_benchmark
+build_character_benchmark(dist,template)

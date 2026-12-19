@@ -1,0 +1,403 @@
+{
+  "version": 1,
+  "models": {
+    "villager-man": {
+      "label": "Village resident",
+      "role": "Resident",
+      "age": "adult",
+      "stature": 1.76,
+      "build": 1.0,
+      "skin": 0,
+      "hairColor": 0,
+      "hair": "swept",
+      "beard": false,
+      "outfit": "tunic",
+      "sleeves": "long",
+      "cloth": [
+        0.34,
+        0.42,
+        0.24
+      ],
+      "accent": [
+        0.47,
+        0.31,
+        0.17
+      ],
+      "jaw": 1.02,
+      "eyes": [
+        0.18,
+        0.28,
+        0.2
+      ],
+      "description": "Resident wardrobe \u2014 tunic, long sleeves, swept hairstyle."
+    },
+    "villager-woman": {
+      "label": "Village resident",
+      "role": "Resident",
+      "age": "adult",
+      "stature": 1.65,
+      "build": 0.88,
+      "skin": 2,
+      "hairColor": 2,
+      "hair": "braid",
+      "beard": false,
+      "outfit": "dress",
+      "sleeves": "long",
+      "cloth": [
+        0.36,
+        0.22,
+        0.17
+      ],
+      "accent": [
+        0.35,
+        0.44,
+        0.31
+      ],
+      "jaw": 0.9,
+      "eyes": [
+        0.18,
+        0.28,
+        0.2
+      ],
+      "description": "Resident wardrobe \u2014 dress, long sleeves, braid hairstyle."
+    },
+    "farmer-woman": {
+      "label": "Farmer",
+      "role": "Farmer",
+      "age": "adult",
+      "stature": 1.69,
+      "build": 0.96,
+      "skin": 3,
+      "hairColor": 1,
+      "hair": "bun",
+      "beard": false,
+      "outfit": "apron-dress",
+      "sleeves": "rolled",
+      "cloth": [
+        0.44,
+        0.33,
+        0.14
+      ],
+      "accent": [
+        0.36,
+        0.26,
+        0.18
+      ],
+      "jaw": 1.0,
+      "eyes": [
+        0.18,
+        0.105,
+        0.052
+      ],
+      "description": "Farmer wardrobe \u2014 apron dress, rolled sleeves, bun hairstyle."
+    },
+    "woodcutter": {
+      "label": "Woodcutter",
+      "role": "Woodcutter",
+      "age": "adult",
+      "stature": 1.84,
+      "build": 1.15,
+      "skin": 0,
+      "hairColor": 0,
+      "hair": "swept",
+      "beard": true,
+      "outfit": "vest",
+      "sleeves": "rolled",
+      "cloth": [
+        0.27,
+        0.34,
+        0.21
+      ],
+      "accent": [
+        0.38,
+        0.23,
+        0.12
+      ],
+      "jaw": 1.13,
+      "eyes": [
+        0.18,
+        0.28,
+        0.2
+      ],
+      "description": "Woodcutter wardrobe \u2014 vest, rolled sleeves, swept hairstyle."
+    },
+    "blacksmith": {
+      "label": "Blacksmith",
+      "role": "Blacksmith",
+      "age": "adult",
+      "stature": 1.79,
+      "build": 1.18,
+      "skin": 1,
+      "hairColor": 1,
+      "hair": "bald",
+      "beard": true,
+      "outfit": "apron",
+      "sleeves": "rolled",
+      "cloth": [
+        0.24,
+        0.26,
+        0.24
+      ],
+      "accent": [
+        0.44,
+        0.27,
+        0.15
+      ],
+      "jaw": 1.15,
+      "eyes": [
+        0.18,
+        0.105,
+        0.052
+      ],
+      "description": "Blacksmith wardrobe \u2014 apron, rolled sleeves, bald hairstyle."
+    },
+    "fisher": {
+      "label": "Fisher",
+      "role": "Fisher",
+      "age": "adult",
+      "stature": 1.74,
+      "build": 0.94,
+      "skin": 3,
+      "hairColor": 3,
+      "hair": "cap",
+      "beard": false,
+      "outfit": "tunic",
+      "sleeves": "rolled",
+      "cloth": [
+        0.23,
+        0.38,
+        0.42
+      ],
+      "accent": [
+        0.34,
+        0.27,
+        0.17
+      ],
+      "jaw": 0.94,
+      "eyes": [
+        0.18,
+        0.105,
+        0.052
+      ],
+      "description": "Fisher wardrobe \u2014 tunic, rolled sleeves, cap hairstyle."
+    },
+    "merchant": {
+      "label": "Merchant",
+      "role": "Merchant",
+      "age": "adult",
+      "stature": 1.72,
+      "build": 1.05,
+      "skin": 1,
+      "hairColor": 1,
+      "hair": "swept",
+      "beard": false,
+      "outfit": "vest",
+      "sleeves": "long",
+      "cloth": [
+        0.42,
+        0.25,
+        0.16
+      ],
+      "accent": [
+        0.32,
+        0.36,
+        0.22
+      ],
+      "jaw": 1.02,
+      "eyes": [
+        0.18,
+        0.105,
+        0.052
+      ],
+      "description": "Merchant wardrobe \u2014 vest, long sleeves, swept hairstyle."
+    },
+    "herbalist": {
+      "label": "Herbalist",
+      "role": "Herbalist",
+      "age": "adult",
+      "stature": 1.62,
+      "build": 0.83,
+      "skin": 2,
+      "hairColor": 0,
+      "hair": "bob",
+      "beard": false,
+      "outfit": "dress",
+      "sleeves": "long",
+      "cloth": [
+        0.32,
+        0.43,
+        0.3
+      ],
+      "accent": [
+        0.28,
+        0.26,
+        0.15
+      ],
+      "jaw": 0.87,
+      "eyes": [
+        0.18,
+        0.28,
+        0.2
+      ],
+      "description": "Herbalist wardrobe \u2014 dress, long sleeves, bob hairstyle."
+    },
+    "seamstress": {
+      "label": "Seamstress",
+      "role": "Seamstress",
+      "age": "adult",
+      "stature": 1.67,
+      "build": 0.88,
+      "skin": 4,
+      "hairColor": 1,
+      "hair": "bun",
+      "beard": false,
+      "outfit": "apron-dress",
+      "sleeves": "long",
+      "cloth": [
+        0.41,
+        0.27,
+        0.32
+      ],
+      "accent": [
+        0.36,
+        0.31,
+        0.22
+      ],
+      "jaw": 0.98,
+      "eyes": [
+        0.18,
+        0.105,
+        0.052
+      ],
+      "description": "Seamstress wardrobe \u2014 apron dress, long sleeves, bun hairstyle."
+    },
+    "elder-man": {
+      "label": "Village elder",
+      "role": "Elder",
+      "age": "elder",
+      "stature": 1.68,
+      "build": 0.91,
+      "skin": 0,
+      "hairColor": 4,
+      "hair": "bald",
+      "beard": true,
+      "outfit": "vest",
+      "sleeves": "long",
+      "cloth": [
+        0.28,
+        0.33,
+        0.32
+      ],
+      "accent": [
+        0.26,
+        0.18,
+        0.12
+      ],
+      "jaw": 0.94,
+      "eyes": [
+        0.18,
+        0.28,
+        0.2
+      ],
+      "description": "Elder wardrobe \u2014 vest, long sleeves, bald hairstyle."
+    },
+    "elder-woman": {
+      "label": "Village elder",
+      "role": "Elder",
+      "age": "elder",
+      "stature": 1.58,
+      "build": 0.9,
+      "skin": 3,
+      "hairColor": 4,
+      "hair": "braid",
+      "beard": false,
+      "outfit": "shawl",
+      "sleeves": "long",
+      "cloth": [
+        0.31,
+        0.3,
+        0.25
+      ],
+      "accent": [
+        0.44,
+        0.28,
+        0.2
+      ],
+      "jaw": 0.95,
+      "eyes": [
+        0.18,
+        0.105,
+        0.052
+      ],
+      "description": "Elder wardrobe \u2014 shawl, long sleeves, braid hairstyle."
+    },
+    "village-child": {
+      "label": "Village child",
+      "role": "Child",
+      "age": "child",
+      "stature": 1.23,
+      "build": 0.81,
+      "skin": 2,
+      "hairColor": 3,
+      "hair": "bob",
+      "beard": false,
+      "outfit": "tunic",
+      "sleeves": "long",
+      "cloth": [
+        0.41,
+        0.38,
+        0.21
+      ],
+      "accent": [
+        0.27,
+        0.34,
+        0.28
+      ],
+      "jaw": 0.86,
+      "eyes": [
+        0.18,
+        0.28,
+        0.2
+      ],
+      "description": "Child wardrobe \u2014 tunic, long sleeves, bob hairstyle."
+    }
+  },
+  "hands": {
+    "left-open": {
+      "label": "Left hand \u2014 open",
+      "side": "left",
+      "pose": "open",
+      "description": "Separate cuff, tapered forearm, articulated-shaped fingers and thumb; static pose."
+    },
+    "left-grip": {
+      "label": "Left hand \u2014 grip",
+      "side": "left",
+      "pose": "grip",
+      "description": "Separate cuff, tapered forearm, articulated-shaped fingers and thumb; static pose."
+    },
+    "right-open": {
+      "label": "Right hand \u2014 open",
+      "side": "right",
+      "pose": "open",
+      "description": "Separate cuff, tapered forearm, articulated-shaped fingers and thumb; static pose."
+    },
+    "right-grip": {
+      "label": "Right hand \u2014 grip",
+      "side": "right",
+      "pose": "grip",
+      "description": "Separate cuff, tapered forearm, articulated-shaped fingers and thumb; static pose."
+    }
+  },
+  "yard": {
+    "grade": {
+      "x": 0,
+      "z": 0,
+      "width": 32,
+      "depth": 56,
+      "height": 0,
+      "blend": 6
+    },
+    "spawnZ": 28,
+    "lodDistance": 12
+  }
+}

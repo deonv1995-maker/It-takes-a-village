@@ -39,3 +39,7 @@ Proposed technical boundary: a farm parcel definition records its footprint/tran
 6. Review remaining asset coverage, design the fixed world layout, then design and test the shared economy, farming and construction loops as a small playable vertical slice. Keep art validation separate from gameplay architecture.
 
 No final renderer, mechanics, map layout or gameplay architecture is changed by this document.
+
+### Character art — Alpha 11C
+
+The initial villager wardrobe catalogue now includes residents, farmer, woodcutter, blacksmith, fisher, merchant, herbalist, seamstress, elders and a child. These are static presets from the shared [character recipes](../art/characters/README.md), not assigned jobs. Separate left/right first-person open and grip meshes follow the equipment coordinate convention. The next step is a shared skeleton and animation pipeline before player/NPC simulation.

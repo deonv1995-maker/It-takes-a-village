@@ -122,3 +122,7 @@ Nine original infrastructure models complete the initial building catalogue: res
 ### Livestock Pack 01 — Alpha 11B
 
 [Farm animal catalogue and shared pipeline](art/livestock/README.md): eleven adult variants across seven domestic species, 22 static LOD models, and semantic wing/limb/head/tail authoring anchors. Image-only rendered gallery plus a walkable farm with 19 animals and six reused agriculture buildings. The existing wildlife GLBs and manifest regenerate byte-identically after separating shared export, render, gallery and model validation helpers. No animal AI, rigging or functional husbandry yet.
+
+### Character Pack 01 — Alpha 11C
+
+[Character and first-person arm catalogue](art/characters/README.md): 12 original villager presets and four independent hand/forearm poses (32 GLBs including both LODs). Shared anatomy, facial/wardrobe recipe definitions, semantic authoring anchors, and a grip origin compatible with existing equipment. Image-first gallery and a separate walkable character yard. Static stylized art only; rigging, actual runtime outfit customization, gameplay, and phone profiling remain pending.

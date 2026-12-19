@@ -1,0 +1,2843 @@
+{
+  "version": 1,
+  "unit": "metres",
+  "axes": {
+    "up": "+Y",
+    "forward": "+Z",
+    "ground": "XZ"
+  },
+  "pose": "static-relaxed",
+  "assets": {
+    "villager-man": {
+      "label": "Village resident",
+      "role": "Resident",
+      "age": "adult",
+      "stature": 1.76,
+      "build": 1.0,
+      "skin": 0,
+      "hairColor": 0,
+      "hair": "swept",
+      "beard": false,
+      "outfit": "tunic",
+      "sleeves": "long",
+      "cloth": [
+        0.34,
+        0.42,
+        0.24
+      ],
+      "accent": [
+        0.47,
+        0.31,
+        0.17
+      ],
+      "jaw": 1.02,
+      "eyes": [
+        0.18,
+        0.28,
+        0.2
+      ],
+      "description": "Resident wardrobe \u2014 tunic, long sleeves, swept hairstyle.",
+      "kind": "character",
+      "width": 0.7779,
+      "depth": 0.3353,
+      "height": 1.7379,
+      "bounds": {
+        "min": [
+          -0.38896,
+          0.0,
+          -0.152527
+        ],
+        "max": [
+          0.38896,
+          1.737865,
+          0.167631
+        ]
+      },
+      "colliders": [],
+      "floorHeight": 0,
+      "anchors": {
+        "hip.L": [
+          -0.0968,
+          0.803305,
+          0.0
+        ],
+        "knee.L": [
+          -0.0968,
+          0.463625,
+          0.0088
+        ],
+        "ankle.L": [
+          -0.0968,
+          0.108105,
+          0.0
+        ],
+        "foot.L": [
+          -0.0968,
+          0.034185,
+          0.0704
+        ],
+        "shoulder.L": [
+          -0.22352,
+          1.278505,
+          0.0
+        ],
+        "elbow.L": [
+          -0.2904,
+          1.095465,
+          0.00352
+        ],
+        "wrist.L": [
+          -0.3432,
+          0.759305,
+          0.03696
+        ],
+        "palm.L": [
+          -0.3432,
+          0.692425,
+          0.044
+        ],
+        "hip.R": [
+          0.0968,
+          0.803305,
+          0.0
+        ],
+        "knee.R": [
+          0.0968,
+          0.463625,
+          0.0088
+        ],
+        "ankle.R": [
+          0.0968,
+          0.108105,
+          0.0
+        ],
+        "foot.R": [
+          0.0968,
+          0.034185,
+          0.0704
+        ],
+        "shoulder.R": [
+          0.22352,
+          1.278505,
+          0.0
+        ],
+        "elbow.R": [
+          0.2904,
+          1.095465,
+          0.00352
+        ],
+        "wrist.R": [
+          0.3432,
+          0.759305,
+          0.03696
+        ],
+        "palm.R": [
+          0.3432,
+          0.692425,
+          0.044
+        ],
+        "pelvis": [
+          0.0,
+          0.838505,
+          0.0
+        ],
+        "spine": [
+          0.0,
+          1.120105,
+          0.0
+        ],
+        "neck": [
+          0.0,
+          1.385865,
+          0.0
+        ],
+        "head": [
+          0.0,
+          1.590025,
+          0.0
+        ],
+        "eyes": [
+          0.0,
+          1.575945,
+          0.09328
+        ]
+      },
+      "model": {
+        "path": "art/characters/models/villager-man-lod0.glb",
+        "triangles": 6892,
+        "vertices": 3566,
+        "bytes": 202304,
+        "sha256": "b8ca080a1663de7ff437b61d816b5c7c6e5c10ca3ff779a0c15811440a2e1c49",
+        "lod": 0
+      },
+      "lods": [
+        {
+          "path": "art/characters/models/villager-man-lod0.glb",
+          "triangles": 6892,
+          "vertices": 3566,
+          "bytes": 202304,
+          "sha256": "b8ca080a1663de7ff437b61d816b5c7c6e5c10ca3ff779a0c15811440a2e1c49",
+          "lod": 0
+        },
+        {
+          "path": "art/characters/models/villager-man-lod1.glb",
+          "triangles": 3456,
+          "vertices": 1848,
+          "bytes": 106092,
+          "sha256": "67bf39e1651c57c31373c268717716d3bf907d440b220c18be9e94587fde23ea",
+          "lod": 1
+        }
+      ]
+    },
+    "villager-woman": {
+      "label": "Village resident",
+      "role": "Resident",
+      "age": "adult",
+      "stature": 1.65,
+      "build": 0.88,
+      "skin": 2,
+      "hairColor": 2,
+      "hair": "braid",
+      "beard": false,
+      "outfit": "dress",
+      "sleeves": "long",
+      "cloth": [
+        0.36,
+        0.22,
+        0.17
+      ],
+      "accent": [
+        0.35,
+        0.44,
+        0.31
+      ],
+      "jaw": 0.9,
+      "eyes": [
+        0.18,
+        0.28,
+        0.2
+      ],
+      "description": "Resident wardrobe \u2014 dress, long sleeves, braid hairstyle.",
+      "kind": "character",
+      "width": 0.679,
+      "depth": 0.3143,
+      "height": 1.6292,
+      "bounds": {
+        "min": [
+          -0.339504,
+          0.0,
+          -0.145355
+        ],
+        "max": [
+          0.339504,
+          1.629249,
+          0.157154
+        ]
+      },
+      "colliders": [],
+      "floorHeight": 0,
+      "anchors": {
+        "hip.L": [
+          -0.07986,
+          0.753099,
+          0.0
+        ],
+        "knee.L": [
+          -0.07986,
+          0.434649,
+          0.00825
+        ],
+        "ankle.L": [
+          -0.07986,
+          0.101349,
+          0.0
+        ],
+        "foot.L": [
+          -0.07986,
+          0.032049,
+          0.066
+        ],
+        "shoulder.L": [
+          -0.184404,
+          1.198599,
+          0.0
+        ],
+        "elbow.L": [
+          -0.247104,
+          1.026999,
+          0.0033
+        ],
+        "wrist.L": [
+          -0.296604,
+          0.711849,
+          0.03465
+        ],
+        "palm.L": [
+          -0.296604,
+          0.649149,
+          0.04125
+        ],
+        "hip.R": [
+          0.07986,
+          0.753099,
+          0.0
+        ],
+        "knee.R": [
+          0.07986,
+          0.434649,
+          0.00825
+        ],
+        "ankle.R": [
+          0.07986,
+          0.101349,
+          0.0
+        ],
+        "foot.R": [
+          0.07986,
+          0.032049,
+          0.066
+        ],
+        "shoulder.R": [
+          0.184404,
+          1.198599,
+          0.0
+        ],
+        "elbow.R": [
+          0.247104,
+          1.026999,
+          0.0033
+        ],
+        "wrist.R": [
+          0.296604,
+          0.711849,
+          0.03465
+        ],
+        "palm.R": [
+          0.296604,
+          0.649149,
+          0.04125
+        ],
+        "pelvis": [
+          0.0,
+          0.786099,
+          0.0
+        ],
+        "spine": [
+          0.0,
+          1.050099,
+          0.0
+        ],
+        "neck": [
+          0.0,
+          1.299249,
+          0.0
+        ],
+        "head": [
+          0.0,
+          1.490649,
+          0.0
+        ],
+        "eyes": [
+          0.0,
+          1.477449,
+          0.08745
+        ]
+      },
+      "model": {
+        "path": "art/characters/models/villager-woman-lod0.glb",
+        "triangles": 8680,
+        "vertices": 4484,
+        "bytes": 253424,
+        "sha256": "d6171799d243fb22d0177b8229278b9a6b8aa0d5735da6d4a080b2fc4277ba8a",
+        "lod": 0
+      },
+      "lods": [
+        {
+          "path": "art/characters/models/villager-woman-lod0.glb",
+          "triangles": 8680,
+          "vertices": 4484,
+          "bytes": 253424,
+          "sha256": "d6171799d243fb22d0177b8229278b9a6b8aa0d5735da6d4a080b2fc4277ba8a",
+          "lod": 0
+        },
+        {
+          "path": "art/characters/models/villager-woman-lod1.glb",
+          "triangles": 4326,
+          "vertices": 2307,
+          "bytes": 131512,
+          "sha256": "68e4bca78897c88fb797ea2cafdb97bc7f526d8cf4130c1054f4481b7964f0d2",
+          "lod": 1
+        }
+      ]
+    },
+    "farmer-woman": {
+      "label": "Farmer",
+      "role": "Farmer",
+      "age": "adult",
+      "stature": 1.69,
+      "build": 0.96,
+      "skin": 3,
+      "hairColor": 1,
+      "hair": "bun",
+      "beard": false,
+      "outfit": "apron-dress",
+      "sleeves": "rolled",
+      "cloth": [
+        0.44,
+        0.33,
+        0.14
+      ],
+      "accent": [
+        0.36,
+        0.26,
+        0.18
+      ],
+      "jaw": 1.0,
+      "eyes": [
+        0.18,
+        0.105,
+        0.052
+      ],
+      "description": "Farmer wardrobe \u2014 apron dress, rolled sleeves, bun hairstyle.",
+      "kind": "character",
+      "width": 0.7163,
+      "depth": 0.338,
+      "height": 1.6687,
+      "bounds": {
+        "min": [
+          -0.358145,
+          0.0,
+          -0.155469
+        ],
+        "max": [
+          0.358145,
+          1.668745,
+          0.168983
+        ]
+      },
+      "colliders": [],
+      "floorHeight": 0,
+      "anchors": {
+        "hip.L": [
+          -0.089232,
+          0.771355,
+          0.0
+        ],
+        "knee.L": [
+          -0.089232,
+          0.445185,
+          0.00845
+        ],
+        "ankle.L": [
+          -0.089232,
+          0.103805,
+          0.0
+        ],
+        "foot.L": [
+          -0.089232,
+          0.032825,
+          0.0676
+        ],
+        "shoulder.L": [
+          -0.206045,
+          1.227655,
+          0.0
+        ],
+        "elbow.L": [
+          -0.270265,
+          1.051895,
+          0.00338
+        ],
+        "wrist.L": [
+          -0.320965,
+          0.729105,
+          0.03549
+        ],
+        "palm.L": [
+          -0.320965,
+          0.664885,
+          0.04225
+        ],
+        "hip.R": [
+          0.089232,
+          0.771355,
+          0.0
+        ],
+        "knee.R": [
+          0.089232,
+          0.445185,
+          0.00845
+        ],
+        "ankle.R": [
+          0.089232,
+          0.103805,
+          0.0
+        ],
+        "foot.R": [
+          0.089232,
+          0.032825,
+          0.0676
+        ],
+        "shoulder.R": [
+          0.206045,
+          1.227655,
+          0.0
+        ],
+        "elbow.R": [
+          0.270265,
+          1.051895,
+          0.00338
+        ],
+        "wrist.R": [
+          0.320965,
+          0.729105,
+          0.03549
+        ],
+        "palm.R": [
+          0.320965,
+          0.664885,
+          0.04225
+        ],
+        "pelvis": [
+          0.0,
+          0.805155,
+          0.0
+        ],
+        "spine": [
+          0.0,
+          1.075555,
+          0.0
+        ],
+        "neck": [
+          0.0,
+          1.330745,
+          0.0
+        ],
+        "head": [
+          0.0,
+          1.526785,
+          0.0
+        ],
+        "eyes": [
+          0.0,
+          1.513265,
+          0.08957
+        ]
+      },
+      "model": {
+        "path": "art/characters/models/farmer-woman-lod0.glb",
+        "triangles": 7468,
+        "vertices": 3862,
+        "bytes": 218780,
+        "sha256": "3c276ff627f15e670911cbf0acc2dcc213dff030a6212423dcd965a2124ab2f0",
+        "lod": 0
+      },
+      "lods": [
+        {
+          "path": "art/characters/models/farmer-woman-lod0.glb",
+          "triangles": 7468,
+          "vertices": 3862,
+          "bytes": 218780,
+          "sha256": "3c276ff627f15e670911cbf0acc2dcc213dff030a6212423dcd965a2124ab2f0",
+          "lod": 0
+        },
+        {
+          "path": "art/characters/models/farmer-woman-lod1.glb",
+          "triangles": 3748,
+          "vertices": 2002,
+          "bytes": 114620,
+          "sha256": "41a245503011daba206fce192b6e623cc3012f0bf5b706b73b541c178424cb50",
+          "lod": 1
+        }
+      ]
+    },
+    "woodcutter": {
+      "label": "Woodcutter",
+      "role": "Woodcutter",
+      "age": "adult",
+      "stature": 1.84,
+      "build": 1.15,
+      "skin": 0,
+      "hairColor": 0,
+      "hair": "swept",
+      "beard": true,
+      "outfit": "vest",
+      "sleeves": "rolled",
+      "cloth": [
+        0.27,
+        0.34,
+        0.21
+      ],
+      "accent": [
+        0.38,
+        0.23,
+        0.12
+      ],
+      "jaw": 1.13,
+      "eyes": [
+        0.18,
+        0.28,
+        0.2
+      ],
+      "description": "Woodcutter wardrobe \u2014 vest, rolled sleeves, swept hairstyle.",
+      "kind": "character",
+      "width": 0.8687,
+      "depth": 0.3505,
+      "height": 1.8169,
+      "bounds": {
+        "min": [
+          -0.434332,
+          0.0,
+          -0.15946
+        ],
+        "max": [
+          0.434332,
+          1.816859,
+          0.175251
+        ]
+      },
+      "colliders": [],
+      "floorHeight": 0,
+      "anchors": {
+        "hip.L": [
+          -0.11638,
+          0.839819,
+          0.0
+        ],
+        "knee.L": [
+          -0.11638,
+          0.484699,
+          0.0092
+        ],
+        "ankle.L": [
+          -0.11638,
+          0.113019,
+          0.0
+        ],
+        "foot.L": [
+          -0.11638,
+          0.035739,
+          0.0736
+        ],
+        "shoulder.L": [
+          -0.268732,
+          1.336619,
+          0.0
+        ],
+        "elbow.L": [
+          -0.338652,
+          1.145259,
+          0.00368
+        ],
+        "wrist.L": [
+          -0.393852,
+          0.793819,
+          0.03864
+        ],
+        "palm.L": [
+          -0.393852,
+          0.723899,
+          0.046
+        ],
+        "hip.R": [
+          0.11638,
+          0.839819,
+          0.0
+        ],
+        "knee.R": [
+          0.11638,
+          0.484699,
+          0.0092
+        ],
+        "ankle.R": [
+          0.11638,
+          0.113019,
+          0.0
+        ],
+        "foot.R": [
+          0.11638,
+          0.035739,
+          0.0736
+        ],
+        "shoulder.R": [
+          0.268732,
+          1.336619,
+          0.0
+        ],
+        "elbow.R": [
+          0.338652,
+          1.145259,
+          0.00368
+        ],
+        "wrist.R": [
+          0.393852,
+          0.793819,
+          0.03864
+        ],
+        "palm.R": [
+          0.393852,
+          0.723899,
+          0.046
+        ],
+        "pelvis": [
+          0.0,
+          0.876619,
+          0.0
+        ],
+        "spine": [
+          0.0,
+          1.171019,
+          0.0
+        ],
+        "neck": [
+          0.0,
+          1.448859,
+          0.0
+        ],
+        "head": [
+          0.0,
+          1.662299,
+          0.0
+        ],
+        "eyes": [
+          0.0,
+          1.647579,
+          0.09752
+        ]
+      },
+      "model": {
+        "path": "art/characters/models/woodcutter-lod0.glb",
+        "triangles": 7280,
+        "vertices": 3770,
+        "bytes": 213604,
+        "sha256": "1d1b924622644629c75589c1f99657c39055063ecd1c9ef020533b54091adbf9",
+        "lod": 0
+      },
+      "lods": [
+        {
+          "path": "art/characters/models/woodcutter-lod0.glb",
+          "triangles": 7280,
+          "vertices": 3770,
+          "bytes": 213604,
+          "sha256": "1d1b924622644629c75589c1f99657c39055063ecd1c9ef020533b54091adbf9",
+          "lod": 0
+        },
+        {
+          "path": "art/characters/models/woodcutter-lod1.glb",
+          "triangles": 3640,
+          "vertices": 1950,
+          "bytes": 111680,
+          "sha256": "5906a7f1b9e0485a3a5f48a481b261510d7af53c7698ef6ee9d789023d85a4ef",
+          "lod": 1
+        }
+      ]
+    },
+    "blacksmith": {
+      "label": "Blacksmith",
+      "role": "Blacksmith",
+      "age": "adult",
+      "stature": 1.79,
+      "build": 1.18,
+      "skin": 1,
+      "hairColor": 1,
+      "hair": "bald",
+      "beard": true,
+      "outfit": "apron",
+      "sleeves": "rolled",
+      "cloth": [
+        0.24,
+        0.26,
+        0.24
+      ],
+      "accent": [
+        0.44,
+        0.27,
+        0.15
+      ],
+      "jaw": 1.15,
+      "eyes": [
+        0.18,
+        0.105,
+        0.052
+      ],
+      "description": "Blacksmith wardrobe \u2014 apron, rolled sleeves, bald hairstyle.",
+      "kind": "character",
+      "width": 0.8587,
+      "depth": 0.358,
+      "height": 1.7478,
+      "bounds": {
+        "min": [
+          -0.429349,
+          0.0,
+          -0.155127
+        ],
+        "max": [
+          0.429349,
+          1.747798,
+          0.178982
+        ]
+      },
+      "colliders": [],
+      "floorHeight": 0,
+      "anchors": {
+        "hip.L": [
+          -0.116171,
+          0.816998,
+          0.0
+        ],
+        "knee.L": [
+          -0.116171,
+          0.471528,
+          0.00895
+        ],
+        "ankle.L": [
+          -0.116171,
+          0.109948,
+          0.0
+        ],
+        "foot.L": [
+          -0.116171,
+          0.034768,
+          0.0716
+        ],
+        "shoulder.L": [
+          -0.268249,
+          1.300298,
+          0.0
+        ],
+        "elbow.L": [
+          -0.336269,
+          1.114138,
+          0.00358
+        ],
+        "wrist.L": [
+          -0.389969,
+          0.772248,
+          0.03759
+        ],
+        "palm.L": [
+          -0.389969,
+          0.704228,
+          0.04475
+        ],
+        "hip.R": [
+          0.116171,
+          0.816998,
+          0.0
+        ],
+        "knee.R": [
+          0.116171,
+          0.471528,
+          0.00895
+        ],
+        "ankle.R": [
+          0.116171,
+          0.109948,
+          0.0
+        ],
+        "foot.R": [
+          0.116171,
+          0.034768,
+          0.0716
+        ],
+        "shoulder.R": [
+          0.268249,
+          1.300298,
+          0.0
+        ],
+        "elbow.R": [
+          0.336269,
+          1.114138,
+          0.00358
+        ],
+        "wrist.R": [
+          0.389969,
+          0.772248,
+          0.03759
+        ],
+        "palm.R": [
+          0.389969,
+          0.704228,
+          0.04475
+        ],
+        "pelvis": [
+          0.0,
+          0.852798,
+          0.0
+        ],
+        "spine": [
+          0.0,
+          1.139198,
+          0.0
+        ],
+        "neck": [
+          0.0,
+          1.409488,
+          0.0
+        ],
+        "head": [
+          0.0,
+          1.617128,
+          0.0
+        ],
+        "eyes": [
+          0.0,
+          1.602808,
+          0.09487
+        ]
+      },
+      "model": {
+        "path": "art/characters/models/blacksmith-lod0.glb",
+        "triangles": 6892,
+        "vertices": 3572,
+        "bytes": 202564,
+        "sha256": "39e140416e8501b9dcc9778bfe0979ac1c4b478f62b8e1ad93cd62553c3a89e2",
+        "lod": 0
+      },
+      "lods": [
+        {
+          "path": "art/characters/models/blacksmith-lod0.glb",
+          "triangles": 6892,
+          "vertices": 3572,
+          "bytes": 202564,
+          "sha256": "39e140416e8501b9dcc9778bfe0979ac1c4b478f62b8e1ad93cd62553c3a89e2",
+          "lod": 0
+        },
+        {
+          "path": "art/characters/models/blacksmith-lod1.glb",
+          "triangles": 3462,
+          "vertices": 1857,
+          "bytes": 106552,
+          "sha256": "f7557553860765aebf23854f09f335def09bbef4ebe18e2d7dda3ee664a17537",
+          "lod": 1
+        }
+      ]
+    },
+    "fisher": {
+      "label": "Fisher",
+      "role": "Fisher",
+      "age": "adult",
+      "stature": 1.74,
+      "build": 0.94,
+      "skin": 3,
+      "hairColor": 3,
+      "hair": "cap",
+      "beard": false,
+      "outfit": "tunic",
+      "sleeves": "rolled",
+      "cloth": [
+        0.23,
+        0.38,
+        0.42
+      ],
+      "accent": [
+        0.34,
+        0.27,
+        0.17
+      ],
+      "jaw": 0.94,
+      "eyes": [
+        0.18,
+        0.105,
+        0.052
+      ],
+      "description": "Fisher wardrobe \u2014 tunic, rolled sleeves, cap hairstyle.",
+      "kind": "character",
+      "width": 0.7286,
+      "depth": 0.3315,
+      "height": 1.7181,
+      "bounds": {
+        "min": [
+          -0.364321,
+          0.0,
+          -0.150794
+        ],
+        "max": [
+          0.364321,
+          1.718117,
+          0.165726
+        ]
+      },
+      "colliders": [],
+      "floorHeight": 0,
+      "anchors": {
+        "hip.L": [
+          -0.089958,
+          0.794177,
+          0.0
+        ],
+        "knee.L": [
+          -0.089958,
+          0.458357,
+          0.0087
+        ],
+        "ankle.L": [
+          -0.089958,
+          0.106877,
+          0.0
+        ],
+        "foot.L": [
+          -0.089958,
+          0.033797,
+          0.0696
+        ],
+        "shoulder.L": [
+          -0.207721,
+          1.263977,
+          0.0
+        ],
+        "elbow.L": [
+          -0.273841,
+          1.083017,
+          0.00348
+        ],
+        "wrist.L": [
+          -0.326041,
+          0.750677,
+          0.03654
+        ],
+        "palm.L": [
+          -0.326041,
+          0.684557,
+          0.0435
+        ],
+        "hip.R": [
+          0.089958,
+          0.794177,
+          0.0
+        ],
+        "knee.R": [
+          0.089958,
+          0.458357,
+          0.0087
+        ],
+        "ankle.R": [
+          0.089958,
+          0.106877,
+          0.0
+        ],
+        "foot.R": [
+          0.089958,
+          0.033797,
+          0.0696
+        ],
+        "shoulder.R": [
+          0.207721,
+          1.263977,
+          0.0
+        ],
+        "elbow.R": [
+          0.273841,
+          1.083017,
+          0.00348
+        ],
+        "wrist.R": [
+          0.326041,
+          0.750677,
+          0.03654
+        ],
+        "palm.R": [
+          0.326041,
+          0.684557,
+          0.0435
+        ],
+        "pelvis": [
+          0.0,
+          0.828977,
+          0.0
+        ],
+        "spine": [
+          0.0,
+          1.107377,
+          0.0
+        ],
+        "neck": [
+          0.0,
+          1.370117,
+          0.0
+        ],
+        "head": [
+          0.0,
+          1.571957,
+          0.0
+        ],
+        "eyes": [
+          0.0,
+          1.558037,
+          0.09222
+        ]
+      },
+      "model": {
+        "path": "art/characters/models/fisher-lod0.glb",
+        "triangles": 6972,
+        "vertices": 3608,
+        "bytes": 204628,
+        "sha256": "f45e65afdebf8f2f9471fd19ebd6a305760cbf63d24ae5821da0da5e58c022f6",
+        "lod": 0
+      },
+      "lods": [
+        {
+          "path": "art/characters/models/fisher-lod0.glb",
+          "triangles": 6972,
+          "vertices": 3608,
+          "bytes": 204628,
+          "sha256": "f45e65afdebf8f2f9471fd19ebd6a305760cbf63d24ae5821da0da5e58c022f6",
+          "lod": 0
+        },
+        {
+          "path": "art/characters/models/fisher-lod1.glb",
+          "triangles": 3494,
+          "vertices": 1869,
+          "bytes": 107240,
+          "sha256": "33974dd6f118f3157be309adf2d19477ae8c9c7368a3a119baa2ef3eb5661b97",
+          "lod": 1
+        }
+      ]
+    },
+    "merchant": {
+      "label": "Merchant",
+      "role": "Merchant",
+      "age": "adult",
+      "stature": 1.72,
+      "build": 1.05,
+      "skin": 1,
+      "hairColor": 1,
+      "hair": "swept",
+      "beard": false,
+      "outfit": "vest",
+      "sleeves": "long",
+      "cloth": [
+        0.42,
+        0.25,
+        0.16
+      ],
+      "accent": [
+        0.32,
+        0.36,
+        0.22
+      ],
+      "jaw": 1.02,
+      "eyes": [
+        0.18,
+        0.105,
+        0.052
+      ],
+      "description": "Merchant wardrobe \u2014 vest, long sleeves, swept hairstyle.",
+      "kind": "character",
+      "width": 0.7821,
+      "depth": 0.3276,
+      "height": 1.6984,
+      "bounds": {
+        "min": [
+          -0.391042,
+          0.0,
+          -0.149061
+        ],
+        "max": [
+          0.391042,
+          1.698368,
+          0.163821
+        ]
+      },
+      "colliders": [],
+      "floorHeight": 0,
+      "anchors": {
+        "hip.L": [
+          -0.09933,
+          0.785048,
+          0.0
+        ],
+        "knee.L": [
+          -0.09933,
+          0.453088,
+          0.0086
+        ],
+        "ankle.L": [
+          -0.09933,
+          0.105648,
+          0.0
+        ],
+        "foot.L": [
+          -0.09933,
+          0.033408,
+          0.0688
+        ],
+        "shoulder.L": [
+          -0.229362,
+          1.249448,
+          0.0
+        ],
+        "elbow.L": [
+          -0.294722,
+          1.070568,
+          0.00344
+        ],
+        "wrist.L": [
+          -0.346322,
+          0.742048,
+          0.03612
+        ],
+        "palm.L": [
+          -0.346322,
+          0.676688,
+          0.043
+        ],
+        "hip.R": [
+          0.09933,
+          0.785048,
+          0.0
+        ],
+        "knee.R": [
+          0.09933,
+          0.453088,
+          0.0086
+        ],
+        "ankle.R": [
+          0.09933,
+          0.105648,
+          0.0
+        ],
+        "foot.R": [
+          0.09933,
+          0.033408,
+          0.0688
+        ],
+        "shoulder.R": [
+          0.229362,
+          1.249448,
+          0.0
+        ],
+        "elbow.R": [
+          0.294722,
+          1.070568,
+          0.00344
+        ],
+        "wrist.R": [
+          0.346322,
+          0.742048,
+          0.03612
+        ],
+        "palm.R": [
+          0.346322,
+          0.676688,
+          0.043
+        ],
+        "pelvis": [
+          0.0,
+          0.819448,
+          0.0
+        ],
+        "spine": [
+          0.0,
+          1.094648,
+          0.0
+        ],
+        "neck": [
+          0.0,
+          1.354368,
+          0.0
+        ],
+        "head": [
+          0.0,
+          1.553888,
+          0.0
+        ],
+        "eyes": [
+          0.0,
+          1.540128,
+          0.09116
+        ]
+      },
+      "model": {
+        "path": "art/characters/models/merchant-lod0.glb",
+        "triangles": 7076,
+        "vertices": 3662,
+        "bytes": 207628,
+        "sha256": "f00023073de8ab0ab473d9a21af9ba66fb30547714bd4d12ffd3da9315a0d0a2",
+        "lod": 0
+      },
+      "lods": [
+        {
+          "path": "art/characters/models/merchant-lod0.glb",
+          "triangles": 7076,
+          "vertices": 3662,
+          "bytes": 207628,
+          "sha256": "f00023073de8ab0ab473d9a21af9ba66fb30547714bd4d12ffd3da9315a0d0a2",
+          "lod": 0
+        },
+        {
+          "path": "art/characters/models/merchant-lod1.glb",
+          "triangles": 3544,
+          "vertices": 1896,
+          "bytes": 108732,
+          "sha256": "e106d46a24e0a2076ede3beac56bfa8835f6cf8380b51422940105af19a688ab",
+          "lod": 1
+        }
+      ]
+    },
+    "herbalist": {
+      "label": "Herbalist",
+      "role": "Herbalist",
+      "age": "adult",
+      "stature": 1.62,
+      "build": 0.83,
+      "skin": 2,
+      "hairColor": 0,
+      "hair": "bob",
+      "beard": false,
+      "outfit": "dress",
+      "sleeves": "long",
+      "cloth": [
+        0.32,
+        0.43,
+        0.3
+      ],
+      "accent": [
+        0.28,
+        0.26,
+        0.15
+      ],
+      "jaw": 0.87,
+      "eyes": [
+        0.18,
+        0.28,
+        0.2
+      ],
+      "description": "Herbalist wardrobe \u2014 dress, long sleeves, bob hairstyle.",
+      "kind": "character",
+      "width": 0.6461,
+      "depth": 0.3086,
+      "height": 1.5996,
+      "bounds": {
+        "min": [
+          -0.323044,
+          0.0,
+          -0.142712
+        ],
+        "max": [
+          0.323044,
+          1.599626,
+          0.154297
+        ]
+      },
+      "colliders": [],
+      "floorHeight": 0,
+      "anchors": {
+        "hip.L": [
+          -0.073953,
+          0.739406,
+          0.0
+        ],
+        "knee.L": [
+          -0.073953,
+          0.426746,
+          0.0081
+        ],
+        "ankle.L": [
+          -0.073953,
+          0.099506,
+          0.0
+        ],
+        "foot.L": [
+          -0.073953,
+          0.031466,
+          0.0648
+        ],
+        "shoulder.L": [
+          -0.170764,
+          1.176806,
+          0.0
+        ],
+        "elbow.L": [
+          -0.232324,
+          1.008326,
+          0.00324
+        ],
+        "wrist.L": [
+          -0.280924,
+          0.698906,
+          0.03402
+        ],
+        "palm.L": [
+          -0.280924,
+          0.637346,
+          0.0405
+        ],
+        "hip.R": [
+          0.073953,
+          0.739406,
+          0.0
+        ],
+        "knee.R": [
+          0.073953,
+          0.426746,
+          0.0081
+        ],
+        "ankle.R": [
+          0.073953,
+          0.099506,
+          0.0
+        ],
+        "foot.R": [
+          0.073953,
+          0.031466,
+          0.0648
+        ],
+        "shoulder.R": [
+          0.170764,
+          1.176806,
+          0.0
+        ],
+        "elbow.R": [
+          0.232324,
+          1.008326,
+          0.00324
+        ],
+        "wrist.R": [
+          0.280924,
+          0.698906,
+          0.03402
+        ],
+        "palm.R": [
+          0.280924,
+          0.637346,
+          0.0405
+        ],
+        "pelvis": [
+          0.0,
+          0.771806,
+          0.0
+        ],
+        "spine": [
+          0.0,
+          1.031006,
+          0.0
+        ],
+        "neck": [
+          0.0,
+          1.275626,
+          0.0
+        ],
+        "head": [
+          0.0,
+          1.463546,
+          0.0
+        ],
+        "eyes": [
+          0.0,
+          1.450586,
+          0.08586
+        ]
+      },
+      "model": {
+        "path": "art/characters/models/herbalist-lod0.glb",
+        "triangles": 7432,
+        "vertices": 3840,
+        "bytes": 217596,
+        "sha256": "17fbfcc511d11f9667e781528bc54ad1b2353228679653da4d7a11af998a750b",
+        "lod": 0
+      },
+      "lods": [
+        {
+          "path": "art/characters/models/herbalist-lod0.glb",
+          "triangles": 7432,
+          "vertices": 3840,
+          "bytes": 217596,
+          "sha256": "17fbfcc511d11f9667e781528bc54ad1b2353228679653da4d7a11af998a750b",
+          "lod": 0
+        },
+        {
+          "path": "art/characters/models/herbalist-lod1.glb",
+          "triangles": 3722,
+          "vertices": 1985,
+          "bytes": 113716,
+          "sha256": "4709bc3c3e8bff96653fbf274cde5ab53b9b7b2d0c1fc58670168075b396a6d9",
+          "lod": 1
+        }
+      ]
+    },
+    "seamstress": {
+      "label": "Seamstress",
+      "role": "Seamstress",
+      "age": "adult",
+      "stature": 1.67,
+      "build": 0.88,
+      "skin": 4,
+      "hairColor": 1,
+      "hair": "bun",
+      "beard": false,
+      "outfit": "apron-dress",
+      "sleeves": "long",
+      "cloth": [
+        0.41,
+        0.27,
+        0.32
+      ],
+      "accent": [
+        0.36,
+        0.31,
+        0.22
+      ],
+      "jaw": 0.98,
+      "eyes": [
+        0.18,
+        0.105,
+        0.052
+      ],
+      "description": "Seamstress wardrobe \u2014 apron dress, long sleeves, bun hairstyle.",
+      "kind": "character",
+      "width": 0.6872,
+      "depth": 0.334,
+      "height": 1.649,
+      "bounds": {
+        "min": [
+          -0.343619,
+          0.0,
+          -0.153629
+        ],
+        "max": [
+          0.343619,
+          1.648997,
+          0.166983
+        ]
+      },
+      "colliders": [],
+      "floorHeight": 0,
+      "anchors": {
+        "hip.L": [
+          -0.080828,
+          0.762227,
+          0.0
+        ],
+        "knee.L": [
+          -0.080828,
+          0.439917,
+          0.00835
+        ],
+        "ankle.L": [
+          -0.080828,
+          0.102577,
+          0.0
+        ],
+        "foot.L": [
+          -0.080828,
+          0.032437,
+          0.0668
+        ],
+        "shoulder.L": [
+          -0.186639,
+          1.213127,
+          0.0
+        ],
+        "elbow.L": [
+          -0.250099,
+          1.039447,
+          0.00334
+        ],
+        "wrist.L": [
+          -0.300199,
+          0.720477,
+          0.03507
+        ],
+        "palm.L": [
+          -0.300199,
+          0.657017,
+          0.04175
+        ],
+        "hip.R": [
+          0.080828,
+          0.762227,
+          0.0
+        ],
+        "knee.R": [
+          0.080828,
+          0.439917,
+          0.00835
+        ],
+        "ankle.R": [
+          0.080828,
+          0.102577,
+          0.0
+        ],
+        "foot.R": [
+          0.080828,
+          0.032437,
+          0.0668
+        ],
+        "shoulder.R": [
+          0.186639,
+          1.213127,
+          0.0
+        ],
+        "elbow.R": [
+          0.250099,
+          1.039447,
+          0.00334
+        ],
+        "wrist.R": [
+          0.300199,
+          0.720477,
+          0.03507
+        ],
+        "palm.R": [
+          0.300199,
+          0.657017,
+          0.04175
+        ],
+        "pelvis": [
+          0.0,
+          0.795627,
+          0.0
+        ],
+        "spine": [
+          0.0,
+          1.062827,
+          0.0
+        ],
+        "neck": [
+          0.0,
+          1.314997,
+          0.0
+        ],
+        "head": [
+          0.0,
+          1.508717,
+          0.0
+        ],
+        "eyes": [
+          0.0,
+          1.495357,
+          0.08851
+        ]
+      },
+      "model": {
+        "path": "art/characters/models/seamstress-lod0.glb",
+        "triangles": 7516,
+        "vertices": 3886,
+        "bytes": 220124,
+        "sha256": "ad000a05ff965dadc3c1a3df2312bd0d674adb8e1ffc6868e0eb4dacea3b12e0",
+        "lod": 0
+      },
+      "lods": [
+        {
+          "path": "art/characters/models/seamstress-lod0.glb",
+          "triangles": 7516,
+          "vertices": 3886,
+          "bytes": 220124,
+          "sha256": "ad000a05ff965dadc3c1a3df2312bd0d674adb8e1ffc6868e0eb4dacea3b12e0",
+          "lod": 0
+        },
+        {
+          "path": "art/characters/models/seamstress-lod1.glb",
+          "triangles": 3772,
+          "vertices": 2014,
+          "bytes": 115292,
+          "sha256": "8cd8f50fe3352a33c578e66b060cc41a0e54e0edfcb0cfa3d1ad1cb10dd68513",
+          "lod": 1
+        }
+      ]
+    },
+    "elder-man": {
+      "label": "Village elder",
+      "role": "Elder",
+      "age": "elder",
+      "stature": 1.68,
+      "build": 0.91,
+      "skin": 0,
+      "hairColor": 4,
+      "hair": "bald",
+      "beard": true,
+      "outfit": "vest",
+      "sleeves": "long",
+      "cloth": [
+        0.28,
+        0.33,
+        0.32
+      ],
+      "accent": [
+        0.26,
+        0.18,
+        0.12
+      ],
+      "jaw": 0.94,
+      "eyes": [
+        0.18,
+        0.28,
+        0.2
+      ],
+      "description": "Elder wardrobe \u2014 vest, long sleeves, bald hairstyle.",
+      "kind": "character",
+      "width": 0.7042,
+      "depth": 0.32,
+      "height": 1.6404,
+      "bounds": {
+        "min": [
+          -0.352078,
+          0.0,
+          -0.145594
+        ],
+        "max": [
+          0.352078,
+          1.640391,
+          0.160012
+        ]
+      },
+      "colliders": [],
+      "floorHeight": 0,
+      "anchors": {
+        "hip.L": [
+          -0.084084,
+          0.766791,
+          0.0
+        ],
+        "knee.L": [
+          -0.084084,
+          0.442551,
+          0.0084
+        ],
+        "ankle.L": [
+          -0.084084,
+          0.103191,
+          0.0
+        ],
+        "foot.L": [
+          -0.084084,
+          0.032631,
+          0.0672
+        ],
+        "shoulder.L": [
+          -0.194158,
+          1.220391,
+          0.0
+        ],
+        "elbow.L": [
+          -0.257998,
+          1.045671,
+          0.00336
+        ],
+        "wrist.L": [
+          -0.308398,
+          0.724791,
+          0.03528
+        ],
+        "palm.L": [
+          -0.308398,
+          0.660951,
+          0.042
+        ],
+        "hip.R": [
+          0.084084,
+          0.766791,
+          0.0
+        ],
+        "knee.R": [
+          0.084084,
+          0.442551,
+          0.0084
+        ],
+        "ankle.R": [
+          0.084084,
+          0.103191,
+          0.0
+        ],
+        "foot.R": [
+          0.084084,
+          0.032631,
+          0.0672
+        ],
+        "shoulder.R": [
+          0.194158,
+          1.220391,
+          0.0
+        ],
+        "elbow.R": [
+          0.257998,
+          1.045671,
+          0.00336
+        ],
+        "wrist.R": [
+          0.308398,
+          0.724791,
+          0.03528
+        ],
+        "palm.R": [
+          0.308398,
+          0.660951,
+          0.042
+        ],
+        "pelvis": [
+          0.0,
+          0.800391,
+          0.0
+        ],
+        "spine": [
+          0.0,
+          1.069191,
+          0.0
+        ],
+        "neck": [
+          0.0,
+          1.322871,
+          0.0
+        ],
+        "head": [
+          0.0,
+          1.517751,
+          0.0
+        ],
+        "eyes": [
+          0.0,
+          1.504311,
+          0.08904
+        ]
+      },
+      "model": {
+        "path": "art/characters/models/elder-man-lod0.glb",
+        "triangles": 6848,
+        "vertices": 3548,
+        "bytes": 201244,
+        "sha256": "2e8587d24fa9cd914332666521d36a68ac87cf5dca93bd4dd0496c0f53d5cc9f",
+        "lod": 0
+      },
+      "lods": [
+        {
+          "path": "art/characters/models/elder-man-lod0.glb",
+          "triangles": 6848,
+          "vertices": 3548,
+          "bytes": 201244,
+          "sha256": "2e8587d24fa9cd914332666521d36a68ac87cf5dca93bd4dd0496c0f53d5cc9f",
+          "lod": 0
+        },
+        {
+          "path": "art/characters/models/elder-man-lod1.glb",
+          "triangles": 3430,
+          "vertices": 1839,
+          "bytes": 105568,
+          "sha256": "c80b10b90f47d6aca5bc463468068e8345dc032fcf654e6fe8decda9a58dbbb6",
+          "lod": 1
+        }
+      ]
+    },
+    "elder-woman": {
+      "label": "Village elder",
+      "role": "Elder",
+      "age": "elder",
+      "stature": 1.58,
+      "build": 0.9,
+      "skin": 3,
+      "hairColor": 4,
+      "hair": "braid",
+      "beard": false,
+      "outfit": "shawl",
+      "sleeves": "long",
+      "cloth": [
+        0.31,
+        0.3,
+        0.25
+      ],
+      "accent": [
+        0.44,
+        0.28,
+        0.2
+      ],
+      "jaw": 0.95,
+      "eyes": [
+        0.18,
+        0.105,
+        0.052
+      ],
+      "description": "Elder wardrobe \u2014 shawl, long sleeves, braid hairstyle.",
+      "kind": "character",
+      "width": 0.6582,
+      "depth": 0.301,
+      "height": 1.5601,
+      "bounds": {
+        "min": [
+          -0.329114,
+          0.0,
+          -0.139189
+        ],
+        "max": [
+          0.329114,
+          1.560129,
+          0.150487
+        ]
+      },
+      "colliders": [],
+      "floorHeight": 0,
+      "anchors": {
+        "hip.L": [
+          -0.07821,
+          0.721149,
+          0.0
+        ],
+        "knee.L": [
+          -0.07821,
+          0.416209,
+          0.0079
+        ],
+        "ankle.L": [
+          -0.07821,
+          0.097049,
+          0.0
+        ],
+        "foot.L": [
+          -0.07821,
+          0.030689,
+          0.0632
+        ],
+        "shoulder.L": [
+          -0.180594,
+          1.147749,
+          0.0
+        ],
+        "elbow.L": [
+          -0.240634,
+          0.983429,
+          0.00316
+        ],
+        "wrist.L": [
+          -0.288034,
+          0.681649,
+          0.03318
+        ],
+        "palm.L": [
+          -0.288034,
+          0.621609,
+          0.0395
+        ],
+        "hip.R": [
+          0.07821,
+          0.721149,
+          0.0
+        ],
+        "knee.R": [
+          0.07821,
+          0.416209,
+          0.0079
+        ],
+        "ankle.R": [
+          0.07821,
+          0.097049,
+          0.0
+        ],
+        "foot.R": [
+          0.07821,
+          0.030689,
+          0.0632
+        ],
+        "shoulder.R": [
+          0.180594,
+          1.147749,
+          0.0
+        ],
+        "elbow.R": [
+          0.240634,
+          0.983429,
+          0.00316
+        ],
+        "wrist.R": [
+          0.288034,
+          0.681649,
+          0.03318
+        ],
+        "palm.R": [
+          0.288034,
+          0.621609,
+          0.0395
+        ],
+        "pelvis": [
+          0.0,
+          0.752749,
+          0.0
+        ],
+        "spine": [
+          0.0,
+          1.005549,
+          0.0
+        ],
+        "neck": [
+          0.0,
+          1.244129,
+          0.0
+        ],
+        "head": [
+          0.0,
+          1.427409,
+          0.0
+        ],
+        "eyes": [
+          0.0,
+          1.414769,
+          0.08374
+        ]
+      },
+      "model": {
+        "path": "art/characters/models/elder-woman-lod0.glb",
+        "triangles": 8968,
+        "vertices": 4634,
+        "bytes": 261752,
+        "sha256": "acd9925f1b89a219726691434a4cf2d19eedfb904e42ceeeebe272366b28b467",
+        "lod": 0
+      },
+      "lods": [
+        {
+          "path": "art/characters/models/elder-woman-lod0.glb",
+          "triangles": 8968,
+          "vertices": 4634,
+          "bytes": 261752,
+          "sha256": "acd9925f1b89a219726691434a4cf2d19eedfb904e42ceeeebe272366b28b467",
+          "lod": 0
+        },
+        {
+          "path": "art/characters/models/elder-woman-lod1.glb",
+          "triangles": 4464,
+          "vertices": 2382,
+          "bytes": 135636,
+          "sha256": "be2da0ba55d2bb1c8d884bb76059807a7940384858bca32d6358193bc3f8fedc",
+          "lod": 1
+        }
+      ]
+    },
+    "village-child": {
+      "label": "Village child",
+      "role": "Child",
+      "age": "child",
+      "stature": 1.23,
+      "build": 0.81,
+      "skin": 2,
+      "hairColor": 3,
+      "hair": "bob",
+      "beard": false,
+      "outfit": "tunic",
+      "sleeves": "long",
+      "cloth": [
+        0.41,
+        0.38,
+        0.21
+      ],
+      "accent": [
+        0.27,
+        0.34,
+        0.28
+      ],
+      "jaw": 0.86,
+      "eyes": [
+        0.18,
+        0.28,
+        0.2
+      ],
+      "description": "Child wardrobe \u2014 tunic, long sleeves, bob hairstyle.",
+      "kind": "character",
+      "width": 0.4843,
+      "depth": 0.2343,
+      "height": 1.2239,
+      "bounds": {
+        "min": [
+          -0.24215,
+          0.0,
+          -0.106596
+        ],
+        "max": [
+          0.24215,
+          1.223854,
+          0.117151
+        ]
+      },
+      "colliders": [],
+      "floorHeight": 0,
+      "anchors": {
+        "hip.L": [
+          -0.054797,
+          0.561401,
+          0.0
+        ],
+        "knee.L": [
+          -0.054797,
+          0.324011,
+          0.00615
+        ],
+        "ankle.L": [
+          -0.054797,
+          0.075551,
+          0.0
+        ],
+        "foot.L": [
+          -0.054797,
+          0.023891,
+          0.0492
+        ],
+        "shoulder.L": [
+          -0.12653,
+          0.893501,
+          0.0
+        ],
+        "elbow.L": [
+          -0.17327,
+          0.765581,
+          0.00246
+        ],
+        "wrist.L": [
+          -0.21017,
+          0.530651,
+          0.02583
+        ],
+        "palm.L": [
+          -0.21017,
+          0.483911,
+          0.03075
+        ],
+        "hip.R": [
+          0.054797,
+          0.561401,
+          0.0
+        ],
+        "knee.R": [
+          0.054797,
+          0.324011,
+          0.00615
+        ],
+        "ankle.R": [
+          0.054797,
+          0.075551,
+          0.0
+        ],
+        "foot.R": [
+          0.054797,
+          0.023891,
+          0.0492
+        ],
+        "shoulder.R": [
+          0.12653,
+          0.893501,
+          0.0
+        ],
+        "elbow.R": [
+          0.17327,
+          0.765581,
+          0.00246
+        ],
+        "wrist.R": [
+          0.21017,
+          0.530651,
+          0.02583
+        ],
+        "palm.R": [
+          0.21017,
+          0.483911,
+          0.03075
+        ],
+        "pelvis": [
+          0.0,
+          0.586001,
+          0.0
+        ],
+        "spine": [
+          0.0,
+          0.782801,
+          0.0
+        ],
+        "neck": [
+          0.0,
+          0.968531,
+          0.0
+        ],
+        "head": [
+          0.0,
+          1.107103,
+          0.0
+        ],
+        "eyes": [
+          0.0,
+          1.095983,
+          0.073665
+        ]
+      },
+      "model": {
+        "path": "art/characters/models/village-child-lod0.glb",
+        "triangles": 7276,
+        "vertices": 3762,
+        "bytes": 213232,
+        "sha256": "00c504c7612f677fdf2ec9eb5cf0d3ace65ddc8b95e976bd4339ac734aea1f06",
+        "lod": 0
+      },
+      "lods": [
+        {
+          "path": "art/characters/models/village-child-lod0.glb",
+          "triangles": 7276,
+          "vertices": 3762,
+          "bytes": 213232,
+          "sha256": "00c504c7612f677fdf2ec9eb5cf0d3ace65ddc8b95e976bd4339ac734aea1f06",
+          "lod": 0
+        },
+        {
+          "path": "art/characters/models/village-child-lod1.glb",
+          "triangles": 3644,
+          "vertices": 1946,
+          "bytes": 111536,
+          "sha256": "c21ded4e7357eb1ef6977205eb9f5506e208ebe5385e50838396cef026ac55f2",
+          "lod": 1
+        }
+      ]
+    }
+  },
+  "hands": {
+    "left-open": {
+      "label": "Left hand \u2014 open",
+      "side": "left",
+      "pose": "open",
+      "description": "Separate cuff, tapered forearm, articulated-shaped fingers and thumb; static pose.",
+      "kind": "first-person-arm",
+      "width": 0.1967,
+      "depth": 0.9812,
+      "height": 0.108,
+      "bounds": {
+        "min": [
+          -0.098363,
+          -0.096997,
+          -0.4906
+        ],
+        "max": [
+          0.061,
+          0.010997,
+          0.124997
+        ]
+      },
+      "colliders": [],
+      "floorHeight": 0,
+      "anchors": {
+        "finger.1": [
+          0.04352,
+          -0.012,
+          0.101
+        ],
+        "finger.2": [
+          0.01408,
+          -0.012,
+          0.116
+        ],
+        "finger.3": [
+          -0.01536,
+          -0.012,
+          0.123
+        ],
+        "finger.4": [
+          -0.04352,
+          -0.012,
+          0.108
+        ],
+        "thumb": [
+          -0.091,
+          -0.008,
+          0.046
+        ],
+        "wrist": [
+          0,
+          -0.034,
+          -0.095
+        ],
+        "palm": [
+          0,
+          -0.033,
+          -0.019
+        ],
+        "elbow": [
+          0,
+          -0.043,
+          -0.47
+        ],
+        "grip": [
+          0,
+          0,
+          0
+        ]
+      },
+      "model": {
+        "path": "art/characters/models/left-open-lod0.glb",
+        "triangles": 1736,
+        "vertices": 894,
+        "bytes": 53836,
+        "sha256": "cd040b64d181f65f842b7f3150866754f4e82d011cb33203b957d3aba12be6fb",
+        "lod": 0
+      },
+      "lods": [
+        {
+          "path": "art/characters/models/left-open-lod0.glb",
+          "triangles": 1736,
+          "vertices": 894,
+          "bytes": 53836,
+          "sha256": "cd040b64d181f65f842b7f3150866754f4e82d011cb33203b957d3aba12be6fb",
+          "lod": 0
+        },
+        {
+          "path": "art/characters/models/left-open-lod1.glb",
+          "triangles": 842,
+          "vertices": 447,
+          "bytes": 28812,
+          "sha256": "4b0cb2fb327c2f299ffb78c3ebced9bb884a676aa213ffb60b2de040ce69b164",
+          "lod": 1
+        }
+      ],
+      "gripFrame": {
+        "origin": [
+          0,
+          0,
+          0
+        ],
+        "handleAxis": [
+          1,
+          0,
+          0
+        ],
+        "palmNormal": [
+          0,
+          1,
+          0
+        ]
+      }
+    },
+    "left-grip": {
+      "label": "Left hand \u2014 grip",
+      "side": "left",
+      "pose": "grip",
+      "description": "Separate cuff, tapered forearm, articulated-shaped fingers and thumb; static pose.",
+      "kind": "first-person-arm",
+      "width": 0.154,
+      "depth": 0.9812,
+      "height": 0.1432,
+      "bounds": {
+        "min": [
+          -0.07699,
+          -0.096997,
+          -0.4906
+        ],
+        "max": [
+          0.061,
+          0.046187,
+          0.055845
+        ]
+      },
+      "colliders": [],
+      "floorHeight": 0,
+      "anchors": {
+        "finger.1": [
+          0.034,
+          0.022,
+          -0.012
+        ],
+        "finger.2": [
+          0.011,
+          0.022,
+          -0.012
+        ],
+        "finger.3": [
+          -0.012,
+          0.022,
+          -0.012
+        ],
+        "finger.4": [
+          -0.034,
+          0.022,
+          -0.012
+        ],
+        "thumb": [
+          -0.043,
+          0.025,
+          0.015
+        ],
+        "wrist": [
+          0,
+          -0.034,
+          -0.095
+        ],
+        "palm": [
+          0,
+          -0.033,
+          -0.019
+        ],
+        "elbow": [
+          0,
+          -0.043,
+          -0.47
+        ],
+        "grip": [
+          0,
+          0,
+          0
+        ]
+      },
+      "model": {
+        "path": "art/characters/models/left-grip-lod0.glb",
+        "triangles": 1848,
+        "vertices": 950,
+        "bytes": 56968,
+        "sha256": "7865daa389288def79b17a6f9af1d11e5860d174b28150a03761cff91b0d3413",
+        "lod": 0
+      },
+      "lods": [
+        {
+          "path": "art/characters/models/left-grip-lod0.glb",
+          "triangles": 1848,
+          "vertices": 950,
+          "bytes": 56968,
+          "sha256": "7865daa389288def79b17a6f9af1d11e5860d174b28150a03761cff91b0d3413",
+          "lod": 0
+        },
+        {
+          "path": "art/characters/models/left-grip-lod1.glb",
+          "triangles": 898,
+          "vertices": 475,
+          "bytes": 30380,
+          "sha256": "8e914261efbdb1b4290b24c0ad2ca89fea8fbb592c7377ea3d648b1db1cd930d",
+          "lod": 1
+        }
+      ],
+      "gripFrame": {
+        "origin": [
+          0,
+          0,
+          0
+        ],
+        "handleAxis": [
+          1,
+          0,
+          0
+        ],
+        "palmNormal": [
+          0,
+          1,
+          0
+        ]
+      }
+    },
+    "right-open": {
+      "label": "Right hand \u2014 open",
+      "side": "right",
+      "pose": "open",
+      "description": "Separate cuff, tapered forearm, articulated-shaped fingers and thumb; static pose.",
+      "kind": "first-person-arm",
+      "width": 0.1967,
+      "depth": 0.9812,
+      "height": 0.108,
+      "bounds": {
+        "min": [
+          -0.061,
+          -0.096997,
+          -0.4906
+        ],
+        "max": [
+          0.098363,
+          0.010997,
+          0.124997
+        ]
+      },
+      "colliders": [],
+      "floorHeight": 0,
+      "anchors": {
+        "finger.1": [
+          -0.04352,
+          -0.012,
+          0.101
+        ],
+        "finger.2": [
+          -0.01408,
+          -0.012,
+          0.116
+        ],
+        "finger.3": [
+          0.01536,
+          -0.012,
+          0.123
+        ],
+        "finger.4": [
+          0.04352,
+          -0.012,
+          0.108
+        ],
+        "thumb": [
+          0.091,
+          -0.008,
+          0.046
+        ],
+        "wrist": [
+          0,
+          -0.034,
+          -0.095
+        ],
+        "palm": [
+          0,
+          -0.033,
+          -0.019
+        ],
+        "elbow": [
+          0,
+          -0.043,
+          -0.47
+        ],
+        "grip": [
+          0,
+          0,
+          0
+        ]
+      },
+      "model": {
+        "path": "art/characters/models/right-open-lod0.glb",
+        "triangles": 1736,
+        "vertices": 894,
+        "bytes": 53836,
+        "sha256": "84517859a1eeb068769b0a235348dffddcb915d38cd2906336124c122ac4ad77",
+        "lod": 0
+      },
+      "lods": [
+        {
+          "path": "art/characters/models/right-open-lod0.glb",
+          "triangles": 1736,
+          "vertices": 894,
+          "bytes": 53836,
+          "sha256": "84517859a1eeb068769b0a235348dffddcb915d38cd2906336124c122ac4ad77",
+          "lod": 0
+        },
+        {
+          "path": "art/characters/models/right-open-lod1.glb",
+          "triangles": 842,
+          "vertices": 447,
+          "bytes": 28816,
+          "sha256": "a39d877a0db5c666ee1e5653b2fe8dbf175daa80ee089064ae28c9c5b1d2e010",
+          "lod": 1
+        }
+      ],
+      "gripFrame": {
+        "origin": [
+          0,
+          0,
+          0
+        ],
+        "handleAxis": [
+          1,
+          0,
+          0
+        ],
+        "palmNormal": [
+          0,
+          1,
+          0
+        ]
+      }
+    },
+    "right-grip": {
+      "label": "Right hand \u2014 grip",
+      "side": "right",
+      "pose": "grip",
+      "description": "Separate cuff, tapered forearm, articulated-shaped fingers and thumb; static pose.",
+      "kind": "first-person-arm",
+      "width": 0.154,
+      "depth": 0.9812,
+      "height": 0.1432,
+      "bounds": {
+        "min": [
+          -0.061,
+          -0.096997,
+          -0.4906
+        ],
+        "max": [
+          0.07699,
+          0.046187,
+          0.055845
+        ]
+      },
+      "colliders": [],
+      "floorHeight": 0,
+      "anchors": {
+        "finger.1": [
+          -0.034,
+          0.022,
+          -0.012
+        ],
+        "finger.2": [
+          -0.011,
+          0.022,
+          -0.012
+        ],
+        "finger.3": [
+          0.012,
+          0.022,
+          -0.012
+        ],
+        "finger.4": [
+          0.034,
+          0.022,
+          -0.012
+        ],
+        "thumb": [
+          0.043,
+          0.025,
+          0.015
+        ],
+        "wrist": [
+          0,
+          -0.034,
+          -0.095
+        ],
+        "palm": [
+          0,
+          -0.033,
+          -0.019
+        ],
+        "elbow": [
+          0,
+          -0.043,
+          -0.47
+        ],
+        "grip": [
+          0,
+          0,
+          0
+        ]
+      },
+      "model": {
+        "path": "art/characters/models/right-grip-lod0.glb",
+        "triangles": 1848,
+        "vertices": 950,
+        "bytes": 56972,
+        "sha256": "8566d0d9b1f284ece0a4899797e974049772588af3a2ab8d2070d3d016f85840",
+        "lod": 0
+      },
+      "lods": [
+        {
+          "path": "art/characters/models/right-grip-lod0.glb",
+          "triangles": 1848,
+          "vertices": 950,
+          "bytes": 56972,
+          "sha256": "8566d0d9b1f284ece0a4899797e974049772588af3a2ab8d2070d3d016f85840",
+          "lod": 0
+        },
+        {
+          "path": "art/characters/models/right-grip-lod1.glb",
+          "triangles": 898,
+          "vertices": 475,
+          "bytes": 30384,
+          "sha256": "56b06d404bb1ab0e6abdd0995addfe198bffe1ba1f0641a130d5628c94697195",
+          "lod": 1
+        }
+      ],
+      "gripFrame": {
+        "origin": [
+          0,
+          0,
+          0
+        ],
+        "handleAxis": [
+          1,
+          0,
+          0
+        ],
+        "palmNormal": [
+          0,
+          1,
+          0
+        ]
+      }
+    }
+  },
+  "layout": [
+    {
+      "id": "villager-man",
+      "asset": "villager-man",
+      "x": -5,
+      "z": 18,
+      "yaw": 1.5707963267948966,
+      "grounding": false
+    },
+    {
+      "id": "villager-woman",
+      "asset": "villager-woman",
+      "x": 5,
+      "z": 18,
+      "yaw": -1.5707963267948966,
+      "grounding": false
+    },
+    {
+      "id": "farmer-woman",
+      "asset": "farmer-woman",
+      "x": -5,
+      "z": 10,
+      "yaw": 1.5707963267948966,
+      "grounding": false
+    },
+    {
+      "id": "woodcutter",
+      "asset": "woodcutter",
+      "x": 5,
+      "z": 10,
+      "yaw": -1.5707963267948966,
+      "grounding": false
+    },
+    {
+      "id": "blacksmith",
+      "asset": "blacksmith",
+      "x": -5,
+      "z": 2,
+      "yaw": 1.5707963267948966,
+      "grounding": false
+    },
+    {
+      "id": "fisher",
+      "asset": "fisher",
+      "x": 5,
+      "z": 2,
+      "yaw": -1.5707963267948966,
+      "grounding": false
+    },
+    {
+      "id": "merchant",
+      "asset": "merchant",
+      "x": -5,
+      "z": -6,
+      "yaw": 1.5707963267948966,
+      "grounding": false
+    },
+    {
+      "id": "herbalist",
+      "asset": "herbalist",
+      "x": 5,
+      "z": -6,
+      "yaw": -1.5707963267948966,
+      "grounding": false
+    },
+    {
+      "id": "seamstress",
+      "asset": "seamstress",
+      "x": -5,
+      "z": -14,
+      "yaw": 1.5707963267948966,
+      "grounding": false
+    },
+    {
+      "id": "elder-man",
+      "asset": "elder-man",
+      "x": 5,
+      "z": -14,
+      "yaw": -1.5707963267948966,
+      "grounding": false
+    },
+    {
+      "id": "elder-woman",
+      "asset": "elder-woman",
+      "x": -5,
+      "z": -22,
+      "yaw": 1.5707963267948966,
+      "grounding": false
+    },
+    {
+      "id": "village-child",
+      "asset": "village-child",
+      "x": 5,
+      "z": -22,
+      "yaw": -1.5707963267948966,
+      "grounding": false
+    }
+  ],
+  "landmarks": {
+    "lane": {
+      "label": "Character yard entrance",
+      "x": 0,
+      "z": 28,
+      "yaw": 0
+    },
+    "villager-man": {
+      "label": "Village resident \u2014 villager man",
+      "x": -2.6,
+      "z": 18,
+      "yaw": -1.5707963267948966,
+      "pitch": -0.30066
+    },
+    "villager-woman": {
+      "label": "Village resident \u2014 villager woman",
+      "x": 2.6,
+      "z": 18,
+      "yaw": 1.5707963267948966,
+      "pitch": -0.32323
+    },
+    "farmer-woman": {
+      "label": "Farmer \u2014 farmer woman",
+      "x": -2.6,
+      "z": 10,
+      "yaw": -1.5707963267948966,
+      "pitch": -0.31507
+    },
+    "woodcutter": {
+      "label": "Woodcutter \u2014 woodcutter",
+      "x": 2.6,
+      "z": 10,
+      "yaw": 1.5707963267948966,
+      "pitch": -0.28406
+    },
+    "blacksmith": {
+      "label": "Blacksmith \u2014 blacksmith",
+      "x": -2.6,
+      "z": 2,
+      "yaw": -1.5707963267948966,
+      "pitch": -0.29859
+    },
+    "fisher": {
+      "label": "Fisher \u2014 fisher",
+      "x": 2.6,
+      "z": 2,
+      "yaw": 1.5707963267948966,
+      "pitch": -0.3048
+    },
+    "merchant": {
+      "label": "Merchant \u2014 merchant",
+      "x": -2.6,
+      "z": -6,
+      "yaw": -1.5707963267948966,
+      "pitch": -0.3089
+    },
+    "herbalist": {
+      "label": "Herbalist \u2014 herbalist",
+      "x": 2.6,
+      "z": -6,
+      "yaw": 1.5707963267948966,
+      "pitch": -0.32931
+    },
+    "seamstress": {
+      "label": "Seamstress \u2014 seamstress",
+      "x": -2.6,
+      "z": -14,
+      "yaw": -1.5707963267948966,
+      "pitch": -0.31914
+    },
+    "elder-man": {
+      "label": "Village elder \u2014 elder man",
+      "x": 2.6,
+      "z": -14,
+      "yaw": 1.5707963267948966,
+      "pitch": -0.32092
+    },
+    "elder-woman": {
+      "label": "Village elder \u2014 elder woman",
+      "x": -2.6,
+      "z": -22,
+      "yaw": -1.5707963267948966,
+      "pitch": -0.3374
+    },
+    "village-child": {
+      "label": "Village child \u2014 village child",
+      "x": 2.6,
+      "z": -22,
+      "yaw": 1.5707963267948966,
+      "pitch": -0.40429
+    }
+  },
+  "grade": {
+    "x": 0,
+    "z": 0,
+    "width": 32,
+    "depth": 56,
+    "height": 0,
+    "blend": 6
+  },
+  "spawnZ": 28,
+  "lodDistance": 12,
+  "sharedTexture": "art/characters/textures/cloth-skin.jpg"
+}
