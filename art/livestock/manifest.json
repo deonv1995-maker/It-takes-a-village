@@ -1,0 +1,2553 @@
+{
+  "version": 1,
+  "unit": "metres",
+  "axes": {
+    "up": "+Y",
+    "forward": "+Z",
+    "ground": "XZ"
+  },
+  "pose": "static-alert",
+  "assets": {
+    "hen": {
+      "label": "Brown hen",
+      "species": "chicken",
+      "variant": "hen",
+      "scale": 0.88,
+      "housing": "chicken-coop",
+      "description": "Warm brown feathered hen, low comb, compact folded wings and three forward toes.",
+      "kind": "livestock",
+      "width": 0.3344,
+      "depth": 0.7088,
+      "height": 0.5041,
+      "bounds": {
+        "min": [
+          -0.167192,
+          0.0,
+          -0.322599
+        ],
+        "max": [
+          0.167192,
+          0.504144,
+          0.354401
+        ]
+      },
+      "colliders": [],
+      "floorHeight": 0,
+      "anchors": {
+        "nose": [
+          0.0,
+          0.401871,
+          0.35376
+        ],
+        "wing.L.root": [
+          -0.088,
+          0.296271,
+          0.1276
+        ],
+        "wing.L.tip": [
+          -0.08888,
+          0.208271,
+          -0.19272
+        ],
+        "leg.L.root": [
+          -0.06776,
+          0.202991,
+          0.0396
+        ],
+        "leg.L.joint": [
+          -0.07568,
+          0.132591,
+          0.01496
+        ],
+        "leg.L.ankle": [
+          -0.07744,
+          0.064831,
+          0.0132
+        ],
+        "leg.L.contact": [
+          -0.07744,
+          0.017311,
+          0.0308
+        ],
+        "wing.R.root": [
+          0.088,
+          0.296271,
+          0.1276
+        ],
+        "wing.R.tip": [
+          0.08888,
+          0.208271,
+          -0.19272
+        ],
+        "leg.R.root": [
+          0.06776,
+          0.202991,
+          0.0396
+        ],
+        "leg.R.joint": [
+          0.07568,
+          0.132591,
+          0.01496
+        ],
+        "leg.R.ankle": [
+          0.07744,
+          0.064831,
+          0.0132
+        ],
+        "leg.R.contact": [
+          0.07744,
+          0.017311,
+          0.0308
+        ],
+        "spine": [
+          0.0,
+          0.268111,
+          0.0
+        ],
+        "neck": [
+          0.0,
+          0.338511,
+          0.14432
+        ],
+        "head": [
+          0.0,
+          0.422111,
+          0.23408
+        ],
+        "tail": [
+          0.0,
+          0.285711,
+          -0.14608
+        ]
+      },
+      "model": {
+        "path": "art/livestock/models/hen-lod0.glb",
+        "triangles": 3128,
+        "vertices": 1640,
+        "bytes": 95776,
+        "sha256": "aaa7fd8b81b8e7ed89fb8c352c7ac8872d9850f2c0c9d25a39685e75a32ad9ba",
+        "lod": 0
+      },
+      "lods": [
+        {
+          "path": "art/livestock/models/hen-lod0.glb",
+          "triangles": 3128,
+          "vertices": 1640,
+          "bytes": 95776,
+          "sha256": "aaa7fd8b81b8e7ed89fb8c352c7ac8872d9850f2c0c9d25a39685e75a32ad9ba",
+          "lod": 0
+        },
+        {
+          "path": "art/livestock/models/hen-lod1.glb",
+          "triangles": 1832,
+          "vertices": 992,
+          "bytes": 59512,
+          "sha256": "326eb2f2a8f9bbd44f53dbbc6eb44bf4f3b77500e0d66270791f0ed2674cd90d",
+          "lod": 1
+        }
+      ]
+    },
+    "rooster": {
+      "label": "Rooster",
+      "species": "chicken",
+      "variant": "rooster",
+      "housing": "chicken-coop",
+      "description": "Rust-red hackles, tall serrated comb, paired wattles and sweeping dark green tail feathers.",
+      "kind": "livestock",
+      "width": 0.38,
+      "depth": 1.0056,
+      "height": 0.6682,
+      "bounds": {
+        "min": [
+          -0.189991,
+          0.0,
+          -0.502787
+        ],
+        "max": [
+          0.189991,
+          0.668213,
+          0.402729
+        ]
+      },
+      "colliders": [],
+      "floorHeight": 0,
+      "anchors": {
+        "nose": [
+          0,
+          0.521671,
+          0.402
+        ],
+        "wing.L.root": [
+          -0.1,
+          0.336671,
+          0.145
+        ],
+        "wing.L.tip": [
+          -0.101,
+          0.236671,
+          -0.219
+        ],
+        "leg.L.root": [
+          -0.077,
+          0.230671,
+          0.045
+        ],
+        "leg.L.joint": [
+          -0.086,
+          0.150671,
+          0.017
+        ],
+        "leg.L.ankle": [
+          -0.088,
+          0.073671,
+          0.015
+        ],
+        "leg.L.contact": [
+          -0.088,
+          0.019671,
+          0.035
+        ],
+        "wing.R.root": [
+          0.1,
+          0.336671,
+          0.145
+        ],
+        "wing.R.tip": [
+          0.101,
+          0.236671,
+          -0.219
+        ],
+        "leg.R.root": [
+          0.077,
+          0.230671,
+          0.045
+        ],
+        "leg.R.joint": [
+          0.086,
+          0.150671,
+          0.017
+        ],
+        "leg.R.ankle": [
+          0.088,
+          0.073671,
+          0.015
+        ],
+        "leg.R.contact": [
+          0.088,
+          0.019671,
+          0.035
+        ],
+        "spine": [
+          0,
+          0.304671,
+          0
+        ],
+        "neck": [
+          0,
+          0.384671,
+          0.164
+        ],
+        "head": [
+          0,
+          0.544671,
+          0.266
+        ],
+        "tail": [
+          0,
+          0.324671,
+          -0.166
+        ]
+      },
+      "model": {
+        "path": "art/livestock/models/rooster-lod0.glb",
+        "triangles": 3556,
+        "vertices": 1858,
+        "bytes": 107944,
+        "sha256": "0b62be032b3b7881c8cd798c40a4ed513e4e3c2616582603be6bb16fbee644ce",
+        "lod": 0
+      },
+      "lods": [
+        {
+          "path": "art/livestock/models/rooster-lod0.glb",
+          "triangles": 3556,
+          "vertices": 1858,
+          "bytes": 107944,
+          "sha256": "0b62be032b3b7881c8cd798c40a4ed513e4e3c2616582603be6bb16fbee644ce",
+          "lod": 0
+        },
+        {
+          "path": "art/livestock/models/rooster-lod1.glb",
+          "triangles": 2054,
+          "vertices": 1107,
+          "bytes": 65912,
+          "sha256": "6531322b545174470f31967ab0ce76975eea88ce86765345815929d6ca43bec2",
+          "lod": 1
+        }
+      ]
+    },
+    "pig-sow": {
+      "label": "Farm sow",
+      "species": "pig",
+      "variant": "sow",
+      "scale": 0.94,
+      "housing": "pigsty",
+      "description": "Rounded domestic pig with muted pink skin, floppy ears, broad rooting snout and curled tail.",
+      "kind": "livestock",
+      "width": 0.5997,
+      "depth": 1.9345,
+      "height": 0.8166,
+      "bounds": {
+        "min": [
+          -0.29986,
+          0.0,
+          -0.739761
+        ],
+        "max": [
+          0.29986,
+          0.816584,
+          0.967257
+        ]
+      },
+      "colliders": [],
+      "floorHeight": 0,
+      "anchors": {
+        "nose": [
+          0.0,
+          0.405251,
+          0.9259
+        ],
+        "ear.L.base": [
+          -0.10904,
+          0.608291,
+          0.5076
+        ],
+        "ear.L.tip": [
+          -0.22842,
+          0.603591,
+          0.6909
+        ],
+        "front.L.root": [
+          -0.1034,
+          0.514291,
+          0.3384
+        ],
+        "front.L.upper": [
+          -0.15886,
+          0.410891,
+          0.3384
+        ],
+        "front.L.joint": [
+          -0.18612,
+          0.288691,
+          0.3572
+        ],
+        "front.L.lower": [
+          -0.18612,
+          0.288691,
+          0.3572
+        ],
+        "front.L.ankle": [
+          -0.188,
+          0.157091,
+          0.3572
+        ],
+        "front.L.contact": [
+          -0.188,
+          0.058391,
+          0.376
+        ],
+        "hind.L.root": [
+          -0.0987,
+          0.486091,
+          -0.4042
+        ],
+        "hind.L.upper": [
+          -0.1551,
+          0.392091,
+          -0.3854
+        ],
+        "hind.L.joint": [
+          -0.18988,
+          0.279291,
+          -0.329
+        ],
+        "hind.L.lower": [
+          -0.18988,
+          0.279291,
+          -0.329
+        ],
+        "hind.L.ankle": [
+          -0.188,
+          0.157091,
+          -0.4324
+        ],
+        "hind.L.contact": [
+          -0.188,
+          0.058391,
+          -0.3948
+        ],
+        "ear.R.base": [
+          0.10904,
+          0.608291,
+          0.5076
+        ],
+        "ear.R.tip": [
+          0.22842,
+          0.603591,
+          0.6909
+        ],
+        "front.R.root": [
+          0.1034,
+          0.514291,
+          0.3384
+        ],
+        "front.R.upper": [
+          0.15886,
+          0.410891,
+          0.3384
+        ],
+        "front.R.joint": [
+          0.18612,
+          0.288691,
+          0.3572
+        ],
+        "front.R.lower": [
+          0.18612,
+          0.288691,
+          0.3572
+        ],
+        "front.R.ankle": [
+          0.188,
+          0.157091,
+          0.3572
+        ],
+        "front.R.contact": [
+          0.188,
+          0.058391,
+          0.376
+        ],
+        "hind.R.root": [
+          0.0987,
+          0.486091,
+          -0.4042
+        ],
+        "hind.R.upper": [
+          0.1551,
+          0.392091,
+          -0.3854
+        ],
+        "hind.R.joint": [
+          0.18988,
+          0.279291,
+          -0.329
+        ],
+        "hind.R.lower": [
+          0.18988,
+          0.279291,
+          -0.329
+        ],
+        "hind.R.ankle": [
+          0.188,
+          0.157091,
+          -0.4324
+        ],
+        "hind.R.contact": [
+          0.188,
+          0.058391,
+          -0.3948
+        ],
+        "spine": [
+          0.0,
+          0.504891,
+          0.0
+        ],
+        "neck": [
+          0.0,
+          0.514291,
+          0.4606
+        ],
+        "head": [
+          0.0,
+          0.514291,
+          0.5828
+        ],
+        "tail": [
+          0.0,
+          0.518991,
+          -0.5828
+        ]
+      },
+      "model": {
+        "path": "art/livestock/models/pig-sow-lod0.glb",
+        "triangles": 2956,
+        "vertices": 1530,
+        "bytes": 89912,
+        "sha256": "b896a3768ff347c615079c4586e7750205b775d855ea5eb76ec7546ce0f10fa3",
+        "lod": 0
+      },
+      "lods": [
+        {
+          "path": "art/livestock/models/pig-sow-lod0.glb",
+          "triangles": 2956,
+          "vertices": 1530,
+          "bytes": 89912,
+          "sha256": "b896a3768ff347c615079c4586e7750205b775d855ea5eb76ec7546ce0f10fa3",
+          "lod": 0
+        },
+        {
+          "path": "art/livestock/models/pig-sow-lod1.glb",
+          "triangles": 1636,
+          "vertices": 870,
+          "bytes": 52944,
+          "sha256": "92f1b6a146fdae1fefc24242aee9fe6962c1d6e1d61cbd9b7353c5c601535260",
+          "lod": 1
+        }
+      ]
+    },
+    "pig-boar": {
+      "label": "Farm boar",
+      "species": "pig",
+      "variant": "boar",
+      "scale": 1.04,
+      "housing": "pigsty",
+      "description": "Heavy male domestic pig with darker markings, broad shoulders and a curled tail.",
+      "kind": "livestock",
+      "width": 0.6635,
+      "depth": 2.1403,
+      "height": 0.9035,
+      "bounds": {
+        "min": [
+          -0.33176,
+          0.0,
+          -0.818459
+        ],
+        "max": [
+          0.33176,
+          0.903455,
+          1.070157
+        ]
+      },
+      "colliders": [],
+      "floorHeight": 0,
+      "anchors": {
+        "nose": [
+          0.0,
+          0.448363,
+          1.0244
+        ],
+        "ear.L.base": [
+          -0.12064,
+          0.673003,
+          0.5616
+        ],
+        "ear.L.tip": [
+          -0.25272,
+          0.735403,
+          0.7644
+        ],
+        "front.L.root": [
+          -0.1144,
+          0.569003,
+          0.3744
+        ],
+        "front.L.upper": [
+          -0.17576,
+          0.454603,
+          0.3744
+        ],
+        "front.L.joint": [
+          -0.20592,
+          0.319403,
+          0.3952
+        ],
+        "front.L.lower": [
+          -0.20592,
+          0.319403,
+          0.3952
+        ],
+        "front.L.ankle": [
+          -0.208,
+          0.173803,
+          0.3952
+        ],
+        "front.L.contact": [
+          -0.208,
+          0.064603,
+          0.416
+        ],
+        "hind.L.root": [
+          -0.1092,
+          0.537803,
+          -0.4472
+        ],
+        "hind.L.upper": [
+          -0.1716,
+          0.433803,
+          -0.4264
+        ],
+        "hind.L.joint": [
+          -0.21008,
+          0.309003,
+          -0.364
+        ],
+        "hind.L.lower": [
+          -0.21008,
+          0.309003,
+          -0.364
+        ],
+        "hind.L.ankle": [
+          -0.208,
+          0.173803,
+          -0.4784
+        ],
+        "hind.L.contact": [
+          -0.208,
+          0.064603,
+          -0.4368
+        ],
+        "ear.R.base": [
+          0.12064,
+          0.673003,
+          0.5616
+        ],
+        "ear.R.tip": [
+          0.25272,
+          0.735403,
+          0.7644
+        ],
+        "front.R.root": [
+          0.1144,
+          0.569003,
+          0.3744
+        ],
+        "front.R.upper": [
+          0.17576,
+          0.454603,
+          0.3744
+        ],
+        "front.R.joint": [
+          0.20592,
+          0.319403,
+          0.3952
+        ],
+        "front.R.lower": [
+          0.20592,
+          0.319403,
+          0.3952
+        ],
+        "front.R.ankle": [
+          0.208,
+          0.173803,
+          0.3952
+        ],
+        "front.R.contact": [
+          0.208,
+          0.064603,
+          0.416
+        ],
+        "hind.R.root": [
+          0.1092,
+          0.537803,
+          -0.4472
+        ],
+        "hind.R.upper": [
+          0.1716,
+          0.433803,
+          -0.4264
+        ],
+        "hind.R.joint": [
+          0.21008,
+          0.309003,
+          -0.364
+        ],
+        "hind.R.lower": [
+          0.21008,
+          0.309003,
+          -0.364
+        ],
+        "hind.R.ankle": [
+          0.208,
+          0.173803,
+          -0.4784
+        ],
+        "hind.R.contact": [
+          0.208,
+          0.064603,
+          -0.4368
+        ],
+        "spine": [
+          0.0,
+          0.558603,
+          0.0
+        ],
+        "neck": [
+          0.0,
+          0.569003,
+          0.5096
+        ],
+        "head": [
+          0.0,
+          0.569003,
+          0.6448
+        ],
+        "tail": [
+          0.0,
+          0.574203,
+          -0.6448
+        ]
+      },
+      "model": {
+        "path": "art/livestock/models/pig-boar-lod0.glb",
+        "triangles": 2956,
+        "vertices": 1530,
+        "bytes": 89912,
+        "sha256": "1885012e8b63eac98d17772cd715861d3b383fe94dc7ddd89a59ec3e9569f08a",
+        "lod": 0
+      },
+      "lods": [
+        {
+          "path": "art/livestock/models/pig-boar-lod0.glb",
+          "triangles": 2956,
+          "vertices": 1530,
+          "bytes": 89912,
+          "sha256": "1885012e8b63eac98d17772cd715861d3b383fe94dc7ddd89a59ec3e9569f08a",
+          "lod": 0
+        },
+        {
+          "path": "art/livestock/models/pig-boar-lod1.glb",
+          "triangles": 1636,
+          "vertices": 870,
+          "bytes": 52944,
+          "sha256": "da1e7ac7b21e578517a9a11582dc71174170bccb24cc22134e6450ed3c3c1c7b",
+          "lod": 1
+        }
+      ]
+    },
+    "cow": {
+      "label": "Dairy cow",
+      "species": "cattle",
+      "variant": "cow",
+      "housing": "cowshed",
+      "description": "Chestnut-and-cream markings, broad muzzle, short horns and a small udder.",
+      "kind": "livestock",
+      "width": 0.7855,
+      "depth": 3.25,
+      "height": 1.6341,
+      "bounds": {
+        "min": [
+          -0.392764,
+          0.0,
+          -1.137919
+        ],
+        "max": [
+          0.392764,
+          1.634103,
+          1.624985
+        ]
+      },
+      "colliders": [],
+      "floorHeight": 0,
+      "anchors": {
+        "nose": [
+          0,
+          1.089427,
+          1.576
+        ],
+        "ear.L.base": [
+          -0.135,
+          1.337427,
+          1.13
+        ],
+        "ear.L.tip": [
+          -0.39,
+          1.297427,
+          1.066
+        ],
+        "horn.L.base": [
+          -0.117,
+          1.412427,
+          1.125
+        ],
+        "front.L.root": [
+          -0.13,
+          1.147427,
+          0.5
+        ],
+        "front.L.upper": [
+          -0.22,
+          0.927427,
+          0.51
+        ],
+        "front.L.joint": [
+          -0.25,
+          0.717427,
+          0.53
+        ],
+        "front.L.lower": [
+          -0.25,
+          0.467427,
+          0.54
+        ],
+        "front.L.ankle": [
+          -0.25,
+          0.237427,
+          0.55
+        ],
+        "front.L.contact": [
+          -0.25,
+          0.062427,
+          0.58
+        ],
+        "hind.L.root": [
+          -0.14,
+          0.997427,
+          -0.72
+        ],
+        "hind.L.upper": [
+          -0.22,
+          0.817427,
+          -0.69
+        ],
+        "hind.L.joint": [
+          -0.27,
+          0.567427,
+          -0.58
+        ],
+        "hind.L.lower": [
+          -0.27,
+          0.337427,
+          -0.8
+        ],
+        "hind.L.ankle": [
+          -0.27,
+          0.177427,
+          -0.76
+        ],
+        "hind.L.contact": [
+          -0.27,
+          0.062427,
+          -0.68
+        ],
+        "ear.R.base": [
+          0.135,
+          1.337427,
+          1.13
+        ],
+        "ear.R.tip": [
+          0.39,
+          1.297427,
+          1.066
+        ],
+        "horn.R.base": [
+          0.117,
+          1.412427,
+          1.125
+        ],
+        "front.R.root": [
+          0.13,
+          1.147427,
+          0.5
+        ],
+        "front.R.upper": [
+          0.22,
+          0.927427,
+          0.51
+        ],
+        "front.R.joint": [
+          0.25,
+          0.717427,
+          0.53
+        ],
+        "front.R.lower": [
+          0.25,
+          0.467427,
+          0.54
+        ],
+        "front.R.ankle": [
+          0.25,
+          0.237427,
+          0.55
+        ],
+        "front.R.contact": [
+          0.25,
+          0.062427,
+          0.58
+        ],
+        "hind.R.root": [
+          0.14,
+          0.997427,
+          -0.72
+        ],
+        "hind.R.upper": [
+          0.22,
+          0.817427,
+          -0.69
+        ],
+        "hind.R.joint": [
+          0.27,
+          0.567427,
+          -0.58
+        ],
+        "hind.R.lower": [
+          0.27,
+          0.337427,
+          -0.8
+        ],
+        "hind.R.ankle": [
+          0.27,
+          0.177427,
+          -0.76
+        ],
+        "hind.R.contact": [
+          0.27,
+          0.062427,
+          -0.68
+        ],
+        "spine": [
+          0,
+          1.047427,
+          0
+        ],
+        "neck": [
+          0,
+          1.147427,
+          0.76
+        ],
+        "head": [
+          0,
+          1.297427,
+          1.13
+        ],
+        "tail": [
+          0,
+          1.097427,
+          -0.88
+        ]
+      },
+      "model": {
+        "path": "art/livestock/models/cow-lod0.glb",
+        "triangles": 3704,
+        "vertices": 1922,
+        "bytes": 111648,
+        "sha256": "94e994b4aa8d6a181054f2e06fddef83712508cfc967693ff1f37a88f345a137",
+        "lod": 0
+      },
+      "lods": [
+        {
+          "path": "art/livestock/models/cow-lod0.glb",
+          "triangles": 3704,
+          "vertices": 1922,
+          "bytes": 111648,
+          "sha256": "94e994b4aa8d6a181054f2e06fddef83712508cfc967693ff1f37a88f345a137",
+          "lod": 0
+        },
+        {
+          "path": "art/livestock/models/cow-lod1.glb",
+          "triangles": 2002,
+          "vertices": 1071,
+          "bytes": 64012,
+          "sha256": "4f673b87b8e2a9f4c5d184084d1a34fa13c7b2f387f72b52e2dcb2f7504dd035",
+          "lod": 1
+        }
+      ]
+    },
+    "bull": {
+      "label": "Bull",
+      "species": "cattle",
+      "variant": "bull",
+      "scale": 1.04,
+      "housing": "cowshed",
+      "description": "Dark brown bull with heavier forequarters, more prominent horns and a deep dewlap.",
+      "kind": "livestock",
+      "width": 0.9441,
+      "depth": 3.38,
+      "height": 1.7252,
+      "bounds": {
+        "min": [
+          -0.472071,
+          0.0,
+          -1.183435
+        ],
+        "max": [
+          0.472071,
+          1.72523,
+          1.689984
+        ]
+      },
+      "colliders": [],
+      "floorHeight": 0,
+      "anchors": {
+        "nose": [
+          0.0,
+          1.133004,
+          1.63904
+        ],
+        "ear.L.base": [
+          -0.1404,
+          1.390924,
+          1.1752
+        ],
+        "ear.L.tip": [
+          -0.4056,
+          1.349324,
+          1.10864
+        ],
+        "horn.L.base": [
+          -0.12168,
+          1.468924,
+          1.17
+        ],
+        "front.L.root": [
+          -0.1352,
+          1.193324,
+          0.52
+        ],
+        "front.L.upper": [
+          -0.2288,
+          0.964524,
+          0.5304
+        ],
+        "front.L.joint": [
+          -0.26,
+          0.746124,
+          0.5512
+        ],
+        "front.L.lower": [
+          -0.26,
+          0.486124,
+          0.5616
+        ],
+        "front.L.ankle": [
+          -0.26,
+          0.246924,
+          0.572
+        ],
+        "front.L.contact": [
+          -0.26,
+          0.064924,
+          0.6032
+        ],
+        "hind.L.root": [
+          -0.1456,
+          1.037324,
+          -0.7488
+        ],
+        "hind.L.upper": [
+          -0.2288,
+          0.850124,
+          -0.7176
+        ],
+        "hind.L.joint": [
+          -0.2808,
+          0.590124,
+          -0.6032
+        ],
+        "hind.L.lower": [
+          -0.2808,
+          0.350924,
+          -0.832
+        ],
+        "hind.L.ankle": [
+          -0.2808,
+          0.184524,
+          -0.7904
+        ],
+        "hind.L.contact": [
+          -0.2808,
+          0.064924,
+          -0.7072
+        ],
+        "ear.R.base": [
+          0.1404,
+          1.390924,
+          1.1752
+        ],
+        "ear.R.tip": [
+          0.4056,
+          1.349324,
+          1.10864
+        ],
+        "horn.R.base": [
+          0.12168,
+          1.468924,
+          1.17
+        ],
+        "front.R.root": [
+          0.1352,
+          1.193324,
+          0.52
+        ],
+        "front.R.upper": [
+          0.2288,
+          0.964524,
+          0.5304
+        ],
+        "front.R.joint": [
+          0.26,
+          0.746124,
+          0.5512
+        ],
+        "front.R.lower": [
+          0.26,
+          0.486124,
+          0.5616
+        ],
+        "front.R.ankle": [
+          0.26,
+          0.246924,
+          0.572
+        ],
+        "front.R.contact": [
+          0.26,
+          0.064924,
+          0.6032
+        ],
+        "hind.R.root": [
+          0.1456,
+          1.037324,
+          -0.7488
+        ],
+        "hind.R.upper": [
+          0.2288,
+          0.850124,
+          -0.7176
+        ],
+        "hind.R.joint": [
+          0.2808,
+          0.590124,
+          -0.6032
+        ],
+        "hind.R.lower": [
+          0.2808,
+          0.350924,
+          -0.832
+        ],
+        "hind.R.ankle": [
+          0.2808,
+          0.184524,
+          -0.7904
+        ],
+        "hind.R.contact": [
+          0.2808,
+          0.064924,
+          -0.7072
+        ],
+        "spine": [
+          0.0,
+          1.089324,
+          0.0
+        ],
+        "neck": [
+          0.0,
+          1.193324,
+          0.7904
+        ],
+        "head": [
+          0.0,
+          1.349324,
+          1.1752
+        ],
+        "tail": [
+          0.0,
+          1.141324,
+          -0.9152
+        ]
+      },
+      "model": {
+        "path": "art/livestock/models/bull-lod0.glb",
+        "triangles": 3336,
+        "vertices": 1728,
+        "bytes": 100896,
+        "sha256": "2214af9129db8a0eee60738eac465783fdf05547d98b281f30e92bbc5402408a",
+        "lod": 0
+      },
+      "lods": [
+        {
+          "path": "art/livestock/models/bull-lod0.glb",
+          "triangles": 3336,
+          "vertices": 1728,
+          "bytes": 100896,
+          "sha256": "2214af9129db8a0eee60738eac465783fdf05547d98b281f30e92bbc5402408a",
+          "lod": 0
+        },
+        {
+          "path": "art/livestock/models/bull-lod1.glb",
+          "triangles": 1804,
+          "vertices": 962,
+          "bytes": 58024,
+          "sha256": "81c5367d17ae35b5f8c178d0fc8ae04b47225066ecc7343fc7dcc60ca14dad89",
+          "lod": 1
+        }
+      ]
+    },
+    "ewe": {
+      "label": "Wool sheep",
+      "species": "sheep",
+      "variant": "ewe",
+      "housing": "sheepfold",
+      "description": "Cream fleece, rounded locks, slender dark legs and a soft drooping tail.",
+      "kind": "livestock",
+      "width": 0.6128,
+      "depth": 1.832,
+      "height": 1.0198,
+      "bounds": {
+        "min": [
+          -0.299111,
+          0.0,
+          -0.667973
+        ],
+        "max": [
+          0.306409,
+          1.019769,
+          0.915992
+        ]
+      },
+      "colliders": [],
+      "floorHeight": 0,
+      "anchors": {
+        "nose": [
+          0,
+          0.809677,
+          0.89
+        ],
+        "ear.L.base": [
+          -0.075,
+          0.936677,
+          0.572
+        ],
+        "ear.L.tip": [
+          -0.253,
+          0.919677,
+          0.52
+        ],
+        "front.L.root": [
+          -0.12,
+          0.596677,
+          0.31
+        ],
+        "front.L.upper": [
+          -0.17,
+          0.436677,
+          0.34
+        ],
+        "front.L.joint": [
+          -0.18,
+          0.266677,
+          0.34
+        ],
+        "front.L.lower": [
+          -0.18,
+          0.266677,
+          0.34
+        ],
+        "front.L.ankle": [
+          -0.18,
+          0.116677,
+          0.36
+        ],
+        "front.L.contact": [
+          -0.18,
+          0.061677,
+          0.37
+        ],
+        "hind.L.root": [
+          -0.12,
+          0.586677,
+          -0.4
+        ],
+        "hind.L.upper": [
+          -0.18,
+          0.416677,
+          -0.37
+        ],
+        "hind.L.joint": [
+          -0.19,
+          0.256677,
+          -0.47
+        ],
+        "hind.L.lower": [
+          -0.19,
+          0.256677,
+          -0.47
+        ],
+        "hind.L.ankle": [
+          -0.19,
+          0.116677,
+          -0.45
+        ],
+        "hind.L.contact": [
+          -0.19,
+          0.061677,
+          -0.41
+        ],
+        "ear.R.base": [
+          0.075,
+          0.936677,
+          0.572
+        ],
+        "ear.R.tip": [
+          0.253,
+          0.919677,
+          0.52
+        ],
+        "front.R.root": [
+          0.12,
+          0.596677,
+          0.31
+        ],
+        "front.R.upper": [
+          0.17,
+          0.436677,
+          0.34
+        ],
+        "front.R.joint": [
+          0.18,
+          0.266677,
+          0.34
+        ],
+        "front.R.lower": [
+          0.18,
+          0.266677,
+          0.34
+        ],
+        "front.R.ankle": [
+          0.18,
+          0.116677,
+          0.36
+        ],
+        "front.R.contact": [
+          0.18,
+          0.061677,
+          0.37
+        ],
+        "hind.R.root": [
+          0.12,
+          0.586677,
+          -0.4
+        ],
+        "hind.R.upper": [
+          0.18,
+          0.416677,
+          -0.37
+        ],
+        "hind.R.joint": [
+          0.19,
+          0.256677,
+          -0.47
+        ],
+        "hind.R.lower": [
+          0.19,
+          0.256677,
+          -0.47
+        ],
+        "hind.R.ankle": [
+          0.19,
+          0.116677,
+          -0.45
+        ],
+        "hind.R.contact": [
+          0.19,
+          0.061677,
+          -0.41
+        ],
+        "spine": [
+          0,
+          0.596677,
+          0
+        ],
+        "neck": [
+          0,
+          0.746677,
+          0.43
+        ],
+        "head": [
+          0,
+          0.906677,
+          0.58
+        ],
+        "tail": [
+          0,
+          0.616677,
+          -0.46
+        ]
+      },
+      "model": {
+        "path": "art/livestock/models/ewe-lod0.glb",
+        "triangles": 3012,
+        "vertices": 1556,
+        "bytes": 91384,
+        "sha256": "2a119f4286f2a4c650b8bf41aa9e522318347e78dd62b75d262e10afe0261a08",
+        "lod": 0
+      },
+      "lods": [
+        {
+          "path": "art/livestock/models/ewe-lod0.glb",
+          "triangles": 3012,
+          "vertices": 1556,
+          "bytes": 91384,
+          "sha256": "2a119f4286f2a4c650b8bf41aa9e522318347e78dd62b75d262e10afe0261a08",
+          "lod": 0
+        },
+        {
+          "path": "art/livestock/models/ewe-lod1.glb",
+          "triangles": 1604,
+          "vertices": 852,
+          "bytes": 51984,
+          "sha256": "bb2d4fe681d2b3e965caaa2f1b678832cb1817282de95a0afe2ae99431ee3f3b",
+          "lod": 1
+        }
+      ]
+    },
+    "ram": {
+      "label": "Ram",
+      "species": "sheep",
+      "variant": "ram",
+      "scale": 1.07,
+      "housing": "sheepfold",
+      "description": "Wool-coated male with a broad head and paired curling horns.",
+      "kind": "livestock",
+      "width": 0.6557,
+      "depth": 1.9602,
+      "height": 1.157,
+      "bounds": {
+        "min": [
+          -0.320048,
+          0.0,
+          -0.714731
+        ],
+        "max": [
+          0.327857,
+          1.156985,
+          0.980111
+        ]
+      },
+      "colliders": [],
+      "floorHeight": 0,
+      "anchors": {
+        "nose": [
+          0.0,
+          0.866354,
+          0.9523
+        ],
+        "ear.L.base": [
+          -0.08025,
+          1.002244,
+          0.61204
+        ],
+        "ear.L.tip": [
+          -0.27071,
+          0.984054,
+          0.5564
+        ],
+        "horn.L.base": [
+          -0.11128,
+          1.071718,
+          0.742113
+        ],
+        "front.L.root": [
+          -0.1284,
+          0.638444,
+          0.3317
+        ],
+        "front.L.upper": [
+          -0.1819,
+          0.467244,
+          0.3638
+        ],
+        "front.L.joint": [
+          -0.1926,
+          0.285344,
+          0.3638
+        ],
+        "front.L.lower": [
+          -0.1926,
+          0.285344,
+          0.3638
+        ],
+        "front.L.ankle": [
+          -0.1926,
+          0.124844,
+          0.3852
+        ],
+        "front.L.contact": [
+          -0.1926,
+          0.065994,
+          0.3959
+        ],
+        "hind.L.root": [
+          -0.1284,
+          0.627744,
+          -0.428
+        ],
+        "hind.L.upper": [
+          -0.1926,
+          0.445844,
+          -0.3959
+        ],
+        "hind.L.joint": [
+          -0.2033,
+          0.274644,
+          -0.5029
+        ],
+        "hind.L.lower": [
+          -0.2033,
+          0.274644,
+          -0.5029
+        ],
+        "hind.L.ankle": [
+          -0.2033,
+          0.124844,
+          -0.4815
+        ],
+        "hind.L.contact": [
+          -0.2033,
+          0.065994,
+          -0.4387
+        ],
+        "ear.R.base": [
+          0.08025,
+          1.002244,
+          0.61204
+        ],
+        "ear.R.tip": [
+          0.27071,
+          0.984054,
+          0.5564
+        ],
+        "horn.R.base": [
+          0.11128,
+          1.071718,
+          0.742113
+        ],
+        "front.R.root": [
+          0.1284,
+          0.638444,
+          0.3317
+        ],
+        "front.R.upper": [
+          0.1819,
+          0.467244,
+          0.3638
+        ],
+        "front.R.joint": [
+          0.1926,
+          0.285344,
+          0.3638
+        ],
+        "front.R.lower": [
+          0.1926,
+          0.285344,
+          0.3638
+        ],
+        "front.R.ankle": [
+          0.1926,
+          0.124844,
+          0.3852
+        ],
+        "front.R.contact": [
+          0.1926,
+          0.065994,
+          0.3959
+        ],
+        "hind.R.root": [
+          0.1284,
+          0.627744,
+          -0.428
+        ],
+        "hind.R.upper": [
+          0.1926,
+          0.445844,
+          -0.3959
+        ],
+        "hind.R.joint": [
+          0.2033,
+          0.274644,
+          -0.5029
+        ],
+        "hind.R.lower": [
+          0.2033,
+          0.274644,
+          -0.5029
+        ],
+        "hind.R.ankle": [
+          0.2033,
+          0.124844,
+          -0.4815
+        ],
+        "hind.R.contact": [
+          0.2033,
+          0.065994,
+          -0.4387
+        ],
+        "spine": [
+          0.0,
+          0.638444,
+          0.0
+        ],
+        "neck": [
+          0.0,
+          0.798944,
+          0.4601
+        ],
+        "head": [
+          0.0,
+          0.970144,
+          0.6206
+        ],
+        "tail": [
+          0.0,
+          0.659844,
+          -0.4922
+        ]
+      },
+      "model": {
+        "path": "art/livestock/models/ram-lod0.glb",
+        "triangles": 3484,
+        "vertices": 1796,
+        "bytes": 104776,
+        "sha256": "a85131715a2f4a6607478d37401da0ea44d5076ec12cd12e6b64f307cd7f6073",
+        "lod": 0
+      },
+      "lods": [
+        {
+          "path": "art/livestock/models/ram-lod0.glb",
+          "triangles": 3484,
+          "vertices": 1796,
+          "bytes": 104776,
+          "sha256": "a85131715a2f4a6607478d37401da0ea44d5076ec12cd12e6b64f307cd7f6073",
+          "lod": 0
+        },
+        {
+          "path": "art/livestock/models/ram-lod1.glb",
+          "triangles": 1896,
+          "vertices": 1002,
+          "bytes": 60340,
+          "sha256": "172e1891fe440bdb034588b9b954e1dedce91c030d8f28ee56e197f7de706348",
+          "lod": 1
+        }
+      ]
+    },
+    "goat": {
+      "label": "Farm goat",
+      "species": "goat",
+      "variant": "adult",
+      "housing": "sheepfold",
+      "description": "Lean tan goat with a dark dorsal stripe, beard, swept horns and an upright tail.",
+      "kind": "livestock",
+      "width": 0.5088,
+      "depth": 1.856,
+      "height": 1.3455,
+      "bounds": {
+        "min": [
+          -0.254406,
+          0.0,
+          -0.715128
+        ],
+        "max": [
+          0.254406,
+          1.345539,
+          0.927992
+        ]
+      },
+      "colliders": [],
+      "floorHeight": 0,
+      "anchors": {
+        "nose": [
+          0,
+          0.937721,
+          0.902
+        ],
+        "ear.L.base": [
+          -0.067,
+          1.021721,
+          0.575
+        ],
+        "ear.L.tip": [
+          -0.25,
+          0.970721,
+          0.526
+        ],
+        "horn.L.base": [
+          -0.067,
+          1.093721,
+          0.58
+        ],
+        "front.L.root": [
+          -0.1,
+          0.676721,
+          0.34
+        ],
+        "front.L.upper": [
+          -0.15,
+          0.546721,
+          0.35
+        ],
+        "front.L.joint": [
+          -0.16,
+          0.376721,
+          0.35
+        ],
+        "front.L.lower": [
+          -0.16,
+          0.376721,
+          0.35
+        ],
+        "front.L.ankle": [
+          -0.16,
+          0.176721,
+          0.37
+        ],
+        "front.L.contact": [
+          -0.16,
+          0.061721,
+          0.39
+        ],
+        "hind.L.root": [
+          -0.09,
+          0.616721,
+          -0.43
+        ],
+        "hind.L.upper": [
+          -0.16,
+          0.496721,
+          -0.41
+        ],
+        "hind.L.joint": [
+          -0.18,
+          0.316721,
+          -0.31
+        ],
+        "hind.L.lower": [
+          -0.18,
+          0.316721,
+          -0.31
+        ],
+        "hind.L.ankle": [
+          -0.18,
+          0.196721,
+          -0.48
+        ],
+        "hind.L.contact": [
+          -0.18,
+          0.061721,
+          -0.41
+        ],
+        "ear.R.base": [
+          0.067,
+          1.021721,
+          0.575
+        ],
+        "ear.R.tip": [
+          0.25,
+          0.970721,
+          0.526
+        ],
+        "horn.R.base": [
+          0.067,
+          1.093721,
+          0.58
+        ],
+        "front.R.root": [
+          0.1,
+          0.676721,
+          0.34
+        ],
+        "front.R.upper": [
+          0.15,
+          0.546721,
+          0.35
+        ],
+        "front.R.joint": [
+          0.16,
+          0.376721,
+          0.35
+        ],
+        "front.R.lower": [
+          0.16,
+          0.376721,
+          0.35
+        ],
+        "front.R.ankle": [
+          0.16,
+          0.176721,
+          0.37
+        ],
+        "front.R.contact": [
+          0.16,
+          0.061721,
+          0.39
+        ],
+        "hind.R.root": [
+          0.09,
+          0.616721,
+          -0.43
+        ],
+        "hind.R.upper": [
+          0.16,
+          0.496721,
+          -0.41
+        ],
+        "hind.R.joint": [
+          0.18,
+          0.316721,
+          -0.31
+        ],
+        "hind.R.lower": [
+          0.18,
+          0.316721,
+          -0.31
+        ],
+        "hind.R.ankle": [
+          0.18,
+          0.196721,
+          -0.48
+        ],
+        "hind.R.contact": [
+          0.18,
+          0.061721,
+          -0.41
+        ],
+        "spine": [
+          0,
+          0.641721,
+          0
+        ],
+        "neck": [
+          0,
+          0.776721,
+          0.44
+        ],
+        "head": [
+          0,
+          1.021721,
+          0.58
+        ],
+        "tail": [
+          0,
+          0.686721,
+          -0.53
+        ]
+      },
+      "model": {
+        "path": "art/livestock/models/goat-lod0.glb",
+        "triangles": 2816,
+        "vertices": 1464,
+        "bytes": 86160,
+        "sha256": "60ea03eca3ea1b0b3a95ee906844d55aae0a6879ce862555338264afa874a66f",
+        "lod": 0
+      },
+      "lods": [
+        {
+          "path": "art/livestock/models/goat-lod0.glb",
+          "triangles": 2816,
+          "vertices": 1464,
+          "bytes": 86160,
+          "sha256": "60ea03eca3ea1b0b3a95ee906844d55aae0a6879ce862555338264afa874a66f",
+          "lod": 0
+        },
+        {
+          "path": "art/livestock/models/goat-lod1.glb",
+          "triangles": 1520,
+          "vertices": 816,
+          "bytes": 49892,
+          "sha256": "2bd34d120ed2f58b890e57308f2aa6ab5ac0c2389390cbbcf503ec25c026a9fc",
+          "lod": 1
+        }
+      ]
+    },
+    "horse": {
+      "label": "Bay horse",
+      "species": "horse",
+      "variant": "adult",
+      "housing": "stable",
+      "description": "Bay coat, graceful arched neck, dark mane, long tail and four single hooves.",
+      "kind": "livestock",
+      "width": 0.6926,
+      "depth": 2.884,
+      "height": 2.0431,
+      "bounds": {
+        "min": [
+          -0.346321,
+          0.0,
+          -1.265045
+        ],
+        "max": [
+          0.346321,
+          2.043062,
+          1.441982
+        ]
+      },
+      "colliders": [],
+      "floorHeight": 0,
+      "anchors": {
+        "nose": [
+          0,
+          1.45521,
+          1.385
+        ],
+        "ear.L.base": [
+          -0.07,
+          1.88221,
+          0.85
+        ],
+        "ear.L.tip": [
+          -0.142,
+          2.04221,
+          0.801
+        ],
+        "front.L.root": [
+          -0.1,
+          1.22221,
+          0.49
+        ],
+        "front.L.upper": [
+          -0.19,
+          1.02221,
+          0.47
+        ],
+        "front.L.joint": [
+          -0.22,
+          0.77221,
+          0.47
+        ],
+        "front.L.lower": [
+          -0.22,
+          0.50221,
+          0.49
+        ],
+        "front.L.ankle": [
+          -0.22,
+          0.24221,
+          0.51
+        ],
+        "front.L.contact": [
+          -0.22,
+          0.09721,
+          0.53
+        ],
+        "hind.L.root": [
+          -0.11,
+          1.09221,
+          -0.75
+        ],
+        "hind.L.upper": [
+          -0.2,
+          0.94221,
+          -0.72
+        ],
+        "hind.L.joint": [
+          -0.24,
+          0.72221,
+          -0.54
+        ],
+        "hind.L.lower": [
+          -0.24,
+          0.48221,
+          -0.86
+        ],
+        "hind.L.ankle": [
+          -0.24,
+          0.24221,
+          -0.81
+        ],
+        "hind.L.contact": [
+          -0.24,
+          0.09721,
+          -0.72
+        ],
+        "ear.R.base": [
+          0.07,
+          1.88221,
+          0.85
+        ],
+        "ear.R.tip": [
+          0.142,
+          2.04221,
+          0.801
+        ],
+        "front.R.root": [
+          0.1,
+          1.22221,
+          0.49
+        ],
+        "front.R.upper": [
+          0.19,
+          1.02221,
+          0.47
+        ],
+        "front.R.joint": [
+          0.22,
+          0.77221,
+          0.47
+        ],
+        "front.R.lower": [
+          0.22,
+          0.50221,
+          0.49
+        ],
+        "front.R.ankle": [
+          0.22,
+          0.24221,
+          0.51
+        ],
+        "front.R.contact": [
+          0.22,
+          0.09721,
+          0.53
+        ],
+        "hind.R.root": [
+          0.11,
+          1.09221,
+          -0.75
+        ],
+        "hind.R.upper": [
+          0.2,
+          0.94221,
+          -0.72
+        ],
+        "hind.R.joint": [
+          0.24,
+          0.72221,
+          -0.54
+        ],
+        "hind.R.lower": [
+          0.24,
+          0.48221,
+          -0.86
+        ],
+        "hind.R.ankle": [
+          0.24,
+          0.24221,
+          -0.81
+        ],
+        "hind.R.contact": [
+          0.24,
+          0.09721,
+          -0.72
+        ],
+        "spine": [
+          0,
+          1.12221,
+          0
+        ],
+        "neck": [
+          0,
+          1.29221,
+          0.66
+        ],
+        "head": [
+          0,
+          1.81221,
+          0.89
+        ],
+        "tail": [
+          0,
+          1.15221,
+          -0.97
+        ]
+      },
+      "model": {
+        "path": "art/livestock/models/horse-lod0.glb",
+        "triangles": 3464,
+        "vertices": 1788,
+        "bytes": 104308,
+        "sha256": "245f0ec347531495dfe63d521e873dbaf4d4e525c9d8a0b9024449680b6cf3e2",
+        "lod": 0
+      },
+      "lods": [
+        {
+          "path": "art/livestock/models/horse-lod0.glb",
+          "triangles": 3464,
+          "vertices": 1788,
+          "bytes": 104308,
+          "sha256": "245f0ec347531495dfe63d521e873dbaf4d4e525c9d8a0b9024449680b6cf3e2",
+          "lod": 0
+        },
+        {
+          "path": "art/livestock/models/horse-lod1.glb",
+          "triangles": 1812,
+          "vertices": 962,
+          "bytes": 58076,
+          "sha256": "de21399a3abb0a05bd45d0a6c552e7735fffae23efd2d199947137ebf76ef0f2",
+          "lod": 1
+        }
+      ]
+    },
+    "donkey": {
+      "label": "Grey donkey",
+      "species": "donkey",
+      "variant": "adult",
+      "scale": 0.72,
+      "housing": "stable",
+      "description": "Grey body, pale muzzle, tall ears, short upright mane and tufted tail.",
+      "kind": "livestock",
+      "width": 0.4987,
+      "depth": 2.0765,
+      "height": 1.5862,
+      "bounds": {
+        "min": [
+          -0.249351,
+          0.0,
+          -0.890146
+        ],
+        "max": [
+          0.249351,
+          1.586205,
+          1.038227
+        ]
+      },
+      "colliders": [],
+      "floorHeight": 0,
+      "anchors": {
+        "nose": [
+          0.0,
+          1.047751,
+          0.9972
+        ],
+        "ear.L.base": [
+          -0.0504,
+          1.355191,
+          0.612
+        ],
+        "ear.L.tip": [
+          -0.10224,
+          1.585591,
+          0.57672
+        ],
+        "front.L.root": [
+          -0.072,
+          0.879991,
+          0.3528
+        ],
+        "front.L.upper": [
+          -0.1368,
+          0.735991,
+          0.3384
+        ],
+        "front.L.joint": [
+          -0.1584,
+          0.555991,
+          0.3384
+        ],
+        "front.L.lower": [
+          -0.1584,
+          0.361591,
+          0.3528
+        ],
+        "front.L.ankle": [
+          -0.1584,
+          0.174391,
+          0.3672
+        ],
+        "front.L.contact": [
+          -0.1584,
+          0.069991,
+          0.3816
+        ],
+        "hind.L.root": [
+          -0.0792,
+          0.786391,
+          -0.54
+        ],
+        "hind.L.upper": [
+          -0.144,
+          0.678391,
+          -0.5184
+        ],
+        "hind.L.joint": [
+          -0.1728,
+          0.519991,
+          -0.3888
+        ],
+        "hind.L.lower": [
+          -0.1728,
+          0.347191,
+          -0.6192
+        ],
+        "hind.L.ankle": [
+          -0.1728,
+          0.174391,
+          -0.5832
+        ],
+        "hind.L.contact": [
+          -0.1728,
+          0.069991,
+          -0.5184
+        ],
+        "ear.R.base": [
+          0.0504,
+          1.355191,
+          0.612
+        ],
+        "ear.R.tip": [
+          0.10224,
+          1.585591,
+          0.57672
+        ],
+        "front.R.root": [
+          0.072,
+          0.879991,
+          0.3528
+        ],
+        "front.R.upper": [
+          0.1368,
+          0.735991,
+          0.3384
+        ],
+        "front.R.joint": [
+          0.1584,
+          0.555991,
+          0.3384
+        ],
+        "front.R.lower": [
+          0.1584,
+          0.361591,
+          0.3528
+        ],
+        "front.R.ankle": [
+          0.1584,
+          0.174391,
+          0.3672
+        ],
+        "front.R.contact": [
+          0.1584,
+          0.069991,
+          0.3816
+        ],
+        "hind.R.root": [
+          0.0792,
+          0.786391,
+          -0.54
+        ],
+        "hind.R.upper": [
+          0.144,
+          0.678391,
+          -0.5184
+        ],
+        "hind.R.joint": [
+          0.1728,
+          0.519991,
+          -0.3888
+        ],
+        "hind.R.lower": [
+          0.1728,
+          0.347191,
+          -0.6192
+        ],
+        "hind.R.ankle": [
+          0.1728,
+          0.174391,
+          -0.5832
+        ],
+        "hind.R.contact": [
+          0.1728,
+          0.069991,
+          -0.5184
+        ],
+        "spine": [
+          0.0,
+          0.807991,
+          0.0
+        ],
+        "neck": [
+          0.0,
+          0.930391,
+          0.4752
+        ],
+        "head": [
+          0.0,
+          1.304791,
+          0.6408
+        ],
+        "tail": [
+          0.0,
+          0.829591,
+          -0.6984
+        ]
+      },
+      "model": {
+        "path": "art/livestock/models/donkey-lod0.glb",
+        "triangles": 3212,
+        "vertices": 1654,
+        "bytes": 96900,
+        "sha256": "27efafdc3f644dd19b0a7a4c9183e02ea8a69825db077e228c72f0e2960ad674",
+        "lod": 0
+      },
+      "lods": [
+        {
+          "path": "art/livestock/models/donkey-lod0.glb",
+          "triangles": 3212,
+          "vertices": 1654,
+          "bytes": 96900,
+          "sha256": "27efafdc3f644dd19b0a7a4c9183e02ea8a69825db077e228c72f0e2960ad674",
+          "lod": 0
+        },
+        {
+          "path": "art/livestock/models/donkey-lod1.glb",
+          "triangles": 1670,
+          "vertices": 883,
+          "bytes": 53748,
+          "sha256": "ca23d1c0ad916e50248fda359e23dc84f677c44157b9a9b5aeea9d1655f0f375",
+          "lod": 1
+        }
+      ]
+    }
+  },
+  "layout": [
+    {
+      "id": "poultry-shelter",
+      "asset": "chicken-coop",
+      "x": -14.2,
+      "z": 18,
+      "yaw": 1.5707963267948966
+    },
+    {
+      "id": "poultry-1",
+      "asset": "rooster",
+      "x": -6.7,
+      "z": 18,
+      "yaw": 1.57,
+      "grounding": false
+    },
+    {
+      "id": "poultry-2",
+      "asset": "hen",
+      "x": -7.2,
+      "z": 16.75,
+      "yaw": 1.12,
+      "grounding": false
+    },
+    {
+      "id": "poultry-3",
+      "asset": "hen",
+      "x": -7.3,
+      "z": 19.2,
+      "yaw": 1.95,
+      "grounding": false
+    },
+    {
+      "id": "poultry-4",
+      "asset": "hen",
+      "x": -8.1,
+      "z": 18.45,
+      "yaw": 0.9,
+      "grounding": false
+    },
+    {
+      "id": "pigs-shelter",
+      "asset": "pigsty",
+      "x": 15.0,
+      "z": 18,
+      "yaw": -1.5707963267948966
+    },
+    {
+      "id": "pigs-1",
+      "asset": "pig-sow",
+      "x": 6.7,
+      "z": 18,
+      "yaw": -1.57,
+      "grounding": false
+    },
+    {
+      "id": "pigs-2",
+      "asset": "pig-boar",
+      "x": 7.7,
+      "z": 15.35,
+      "yaw": -1.27,
+      "grounding": false
+    },
+    {
+      "id": "pigs-3",
+      "asset": "pig-sow",
+      "x": 8.15,
+      "z": 20.65,
+      "yaw": -1.9,
+      "grounding": false
+    },
+    {
+      "id": "cattle-shelter",
+      "asset": "cowshed",
+      "x": -16.0,
+      "z": 3,
+      "yaw": 1.5707963267948966
+    },
+    {
+      "id": "cattle-1",
+      "asset": "cow",
+      "x": -7.2,
+      "z": 3,
+      "yaw": 1.57,
+      "grounding": false
+    },
+    {
+      "id": "cattle-2",
+      "asset": "bull",
+      "x": -8.2,
+      "z": -0.1,
+      "yaw": 1.3,
+      "grounding": false
+    },
+    {
+      "id": "cattle-3",
+      "asset": "cow",
+      "x": -8.35,
+      "z": 6.1,
+      "yaw": 1.92,
+      "grounding": false
+    },
+    {
+      "id": "sheep-shelter",
+      "asset": "sheepfold",
+      "x": 16.5,
+      "z": 3,
+      "yaw": -1.5707963267948966
+    },
+    {
+      "id": "sheep-1",
+      "asset": "ewe",
+      "x": 7.2,
+      "z": 3,
+      "yaw": -1.57,
+      "grounding": false
+    },
+    {
+      "id": "sheep-2",
+      "asset": "ram",
+      "x": 8.3,
+      "z": 0.8,
+      "yaw": -1.27,
+      "grounding": false
+    },
+    {
+      "id": "sheep-3",
+      "asset": "ewe",
+      "x": 8.45,
+      "z": 5.1,
+      "yaw": -1.93,
+      "grounding": false
+    },
+    {
+      "id": "sheep-4",
+      "asset": "goat",
+      "x": 7.0,
+      "z": 7.3,
+      "yaw": -1.37,
+      "grounding": false
+    },
+    {
+      "id": "sheep-5",
+      "asset": "goat",
+      "x": 9.55,
+      "z": 7.0,
+      "yaw": -1.87,
+      "grounding": false
+    },
+    {
+      "id": "horses-shelter",
+      "asset": "stable",
+      "x": -16.0,
+      "z": -14,
+      "yaw": 1.5707963267948966
+    },
+    {
+      "id": "horses-1",
+      "asset": "horse",
+      "x": -7.1,
+      "z": -14,
+      "yaw": 1.57,
+      "grounding": false
+    },
+    {
+      "id": "horses-2",
+      "asset": "horse",
+      "x": -8.4,
+      "z": -17.5,
+      "yaw": 1.24,
+      "grounding": false
+    },
+    {
+      "id": "donkeys-shelter",
+      "asset": "stable",
+      "x": 16.0,
+      "z": -14,
+      "yaw": -1.5707963267948966
+    },
+    {
+      "id": "donkeys-1",
+      "asset": "donkey",
+      "x": 7.1,
+      "z": -14,
+      "yaw": -1.57,
+      "grounding": false
+    },
+    {
+      "id": "donkeys-2",
+      "asset": "donkey",
+      "x": 8.15,
+      "z": -17.0,
+      "yaw": -1.9,
+      "grounding": false
+    }
+  ],
+  "landmarks": {
+    "lane": {
+      "label": "Farm approach",
+      "x": 0,
+      "z": 28,
+      "yaw": 0
+    },
+    "poultry": {
+      "label": "Henhouse and chickens",
+      "x": -4.6,
+      "z": 18,
+      "yaw": -1.5707963267948966,
+      "pitch": -0.57219
+    },
+    "pigs": {
+      "label": "Pigsty and pigs",
+      "x": 3.7,
+      "z": 18,
+      "yaw": 1.5707963267948966,
+      "pitch": -0.40197
+    },
+    "cattle": {
+      "label": "Cowshed and cattle",
+      "x": -3.2,
+      "z": 3,
+      "yaw": -1.5707963267948966,
+      "pitch": -0.20945
+    },
+    "sheep": {
+      "label": "Sheepfold and goats",
+      "x": 3.9,
+      "z": 3,
+      "yaw": 1.5707963267948966,
+      "pitch": -0.34064
+    },
+    "horses": {
+      "label": "Stable and horses",
+      "x": -3.1,
+      "z": -14,
+      "yaw": -1.5707963267948966,
+      "pitch": -0.15807
+    },
+    "donkeys": {
+      "label": "Donkey paddock",
+      "x": 3.6,
+      "z": -14,
+      "yaw": 1.5707963267948966,
+      "pitch": -0.24503
+    }
+  },
+  "grade": {
+    "x": 0,
+    "z": 2,
+    "width": 48,
+    "depth": 52,
+    "height": 0,
+    "blend": 6
+  },
+  "spawnZ": 28,
+  "lodDistance": 12,
+  "sharedTexture": "art/wildlife/textures/fur.jpg"
+}

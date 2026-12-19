@@ -87,3 +87,6 @@ build_construction_benchmark(dist,template)
 
 from build_wildlife_benchmark import build_wildlife_benchmark
 build_wildlife_benchmark(dist,template)
+
+from animal_benchmark import build_animal_benchmark
+build_animal_benchmark(dist,template,'livestock')

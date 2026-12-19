@@ -118,3 +118,7 @@ Nine original infrastructure models complete the initial building catalogue: res
 ### Wildlife Pack 01 — Alpha 11A
 
 [Wildlife catalogue and model pipeline](art/wildlife/README.md): eight original metre-scale animal variants (seven species), two model LODs each, one shared opaque fur texture, and semantic authoring anchors. Mobile-friendly rendered gallery and a separate walkable meadow with fourteen posed animals. Static assets can now opt into distance-based LODs without changing existing single-model scenes. Not yet skinned, animated, interactive, or profiled on a physical phone.
+
+### Livestock Pack 01 — Alpha 11B
+
+[Farm animal catalogue and shared pipeline](art/livestock/README.md): eleven adult variants across seven domestic species, 22 static LOD models, and semantic wing/limb/head/tail authoring anchors. Image-only rendered gallery plus a walkable farm with 19 animals and six reused agriculture buildings. The existing wildlife GLBs and manifest regenerate byte-identically after separating shared export, render, gallery and model validation helpers. No animal AI, rigging or functional husbandry yet.
