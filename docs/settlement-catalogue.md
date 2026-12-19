@@ -14,7 +14,7 @@ Project owner's starting building list is approved, including one additional fis
 
 The fishing hut is a distinct riverside production building (work area, equipment and sheltered storage); the dock is a waterside access structure. No fishing gameplay is implemented yet.
 
-The residential family now has four original assets (Village Alpha 05): Hearthside cottage, family longhouse, L-shaped farmhouse, and two-storey manor. These are art-benchmark models, not final building definitions. The prototype workshop and generic storehouse remain art tests. The well, fence and gate already have art prototypes.
+The residential family now has four original assets (Village Alpha 05): Hearthside cottage, family longhouse, L-shaped farmhouse, and two-storey manor. These are art-benchmark models, not final building definitions. The prototype carpenter workshop and generic storehouse remain art tests; Alpha 07 adds a fuller carpenter workshop without overwriting the original prototype. The well, fence and gate already have art prototypes.
 
 ## Agricultural land — proposed design for review
 
@@ -33,7 +33,7 @@ Proposed technical boundary: a farm parcel definition records its footprint/tran
 
 1. Residential art models completed in Alpha 05. Agricultural structures completed as art models in Alpha 06 (barn, windmill, chicken coop, pigsty, cowshed, stable and sheepfold).
 2. Initial field visual kit completed in Alpha 06: six wheat states plus mature cabbage and carrot rows. Eight demo parcels use expandable 2m cells in a separate farm benchmark; player-driven placement and mechanics are pending. Orchard and dedicated pasture visual kits, additional crop stages and varieties remain open.
-3. Next: expand production and waterside (fishing hut/dock) architecture, then commercial/community. Reserve final layout for world design.
+3. Production and waterside art models completed in Alpha 07: woodcutter, hunter, forge, carpenter, sewing, herbalist, pottery, fishing hut and dock. Working-prop visuals and data-driven station anchors are included. Next: commercial/community buildings (tavern, marketplace, trading post, bakery, village hall and chapel), then remaining infrastructure. Reserve final layout for world design.
 4. Add furnishings, props and construction-stage variants matched to each building's function.
 5. Design and test the actual economy, farming and construction loops. Keep art validation separate from gameplay architecture.
 

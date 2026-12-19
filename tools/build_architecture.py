@@ -104,7 +104,7 @@ def main():
   'workbench':('Carpenter’s workbench',bench()),
   'well':('Roofed village well',well()),
  }
- manifest={'version':1,'unit':'metres','bayWidth':BAY,'wallHeight':WALL_H,'materials':list(MATERIALS),'modules':{},'buildings':{}}
+ manifest={'version':1,'unit':'metres','bayWidth':BAY,'wallHeight':WALL_H,'materials':list(LAYERS),'modules':{},'buildings':{}}
  for key,(label,part) in modules.items():
   manifest['modules'][key]={'label':label,'model':export(part,key)}
  for key,r in json.loads((OUT/'assembly_recipes.json').read_text()).items():
@@ -120,6 +120,12 @@ def main():
  for key,r in farms['buildings'].items():
   part,m=build_farm(key,r);manifest['buildings'][key]={'label':r['label'],'description':r['description'],**m,'model':export(part,key)}
  manifest['agriculture']=list(farms['buildings']);manifest['farmScene']=farms['scene']
+ from production_geometry import build_production, make_prop_textures, EXTRA
+ production=json.loads((OUT/'production_recipes.json').read_text())
+ make_prop_textures(OUT/'textures')
+ for key,r in production['buildings'].items():
+  part,m=build_production(key,r);manifest['buildings'][key]={'label':r['label'],'description':r['description'],**m,'model':export(part,key)}
+ manifest['production']=list(production['buildings']);manifest['productionScene']=production['scene'];manifest['productionWater']=production['water'];manifest['materials'].extend(EXTRA)
  # All positions in metres, local +Z faces the village lane.
  manifest['scene']=[
   {'id':'cottage-west','asset':'cottage','x':-6.8,'z':18,'yaw':1.37},

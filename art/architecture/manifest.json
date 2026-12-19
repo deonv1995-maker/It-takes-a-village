@@ -9,7 +9,11 @@
     "thatch",
     "shingle",
     "masonry",
-    "planks"
+    "planks",
+    "iron",
+    "ceramic",
+    "linen",
+    "leather"
   ],
   "modules": {
     "wall-solid": {
@@ -2046,6 +2050,1318 @@
         "bytes": 304772,
         "sha256": "148d450b6f7f03d47e4f1276dd80f0048ea89497b7aa91b2517b1cb82f98aef9"
       }
+    },
+    "woodcutter-lodge": {
+      "label": "Woodcutter\u2019s lodge",
+      "description": "Open-sided, single-pitch timber shed with a chopping block, log rack, split firewood and an overhanging work shelter.",
+      "width": 6.8,
+      "depth": 5.6,
+      "floorHeight": 0,
+      "floorZones": [
+        {
+          "x": 0,
+          "z": 0,
+          "width": 6.8,
+          "depth": 5.6,
+          "height": 0
+        }
+      ],
+      "colliders": [
+        {
+          "x": 0,
+          "z": -2.8,
+          "halfX": 3.4,
+          "halfZ": 0.085,
+          "yaw": 0
+        },
+        {
+          "x": -3.4,
+          "z": -1.2,
+          "halfX": 0.1,
+          "halfZ": 1.6,
+          "yaw": 0
+        },
+        {
+          "x": 3.4,
+          "z": -1.2,
+          "halfX": 0.1,
+          "halfZ": 1.6,
+          "yaw": 0
+        },
+        {
+          "x": -2.3,
+          "z": -1.4,
+          "halfX": 0.875,
+          "halfZ": 1.1,
+          "yaw": 0
+        },
+        {
+          "x": 1.68,
+          "z": 0.48,
+          "halfX": 0.34,
+          "halfZ": 0.34,
+          "yaw": 0
+        }
+      ],
+      "components": [
+        "lean-shed",
+        "logs",
+        "chopping-block"
+      ],
+      "height": 3.0500000000000003,
+      "stories": 1,
+      "production": true,
+      "stations": [
+        {
+          "kind": "chopping-block",
+          "x": 1.68,
+          "z": 0.48
+        },
+        {
+          "kind": "log-rack",
+          "x": -2.3,
+          "z": -1.4
+        }
+      ],
+      "model": {
+        "path": "art/architecture/models/woodcutter-lodge.glb",
+        "triangles": 1062,
+        "vertices": 1898,
+        "bytes": 349308,
+        "sha256": "36954c857a79face26a2623e66ce06ed7b6237f14d6df94bb39a207a5e37e679"
+      }
+    },
+    "hunter-lodge": {
+      "label": "Hunter\u2019s lodge",
+      "description": "Steep thatched woodland lodge with a covered dressing porch, stretching frame, drying rack and storage chest.",
+      "width": 6.0,
+      "depth": 4.0,
+      "floorHeight": 0.2,
+      "floorZones": [
+        {
+          "x": 0,
+          "z": 0,
+          "width": 6.0,
+          "depth": 4.0,
+          "height": 0.2
+        },
+        {
+          "x": 0,
+          "z": 2.62,
+          "width": 3.6,
+          "depth": 1.6500000000000001,
+          "height": 0.24
+        }
+      ],
+      "colliders": [
+        {
+          "x": -2.0,
+          "z": 2.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": -0.765,
+          "z": 2.0,
+          "halfX": 0.235,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": 0.765,
+          "z": 2.0,
+          "halfX": 0.235,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": 2.0,
+          "z": 2.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": 2.0,
+          "z": -2.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 3.141592653589793
+        },
+        {
+          "x": 0.0,
+          "z": -2.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 3.141592653589793
+        },
+        {
+          "x": -2.0,
+          "z": -2.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 3.141592653589793
+        },
+        {
+          "x": -3.0,
+          "z": -1.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": -1.5707963267948966
+        },
+        {
+          "x": -3.0,
+          "z": 1.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": -1.5707963267948966
+        },
+        {
+          "x": 3.0,
+          "z": 1.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 1.5707963267948966
+        },
+        {
+          "x": 3.0,
+          "z": -1.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 1.5707963267948966
+        },
+        {
+          "x": -1.7200000000000002,
+          "z": 3.34,
+          "halfX": 0.09,
+          "halfZ": 0.09,
+          "yaw": 0
+        },
+        {
+          "x": 1.7200000000000002,
+          "z": 3.34,
+          "halfX": 0.09,
+          "halfZ": 0.09,
+          "yaw": 0
+        },
+        {
+          "x": -1.91,
+          "z": -1.37,
+          "halfX": 0.935,
+          "halfZ": 0.325,
+          "yaw": 0
+        },
+        {
+          "x": 1.93,
+          "z": -1.45,
+          "halfX": 0.5,
+          "halfZ": 0.29,
+          "yaw": 0
+        }
+      ],
+      "components": [
+        "floor",
+        "wall-window",
+        "wall-doorway",
+        "door",
+        "wall-solid",
+        "wall-solid",
+        "wall-window",
+        "wall-solid",
+        "wall-solid",
+        "wall-window",
+        "wall-solid",
+        "wall-solid",
+        "workstation-props"
+      ],
+      "height": 5.470000000000001,
+      "stories": 1,
+      "production": true,
+      "stations": [
+        {
+          "kind": "dressing-bench",
+          "x": -1.91,
+          "z": -1.37
+        },
+        {
+          "kind": "hide-rack",
+          "x": -2.07,
+          "z": 2.57
+        },
+        {
+          "kind": "storage-chest",
+          "x": 1.93,
+          "z": -1.45
+        }
+      ],
+      "model": {
+        "path": "art/architecture/models/hunter-lodge.glb",
+        "triangles": 7874,
+        "vertices": 13888,
+        "bytes": 1006896,
+        "sha256": "d196edaf7f8f881d20f25ea4cf81d6bf656f19036ae1e0b48101e26c9219bbfe"
+      }
+    },
+    "blacksmith": {
+      "label": "Blacksmith\u2019s forge",
+      "description": "Rubble masonry forge with broad open work bays, masonry chimney, anvil, quench tub and tool rack.",
+      "width": 6.0,
+      "depth": 4.0,
+      "floorHeight": 0.2,
+      "floorZones": [
+        {
+          "x": 0,
+          "z": 0,
+          "width": 6.0,
+          "depth": 4.0,
+          "height": 0.2
+        }
+      ],
+      "colliders": [
+        {
+          "x": -2.92,
+          "z": 2.0,
+          "halfX": 0.08,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": -1.08,
+          "z": 2.0,
+          "halfX": 0.08,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": -0.92,
+          "z": 2.0,
+          "halfX": 0.08,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": 0.92,
+          "z": 2.0,
+          "halfX": 0.08,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": 1.08,
+          "z": 2.0,
+          "halfX": 0.08,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": 2.92,
+          "z": 2.0,
+          "halfX": 0.08,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": 2.0,
+          "z": -2.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 3.141592653589793
+        },
+        {
+          "x": 0.0,
+          "z": -2.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 3.141592653589793
+        },
+        {
+          "x": -2.0,
+          "z": -2.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 3.141592653589793
+        },
+        {
+          "x": -3.0,
+          "z": -1.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": -1.5707963267948966
+        },
+        {
+          "x": -3.0,
+          "z": 1.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": -1.5707963267948966
+        },
+        {
+          "x": 3.0,
+          "z": 1.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 1.5707963267948966
+        },
+        {
+          "x": 3.0,
+          "z": -1.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 1.5707963267948966
+        },
+        {
+          "x": -1.74,
+          "z": -1.45,
+          "halfX": 0.825,
+          "halfZ": 0.5,
+          "yaw": 0
+        },
+        {
+          "x": 0,
+          "z": 0.23,
+          "halfX": 0.34,
+          "halfZ": 0.34,
+          "yaw": 0
+        },
+        {
+          "x": 1.95,
+          "z": -1.18,
+          "halfX": 0.38,
+          "halfZ": 0.38,
+          "yaw": 0
+        }
+      ],
+      "components": [
+        "floor",
+        "wall-open",
+        "wall-open",
+        "wall-open",
+        "wall-solid",
+        "wall-solid",
+        "wall-solid",
+        "wall-window",
+        "wall-solid",
+        "wall-solid",
+        "wall-window",
+        "workstation-props"
+      ],
+      "height": 5.450000000000001,
+      "stories": 1,
+      "production": true,
+      "stations": [
+        {
+          "kind": "forge",
+          "x": -1.74,
+          "z": -1.45
+        },
+        {
+          "kind": "anvil",
+          "x": 0,
+          "z": 0.23
+        },
+        {
+          "kind": "quench-tub",
+          "x": 1.95,
+          "z": -1.18
+        }
+      ],
+      "model": {
+        "path": "art/architecture/models/blacksmith.glb",
+        "triangles": 7497,
+        "vertices": 13259,
+        "bytes": 958988,
+        "sha256": "fcbabb6138f700a72bda4681f5a76949d285182f91c95f4b5cd47f8dec9b0cd2"
+      }
+    },
+    "carpenter-workshop": {
+      "label": "Carpenter\u2019s workshop",
+      "description": "Deep gabled open-front shop with sawhorses, timber lengths, two benches and a sheltered lumber rack.",
+      "width": 8.0,
+      "depth": 6.0,
+      "floorHeight": 0.2,
+      "floorZones": [
+        {
+          "x": 0,
+          "z": 0,
+          "width": 8.0,
+          "depth": 6.0,
+          "height": 0.2
+        }
+      ],
+      "colliders": [
+        {
+          "x": -3.92,
+          "z": 3.0,
+          "halfX": 0.08,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": -2.08,
+          "z": 3.0,
+          "halfX": 0.08,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": -1.92,
+          "z": 3.0,
+          "halfX": 0.08,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": -0.08,
+          "z": 3.0,
+          "halfX": 0.08,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": 0.08,
+          "z": 3.0,
+          "halfX": 0.08,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": 1.92,
+          "z": 3.0,
+          "halfX": 0.08,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": 3.0,
+          "z": 3.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": 3.0,
+          "z": -3.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 3.141592653589793
+        },
+        {
+          "x": 1.0,
+          "z": -3.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 3.141592653589793
+        },
+        {
+          "x": -1.0,
+          "z": -3.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 3.141592653589793
+        },
+        {
+          "x": -3.0,
+          "z": -3.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 3.141592653589793
+        },
+        {
+          "x": -4.0,
+          "z": -2.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": -1.5707963267948966
+        },
+        {
+          "x": -4.0,
+          "z": 0.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": -1.5707963267948966
+        },
+        {
+          "x": -4.0,
+          "z": 2.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": -1.5707963267948966
+        },
+        {
+          "x": 4.0,
+          "z": 2.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 1.5707963267948966
+        },
+        {
+          "x": 4.0,
+          "z": 0.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 1.5707963267948966
+        },
+        {
+          "x": 4.0,
+          "z": -2.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 1.5707963267948966
+        },
+        {
+          "x": -2.26,
+          "z": -2.16,
+          "halfX": 0.935,
+          "halfZ": 0.325,
+          "yaw": 0
+        },
+        {
+          "x": 2.22,
+          "z": -2.16,
+          "halfX": 0.935,
+          "halfZ": 0.325,
+          "yaw": 0
+        },
+        {
+          "x": 0.8,
+          "z": -0.15,
+          "halfX": 0.625,
+          "halfZ": 0.375,
+          "yaw": 0
+        },
+        {
+          "x": 0.8,
+          "z": 1.12,
+          "halfX": 0.625,
+          "halfZ": 0.375,
+          "yaw": 0
+        },
+        {
+          "x": -3.22,
+          "z": 0.05,
+          "halfX": 0.56,
+          "halfZ": 1.825,
+          "yaw": 0
+        }
+      ],
+      "components": [
+        "floor",
+        "wall-open",
+        "wall-open",
+        "wall-open",
+        "wall-solid",
+        "wall-solid",
+        "wall-window",
+        "wall-solid",
+        "wall-solid",
+        "wall-solid",
+        "wall-window",
+        "wall-solid",
+        "wall-solid",
+        "wall-window",
+        "wall-solid",
+        "workstation-props"
+      ],
+      "height": 5.3,
+      "stories": 1,
+      "production": true,
+      "stations": [
+        {
+          "kind": "carpentry-bench",
+          "x": 2.22,
+          "z": -2.16
+        },
+        {
+          "kind": "sawhorses",
+          "x": 0.8,
+          "z": 0.48
+        },
+        {
+          "kind": "plank-storage",
+          "x": -3.22,
+          "z": 0.05
+        }
+      ],
+      "model": {
+        "path": "art/architecture/models/carpenter-workshop.glb",
+        "triangles": 9684,
+        "vertices": 17012,
+        "bytes": 1124664,
+        "sha256": "38e27452c909cbeae38021e316631a2fb86829c794327da55804e9799cd5d4fc"
+      }
+    },
+    "sewing-workshop": {
+      "label": "Sewing & weaving workshop",
+      "description": "Pale timber-framed shop with linen awning, weaving loom, cutting table, cloth rolls and shelves.",
+      "width": 6.0,
+      "depth": 4.0,
+      "floorHeight": 0.2,
+      "floorZones": [
+        {
+          "x": 0,
+          "z": 0,
+          "width": 6.0,
+          "depth": 4.0,
+          "height": 0.2
+        }
+      ],
+      "colliders": [
+        {
+          "x": -2.0,
+          "z": 2.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": -0.765,
+          "z": 2.0,
+          "halfX": 0.235,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": 0.765,
+          "z": 2.0,
+          "halfX": 0.235,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": 2.0,
+          "z": 2.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": 2.0,
+          "z": -2.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 3.141592653589793
+        },
+        {
+          "x": 0.0,
+          "z": -2.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 3.141592653589793
+        },
+        {
+          "x": -2.0,
+          "z": -2.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 3.141592653589793
+        },
+        {
+          "x": -3.0,
+          "z": -1.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": -1.5707963267948966
+        },
+        {
+          "x": -3.0,
+          "z": 1.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": -1.5707963267948966
+        },
+        {
+          "x": 3.0,
+          "z": 1.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 1.5707963267948966
+        },
+        {
+          "x": 3.0,
+          "z": -1.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 1.5707963267948966
+        },
+        {
+          "x": -2.31,
+          "z": 3.38,
+          "halfX": 0.065,
+          "halfZ": 0.065,
+          "yaw": 0
+        },
+        {
+          "x": 2.31,
+          "z": 3.38,
+          "halfX": 0.065,
+          "halfZ": 0.065,
+          "yaw": 0
+        },
+        {
+          "x": 1.69,
+          "z": -1.24,
+          "halfX": 0.935,
+          "halfZ": 0.325,
+          "yaw": 0
+        },
+        {
+          "x": -1.78,
+          "z": -0.98,
+          "halfX": 0.68,
+          "halfZ": 0.25,
+          "yaw": 0
+        }
+      ],
+      "components": [
+        "floor",
+        "wall-window",
+        "wall-doorway",
+        "door",
+        "wall-window",
+        "wall-window",
+        "wall-solid",
+        "wall-solid",
+        "wall-solid",
+        "wall-window",
+        "wall-window",
+        "wall-solid",
+        "workstation-props"
+      ],
+      "height": 4.53,
+      "stories": 1,
+      "production": true,
+      "stations": [
+        {
+          "kind": "loom",
+          "x": -1.78,
+          "z": -0.98
+        },
+        {
+          "kind": "cutting-table",
+          "x": 1.69,
+          "z": -1.24
+        }
+      ],
+      "model": {
+        "path": "art/architecture/models/sewing-workshop.glb",
+        "triangles": 9354,
+        "vertices": 16468,
+        "bytes": 1180936,
+        "sha256": "b284029920f0bc587eb41a649b3ff6401554c1cfc52207bdbd7194502da10ced"
+      }
+    },
+    "herbalist-hut": {
+      "label": "Herbalist\u2019s hut",
+      "description": "Small steep-roofed apothecary with sheltered drying herbs, preparation bench and shelves of jars.",
+      "width": 4.0,
+      "depth": 4.0,
+      "floorHeight": 0.2,
+      "floorZones": [
+        {
+          "x": 0,
+          "z": 0,
+          "width": 4.0,
+          "depth": 4.0,
+          "height": 0.2
+        }
+      ],
+      "colliders": [
+        {
+          "x": -1.765,
+          "z": 2.0,
+          "halfX": 0.235,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": -0.235,
+          "z": 2.0,
+          "halfX": 0.235,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": 1.0,
+          "z": 2.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": 1.0,
+          "z": -2.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 3.141592653589793
+        },
+        {
+          "x": -1.0,
+          "z": -2.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 3.141592653589793
+        },
+        {
+          "x": -2.0,
+          "z": -1.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": -1.5707963267948966
+        },
+        {
+          "x": -2.0,
+          "z": 1.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": -1.5707963267948966
+        },
+        {
+          "x": 2.0,
+          "z": 1.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 1.5707963267948966
+        },
+        {
+          "x": 2.0,
+          "z": -1.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 1.5707963267948966
+        },
+        {
+          "x": -1.81,
+          "z": 3.24,
+          "halfX": 0.08,
+          "halfZ": 0.08,
+          "yaw": 0
+        },
+        {
+          "x": 1.81,
+          "z": 3.24,
+          "halfX": 0.08,
+          "halfZ": 0.08,
+          "yaw": 0
+        },
+        {
+          "x": 0.86,
+          "z": -1.26,
+          "halfX": 0.935,
+          "halfZ": 0.325,
+          "yaw": 0
+        },
+        {
+          "x": -1.64,
+          "z": -1.63,
+          "halfX": 0.435,
+          "halfZ": 0.215,
+          "yaw": 0
+        }
+      ],
+      "components": [
+        "floor",
+        "wall-doorway",
+        "door",
+        "wall-window",
+        "wall-solid",
+        "wall-window",
+        "wall-window",
+        "wall-solid",
+        "wall-solid",
+        "wall-window",
+        "workstation-props"
+      ],
+      "height": 5.140000000000001,
+      "stories": 1,
+      "production": true,
+      "stations": [
+        {
+          "kind": "herb-preparation",
+          "x": 0.86,
+          "z": -1.26
+        },
+        {
+          "kind": "drying-herbs",
+          "x": 0,
+          "z": 3.24
+        }
+      ],
+      "model": {
+        "path": "art/architecture/models/herbalist-hut.glb",
+        "triangles": 9556,
+        "vertices": 17112,
+        "bytes": 1229524,
+        "sha256": "188e99e1a78e21f5a5054beaf4b87b1cb613032467827563b5ee0a6336485d46"
+      }
+    },
+    "pottery-workshop": {
+      "label": "Pottery workshop",
+      "description": "Low open workshop with a separate domed clay kiln, potter\u2019s wheel and drying shelves of ceramic vessels.",
+      "width": 8.7,
+      "depth": 5.5,
+      "floorHeight": 0,
+      "floorZones": [
+        {
+          "x": 0,
+          "z": 0,
+          "width": 8.7,
+          "depth": 5.5,
+          "height": 0
+        }
+      ],
+      "colliders": [
+        {
+          "x": -1.65,
+          "z": -2.4,
+          "halfX": 2.5,
+          "halfZ": 0.085,
+          "yaw": 0
+        },
+        {
+          "x": -4.15,
+          "z": -0.65,
+          "halfX": 0.1,
+          "halfZ": 1.75,
+          "yaw": 0
+        },
+        {
+          "x": 0.8500000000000001,
+          "z": -0.65,
+          "halfX": 0.1,
+          "halfZ": 1.75,
+          "yaw": 0
+        },
+        {
+          "x": 2.7,
+          "z": -0.85,
+          "halfX": 1.07,
+          "halfZ": 1.07,
+          "yaw": 0
+        },
+        {
+          "x": -1.3,
+          "z": 0.25,
+          "halfX": 0.39,
+          "halfZ": 0.39,
+          "yaw": 0
+        },
+        {
+          "x": -2.5,
+          "z": -1.96,
+          "halfX": 1.07,
+          "halfZ": 0.215,
+          "yaw": 0
+        }
+      ],
+      "components": [
+        "lean-shed",
+        "kiln",
+        "pottery-wheel",
+        "vessels"
+      ],
+      "height": 3.0400000000000005,
+      "stories": 1,
+      "production": true,
+      "stations": [
+        {
+          "kind": "pottery-wheel",
+          "x": -1.3,
+          "z": 0.25
+        },
+        {
+          "kind": "kiln",
+          "x": 2.7,
+          "z": -0.85
+        },
+        {
+          "kind": "drying-shelf",
+          "x": -2.5,
+          "z": -1.96
+        }
+      ],
+      "model": {
+        "path": "art/architecture/models/pottery-workshop.glb",
+        "triangles": 3062,
+        "vertices": 6008,
+        "bytes": 676672,
+        "sha256": "3a387031c8399f509950acc27d4294a2de7aa1ede429394c77c1b0e3073e6657"
+      }
+    },
+    "fishing-hut": {
+      "label": "Riverside fishing hut",
+      "description": "Plank-sided riverside work hut with two open doors, sheltered cleaning deck, fishing rod, drying rack and baskets.",
+      "width": 6.0,
+      "depth": 4.0,
+      "floorHeight": 0.2,
+      "floorZones": [
+        {
+          "x": 0,
+          "z": 0,
+          "width": 6.0,
+          "depth": 4.0,
+          "height": 0.2
+        },
+        {
+          "x": 0,
+          "z": 2.592,
+          "width": 4.300000000000001,
+          "depth": 1.58,
+          "height": 0.24
+        }
+      ],
+      "colliders": [
+        {
+          "x": -2.0,
+          "z": 2.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": -0.765,
+          "z": 2.0,
+          "halfX": 0.235,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": 0.765,
+          "z": 2.0,
+          "halfX": 0.235,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": 2.0,
+          "z": 2.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": 2.0,
+          "z": -2.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 3.141592653589793
+        },
+        {
+          "x": 0.765,
+          "z": -2.0,
+          "halfX": 0.235,
+          "halfZ": 0.13,
+          "yaw": 3.141592653589793
+        },
+        {
+          "x": -0.765,
+          "z": -2.0,
+          "halfX": 0.235,
+          "halfZ": 0.13,
+          "yaw": 3.141592653589793
+        },
+        {
+          "x": -2.0,
+          "z": -2.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 3.141592653589793
+        },
+        {
+          "x": -3.0,
+          "z": -1.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": -1.5707963267948966
+        },
+        {
+          "x": -3.0,
+          "z": 1.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": -1.5707963267948966
+        },
+        {
+          "x": 3.0,
+          "z": 1.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 1.5707963267948966
+        },
+        {
+          "x": 3.0,
+          "z": -1.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 1.5707963267948966
+        },
+        {
+          "x": -2.0700000000000003,
+          "z": 3.27,
+          "halfX": 0.09,
+          "halfZ": 0.09,
+          "yaw": 0
+        },
+        {
+          "x": 2.0700000000000003,
+          "z": 3.27,
+          "halfX": 0.09,
+          "halfZ": 0.09,
+          "yaw": 0
+        },
+        {
+          "x": 0.8360000000000001,
+          "z": 3.27,
+          "halfX": 0.09,
+          "halfZ": 0.09,
+          "yaw": 0
+        },
+        {
+          "x": 1.66,
+          "z": -1.3,
+          "halfX": 0.935,
+          "halfZ": 0.325,
+          "yaw": 0
+        },
+        {
+          "x": -2.06,
+          "z": -1.3,
+          "halfX": 0.29,
+          "halfZ": 0.29,
+          "yaw": 0
+        }
+      ],
+      "components": [
+        "floor",
+        "wall-window",
+        "wall-doorway",
+        "door",
+        "wall-window",
+        "wall-solid",
+        "wall-doorway",
+        "door",
+        "wall-solid",
+        "wall-solid",
+        "wall-window",
+        "wall-window",
+        "wall-solid",
+        "workstation-props"
+      ],
+      "height": 4.0600000000000005,
+      "stories": 1,
+      "production": true,
+      "stations": [
+        {
+          "kind": "fish-cleaning-bench",
+          "x": 1.66,
+          "z": -1.3
+        },
+        {
+          "kind": "fish-drying-rack",
+          "x": 1.46,
+          "z": 2.62
+        },
+        {
+          "kind": "basket-storage",
+          "x": -2.06,
+          "z": -1.3
+        }
+      ],
+      "model": {
+        "path": "art/architecture/models/fishing-hut.glb",
+        "triangles": 8942,
+        "vertices": 15832,
+        "bytes": 1080928,
+        "sha256": "f529c06946f3e5f08a87547c6d9260f9707a24876eeb9954113f556ac97fb86d"
+      }
+    },
+    "fishing-dock": {
+      "label": "Timber fishing dock",
+      "description": "Long pile-supported plank landing with mooring posts, rails and broad fishing platform.",
+      "width": 3.8,
+      "depth": 11.0,
+      "floorHeight": 0.44,
+      "floorZones": [
+        {
+          "x": 0,
+          "z": -2.6,
+          "width": 2.45,
+          "depth": 5.8,
+          "height": 0.44
+        },
+        {
+          "x": 0,
+          "z": 2.9,
+          "width": 3.8,
+          "depth": 5.2,
+          "height": 0.44
+        }
+      ],
+      "colliders": [
+        {
+          "x": -1.0950000000000002,
+          "z": -2.6,
+          "halfX": 0.08,
+          "halfZ": 2.6999999999999997,
+          "yaw": 0
+        },
+        {
+          "x": 1.0950000000000002,
+          "z": -2.6,
+          "halfX": 0.08,
+          "halfZ": 2.6999999999999997,
+          "yaw": 0
+        },
+        {
+          "x": -1.77,
+          "z": 2.9,
+          "halfX": 0.08,
+          "halfZ": 2.4,
+          "yaw": 0
+        },
+        {
+          "x": 1.77,
+          "z": 2.9,
+          "halfX": 0.08,
+          "halfZ": 2.4,
+          "yaw": 0
+        },
+        {
+          "x": 1.1,
+          "z": 3.68,
+          "halfX": 0.26,
+          "halfZ": 0.26,
+          "yaw": 0
+        }
+      ],
+      "components": [
+        "pier",
+        "landing",
+        "piles",
+        "rails"
+      ],
+      "height": 1.65,
+      "stories": 1,
+      "production": true,
+      "stations": [
+        {
+          "kind": "mooring",
+          "x": 0,
+          "z": 4.8
+        },
+        {
+          "kind": "fishing-platform",
+          "x": 0,
+          "z": 3.0
+        }
+      ],
+      "model": {
+        "path": "art/architecture/models/fishing-dock.glb",
+        "triangles": 692,
+        "vertices": 1224,
+        "bytes": 227152,
+        "sha256": "f98af7499da59ffd1b6e9614bc1b0a95c480160f075bee32c7018a6b55650cc4"
+      }
     }
   },
   "residential": [
@@ -2121,6 +3437,93 @@
       "yaw": -1.57
     }
   ],
+  "production": [
+    "woodcutter-lodge",
+    "hunter-lodge",
+    "blacksmith",
+    "carpenter-workshop",
+    "sewing-workshop",
+    "herbalist-hut",
+    "pottery-workshop",
+    "fishing-hut",
+    "fishing-dock"
+  ],
+  "productionScene": [
+    {
+      "id": "production-wood",
+      "asset": "woodcutter-lodge",
+      "x": -13,
+      "z": 22,
+      "yaw": 1.57
+    },
+    {
+      "id": "production-hunter",
+      "asset": "hunter-lodge",
+      "x": -14,
+      "z": 3,
+      "yaw": 1.57
+    },
+    {
+      "id": "production-smith",
+      "asset": "blacksmith",
+      "x": 13,
+      "z": 22,
+      "yaw": -1.57
+    },
+    {
+      "id": "production-carpenter",
+      "asset": "carpenter-workshop",
+      "x": 14,
+      "z": 4,
+      "yaw": -1.57
+    },
+    {
+      "id": "production-sewing",
+      "asset": "sewing-workshop",
+      "x": 13,
+      "z": -15,
+      "yaw": -1.57
+    },
+    {
+      "id": "production-herbalist",
+      "asset": "herbalist-hut",
+      "x": -13,
+      "z": -33,
+      "yaw": 1.57
+    },
+    {
+      "id": "production-pottery",
+      "asset": "pottery-workshop",
+      "x": -16,
+      "z": -15,
+      "yaw": 1.57
+    },
+    {
+      "id": "production-fishing",
+      "asset": "fishing-hut",
+      "x": 30,
+      "z": 19,
+      "yaw": -1.57079632679
+    },
+    {
+      "id": "production-dock",
+      "asset": "fishing-dock",
+      "x": 39,
+      "z": 19,
+      "yaw": 1.57079632679,
+      "elevation": -0.18,
+      "grounding": false
+    }
+  ],
+  "productionWater": {
+    "centerX": 43,
+    "halfWidth": 6,
+    "level": -0.55,
+    "depth": 1.5,
+    "bankWidth": 4.4,
+    "meander": 1.1,
+    "extent": 60
+  },
   "scene": [
     {
       "id": "cottage-west",

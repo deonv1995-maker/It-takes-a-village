@@ -1,0 +1,25 @@
+{
+ "buildings":{
+  "woodcutter-lodge":{"label":"Woodcutter’s lodge","description":"Open-sided, single-pitch timber shed with a chopping block, log rack, split firewood and an overhanging work shelter.","kind":"woodcutter"},
+  "hunter-lodge":{"label":"Hunter’s lodge","description":"Steep thatched woodland lodge with a covered dressing porch, stretching frame, drying rack and storage chest.","kind":"hunter","widthBays":3,"depthBays":2,"wallHeight":2.62,"fill":"planks","roof":"thatch","roofAxis":"z","rise":2.65,"walls":{"front":["window","doorway","solid"],"back":["solid","window","solid"],"left":["solid","window"],"right":["solid","solid"]}},
+  "blacksmith":{"label":"Blacksmith’s forge","description":"Rubble masonry forge with broad open work bays, masonry chimney, anvil, quench tub and tool rack.","kind":"smith","widthBays":3,"depthBays":2,"wallHeight":2.85,"fill":"masonry","roof":"shingle","roofAxis":"x","rise":1.75,"walls":{"front":["open","open","open"],"back":["solid","solid","solid"],"left":["window","solid"],"right":["solid","window"]}},
+  "carpenter-workshop":{"label":"Carpenter’s workshop","description":"Deep gabled open-front shop with sawhorses, timber lengths, two benches and a sheltered lumber rack.","kind":"carpenter","widthBays":4,"depthBays":3,"wallHeight":2.80,"fill":"planks","roof":"shingle","roofAxis":"z","rise":2.3,"walls":{"front":["open","open","open","solid"],"back":["solid","window","solid","solid"],"left":["solid","window","solid"],"right":["solid","window","solid"]}},
+  "sewing-workshop":{"label":"Sewing & weaving workshop","description":"Pale timber-framed shop with linen awning, weaving loom, cutting table, cloth rolls and shelves.","kind":"sewing","widthBays":3,"depthBays":2,"wallHeight":2.65,"fill":"plaster","roof":"shingle","roofAxis":"x","rise":1.68,"ridgeOffset":-0.35,"walls":{"front":["window","doorway","window"],"back":["window","solid","solid"],"left":["solid","window"],"right":["window","solid"]}},
+  "herbalist-hut":{"label":"Herbalist’s hut","description":"Small steep-roofed apothecary with sheltered drying herbs, preparation bench and shelves of jars.","kind":"herbalist","widthBays":2,"depthBays":2,"wallHeight":2.42,"fill":"plaster","roof":"thatch","roofAxis":"z","rise":2.52,"walls":{"front":["doorway","window"],"back":["solid","window"],"left":["window","solid"],"right":["solid","window"]}},
+  "pottery-workshop":{"label":"Pottery workshop","description":"Low open workshop with a separate domed clay kiln, potter’s wheel and drying shelves of ceramic vessels.","kind":"pottery"},
+  "fishing-hut":{"label":"Riverside fishing hut","description":"Plank-sided riverside work hut with two open doors, sheltered cleaning deck, fishing rod, drying rack and baskets.","kind":"fishing","widthBays":3,"depthBays":2,"wallHeight":2.44,"fill":"planks","roof":"shingle","roofAxis":"x","rise":1.42,"walls":{"front":["window","doorway","window"],"back":["solid","doorway","solid"],"left":["solid","window"],"right":["window","solid"]}},
+  "fishing-dock":{"label":"Timber fishing dock","description":"Long pile-supported plank landing with mooring posts, rails and broad fishing platform.","kind":"dock"}
+ },
+ "scene":[
+  {"id":"production-wood","asset":"woodcutter-lodge","x":-13,"z":22,"yaw":1.57},
+  {"id":"production-hunter","asset":"hunter-lodge","x":-14,"z":3,"yaw":1.57},
+  {"id":"production-smith","asset":"blacksmith","x":13,"z":22,"yaw":-1.57},
+  {"id":"production-carpenter","asset":"carpenter-workshop","x":14,"z":4,"yaw":-1.57},
+  {"id":"production-sewing","asset":"sewing-workshop","x":13,"z":-15,"yaw":-1.57},
+  {"id":"production-herbalist","asset":"herbalist-hut","x":-13,"z":-33,"yaw":1.57},
+  {"id":"production-pottery","asset":"pottery-workshop","x":-16,"z":-15,"yaw":1.57},
+  {"id":"production-fishing","asset":"fishing-hut","x":30,"z":19,"yaw":-1.57079632679},
+  {"id":"production-dock","asset":"fishing-dock","x":39,"z":19,"yaw":1.57079632679,"elevation":-0.18,"grounding":false}
+ ],
+ "water":{"centerX":43,"halfWidth":6,"level":-0.55,"depth":1.5,"bankWidth":4.4,"meander":1.1,"extent":60}
+}

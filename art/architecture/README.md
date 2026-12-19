@@ -57,3 +57,33 @@ The seven original agricultural building models share the six established textur
 | Sheepfold | 564 |
 
 Windmill sails and doors are fixed art; all collision is approximate and no livestock simulation or interactive stations yet. GLBs remain single packed assets with material primitives, no architecture LOD.
+
+## Production and waterside structures — Alpha 07
+
+Nine new original GLBs have functional-looking visual work areas described by `production_recipes.json` and assembled through `tools/production_geometry.py`. Each assembly uses shared material and geometry functions. Four small additional original procedural materials (iron, ceramic, linen and leather) are tinted surface tiles at 192²; the six existing material textures and all previous GLBs remain byte-identical. Station anchors are local positions and semantic types for future interactive systems. They **are not gameplay jobs, resources, recipes, or independently interactive props**. The baked prop geometry serves art validation; separate interactive/furnishing models will be exported in the future.
+
+| Building | Triangles | Main visual work area |
+|---|---:|---|
+| Woodcutter's lodge | 1,062 | Chopping block, log pile and split wood |
+| Hunter's lodge | 7,874 | Dressing bench, hide frame, chest |
+| Blacksmith | 7,497 | Hearth, anvil, quench barrel, tool rack |
+| Carpenter's workshop | 9,684 | Two benches, sawhorses, lumber |
+| Sewing workshop | 9,354 | Loom, fabric rolls and cutting table |
+| Herbalist's hut | 9,556 | Herb-drying pergola, prep bench, jars |
+| Pottery workshop | 3,062 | Separate domed kiln, wheel and drying shelves |
+| Fishing hut | 8,942 | Cleaning bench, fish rack, barrel and rod |
+| Fishing dock | 692 | Pile-supported landing, mooring posts and rails |
+
+Earlier carpenter prototype remains unchanged. Nine production placements are loaded only in the new separate production district. Dock has two actual raised floor zones, fixed elevation, piles reaching beneath the water and approximate rail collision. A shared river definition drives terrain carving, vegetation/rock clearance, single opaque 120-triangle water-ribbon draw, low-cost procedural animated water shading and water-edge blocking. There is no reflection/refraction framebuffer, swimming, real water physics or actual fishing. Art benchmark uses experimental dimensions and location. Mobile GPU measurements and architecture distance LOD remain open.
+
+```sh
+python tools/build_architecture.py
+blender -b -t 4 --python tools/render_architecture.py -- woodcutter-lodge hunter-lodge blacksmith carpenter-workshop sewing-workshop herbalist-hut pottery-workshop fishing-hut fishing-dock
+blender -b -t 4 --python tools/render_production.py
+python tools/build_tree_preview.py dist --hosting
+python tools/build_forest_benchmark.py dist
+node tools/test_forest_benchmark.cjs dist production
+python tools/test_forest_shaders.py dist/production/index.html
+```
+
+Gallery shows actual model renders, roof cutaways for inspection (not separate game assets), and an illustrative riverside render using the actual hut/dock and tree assets, not a browser screenshot. Landmark selector permits inspection of the workshop lane and dock. Native GLES 3 shader compilation and mocked browser startup/input, entrances, prop-anchor presence, river carve, water blocking, traversable raised dock, land cover exclusion, and location shortcut checks passed. Existing forest, village, farm benchmarks remain available and preserve their asset loads (25/34/41 respectively); production loads 34. No true WebGL or measured phone FPS has been verified in this environment.
