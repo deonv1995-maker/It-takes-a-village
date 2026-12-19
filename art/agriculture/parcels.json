@@ -1,0 +1,19 @@
+{
+  "cellMeters": 2,
+  "stages": ["untilled","tilled","seeded","growing","ripe","harvested"],
+  "crops": {
+    "wheat": {"label":"Wheat","variants":{"untilled":"field-untilled","tilled":"field-tilled","seeded":"field-seeded","growing":"wheat-growing","ripe":"wheat-ripe","harvested":"wheat-harvested"}},
+    "cabbage": {"label":"Cabbage","variants":{"ripe":"cabbage-ripe"}},
+    "carrot": {"label":"Carrots","variants":{"ripe":"carrot-ripe"}}
+  },
+  "parcels": [
+    {"id":"golden-wheat","crop":"wheat","state":"ripe","x":12,"z":38,"yaw":0,"columns":5,"rows":4},
+    {"id":"young-wheat","crop":"wheat","state":"growing","x":-10,"z":39,"yaw":0,"columns":4,"rows":4},
+    {"id":"untilled","crop":"wheat","state":"untilled","x":18,"z":-1,"yaw":0,"columns":2,"rows":2},
+    {"id":"tilled","crop":"wheat","state":"tilled","x":26,"z":-1,"yaw":0,"columns":2,"rows":2},
+    {"id":"seeded","crop":"wheat","state":"seeded","x":34,"z":-1,"yaw":0,"columns":2,"rows":2},
+    {"id":"harvested","crop":"wheat","state":"harvested","x":-23,"z":39,"yaw":0,"columns":3,"rows":3},
+    {"id":"cabbages","crop":"cabbage","state":"ripe","x":23,"z":36,"yaw":0,"columns":3,"rows":3},
+    {"id":"carrots","crop":"carrot","state":"ripe","x":-20,"z":25,"yaw":0,"columns":3,"rows":2}
+  ]
+}

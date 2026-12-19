@@ -42,3 +42,18 @@ Use case: stylized-concept. Asset type: original production material sheet for a
 The original cottage is retained byte-for-byte. Three homes are composed from the shared geometry and materials with a separate data-driven residential_recipes.json and tools/residential_geometry.py. The family home is 8 × 6 m (wall footprint), farmhouse 12 × 6 m bounding footprint with an L-shaped union and internal passage, manor 10 × 6 m with two storeys and masonry ground level. Asymmetric roofing, different roof materials/orientations and entrance forms distinguish silhouettes. Sizes are working art dimensions, not final building-grid rules. Manifest floor zones describe actual room and veranda/porch footprints rather than inventing a floor in the L-shaped cutout; wall colliders retain real door openings. The upper floor is visual only; no stairs or upstairs movement system yet. No NPC or furnishing mechanics.
 
 Three new GLBs regenerated with identical hashes; prior models and textures retain identical bytes. Rear renders and a true-scale model lineup are included. These near-detail models have no distance LOD yet; geometry and download budgets, real rendering, and mobile frame times must be profiled. The six architecture materials are reused rather than introducing new textures.
+
+## Agricultural structures — Alpha 06
+The seven original agricultural building models share the six established textures and reusable geometry. Data in `agriculture_recipes.json` and assembly functions in `tools/agriculture_geometry.py` define distinct forms. See [Agricultural Pack 01](../agriculture/README.md) for the separate farm test and independent fields. The main village scene remains Alpha 05, avoiding unnecessary farm downloads on that route.
+
+| Farm model | Triangles |
+|---|---:|
+| Barn | 10,008 |
+| Windmill | 2,252 |
+| Chicken coop | 2,066 |
+| Pigsty | 1,068 |
+| Cowshed | 8,160 |
+| Stable | 7,468 |
+| Sheepfold | 564 |
+
+Windmill sails and doors are fixed art; all collision is approximate and no livestock simulation or interactive stations yet. GLBs remain single packed assets with material primitives, no architecture LOD.

@@ -1212,6 +1212,840 @@
         "bytes": 2570856,
         "sha256": "23eb0524d6b25ec705593b93285e33822a656694d8424cafc6498b3d832e135d"
       }
+    },
+    "barn": {
+      "label": "Threshing barn",
+      "description": "Tall weathered plank barn with a broad cart entrance, high thatched roof and interior grain and hay bays.",
+      "width": 8.0,
+      "depth": 8.0,
+      "floorHeight": 0.2,
+      "floorZones": [
+        {
+          "x": 0,
+          "z": 0,
+          "width": 8.0,
+          "depth": 8.0,
+          "height": 0.2
+        }
+      ],
+      "colliders": [
+        {
+          "x": -3.0,
+          "z": 4.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": 3.0,
+          "z": 4.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": 3.0,
+          "z": -4.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 3.141592653589793
+        },
+        {
+          "x": 1.0,
+          "z": -4.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 3.141592653589793
+        },
+        {
+          "x": -1.0,
+          "z": -4.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 3.141592653589793
+        },
+        {
+          "x": -3.0,
+          "z": -4.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 3.141592653589793
+        },
+        {
+          "x": -4.0,
+          "z": -3.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": -1.5707963267948966
+        },
+        {
+          "x": -4.0,
+          "z": -1.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": -1.5707963267948966
+        },
+        {
+          "x": -4.0,
+          "z": 1.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": -1.5707963267948966
+        },
+        {
+          "x": -4.0,
+          "z": 3.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": -1.5707963267948966
+        },
+        {
+          "x": 4.0,
+          "z": 3.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 1.5707963267948966
+        },
+        {
+          "x": 4.0,
+          "z": 1.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 1.5707963267948966
+        },
+        {
+          "x": 4.0,
+          "z": -1.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 1.5707963267948966
+        },
+        {
+          "x": 4.0,
+          "z": -3.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 1.5707963267948966
+        }
+      ],
+      "components": [
+        "floor",
+        "wall-solid",
+        "wall-solid",
+        "wall-solid",
+        "wall-window",
+        "wall-window",
+        "wall-solid",
+        "wall-solid",
+        "wall-solid",
+        "wall-window",
+        "wall-solid",
+        "wall-solid",
+        "wall-window",
+        "wall-solid",
+        "wall-solid"
+      ],
+      "height": 6.4,
+      "stories": 1,
+      "agricultural": true,
+      "model": {
+        "path": "art/architecture/models/barn.glb",
+        "triangles": 10008,
+        "vertices": 17596,
+        "bytes": 1163608,
+        "sha256": "20139559e8d2df1c5caf2b08d3764218ab8a42d659c60b73a05834ee08aa300d"
+      }
+    },
+    "windmill": {
+      "label": "Hilltop windmill",
+      "description": "Tapered eight-sided stone mill tower, timber cap and four lattice sails; open ground entrance.",
+      "width": 5.1,
+      "depth": 5.1,
+      "floorHeight": 0.2,
+      "floorZones": [
+        {
+          "x": 0,
+          "z": 0,
+          "width": 3.15,
+          "depth": 3.15,
+          "height": 0.2
+        }
+      ],
+      "colliders": [
+        {
+          "x": 1.5809411875004156,
+          "z": 1.5809411875004156,
+          "halfX": 0.926093906323517,
+          "halfZ": 0.125,
+          "yaw": -2.356194490192345
+        },
+        {
+          "x": 0.694570429742638,
+          "z": 2.2357884686773137,
+          "halfX": 0.2315234765808793,
+          "halfZ": 0.115,
+          "yaw": -3.141592653589793
+        },
+        {
+          "x": -0.6945704297426378,
+          "z": 2.2357884686773137,
+          "halfX": 0.2315234765808793,
+          "halfZ": 0.115,
+          "yaw": -3.141592653589793
+        },
+        {
+          "x": -1.5809411875004153,
+          "z": 1.5809411875004156,
+          "halfX": 0.9260939063235172,
+          "halfZ": 0.125,
+          "yaw": 2.3561944901923453
+        },
+        {
+          "x": -2.235788468677314,
+          "z": 2.7755575615628914e-16,
+          "halfX": 0.9260939063235172,
+          "halfZ": 0.125,
+          "yaw": 1.5707963267948968
+        },
+        {
+          "x": -1.5809411875004165,
+          "z": -1.5809411875004151,
+          "halfX": 0.9260939063235166,
+          "halfZ": 0.125,
+          "yaw": 0.7853981633974486
+        },
+        {
+          "x": -4.440892098500626e-16,
+          "z": -2.2357884686773133,
+          "halfX": 0.9260939063235182,
+          "halfZ": 0.125,
+          "yaw": 2.397646754922746e-16
+        },
+        {
+          "x": 1.5809411875004156,
+          "z": -1.5809411875004162,
+          "halfX": 0.9260939063235162,
+          "halfZ": 0.125,
+          "yaw": -0.7853981633974482
+        },
+        {
+          "x": 2.2357884686773133,
+          "z": -5.551115123125783e-16,
+          "halfX": 0.9260939063235182,
+          "halfZ": 0.125,
+          "yaw": -1.5707963267948963
+        }
+      ],
+      "components": [
+        "masonry-tower",
+        "timber-sails"
+      ],
+      "height": 9.6,
+      "stories": 1,
+      "agricultural": true,
+      "model": {
+        "path": "art/architecture/models/windmill.glb",
+        "triangles": 2252,
+        "vertices": 3904,
+        "bytes": 571812,
+        "sha256": "8955924bf02ecbdd7ddfea3b2759ce46010a3b8eb759a7e4c0a6904ae844d88f"
+      }
+    },
+    "chicken-coop": {
+      "label": "Raised chicken coop",
+      "description": "Compact elevated timber henhouse, nesting boxes, sloped access ramp and low open run.",
+      "width": 4.4,
+      "depth": 5.7,
+      "floorHeight": 0,
+      "floorZones": [
+        {
+          "x": 0,
+          "z": 0,
+          "width": 4.4,
+          "depth": 5.7,
+          "height": 0
+        }
+      ],
+      "colliders": [
+        {
+          "x": -1.4625000000000001,
+          "z": 2.625,
+          "halfX": 0.7375,
+          "halfZ": 0.085,
+          "yaw": -0.0
+        },
+        {
+          "x": 1.4625000000000001,
+          "z": 2.625,
+          "halfX": 0.7375,
+          "halfZ": 0.085,
+          "yaw": -0.0
+        },
+        {
+          "x": -2.2,
+          "z": 0.7,
+          "halfX": 1.925,
+          "halfZ": 0.085,
+          "yaw": 1.5707963267948966
+        },
+        {
+          "x": 2.2,
+          "z": 0.7,
+          "halfX": 1.925,
+          "halfZ": 0.085,
+          "yaw": 1.5707963267948966
+        },
+        {
+          "x": -1.75,
+          "z": -1.225,
+          "halfX": 0.45000000000000007,
+          "halfZ": 0.085,
+          "yaw": -0.0
+        },
+        {
+          "x": 1.75,
+          "z": -1.225,
+          "halfX": 0.45000000000000007,
+          "halfZ": 0.085,
+          "yaw": -0.0
+        },
+        {
+          "x": 0,
+          "z": -1.5,
+          "halfX": 1.3,
+          "halfZ": 0.95,
+          "yaw": 0
+        }
+      ],
+      "components": [
+        "raised-coop",
+        "nesting-box",
+        "ramp",
+        "run"
+      ],
+      "height": 2.92,
+      "stories": 1,
+      "agricultural": true,
+      "model": {
+        "path": "art/architecture/models/chicken-coop.glb",
+        "triangles": 2066,
+        "vertices": 3608,
+        "bytes": 406664,
+        "sha256": "8877c4b492f82a1eff40a84ff8e1ba441fdced0ee47a4b8855d60344bb7690dc"
+      }
+    },
+    "pigsty": {
+      "label": "Pigsty",
+      "description": "Low timber shed with a single sloping thatch roof, feeding trough and front pen.",
+      "width": 6,
+      "depth": 6,
+      "floorHeight": 0,
+      "floorZones": [
+        {
+          "x": 0,
+          "z": 0,
+          "width": 6,
+          "depth": 6,
+          "height": 0
+        }
+      ],
+      "colliders": [
+        {
+          "x": 0,
+          "z": -3.0,
+          "halfX": 3.0,
+          "halfZ": 0.085,
+          "yaw": 0
+        },
+        {
+          "x": -3.0,
+          "z": -1.75,
+          "halfX": 0.1,
+          "halfZ": 1.25,
+          "yaw": 0
+        },
+        {
+          "x": 3.0,
+          "z": -1.75,
+          "halfX": 0.1,
+          "halfZ": 1.25,
+          "yaw": 0
+        },
+        {
+          "x": -1.9125,
+          "z": 3.0,
+          "halfX": 1.0875,
+          "halfZ": 0.085,
+          "yaw": -0.0
+        },
+        {
+          "x": 1.9125,
+          "z": 3.0,
+          "halfX": 1.0875,
+          "halfZ": 0.085,
+          "yaw": -0.0
+        },
+        {
+          "x": -3.0,
+          "z": 1.25,
+          "halfX": 1.75,
+          "halfZ": 0.085,
+          "yaw": 1.5707963267948966
+        },
+        {
+          "x": 3.0,
+          "z": 1.25,
+          "halfX": 1.75,
+          "halfZ": 0.085,
+          "yaw": 1.5707963267948966
+        },
+        {
+          "x": -1.64,
+          "z": 0.13,
+          "halfX": 1.075,
+          "halfZ": 0.3,
+          "yaw": 0
+        }
+      ],
+      "components": [
+        "lean-to",
+        "pen",
+        "trough"
+      ],
+      "height": 2.7600000000000002,
+      "stories": 1,
+      "agricultural": true,
+      "model": {
+        "path": "art/architecture/models/pigsty.glb",
+        "triangles": 1068,
+        "vertices": 1908,
+        "bytes": 337196,
+        "sha256": "03d9d824885e3de87f1b0ba190e16441f5345d6480abd880b8f49e824984874e"
+      }
+    },
+    "cowshed": {
+      "label": "Open cattle byre",
+      "description": "Wide open-front cattle shelter, stone rear wall, timber columns and long feeding trough.",
+      "width": 8.0,
+      "depth": 4.0,
+      "floorHeight": 0.2,
+      "floorZones": [
+        {
+          "x": 0,
+          "z": 0,
+          "width": 8.0,
+          "depth": 4.0,
+          "height": 0.2
+        }
+      ],
+      "colliders": [
+        {
+          "x": -3.92,
+          "z": 2.0,
+          "halfX": 0.08,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": -2.08,
+          "z": 2.0,
+          "halfX": 0.08,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": -1.92,
+          "z": 2.0,
+          "halfX": 0.08,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": -0.08,
+          "z": 2.0,
+          "halfX": 0.08,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": 0.08,
+          "z": 2.0,
+          "halfX": 0.08,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": 1.92,
+          "z": 2.0,
+          "halfX": 0.08,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": 2.08,
+          "z": 2.0,
+          "halfX": 0.08,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": 3.92,
+          "z": 2.0,
+          "halfX": 0.08,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": 3.0,
+          "z": -2.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 3.141592653589793
+        },
+        {
+          "x": 1.0,
+          "z": -2.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 3.141592653589793
+        },
+        {
+          "x": -1.0,
+          "z": -2.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 3.141592653589793
+        },
+        {
+          "x": -3.0,
+          "z": -2.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 3.141592653589793
+        },
+        {
+          "x": -4.0,
+          "z": -1.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": -1.5707963267948966
+        },
+        {
+          "x": -4.0,
+          "z": 1.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": -1.5707963267948966
+        },
+        {
+          "x": 4.0,
+          "z": 1.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 1.5707963267948966
+        },
+        {
+          "x": 4.0,
+          "z": -1.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 1.5707963267948966
+        },
+        {
+          "x": 0,
+          "z": -1.47,
+          "halfX": 3.76,
+          "halfZ": 0.3,
+          "yaw": 0
+        },
+        {
+          "x": -2,
+          "z": -0.8,
+          "halfX": 0.08,
+          "halfZ": 1.025,
+          "yaw": 0
+        },
+        {
+          "x": 0,
+          "z": -0.8,
+          "halfX": 0.08,
+          "halfZ": 1.025,
+          "yaw": 0
+        },
+        {
+          "x": 2,
+          "z": -0.8,
+          "halfX": 0.08,
+          "halfZ": 1.025,
+          "yaw": 0
+        }
+      ],
+      "components": [
+        "floor",
+        "wall-open",
+        "wall-open",
+        "wall-open",
+        "wall-open",
+        "wall-solid",
+        "wall-solid",
+        "wall-solid",
+        "wall-solid",
+        "wall-solid",
+        "wall-window",
+        "wall-window",
+        "wall-solid"
+      ],
+      "height": 4.65,
+      "stories": 1,
+      "agricultural": true,
+      "model": {
+        "path": "art/architecture/models/cowshed.glb",
+        "triangles": 8160,
+        "vertices": 14380,
+        "bytes": 1011004,
+        "sha256": "04a754c8c843ff090ef728b549bdb92a68d80154513567776d7b5c266e5f3865"
+      }
+    },
+    "stable": {
+      "label": "Three-stall stable",
+      "description": "Shingled roof, individual open stall entrances, timber dividers and a small hayloft opening.",
+      "width": 6.0,
+      "depth": 4.0,
+      "floorHeight": 0.2,
+      "floorZones": [
+        {
+          "x": 0,
+          "z": 0,
+          "width": 6.0,
+          "depth": 4.0,
+          "height": 0.2
+        }
+      ],
+      "colliders": [
+        {
+          "x": -2.92,
+          "z": 2.0,
+          "halfX": 0.08,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": -1.08,
+          "z": 2.0,
+          "halfX": 0.08,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": -0.92,
+          "z": 2.0,
+          "halfX": 0.08,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": 0.92,
+          "z": 2.0,
+          "halfX": 0.08,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": 1.08,
+          "z": 2.0,
+          "halfX": 0.08,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": 2.92,
+          "z": 2.0,
+          "halfX": 0.08,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": 2.0,
+          "z": -2.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 3.141592653589793
+        },
+        {
+          "x": 0.0,
+          "z": -2.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 3.141592653589793
+        },
+        {
+          "x": -2.0,
+          "z": -2.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 3.141592653589793
+        },
+        {
+          "x": -3.0,
+          "z": -1.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": -1.5707963267948966
+        },
+        {
+          "x": -3.0,
+          "z": 1.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": -1.5707963267948966
+        },
+        {
+          "x": 3.0,
+          "z": 1.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 1.5707963267948966
+        },
+        {
+          "x": 3.0,
+          "z": -1.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 1.5707963267948966
+        },
+        {
+          "x": 0,
+          "z": -1.47,
+          "halfX": 2.76,
+          "halfZ": 0.3,
+          "yaw": 0
+        },
+        {
+          "x": -1,
+          "z": -0.8,
+          "halfX": 0.08,
+          "halfZ": 1.025,
+          "yaw": 0
+        },
+        {
+          "x": 1,
+          "z": -0.8,
+          "halfX": 0.08,
+          "halfZ": 1.025,
+          "yaw": 0
+        }
+      ],
+      "components": [
+        "floor",
+        "wall-open",
+        "wall-open",
+        "wall-open",
+        "wall-solid",
+        "wall-window",
+        "wall-solid",
+        "wall-solid",
+        "wall-window",
+        "wall-window",
+        "wall-solid"
+      ],
+      "height": 5.4,
+      "stories": 1,
+      "agricultural": true,
+      "model": {
+        "path": "art/architecture/models/stable.glb",
+        "triangles": 7468,
+        "vertices": 13172,
+        "bytes": 1010768,
+        "sha256": "30e9b077f141e3faf441a405a09bfb609672d784a566d620c32874898107c27d"
+      }
+    },
+    "sheepfold": {
+      "label": "Stone sheepfold",
+      "description": "Low rubble stone enclosure with an open gate and independent covered lambing shelter.",
+      "width": 8,
+      "depth": 7.0,
+      "floorHeight": 0,
+      "floorZones": [
+        {
+          "x": 0,
+          "z": 0,
+          "width": 8,
+          "depth": 7.0,
+          "height": 0
+        }
+      ],
+      "colliders": [
+        {
+          "x": -2.5125,
+          "z": 3.5,
+          "halfX": 1.4875,
+          "halfZ": 0.215,
+          "yaw": -0.0
+        },
+        {
+          "x": 2.5125,
+          "z": 3.5,
+          "halfX": 1.4875,
+          "halfZ": 0.215,
+          "yaw": -0.0
+        },
+        {
+          "x": -4.0,
+          "z": 0.0,
+          "halfX": 3.5,
+          "halfZ": 0.215,
+          "yaw": 1.5707963267948966
+        },
+        {
+          "x": 4.0,
+          "z": 0.0,
+          "halfX": 3.5,
+          "halfZ": 0.215,
+          "yaw": 1.5707963267948966
+        },
+        {
+          "x": 0.0,
+          "z": -3.5,
+          "halfX": 4.0,
+          "halfZ": 0.215,
+          "yaw": -0.0
+        },
+        {
+          "x": 0,
+          "z": -3.3899999999999997,
+          "halfX": 2.0,
+          "halfZ": 0.085,
+          "yaw": 0
+        },
+        {
+          "x": -2.0,
+          "z": -2.25,
+          "halfX": 0.1,
+          "halfZ": 1.14,
+          "yaw": 0
+        },
+        {
+          "x": 2.0,
+          "z": -2.25,
+          "halfX": 0.1,
+          "halfZ": 1.14,
+          "yaw": 0
+        }
+      ],
+      "components": [
+        "stone-enclosure",
+        "lambing-shelter"
+      ],
+      "height": 2.85,
+      "stories": 1,
+      "agricultural": true,
+      "model": {
+        "path": "art/architecture/models/sheepfold.glb",
+        "triangles": 564,
+        "vertices": 1044,
+        "bytes": 304772,
+        "sha256": "148d450b6f7f03d47e4f1276dd80f0048ea89497b7aa91b2517b1cb82f98aef9"
+      }
     }
   },
   "residential": [
@@ -1219,6 +2053,73 @@
     "family-house",
     "farmhouse",
     "manor-house"
+  ],
+  "agriculture": [
+    "barn",
+    "windmill",
+    "chicken-coop",
+    "pigsty",
+    "cowshed",
+    "stable",
+    "sheepfold"
+  ],
+  "farmScene": [
+    {
+      "id": "farm-barn",
+      "asset": "barn",
+      "x": -12,
+      "z": 9,
+      "yaw": 1.57
+    },
+    {
+      "id": "farm-mill",
+      "asset": "windmill",
+      "x": -25,
+      "z": -16,
+      "yaw": 1.2
+    },
+    {
+      "id": "farm-coop",
+      "asset": "chicken-coop",
+      "x": 10,
+      "z": 24,
+      "yaw": -1.57
+    },
+    {
+      "id": "farm-pigs",
+      "asset": "pigsty",
+      "x": 18,
+      "z": 8,
+      "yaw": -1.57
+    },
+    {
+      "id": "farm-cows",
+      "asset": "cowshed",
+      "x": -14,
+      "z": -8,
+      "yaw": 1.57
+    },
+    {
+      "id": "farm-stable",
+      "asset": "stable",
+      "x": -13,
+      "z": 24,
+      "yaw": 1.57
+    },
+    {
+      "id": "farm-sheep",
+      "asset": "sheepfold",
+      "x": 20,
+      "z": -15,
+      "yaw": -1.57
+    },
+    {
+      "id": "farm-home",
+      "asset": "farmhouse",
+      "x": 12,
+      "z": -35,
+      "yaw": -1.57
+    }
   ],
   "scene": [
     {

@@ -1,0 +1,209 @@
+{
+  "version": 1,
+  "cellMeters": 2,
+  "assets": {
+    "field-untilled": {
+      "label": "Untilled soil",
+      "state": "untilled",
+      "model": {
+        "path": "art/agriculture/models/field-untilled.glb",
+        "triangles": 288,
+        "vertices": 576,
+        "bytes": 64520,
+        "sha256": "278fa9035c89db8f6980ec293471c83ce54ba4b51bdb6950f58ec9599feedc85"
+      }
+    },
+    "field-tilled": {
+      "label": "Tilled furrows",
+      "state": "tilled",
+      "model": {
+        "path": "art/agriculture/models/field-tilled.glb",
+        "triangles": 288,
+        "vertices": 576,
+        "bytes": 64520,
+        "sha256": "91080aed6048a26aab666c5805b173995af694f8a3dcae331e0035d2d9ab0bd7"
+      }
+    },
+    "field-seeded": {
+      "label": "Seeded furrows",
+      "state": "seeded",
+      "model": {
+        "path": "art/agriculture/models/field-seeded.glb",
+        "triangles": 456,
+        "vertices": 912,
+        "bytes": 82308,
+        "sha256": "0709f3c07cb4e169ee6fb0186ac5fbae67f55c5382738f0f8c40829de0e50c92"
+      }
+    },
+    "wheat-growing": {
+      "label": "Young green wheat",
+      "state": "growing",
+      "model": {
+        "path": "art/agriculture/models/wheat-growing.glb",
+        "triangles": 1296,
+        "vertices": 3264,
+        "bytes": 190912,
+        "sha256": "7bd46ec2ec82a6a345f5f1af59662acc3c8482db8e3a3c77645e3a2c840ed615"
+      }
+    },
+    "wheat-ripe": {
+      "label": "Ripe golden wheat",
+      "state": "ripe",
+      "model": {
+        "path": "art/agriculture/models/wheat-ripe.glb",
+        "triangles": 2640,
+        "vertices": 6624,
+        "bytes": 346812,
+        "sha256": "9ed6b8ba6644a171c12d1b8117660663392c5367bd00a03ee3a6f5b9d066650c"
+      }
+    },
+    "wheat-harvested": {
+      "label": "Harvested wheat stubble",
+      "state": "harvested",
+      "model": {
+        "path": "art/agriculture/models/wheat-harvested.glb",
+        "triangles": 624,
+        "vertices": 1248,
+        "bytes": 98168,
+        "sha256": "58ad9900d62e8e23370c8e595293598d45cbffcc3e93f8b3c155bc52b1c463ec"
+      }
+    },
+    "cabbage-ripe": {
+      "label": "Mature cabbage rows",
+      "state": "ripe",
+      "model": {
+        "path": "art/agriculture/models/cabbage-ripe.glb",
+        "triangles": 1602,
+        "vertices": 3492,
+        "bytes": 202776,
+        "sha256": "ecb2b38dfc9139a464b6206f9fcf6456f54d27c907f651de028fa63068b531d9"
+      }
+    },
+    "carrot-ripe": {
+      "label": "Mature carrot rows",
+      "state": "ripe",
+      "model": {
+        "path": "art/agriculture/models/carrot-ripe.glb",
+        "triangles": 3504,
+        "vertices": 9888,
+        "bytes": 495600,
+        "sha256": "631e4188af76fb258b79adc2a36b7f7d1ef47c3d881705bbe74f561e3b1b02ca"
+      }
+    }
+  },
+  "crops": {
+    "wheat": {
+      "label": "Wheat",
+      "variants": {
+        "untilled": "field-untilled",
+        "tilled": "field-tilled",
+        "seeded": "field-seeded",
+        "growing": "wheat-growing",
+        "ripe": "wheat-ripe",
+        "harvested": "wheat-harvested"
+      }
+    },
+    "cabbage": {
+      "label": "Cabbage",
+      "variants": {
+        "ripe": "cabbage-ripe"
+      }
+    },
+    "carrot": {
+      "label": "Carrots",
+      "variants": {
+        "ripe": "carrot-ripe"
+      }
+    }
+  },
+  "states": [
+    "untilled",
+    "tilled",
+    "seeded",
+    "growing",
+    "ripe",
+    "harvested"
+  ],
+  "parcels": [
+    {
+      "id": "golden-wheat",
+      "crop": "wheat",
+      "state": "ripe",
+      "x": 12,
+      "z": 38,
+      "yaw": 0,
+      "columns": 5,
+      "rows": 4
+    },
+    {
+      "id": "young-wheat",
+      "crop": "wheat",
+      "state": "growing",
+      "x": -10,
+      "z": 39,
+      "yaw": 0,
+      "columns": 4,
+      "rows": 4
+    },
+    {
+      "id": "untilled",
+      "crop": "wheat",
+      "state": "untilled",
+      "x": 18,
+      "z": -1,
+      "yaw": 0,
+      "columns": 2,
+      "rows": 2
+    },
+    {
+      "id": "tilled",
+      "crop": "wheat",
+      "state": "tilled",
+      "x": 26,
+      "z": -1,
+      "yaw": 0,
+      "columns": 2,
+      "rows": 2
+    },
+    {
+      "id": "seeded",
+      "crop": "wheat",
+      "state": "seeded",
+      "x": 34,
+      "z": -1,
+      "yaw": 0,
+      "columns": 2,
+      "rows": 2
+    },
+    {
+      "id": "harvested",
+      "crop": "wheat",
+      "state": "harvested",
+      "x": -23,
+      "z": 39,
+      "yaw": 0,
+      "columns": 3,
+      "rows": 3
+    },
+    {
+      "id": "cabbages",
+      "crop": "cabbage",
+      "state": "ripe",
+      "x": 23,
+      "z": 36,
+      "yaw": 0,
+      "columns": 3,
+      "rows": 3
+    },
+    {
+      "id": "carrots",
+      "crop": "carrot",
+      "state": "ripe",
+      "x": -20,
+      "z": 25,
+      "yaw": 0,
+      "columns": 3,
+      "rows": 2
+    }
+  ]
+}

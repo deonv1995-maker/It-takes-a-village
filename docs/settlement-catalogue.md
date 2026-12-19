@@ -31,9 +31,9 @@ Proposed technical boundary: a farm parcel definition records its footprint/tran
 
 ## Production sequence and progress
 
-1. Residential art models completed in Alpha 05. Next: make farm infrastructure (barn, windmill, animal shelters) using the same reusable timber/stone/roof material system.
-2. Establish the agricultural land visual kit alongside farm architecture: tilled furrows, early and mature crop models, vegetable rows, orchard and pasture boundaries. Test the first wheat field in the village art benchmark.
-3. Expand production, waterside (fishing hut/dock), commercial and community architecture; reserve final layout for world design.
+1. Residential art models completed in Alpha 05. Agricultural structures completed as art models in Alpha 06 (barn, windmill, chicken coop, pigsty, cowshed, stable and sheepfold).
+2. Initial field visual kit completed in Alpha 06: six wheat states plus mature cabbage and carrot rows. Eight demo parcels use expandable 2m cells in a separate farm benchmark; player-driven placement and mechanics are pending. Orchard and dedicated pasture visual kits, additional crop stages and varieties remain open.
+3. Next: expand production and waterside (fishing hut/dock) architecture, then commercial/community. Reserve final layout for world design.
 4. Add furnishings, props and construction-stage variants matched to each building's function.
 5. Design and test the actual economy, farming and construction loops. Keep art validation separate from gameplay architecture.
 

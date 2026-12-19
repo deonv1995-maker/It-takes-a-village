@@ -1,0 +1,21 @@
+{
+  "buildings": {
+    "barn": {"label":"Threshing barn","description":"Tall weathered plank barn with a broad cart entrance, high thatched roof and interior grain and hay bays.","kind":"barn","widthBays":4,"depthBays":4,"wallHeight":3.5,"fill":"planks","roof":"thatch","roofAxis":"x","rise":2.7,"walls":{"front":["solid","none","none","solid"],"back":["solid","window","window","solid"],"left":["solid","solid","window","solid"],"right":["solid","window","solid","solid"]}},
+    "windmill": {"label":"Hilltop windmill","description":"Tapered eight-sided stone mill tower, timber cap and four lattice sails; open ground entrance.","kind":"windmill"},
+    "chicken-coop": {"label":"Raised chicken coop","description":"Compact elevated timber henhouse, nesting boxes, sloped access ramp and low open run.","kind":"coop"},
+    "pigsty": {"label":"Pigsty","description":"Low timber shed with a single sloping thatch roof, feeding trough and front pen.","kind":"pigsty"},
+    "cowshed": {"label":"Open cattle byre","description":"Wide open-front cattle shelter, stone rear wall, timber columns and long feeding trough.","kind":"cowshed","widthBays":4,"depthBays":2,"wallHeight":2.8,"fill":"masonry","roof":"thatch","roofAxis":"x","rise":1.65,"walls":{"front":["open","open","open","open"],"back":["solid","solid","solid","solid"],"left":["solid","window"],"right":["window","solid"]}},
+    "stable": {"label":"Three-stall stable","description":"Shingled roof, individual open stall entrances, timber dividers and a small hayloft opening.","kind":"stable","widthBays":3,"depthBays":2,"wallHeight":3.05,"fill":"plaster","roof":"shingle","roofAxis":"x","rise":2.15,"walls":{"front":["open","open","open"],"back":["solid","window","solid"],"left":["solid","window"],"right":["window","solid"]}},
+    "sheepfold": {"label":"Stone sheepfold","description":"Low rubble stone enclosure with an open gate and independent covered lambing shelter.","kind":"sheepfold"}
+  },
+  "scene": [
+    {"id":"farm-barn","asset":"barn","x":-12,"z":9,"yaw":1.57},
+    {"id":"farm-mill","asset":"windmill","x":-25,"z":-16,"yaw":1.2},
+    {"id":"farm-coop","asset":"chicken-coop","x":10,"z":24,"yaw":-1.57},
+    {"id":"farm-pigs","asset":"pigsty","x":18,"z":8,"yaw":-1.57},
+    {"id":"farm-cows","asset":"cowshed","x":-14,"z":-8,"yaw":1.57},
+    {"id":"farm-stable","asset":"stable","x":-13,"z":24,"yaw":1.57},
+    {"id":"farm-sheep","asset":"sheepfold","x":20,"z":-15,"yaw":-1.57},
+    {"id":"farm-home","asset":"farmhouse","x":12,"z":-35,"yaw":-1.57}
+  ]
+}

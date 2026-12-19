@@ -5,14 +5,16 @@ const villageActive=SCENE.layout.length>0;
 function localXZ(x,z,t){let dx=x-t.x,dz=z-t.z,c=Math.cos(t.yaw),s=Math.sin(t.yaw);return [dx*c-dz*s,dx*s+dz*c]}
 function extents(t){let a=SCENE.assets[t.asset];return [t.width||a.width||2,t.depth||a.depth||2]}
 function footprintDistance(x,z,t){let [u,v]=localXZ(x,z,t),[w,d]=extents(t);let zones=SCENE.assets[t.asset].floorZones||[{x:0,z:0,width:w,depth:d}];return Math.min(...zones.map(q=>Math.hypot(Math.max(0,Math.abs(u-q.x)-q.width/2),Math.max(0,Math.abs(v-q.z)-q.depth/2))))}
-function villageAvoid(x,z,pad=0){return villageActive&&SCENE.layout.some(t=>footprintDistance(x,z,t)<pad)}
+function villageAvoid(x,z,pad=0){return villageActive&&(SCENE.layout.some(t=>footprintDistance(x,z,t)<pad)||farmAvoid(x,z,pad))}
 function villageTreeAvoid(x,z){return villageActive&&(((x/15)**2+((z-14)/21)**2<1)||villageAvoid(x,z,3.2))}
 function villageGround(x,z,base){
  if(!villageActive)return base;
  let nearest=null,dist=Infinity;
- for(let t of SCENE.layout){if(!SCENE.assets[t.asset].floorHeight)continue;let d=footprintDistance(x,z,t);if(d<dist){nearest=t;dist=d}}
+ for(let t of SCENE.layout){if(!SCENE.assets[t.asset].floorHeight&&!SCENE.assets[t.asset].agricultural)continue;let d=footprintDistance(x,z,t);if(d<dist){nearest=t;dist=d}}
+ let farm=nearestParcel(x,z),isField=farm.parcel&&farm.distance<dist;
+ if(isField){nearest=farm.parcel;dist=farm.distance}
  if(!nearest||dist>=4.5)return base;
- let f=Math.max(0,Math.min(1,(dist-1.75)/2.75));f=f*f*(3-2*f);
+ let pad=isField?2.6:1.75;let f=Math.max(0,Math.min(1,(dist-pad)/(4.5-pad)));f=f*f*(3-2*f);
  return rawHeight(nearest.x,nearest.z)*(1-f)+base*f
 }
 const sceneInstances=[];

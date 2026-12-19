@@ -115,6 +115,11 @@ def main():
   part,m=build_residence(key,r);manifest['buildings'][key]={'label':r['label'],'description':r['description'],**m,'model':export(part,key)}
  for key in residential['existing']:manifest['buildings'][key]['residential']=True;manifest['buildings'][key]['stories']=1
  manifest['residential']=[*residential['existing'],*residential['buildings']]
+ from agriculture_geometry import build_farm
+ farms=json.loads((OUT/'agriculture_recipes.json').read_text())
+ for key,r in farms['buildings'].items():
+  part,m=build_farm(key,r);manifest['buildings'][key]={'label':r['label'],'description':r['description'],**m,'model':export(part,key)}
+ manifest['agriculture']=list(farms['buildings']);manifest['farmScene']=farms['scene']
  # All positions in metres, local +Z faces the village lane.
  manifest['scene']=[
   {'id':'cottage-west','asset':'cottage','x':-6.8,'z':18,'yaw':1.37},
