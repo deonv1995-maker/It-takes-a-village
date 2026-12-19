@@ -1,0 +1,661 @@
+{
+  "version": 1,
+  "unit": "metres",
+  "assets": {
+    "barrel": {
+      "width": 0.63997,
+      "depth": 0.62521,
+      "height": 0.724,
+      "floorHeight": 0,
+      "colliders": [
+        {
+          "x": 0.0,
+          "z": -5.551115123125783e-17,
+          "halfX": 0.31998704008747975,
+          "halfZ": 0.3126051485559435,
+          "yaw": 0
+        }
+      ],
+      "category": "Storage & trade",
+      "description": "Bowed individual staves, two iron hoops and a fitted lid.",
+      "label": "Iron-hooped oak barrel",
+      "model": {
+        "path": "art/outdoor/models/barrel.glb",
+        "triangles": 448,
+        "vertices": 876,
+        "bytes": 210404,
+        "sha256": "8f8fdd3420eae05272e9e8762963a87cf1b77530338c94b9c2e9408548a0fec9"
+      }
+    },
+    "open-barrel": {
+      "width": 0.63997,
+      "depth": 0.62521,
+      "height": 0.724,
+      "floorHeight": 0,
+      "colliders": [
+        {
+          "x": 0.0,
+          "z": -5.551115123125783e-17,
+          "halfX": 0.31998704008747975,
+          "halfZ": 0.3126051485559435,
+          "yaw": 0
+        }
+      ],
+      "category": "Storage & trade",
+      "description": "Hollow barrel with exposed interior and recessed bottom.",
+      "label": "Open oak barrel",
+      "model": {
+        "path": "art/outdoor/models/open-barrel.glb",
+        "triangles": 500,
+        "vertices": 980,
+        "bytes": 215348,
+        "sha256": "a0330a05ede46e978ff6bb94a5cb55c102aca86b061479d8b533118ef227f72e"
+      }
+    },
+    "slatted-crate": {
+      "width": 0.81,
+      "depth": 0.67,
+      "height": 0.5275,
+      "floorHeight": 0,
+      "colliders": [
+        {
+          "x": 0.0,
+          "z": 0.0,
+          "halfX": 0.405,
+          "halfZ": 0.33499999999999996,
+          "yaw": 0
+        }
+      ],
+      "category": "Storage & trade",
+      "description": "Separate planks, corner posts and cut-out carrying handles.",
+      "label": "Open slatted crate",
+      "model": {
+        "path": "art/outdoor/models/slatted-crate.glb",
+        "triangles": 324,
+        "vertices": 648,
+        "bytes": 186896,
+        "sha256": "14d3f638307f867f20bdcb1f2f33dbb48e8308204c307ed24e4c1a1bb24894a2"
+      }
+    },
+    "wicker-basket": {
+      "width": 0.548,
+      "depth": 0.548,
+      "height": 0.5773,
+      "floorHeight": 0,
+      "colliders": [],
+      "category": "Storage & trade",
+      "description": "Tapered woven body, open interior and curved cane handle.",
+      "label": "Willow carrying basket",
+      "model": {
+        "path": "art/outdoor/models/wicker-basket.glb",
+        "triangles": 716,
+        "vertices": 1320,
+        "bytes": 235364,
+        "sha256": "821c6849e12156d436d00b7ec8dd90ad0b4811377af1ecb76adc27920a965f17"
+      }
+    },
+    "grain-sack": {
+      "width": 0.56,
+      "depth": 0.56,
+      "height": 0.69,
+      "floorHeight": 0,
+      "colliders": [
+        {
+          "x": 0.0,
+          "z": 0.0,
+          "halfX": 0.28,
+          "halfZ": 0.28,
+          "yaw": 0
+        }
+      ],
+      "category": "Storage & trade",
+      "description": "Full coarse linen sack with a gathered leather tie and sewn seam.",
+      "label": "Tied grain sack",
+      "model": {
+        "path": "art/outdoor/models/grain-sack.glb",
+        "triangles": 328,
+        "vertices": 624,
+        "bytes": 50388,
+        "sha256": "7374833f5d71f0531c92d9c2bff604e6cbc6e1bbb2f98e2302e426216e6cf2b0"
+      }
+    },
+    "hay-bale": {
+      "width": 1.09028,
+      "depth": 0.665,
+      "height": 0.461,
+      "floorHeight": 0,
+      "colliders": [
+        {
+          "x": 0.007569077533098323,
+          "z": 0.0,
+          "halfX": 0.5375690775330983,
+          "halfZ": 0.3325,
+          "yaw": 0
+        }
+      ],
+      "category": "Yard & farm",
+      "description": "Rounded straw bundle with loose stalks and binding straps.",
+      "label": "Bound straw bale",
+      "model": {
+        "path": "art/outdoor/models/hay-bale.glb",
+        "triangles": 166,
+        "vertices": 358,
+        "bytes": 114120,
+        "sha256": "0b41127476e6872e8ad20160a08570cc24a095f32341ffd9f721b88c7745848e"
+      }
+    },
+    "firewood-stack": {
+      "width": 1.39,
+      "depth": 0.85853,
+      "height": 0.77,
+      "floorHeight": 0,
+      "colliders": [
+        {
+          "x": 0.0,
+          "z": 0.0002435980337777699,
+          "halfX": 0.6950000000000001,
+          "halfZ": 0.42902126151278375,
+          "yaw": 0
+        }
+      ],
+      "category": "Yard & farm",
+      "description": "Twelve stacked cut timber pieces between retaining posts.",
+      "label": "Stack of cut firewood",
+      "model": {
+        "path": "art/outdoor/models/firewood-stack.glb",
+        "triangles": 392,
+        "vertices": 672,
+        "bytes": 188432,
+        "sha256": "2097a1e4df9ee47bd831194544e8f477310340eced5a8d6fe0da0876e01a715b"
+      }
+    },
+    "chopping-block": {
+      "width": 0.6,
+      "depth": 0.6,
+      "height": 0.70818,
+      "floorHeight": 0,
+      "colliders": [
+        {
+          "x": 0.0,
+          "z": 0.0,
+          "halfX": 0.3,
+          "halfZ": 0.3,
+          "yaw": 0
+        }
+      ],
+      "category": "Yard & farm",
+      "description": "Weathered timber stump with grain cracks and a small log ready to split.",
+      "label": "Chopping stump",
+      "model": {
+        "path": "art/outdoor/models/chopping-block.glb",
+        "triangles": 61,
+        "vertices": 111,
+        "bytes": 161768,
+        "sha256": "d4076bfc0dc9bde275ac110b904c89a79eb3502d1ded5bd13aefd0b300fd4eeb"
+      }
+    },
+    "wheelbarrow": {
+      "width": 0.82,
+      "depth": 2.24546,
+      "height": 0.83448,
+      "floorHeight": 0,
+      "colliders": [
+        {
+          "x": 0.0,
+          "z": -0.08525435132803627,
+          "halfX": 0.41000000000000003,
+          "halfZ": 1.0374747432046925,
+          "yaw": 0
+        }
+      ],
+      "category": "Transport",
+      "description": "A single iron-rimmed spoked wheel, sloped timber tray and two handles.",
+      "label": "Timber wheelbarrow",
+      "model": {
+        "path": "art/outdoor/models/wheelbarrow.glb",
+        "triangles": 552,
+        "vertices": 984,
+        "bytes": 215728,
+        "sha256": "23b1ce6dcb2542c6048244c7038a7de83a69af2fdb949fd9de23463581ef18f0"
+      }
+    },
+    "handcart": {
+      "width": 1.68,
+      "depth": 3.98412,
+      "height": 1.1676,
+      "floorHeight": 0,
+      "colliders": [
+        {
+          "x": 0.0,
+          "z": -0.4560303858886161,
+          "halfX": 0.84,
+          "halfZ": 1.5360303858886162,
+          "yaw": 0
+        }
+      ],
+      "category": "Transport",
+      "description": "Spoked wheels, solid axle, raised slatted rails and long pull shafts.",
+      "label": "Two-wheel merchant cart",
+      "model": {
+        "path": "art/outdoor/models/handcart.glb",
+        "triangles": 1180,
+        "vertices": 2128,
+        "bytes": 269836,
+        "sha256": "dde45ce2f0792aee005049e97253b5eedf67e48d39c8c81129667f77ba5e9c07"
+      }
+    },
+    "laundry-line": {
+      "width": 3.435,
+      "depth": 0.26855,
+      "height": 2.17,
+      "floorHeight": 0,
+      "colliders": [
+        {
+          "x": -1.66,
+          "z": 0,
+          "halfX": 0.08,
+          "halfZ": 0.08,
+          "yaw": 0
+        },
+        {
+          "x": 1.66,
+          "z": 0,
+          "halfX": 0.08,
+          "halfZ": 0.08,
+          "yaw": 0
+        },
+        {
+          "x": -1.17,
+          "z": 0,
+          "halfX": 0.33,
+          "halfZ": 0.1,
+          "yaw": 0
+        },
+        {
+          "x": -0.53,
+          "z": 0,
+          "halfX": 0.24,
+          "halfZ": 0.1,
+          "yaw": 0
+        },
+        {
+          "x": 1.05,
+          "z": 0,
+          "halfX": 0.42,
+          "halfZ": 0.1,
+          "yaw": 0
+        }
+      ],
+      "category": "Street details",
+      "description": "Two timber posts with a sagging line and three folded linen pieces.",
+      "label": "Village washing line",
+      "model": {
+        "path": "art/outdoor/models/laundry-line.glb",
+        "triangles": 506,
+        "vertices": 900,
+        "bytes": 145740,
+        "sha256": "1a06c03c0792e94263f541f18c813572a0f36ea3c20562fb549b21e6d71c57bb"
+      }
+    },
+    "direction-sign": {
+      "width": 1.28,
+      "depth": 0.234,
+      "height": 2.67,
+      "floorHeight": 0,
+      "colliders": [
+        {
+          "x": 0,
+          "z": 0,
+          "halfX": 0.09,
+          "halfZ": 0.09,
+          "yaw": 0
+        }
+      ],
+      "category": "Street details",
+      "description": "Hand-cut directional blades above head height, ready for destination-specific text later.",
+      "label": "Painted wayfinding post",
+      "model": {
+        "path": "art/outdoor/models/direction-sign.glb",
+        "triangles": 120,
+        "vertices": 228,
+        "bytes": 179864,
+        "sha256": "e75a362f8c3ba3ce0454e02c8f0ca07a34d773d18b127da5570378af794ba699"
+      }
+    },
+    "street-lantern": {
+      "width": 1.2,
+      "depth": 0.34,
+      "height": 2.7,
+      "floorHeight": 0,
+      "colliders": [
+        {
+          "x": 0,
+          "z": 0,
+          "halfX": 0.18,
+          "halfZ": 0.18,
+          "yaw": 0
+        }
+      ],
+      "category": "Street details",
+      "description": "Stone-footed timber post with braced arm and amber iron lantern; static light visual.",
+      "label": "Hanging village lantern",
+      "model": {
+        "path": "art/outdoor/models/street-lantern.glb",
+        "triangles": 616,
+        "vertices": 1080,
+        "bytes": 242812,
+        "sha256": "17a47dc2cdaf3beb1a317a62ee329db83cdd23b0f29caab0401a921cbb471f17"
+      }
+    },
+    "outdoor-bench": {
+      "width": 1.72,
+      "depth": 0.60921,
+      "height": 0.97183,
+      "floorHeight": 0,
+      "colliders": [
+        {
+          "x": 0.0,
+          "z": -0.0199075859306157,
+          "halfX": 0.86,
+          "halfZ": 0.28469617278493253,
+          "yaw": 0
+        }
+      ],
+      "category": "Street details",
+      "description": "Weathered seat planks, paired leg trestles and backrest.",
+      "label": "Roadside timber bench",
+      "model": {
+        "path": "art/outdoor/models/outdoor-bench.glb",
+        "triangles": 312,
+        "vertices": 552,
+        "bytes": 182604,
+        "sha256": "d9f0ae5ff10f1f779ed9173176b8ddc2a914ba521ae247867fc2f951de47eb1f"
+      }
+    },
+    "water-trough": {
+      "width": 1.7,
+      "depth": 0.77,
+      "height": 0.73784,
+      "floorHeight": 0,
+      "colliders": [
+        {
+          "x": 0.0,
+          "z": 0.0,
+          "halfX": 0.85,
+          "halfZ": 0.385,
+          "yaw": 0
+        }
+      ],
+      "category": "Yard & farm",
+      "description": "Open stave trough with angled sides, support legs and a still water insert.",
+      "label": "Timber watering trough",
+      "model": {
+        "path": "art/outdoor/models/water-trough.glb",
+        "triangles": 250,
+        "vertices": 436,
+        "bytes": 190924,
+        "sha256": "deae231e93f778776e05c47fb84c9192d1fca5d58a8537105351cde01968a5a5"
+      }
+    }
+  },
+  "scene": [
+    {
+      "id": "cottage",
+      "asset": "cottage",
+      "x": -8,
+      "z": 8,
+      "yaw": 1.57079632679
+    },
+    {
+      "id": "merchant",
+      "asset": "trading-post",
+      "x": 9,
+      "z": -3,
+      "yaw": -1.57079632679
+    },
+    {
+      "id": "woodcutter",
+      "asset": "woodcutter-lodge",
+      "x": -9,
+      "z": -10,
+      "yaw": 1.57079632679
+    },
+    {
+      "id": "cottage-barrel",
+      "asset": "barrel",
+      "x": -5.0,
+      "z": 10.3,
+      "yaw": 0.23,
+      "grounding": false
+    },
+    {
+      "id": "cottage-bench",
+      "asset": "outdoor-bench",
+      "x": -5.2,
+      "z": 5.8,
+      "yaw": 1.57079632679,
+      "grounding": false
+    },
+    {
+      "id": "cottage-basket",
+      "asset": "wicker-basket",
+      "x": -4.15,
+      "z": 5.9,
+      "yaw": -0.3,
+      "grounding": false
+    },
+    {
+      "id": "washing",
+      "asset": "laundry-line",
+      "x": -11.3,
+      "z": 8.5,
+      "yaw": 1.57079632679,
+      "grounding": false
+    },
+    {
+      "id": "trough",
+      "asset": "water-trough",
+      "x": -11.4,
+      "z": 4.15,
+      "yaw": -0.11,
+      "grounding": false
+    },
+    {
+      "id": "cottage-crate",
+      "asset": "slatted-crate",
+      "x": -5.65,
+      "z": 11.05,
+      "yaw": 0.14,
+      "grounding": false
+    },
+    {
+      "id": "merchant-cart",
+      "asset": "handcart",
+      "x": 4.9,
+      "z": 1.9,
+      "yaw": 0.22,
+      "grounding": false
+    },
+    {
+      "id": "merchant-barrel1",
+      "asset": "barrel",
+      "x": 5.05,
+      "z": -5.0,
+      "yaw": 0.3,
+      "grounding": false
+    },
+    {
+      "id": "merchant-barrel2",
+      "asset": "open-barrel",
+      "x": 5.2,
+      "z": -5.83,
+      "yaw": 1.1,
+      "grounding": false
+    },
+    {
+      "id": "merchant-crate1",
+      "asset": "slatted-crate",
+      "x": 6.0,
+      "z": -7.7,
+      "yaw": 0.17,
+      "grounding": false
+    },
+    {
+      "id": "merchant-crate2",
+      "asset": "slatted-crate",
+      "x": 6.88,
+      "z": -7.73,
+      "yaw": -0.12,
+      "grounding": false
+    },
+    {
+      "id": "merchant-sack1",
+      "asset": "grain-sack",
+      "x": 8.05,
+      "z": -7.65,
+      "yaw": 0.8,
+      "grounding": false
+    },
+    {
+      "id": "merchant-sack2",
+      "asset": "grain-sack",
+      "x": 8.66,
+      "z": -7.88,
+      "yaw": 2.0,
+      "grounding": false
+    },
+    {
+      "id": "merchant-basket",
+      "asset": "wicker-basket",
+      "x": 8.55,
+      "z": -7.11,
+      "yaw": -0.7,
+      "grounding": false
+    },
+    {
+      "id": "merchant-bench",
+      "asset": "outdoor-bench",
+      "x": 5.1,
+      "z": -0.65,
+      "yaw": -1.57079632679,
+      "grounding": false
+    },
+    {
+      "id": "wood-stack1",
+      "asset": "firewood-stack",
+      "x": -7.28,
+      "z": -5.3,
+      "yaw": -0.16,
+      "grounding": false
+    },
+    {
+      "id": "wood-stack2",
+      "asset": "firewood-stack",
+      "x": -9.03,
+      "z": -5.25,
+      "yaw": 0.1,
+      "grounding": false
+    },
+    {
+      "id": "chopping",
+      "asset": "chopping-block",
+      "x": -5.3,
+      "z": -8.8,
+      "yaw": 0.0,
+      "grounding": false
+    },
+    {
+      "id": "barrow",
+      "asset": "wheelbarrow",
+      "x": -5.35,
+      "z": -12.25,
+      "yaw": -0.32,
+      "grounding": false
+    },
+    {
+      "id": "hay1",
+      "asset": "hay-bale",
+      "x": -11.7,
+      "z": -5.35,
+      "yaw": 0.28,
+      "grounding": false
+    },
+    {
+      "id": "hay2",
+      "asset": "hay-bale",
+      "x": -12.75,
+      "z": -5.12,
+      "yaw": -0.18,
+      "grounding": false
+    },
+    {
+      "id": "wood-open-barrel",
+      "asset": "open-barrel",
+      "x": -11.6,
+      "z": -13.4,
+      "yaw": 0.44,
+      "grounding": false
+    },
+    {
+      "id": "road-sign",
+      "asset": "direction-sign",
+      "x": -2.95,
+      "z": 1.2,
+      "yaw": 0.1,
+      "grounding": false
+    },
+    {
+      "id": "lamp1",
+      "asset": "street-lantern",
+      "x": -3.0,
+      "z": 13.2,
+      "yaw": 0.0,
+      "grounding": false
+    },
+    {
+      "id": "lamp2",
+      "asset": "street-lantern",
+      "x": 5.1,
+      "z": 6.5,
+      "yaw": 3.14159265359,
+      "grounding": false
+    },
+    {
+      "id": "lamp3",
+      "asset": "street-lantern",
+      "x": 2.5,
+      "z": -8.8,
+      "yaw": 3.14159265359,
+      "grounding": false
+    }
+  ],
+  "grade": {
+    "x": 0,
+    "z": 0,
+    "width": 36,
+    "depth": 34,
+    "height": 0,
+    "blend": 6
+  },
+  "landmarks": {
+    "lane": {
+      "z": 20,
+      "yaw": 0
+    },
+    "cottage": {
+      "x": -3.8,
+      "z": 8,
+      "yaw": -1.57079632679
+    },
+    "merchant": {
+      "x": 3.8,
+      "z": -3,
+      "yaw": 1.57079632679
+    },
+    "woodyard": {
+      "x": -4.0,
+      "z": -10,
+      "yaw": -1.57079632679
+    }
+  }
+}

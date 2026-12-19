@@ -102,3 +102,7 @@ Nine original infrastructure models complete the initial building catalogue: res
 ### Standalone furniture and interior pack — Alpha 10A
 
 [Interior asset kit](art/props/README.md): fourteen independently reusable original GLBs, 6,256 triangles combined, using existing materials. Separate furnished-home benchmark uses the existing two residential models and 19 independent props. Parent floor/surface anchors, meaningful collision footprints and a rendered gallery support consistent assembly. Mocked traversal, clearances and attachment heights are validated; no dynamic lighting, inventory, placement gameplay or measured phone FPS. Next: exterior village decorations, equipment and construction-stage variants.
+
+### Outdoor village details — Alpha 10B
+
+[Outdoor village kit](art/outdoor/README.md): fifteen original independent GLBs (6,471 total unique triangles), including containers, carts, cloth, yard and street furniture. Existing cottage, trading post and woodcutter lodge form a separate decorated-yard benchmark with 26 new prop placements. Model imports, deterministic generation, mock traversal, ground contact, door/road clearance and all previous benchmark checks passed. All props remain static; real phone performance is not measured. Next: tools and workstation equipment (10C), then construction-stage art (10D).

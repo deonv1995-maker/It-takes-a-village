@@ -75,3 +75,6 @@ build_infrastructure(dist,template)
 
 from build_props_benchmark import build_props
 build_props(dist,template)
+
+from build_outdoor_benchmark import build_outdoor_benchmark
+build_outdoor_benchmark(dist,template)
