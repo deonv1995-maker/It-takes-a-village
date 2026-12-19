@@ -94,3 +94,7 @@ Four residential silhouettes share the original architectural materials: the exi
 ### Civic and commercial pack — Village Alpha 08
 
 Six distinctive commercial/community structures and a separate stone plaza: tavern, market court, trading post, bakehouse, meeting hall and bell chapel. [Civic assets and assembly recipes](art/architecture/README.md) document original models, visual station anchors and a separate level town-square benchmark using the existing shared renderer and well model. Mocked entry, floor, collision, placement and shortcut tests pass; native GPU and real phone performance remain open. Next: infrastructure pack.
+
+### Infrastructure pack — Alpha 09
+
+Nine original infrastructure models complete the initial building catalogue: resource depot, food store, timber bridge, three-arch bridge, watchtower, gatehouse, and three palisade modules. [Infrastructure specifications](art/architecture/README.md) document reusable connection metadata, walkable bridge profiles and an isolated riverside test. Same renderer and material library; mock traversal, collision, seam and regression tests validate the art benchmark. Watchtower upper deck, gate mechanisms and storage are not interactive yet. Next: standalone furnishings/props and construction-stage kits.

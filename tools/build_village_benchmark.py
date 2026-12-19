@@ -23,7 +23,7 @@ def build_village(dist,template):
    if (dist/'architecture-previews'/f'{k}-rear.jpg').exists():desc+=f'<details><summary>Rear view</summary><img loading="lazy" src="../architecture-previews/{escape(k)}-rear.jpg" alt="Rear of {escape(v["label"])}"></details>'
   return f'<article class="{"building" if building else "module"}"><img loading="lazy" src="../architecture-previews/{escape(k)}.jpg" alt="{escape(v["label"])} rendered from model"><div><h2>{escape(v["label"])}</h2>{desc}<p>{v["model"]["triangles"]:,} triangles</p><a href="../architecture-models/{escape(k)}.glb" download>GLB model</a></div></article>'
  residential_tiles=''.join(tile(k,v,True) for k,v in architecture['buildings'].items() if v.get('residential'))
- main_tiles=''.join(tile(k,v,True) for k,v in architecture['buildings'].items() if not v.get('residential') and not v.get('agricultural') and not v.get('production') and not v.get('civic'))
+ main_tiles=''.join(tile(k,v,True) for k,v in architecture['buildings'].items() if not v.get('residential') and not v.get('agricultural') and not v.get('production') and not v.get('civic') and not v.get('infrastructure'))
  module_tiles=''.join(tile(k,v) for k,v in architecture['modules'].items())
  material_tiles=''.join(f'<article><img loading="lazy" src="../architecture-textures/{escape(k)}.jpg" alt="{escape(k)} texture"><div><h2>{escape(k.title())}</h2></div></article>' for k in architecture['materials'])
  style=(dist/'vegetation-gallery/index.html').read_text().split('<style>')[1].split('</style>')[0]

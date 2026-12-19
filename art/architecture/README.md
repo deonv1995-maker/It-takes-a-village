@@ -115,3 +115,33 @@ python tools/test_forest_shaders.py dist/town/index.html
 ```
 
 The new town route loads 33 model/texture requests. The rendered gallery includes model views, interior cutaways and an illustrative layout render from actual GLBs. Cutaways are for inspection only. The same shared runtime supplies touch controls, woodland and collision; a location selector jumps to the square, hall and chapel. Footprint, grade, doorway, tavern passage, floor and clearance checks pass in the mocked renderer; genuine WebGL2 and phone frame-time testing remain open.
+
+## Infrastructure pack — Alpha 09
+
+Nine original GLBs complete the initial building art catalogue, with `infrastructure_recipes.json` as the authored layout and scene source and `tools/infrastructure_geometry.py` as the assembly implementation. All reuse the established textures.
+
+| Asset | Triangles | Geometry and purpose |
+|---|---:|---|
+| Resource storage | 13,224 | Wide loading bays, ramp, wood racks and material bins |
+| Food storage | 13,052 | Raised masonry base, entrance steps, shelves, grain sacks and barrels |
+| Timber bridge | 3,048 | 18 m span, plank deck, trestles, ramp approaches and rails |
+| Stone bridge | 764 | 18 m span, three open arches, masonry piers, sloped approach and parapets |
+| Watchtower | 1,636 | Braced timber legs, ladder, elevated covered lookout |
+| Gatehouse | 10,956 | Open 3 m passage, solid side towers, fixed open leaves and guard chamber |
+| Palisade straight | 392 | 4 m span with matching posts/rails |
+| Palisade corner | 550 | Right-angle 2 m arms and corner post |
+| Palisade end | 312 | 2 m span with termination brace |
+
+The infrastructure benchmark includes 15 placements, 9 unique new GLBs (34 total startup requests). Existing river and rectangular grade descriptors keep adjacent ground and both crossings aligned. A floor zone's optional **riseZ** describes total change in local Z over its depth; the shared floor query interpolates the slope and clamps beyond its edges. Old floor zones default to zero rise. Rails and palisades use local box collision; the river stays blocked except where bridge floor zones support crossing. Connection metadata names local endpoints and outward yaw on gatehouse, bridges and palisade pieces; the preview uses authored transforms, not a snapping/construction UI. Straight spans and gatehouse meet at exact endpoints; corner arms and terminal piece join the return span. The upper watchtower/guard chamber and ladder remain visual; no general multi-level navigation, climbing, moving gate, storage inventory, NPC jobs or combat.
+
+```sh
+python tools/build_architecture.py
+blender -b -t 4 --python tools/render_architecture.py -- resource-storage food-storage timber-bridge stone-bridge watchtower gatehouse palisade-straight palisade-corner palisade-end
+blender -b -t 4 --python tools/render_infrastructure.py
+python tools/build_tree_preview.py dist --hosting
+python tools/build_forest_benchmark.py dist
+node tools/test_forest_benchmark.cjs dist infrastructure
+python tools/test_forest_shaders.py dist/infrastructure/index.html
+```
+
+The gallery includes actual model renders, two storage roof cutaways and an illustrative environment using the actual assets in their authored positions. Collision/floor tests sample both entire bridge decks, verify gates, walls, seam, corner, rails, water blocking, slopes, and shortcut clearance. Prior assets are unchanged byte-for-byte. Native shader compilation and mocked runtime checks are not genuine mobile GPU profiling. Final LOD, interactive props, construction stages, expanded crop/orchard art and world integration remain open.

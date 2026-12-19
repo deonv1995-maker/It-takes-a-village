@@ -1,0 +1,33 @@
+{
+ "buildings":{
+  "resource-storage":{"label":"Timber material depot","description":"Broad loading entrance, raised plank deck, divided lumber racks, crates and stone bins under an asymmetrical shingle roof.","kind":"resource","foundationOffset":-0.035,"widthBays":5,"depthBays":3,"wallHeight":3.0,"fill":"planks","roof":"shingle","roofAxis":"x","rise":2.1,"ridgeOffset":0.5,"walls":{"front":["solid","open","open","open","solid"],"back":["solid","window","solid","window","solid"],"left":["solid","window","solid"],"right":["solid","window","solid"]}},
+  "food-storage":{"label":"Raised food store","description":"Plastered grain store on a solid raised masonry foundation, ventilated window openings, protected entry stairs, grain sacks and food shelves.","kind":"food","foundationOffset":-0.035,"widthBays":3,"depthBays":3,"wallHeight":2.5,"fill":"plaster","roof":"thatch","roofAxis":"z","rise":2.0,"walls":{"front":["window","doorway","window"],"back":["solid","window","solid"],"left":["solid","window","solid"],"right":["solid","window","solid"]}},
+  "timber-bridge":{"label":"Timber trestle bridge","description":"18 m crossing with weathered plank deck, timber trestles, braces, low handrails and gently sloping approach ramps.","kind":"woodbridge","width":3.6,"depth":18},
+  "stone-bridge":{"label":"Three-arch stone bridge","description":"18 m masonry crossing with three genuine open arch spans, cutwaters, an elevated weathered stone deck and sloping approaches.","kind":"stonebridge","width":3.8,"depth":18},
+  "watchtower":{"label":"Woodland watchtower","description":"Tall timber lookout with stone footings, exposed braced legs, raised observation deck, railing, ladder and shingle canopy.","kind":"tower"},
+  "gatehouse":{"label":"Fortified timber gatehouse","description":"Broad roofed entrance with twin solid stone side chambers, open paired gate leaves and elevated timber guard room.","kind":"gatehouse"},
+  "palisade-straight":{"label":"Palisade wall span","description":"Four metre pointed timber wall with individually shaped posts, cross rails and diagonal support.","kind":"wall","span":4},
+  "palisade-corner":{"label":"Palisade corner","description":"Right-angle module with two two-metre arms, reinforced corner post and matching attachment points.","kind":"corner","span":2},
+  "palisade-end":{"label":"Palisade termination","description":"Two metre finishing segment with tall end post and angled brace.","kind":"end","span":2}
+ },
+ "scene":[
+  {"id":"depot","asset":"resource-storage","x":-7,"z":-1,"yaw":1.57079632679},
+  {"id":"granary","asset":"food-storage","x":8,"z":-6,"yaw":-1.57079632679},
+  {"id":"watch","asset":"watchtower","x":-9,"z":9,"yaw":0},
+  {"id":"gate","asset":"gatehouse","x":3.7,"z":14,"yaw":0},
+  {"id":"wall-left-1","asset":"palisade-straight","x":-2.3,"z":14,"yaw":0},
+  {"id":"wall-left-2","asset":"palisade-straight","x":-6.3,"z":14,"yaw":0},
+  {"id":"wall-left-3","asset":"palisade-straight","x":-10.3,"z":14,"yaw":0},
+  {"id":"corner-left","asset":"palisade-corner","x":-14.3,"z":14,"yaw":0},
+  {"id":"wall-return-1","asset":"palisade-straight","x":-14.3,"z":10,"yaw":1.57079632679},
+  {"id":"wall-return-2","asset":"palisade-straight","x":-14.3,"z":6,"yaw":1.57079632679},
+  {"id":"wall-return-end","asset":"palisade-end","x":-14.3,"z":3,"yaw":1.57079632679},
+  {"id":"wall-right","asset":"palisade-straight","x":9.7,"z":14,"yaw":0},
+  {"id":"wall-right-end","asset":"palisade-end","x":12.7,"z":14,"yaw":0},
+  {"id":"wood-crossing","asset":"timber-bridge","x":23,"z":4,"yaw":1.57079632679,"elevation":0,"grounding":false},
+  {"id":"stone-crossing","asset":"stone-bridge","x":23,"z":-15,"yaw":1.57079632679,"elevation":0,"grounding":false}
+ ],
+ "grade":{"x":9,"z":0,"width":66,"depth":58,"height":0,"blend":6},
+ "water":{"centerX":23,"halfWidth":4,"level":-0.65,"depth":1.4,"bankWidth":3,"meander":0.45,"extent":60},
+ "landmarks":{"lane":{"z":27,"yaw":0},"gate":{"x":3.7,"z":16.6,"yaw":0},"store":{"x":-2.3,"z":-1,"yaw":-1.57079632679},"timber":{"x":13.8,"z":4,"yaw":1.57079632679},"stone":{"x":13.8,"z":-15,"yaw":1.57079632679}}
+}

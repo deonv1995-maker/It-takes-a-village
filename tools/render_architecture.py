@@ -13,7 +13,7 @@ for group in ('modules','buildings'):
   obj=objs[0];tris=sum(len(o.data.polygons) for o in objs);assert tris==spec['model']['triangles'];assert all(slot.material for slot in obj.material_slots)
   print('VERIFIED',key,tris,flush=True)
   bounds=[obj.matrix_world @ Vector(c) for c in obj.bound_box];lo=Vector([min(p[i] for p in bounds) for i in range(3)]);hi=Vector([max(p[i] for p in bounds) for i in range(3)])
-  center=(lo+hi)*.5;span=max(hi.x-lo.x,hi.y-lo.y,hi.z-lo.z,.25);base=0 if group=='buildings' or key=='well' else lo.z
+  center=(lo+hi)*.5;span=max(hi.x-lo.x,hi.y-lo.y,hi.z-lo.z,.25);base=lo.z if key in ('timber-bridge','stone-bridge') else 0 if group=='buildings' or key=='well' else lo.z
   bpy.ops.mesh.primitive_plane_add(size=span*30,location=(0,0,base-.012));ground=bpy.context.object
   material=bpy.data.materials.new('Forest studio ground');material.diffuse_color=(.25,.29,.19,1);ground.data.materials.append(material)
   eye=center+Vector((span*1.65,-span*2.4,span*(1.22 if group=='buildings' else 1.5)))

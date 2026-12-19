@@ -4831,6 +4831,826 @@
         "bytes": 2218160,
         "sha256": "5ae6d3e10c93e73c40c583c0da9b17cad4bd18dce4b887332be0fc9a99ccb1b9"
       }
+    },
+    "resource-storage": {
+      "label": "Timber material depot",
+      "description": "Broad loading entrance, raised plank deck, divided lumber racks, crates and stone bins under an asymmetrical shingle roof.",
+      "width": 10.0,
+      "depth": 6.0,
+      "height": 5.300000000000001,
+      "floorHeight": 0.2,
+      "floorZones": [
+        {
+          "x": 0,
+          "z": 0,
+          "width": 10.0,
+          "depth": 6.0,
+          "height": 0.2
+        },
+        {
+          "x": 0,
+          "z": 3.8,
+          "width": 5.55,
+          "depth": 1.5999999999999996,
+          "height": 0.12000000000000001,
+          "riseZ": -0.16
+        }
+      ],
+      "colliders": [
+        {
+          "x": -4.0,
+          "z": 3.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": -2.92,
+          "z": 3.0,
+          "halfX": 0.08,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": -1.08,
+          "z": 3.0,
+          "halfX": 0.08,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": -0.92,
+          "z": 3.0,
+          "halfX": 0.08,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": 0.92,
+          "z": 3.0,
+          "halfX": 0.08,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": 1.08,
+          "z": 3.0,
+          "halfX": 0.08,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": 2.92,
+          "z": 3.0,
+          "halfX": 0.08,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": 4.0,
+          "z": 3.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": 4.0,
+          "z": -3.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 3.141592653589793
+        },
+        {
+          "x": 2.0,
+          "z": -3.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 3.141592653589793
+        },
+        {
+          "x": 0.0,
+          "z": -3.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 3.141592653589793
+        },
+        {
+          "x": -2.0,
+          "z": -3.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 3.141592653589793
+        },
+        {
+          "x": -4.0,
+          "z": -3.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 3.141592653589793
+        },
+        {
+          "x": -5.0,
+          "z": -2.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": -1.5707963267948966
+        },
+        {
+          "x": -5.0,
+          "z": 0.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": -1.5707963267948966
+        },
+        {
+          "x": -5.0,
+          "z": 2.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": -1.5707963267948966
+        },
+        {
+          "x": 5.0,
+          "z": 2.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 1.5707963267948966
+        },
+        {
+          "x": 5.0,
+          "z": 0.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 1.5707963267948966
+        },
+        {
+          "x": 5.0,
+          "z": -2.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 1.5707963267948966
+        },
+        {
+          "x": -3.64,
+          "z": 0,
+          "halfX": 1.05,
+          "halfZ": 2.625,
+          "yaw": 0
+        },
+        {
+          "x": 3.64,
+          "z": 0,
+          "halfX": 1.05,
+          "halfZ": 2.625,
+          "yaw": 0
+        },
+        {
+          "x": -1.6,
+          "z": -2.26,
+          "halfX": 0.51,
+          "halfZ": 0.425,
+          "yaw": 0
+        },
+        {
+          "x": 0,
+          "z": -2.26,
+          "halfX": 0.51,
+          "halfZ": 0.425,
+          "yaw": 0
+        },
+        {
+          "x": 1.6,
+          "z": -2.26,
+          "halfX": 0.51,
+          "halfZ": 0.425,
+          "yaw": 0
+        }
+      ],
+      "stations": [
+        {
+          "kind": "lumber-racks",
+          "x": -3.64,
+          "z": 0
+        },
+        {
+          "kind": "material-bins",
+          "x": 0,
+          "z": -2.26
+        }
+      ],
+      "infrastructure": true,
+      "model": {
+        "path": "art/architecture/models/resource-storage.glb",
+        "triangles": 13224,
+        "vertices": 23244,
+        "bytes": 1420120,
+        "sha256": "e145bae3db0e26b27cb41708222b60f805aa8bba1c5ec78ea582db1cf30c60bd"
+      }
+    },
+    "food-storage": {
+      "label": "Raised food store",
+      "description": "Plastered grain store on a solid raised masonry foundation, ventilated window openings, protected entry stairs, grain sacks and food shelves.",
+      "width": 6.0,
+      "depth": 6.0,
+      "height": 4.95,
+      "floorHeight": 0.45,
+      "floorZones": [
+        {
+          "x": 0,
+          "z": 0,
+          "width": 6.0,
+          "depth": 6.0,
+          "height": 0.45
+        },
+        {
+          "x": 0,
+          "z": 3.23,
+          "width": 1.55,
+          "depth": 0.4,
+          "height": 0.3375
+        },
+        {
+          "x": 0,
+          "z": 3.53,
+          "width": 1.55,
+          "depth": 0.4,
+          "height": 0.225
+        },
+        {
+          "x": 0,
+          "z": 3.83,
+          "width": 1.55,
+          "depth": 0.4,
+          "height": 0.1125
+        }
+      ],
+      "colliders": [
+        {
+          "x": -2.0,
+          "z": 3.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": -0.765,
+          "z": 3.0,
+          "halfX": 0.235,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": 0.765,
+          "z": 3.0,
+          "halfX": 0.235,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": 2.0,
+          "z": 3.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": 2.0,
+          "z": -3.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 3.141592653589793
+        },
+        {
+          "x": 0.0,
+          "z": -3.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 3.141592653589793
+        },
+        {
+          "x": -2.0,
+          "z": -3.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 3.141592653589793
+        },
+        {
+          "x": -3.0,
+          "z": -2.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": -1.5707963267948966
+        },
+        {
+          "x": -3.0,
+          "z": 0.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": -1.5707963267948966
+        },
+        {
+          "x": -3.0,
+          "z": 2.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": -1.5707963267948966
+        },
+        {
+          "x": 3.0,
+          "z": 2.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 1.5707963267948966
+        },
+        {
+          "x": 3.0,
+          "z": 0.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 1.5707963267948966
+        },
+        {
+          "x": 3.0,
+          "z": -2.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 1.5707963267948966
+        },
+        {
+          "x": -2.03,
+          "z": 0,
+          "halfX": 0.6,
+          "halfZ": 2.55,
+          "yaw": 0
+        },
+        {
+          "x": 2.03,
+          "z": 0,
+          "halfX": 0.6,
+          "halfZ": 2.55,
+          "yaw": 0
+        }
+      ],
+      "stations": [
+        {
+          "kind": "grain-storage",
+          "x": -2,
+          "z": 0
+        },
+        {
+          "kind": "food-shelves",
+          "x": 2,
+          "z": 0
+        }
+      ],
+      "infrastructure": true,
+      "model": {
+        "path": "art/architecture/models/food-storage.glb",
+        "triangles": 13052,
+        "vertices": 23576,
+        "bytes": 1540068,
+        "sha256": "d1039665abe606fd972970043e1cb0273a5e7b1ffb0517f3e0b7fac58502124f"
+      }
+    },
+    "timber-bridge": {
+      "label": "Timber trestle bridge",
+      "description": "18 m crossing with weathered plank deck, timber trestles, braces, low handrails and gently sloping approach ramps.",
+      "width": 3.6,
+      "depth": 18,
+      "height": 1.3,
+      "floorHeight": 0.3,
+      "floorZones": [
+        {
+          "x": 0,
+          "z": -8.0,
+          "width": 3.6,
+          "depth": 2,
+          "height": 0.1775,
+          "riseZ": 0.245
+        },
+        {
+          "x": 0,
+          "z": 0.0,
+          "width": 3.6,
+          "depth": 14,
+          "height": 0.3
+        },
+        {
+          "x": 0,
+          "z": 8.0,
+          "width": 3.6,
+          "depth": 2,
+          "height": 0.1775,
+          "riseZ": -0.245
+        }
+      ],
+      "colliders": [
+        {
+          "x": -1.6600000000000001,
+          "z": 0,
+          "halfX": 0.08,
+          "halfZ": 9.0,
+          "yaw": 0
+        },
+        {
+          "x": 1.6600000000000001,
+          "z": 0,
+          "halfX": 0.08,
+          "halfZ": 9.0,
+          "yaw": 0
+        }
+      ],
+      "stations": [
+        {
+          "kind": "crossing",
+          "x": 0,
+          "z": 0
+        }
+      ],
+      "connections": [
+        {
+          "x": 0,
+          "z": -9,
+          "y": 0.055,
+          "yaw": 3.141592653589793
+        },
+        {
+          "x": 0,
+          "z": 9,
+          "y": 0.055,
+          "yaw": 0
+        }
+      ],
+      "infrastructure": true,
+      "model": {
+        "path": "art/architecture/models/timber-bridge.glb",
+        "triangles": 3048,
+        "vertices": 5424,
+        "bytes": 413428,
+        "sha256": "f46165ce51f39f199fee79d95018a6f520763ce654d62abe0f84219c9eaf603f"
+      }
+    },
+    "stone-bridge": {
+      "label": "Three-arch stone bridge",
+      "description": "18 m masonry crossing with three genuine open arch spans, cutwaters, an elevated weathered stone deck and sloping approaches.",
+      "width": 3.8,
+      "depth": 18,
+      "height": 1.6800000000000002,
+      "floorHeight": 0.68,
+      "floorZones": [
+        {
+          "x": 0,
+          "z": -8.0,
+          "width": 3.8,
+          "depth": 2,
+          "height": 0.36750000000000005,
+          "riseZ": 0.625
+        },
+        {
+          "x": 0,
+          "z": 0.0,
+          "width": 3.8,
+          "depth": 14,
+          "height": 0.68
+        },
+        {
+          "x": 0,
+          "z": 8.0,
+          "width": 3.8,
+          "depth": 2,
+          "height": 0.36750000000000005,
+          "riseZ": -0.625
+        }
+      ],
+      "colliders": [
+        {
+          "x": -1.72,
+          "z": 0,
+          "halfX": 0.215,
+          "halfZ": 9.0,
+          "yaw": 0
+        },
+        {
+          "x": 1.72,
+          "z": 0,
+          "halfX": 0.215,
+          "halfZ": 9.0,
+          "yaw": 0
+        }
+      ],
+      "stations": [
+        {
+          "kind": "crossing",
+          "x": 0,
+          "z": 0
+        }
+      ],
+      "connections": [
+        {
+          "x": 0,
+          "z": -9,
+          "y": 0.055,
+          "yaw": 3.141592653589793
+        },
+        {
+          "x": 0,
+          "z": 9,
+          "y": 0.055,
+          "yaw": 0
+        }
+      ],
+      "infrastructure": true,
+      "model": {
+        "path": "art/architecture/models/stone-bridge.glb",
+        "triangles": 764,
+        "vertices": 1528,
+        "bytes": 154692,
+        "sha256": "a56997026f6637472c20cfdd6335f77525ecc125903961ff14c848a021f8d9b3"
+      }
+    },
+    "watchtower": {
+      "label": "Woodland watchtower",
+      "description": "Tall timber lookout with stone footings, exposed braced legs, raised observation deck, railing, ladder and shingle canopy.",
+      "width": 4.1,
+      "depth": 5.1,
+      "height": 8.05,
+      "floorHeight": 0,
+      "colliders": [
+        {
+          "x": -1.42,
+          "z": -1.42,
+          "halfX": 0.32,
+          "halfZ": 0.32,
+          "yaw": 0
+        },
+        {
+          "x": -1.42,
+          "z": 1.42,
+          "halfX": 0.32,
+          "halfZ": 0.32,
+          "yaw": 0
+        },
+        {
+          "x": 1.42,
+          "z": -1.42,
+          "halfX": 0.32,
+          "halfZ": 0.32,
+          "yaw": 0
+        },
+        {
+          "x": 1.42,
+          "z": 1.42,
+          "halfX": 0.32,
+          "halfZ": 0.32,
+          "yaw": 0
+        },
+        {
+          "x": -1.42,
+          "z": 0,
+          "halfX": 0.15,
+          "halfZ": 1.42,
+          "yaw": 0
+        },
+        {
+          "x": 1.42,
+          "z": 0,
+          "halfX": 0.15,
+          "halfZ": 1.42,
+          "yaw": 0
+        },
+        {
+          "x": 0,
+          "z": -1.42,
+          "halfX": 1.42,
+          "halfZ": 0.15,
+          "yaw": 0
+        },
+        {
+          "x": 0,
+          "z": -2.2,
+          "halfX": 0.45,
+          "halfZ": 0.75,
+          "yaw": 0
+        }
+      ],
+      "stations": [
+        {
+          "kind": "lookout",
+          "x": 0,
+          "z": 0,
+          "y": 4.55,
+          "visualOnly": true
+        }
+      ],
+      "infrastructure": true,
+      "model": {
+        "path": "art/architecture/models/watchtower.glb",
+        "triangles": 1636,
+        "vertices": 2888,
+        "bytes": 454832,
+        "sha256": "4417bd2b5f55bb8a70a5bacda483141848c821d3ce9d9a3e26e39ae1f7860def"
+      }
+    },
+    "gatehouse": {
+      "label": "Fortified timber gatehouse",
+      "description": "Broad roofed entrance with twin solid stone side chambers, open paired gate leaves and elevated timber guard room.",
+      "width": 8,
+      "depth": 4,
+      "height": 7.35,
+      "floorHeight": 0,
+      "colliders": [
+        {
+          "x": -2.78,
+          "z": 0,
+          "halfX": 1.22,
+          "halfZ": 2.0,
+          "yaw": 0
+        },
+        {
+          "x": 2.78,
+          "z": 0,
+          "halfX": 1.22,
+          "halfZ": 2.0,
+          "yaw": 0
+        },
+        {
+          "x": -1.48,
+          "z": 0.52,
+          "halfX": 0.12,
+          "halfZ": 0.71,
+          "yaw": 0
+        },
+        {
+          "x": 1.48,
+          "z": 0.52,
+          "halfX": 0.12,
+          "halfZ": 0.71,
+          "yaw": 0
+        }
+      ],
+      "stations": [
+        {
+          "kind": "gate-passage",
+          "x": 0,
+          "z": 0
+        },
+        {
+          "kind": "guard-room",
+          "x": 0,
+          "z": 0,
+          "y": 3.3,
+          "visualOnly": true
+        }
+      ],
+      "connections": [
+        {
+          "x": -4,
+          "z": 0,
+          "yaw": -1.5707963267948966
+        },
+        {
+          "x": 4,
+          "z": 0,
+          "yaw": 1.5707963267948966
+        }
+      ],
+      "infrastructure": true,
+      "model": {
+        "path": "art/architecture/models/gatehouse.glb",
+        "triangles": 10956,
+        "vertices": 19276,
+        "bytes": 1231800,
+        "sha256": "d8395e11c2a85bd165c52d7ffb5584060714e84b7c559ed77b71623c5d5686bf"
+      }
+    },
+    "palisade-straight": {
+      "label": "Palisade wall span",
+      "description": "Four metre pointed timber wall with individually shaped posts, cross rails and diagonal support.",
+      "width": 4,
+      "depth": 0.6,
+      "floorHeight": 0,
+      "height": 3.05,
+      "colliders": [
+        {
+          "x": 0,
+          "z": 0,
+          "halfX": 2.0,
+          "halfZ": 0.275,
+          "yaw": 0
+        }
+      ],
+      "connections": [
+        {
+          "x": -2.0,
+          "z": 0,
+          "yaw": -1.5707963267948966
+        },
+        {
+          "x": 2.0,
+          "z": 0,
+          "yaw": 1.5707963267948966
+        }
+      ],
+      "infrastructure": true,
+      "model": {
+        "path": "art/architecture/models/palisade-straight.glb",
+        "triangles": 392,
+        "vertices": 828,
+        "bytes": 121308,
+        "sha256": "ea889996ec5e6d4f608ad0ac7686a5aa4118b8c84824a7f3f3ae48d09e125b93"
+      }
+    },
+    "palisade-corner": {
+      "label": "Palisade corner",
+      "description": "Right-angle module with two two-metre arms, reinforced corner post and matching attachment points.",
+      "width": 2,
+      "depth": 2,
+      "floorHeight": 0,
+      "floorZones": [
+        {
+          "x": 1,
+          "z": 0,
+          "width": 2,
+          "depth": 0.55,
+          "height": 0
+        },
+        {
+          "x": 0,
+          "z": -1,
+          "width": 0.55,
+          "depth": 2,
+          "height": 0
+        }
+      ],
+      "height": 3.05,
+      "colliders": [
+        {
+          "x": 1,
+          "z": 0,
+          "halfX": 1.0,
+          "halfZ": 0.28,
+          "yaw": 0
+        },
+        {
+          "x": 0,
+          "z": -1,
+          "halfX": 0.28,
+          "halfZ": 1.0,
+          "yaw": 0
+        }
+      ],
+      "connections": [
+        {
+          "x": 2,
+          "z": 0,
+          "yaw": 1.5707963267948966
+        },
+        {
+          "x": 0,
+          "z": -2,
+          "yaw": 3.141592653589793
+        }
+      ],
+      "infrastructure": true,
+      "model": {
+        "path": "art/architecture/models/palisade-corner.glb",
+        "triangles": 550,
+        "vertices": 1110,
+        "bytes": 134668,
+        "sha256": "aad4292fcfb9a7cc243ab825954cbb624a334fff31209db11ca418be666b8fda"
+      }
+    },
+    "palisade-end": {
+      "label": "Palisade termination",
+      "description": "Two metre finishing segment with tall end post and angled brace.",
+      "width": 2,
+      "depth": 0.6,
+      "floorHeight": 0,
+      "height": 3.05,
+      "colliders": [
+        {
+          "x": 0,
+          "z": 0,
+          "halfX": 1.0,
+          "halfZ": 0.275,
+          "yaw": 0
+        }
+      ],
+      "connections": [
+        {
+          "x": -1.0,
+          "z": 0,
+          "yaw": -1.5707963267948966
+        }
+      ],
+      "infrastructure": true,
+      "model": {
+        "path": "art/architecture/models/palisade-end.glb",
+        "triangles": 312,
+        "vertices": 624,
+        "bytes": 111844,
+        "sha256": "7ce40c46d34615a0d2250ea5ddbf07c514c5f4d64ca0b6c8047b2b74f0d64ca8"
+      }
     }
   },
   "residential": [
@@ -5070,6 +5890,171 @@
     "depth": 48,
     "height": 0.0,
     "blend": 6.0
+  },
+  "infrastructure": [
+    "resource-storage",
+    "food-storage",
+    "timber-bridge",
+    "stone-bridge",
+    "watchtower",
+    "gatehouse",
+    "palisade-straight",
+    "palisade-corner",
+    "palisade-end"
+  ],
+  "infrastructureScene": [
+    {
+      "id": "depot",
+      "asset": "resource-storage",
+      "x": -7,
+      "z": -1,
+      "yaw": 1.57079632679
+    },
+    {
+      "id": "granary",
+      "asset": "food-storage",
+      "x": 8,
+      "z": -6,
+      "yaw": -1.57079632679
+    },
+    {
+      "id": "watch",
+      "asset": "watchtower",
+      "x": -9,
+      "z": 9,
+      "yaw": 0
+    },
+    {
+      "id": "gate",
+      "asset": "gatehouse",
+      "x": 3.7,
+      "z": 14,
+      "yaw": 0
+    },
+    {
+      "id": "wall-left-1",
+      "asset": "palisade-straight",
+      "x": -2.3,
+      "z": 14,
+      "yaw": 0
+    },
+    {
+      "id": "wall-left-2",
+      "asset": "palisade-straight",
+      "x": -6.3,
+      "z": 14,
+      "yaw": 0
+    },
+    {
+      "id": "wall-left-3",
+      "asset": "palisade-straight",
+      "x": -10.3,
+      "z": 14,
+      "yaw": 0
+    },
+    {
+      "id": "corner-left",
+      "asset": "palisade-corner",
+      "x": -14.3,
+      "z": 14,
+      "yaw": 0
+    },
+    {
+      "id": "wall-return-1",
+      "asset": "palisade-straight",
+      "x": -14.3,
+      "z": 10,
+      "yaw": 1.57079632679
+    },
+    {
+      "id": "wall-return-2",
+      "asset": "palisade-straight",
+      "x": -14.3,
+      "z": 6,
+      "yaw": 1.57079632679
+    },
+    {
+      "id": "wall-return-end",
+      "asset": "palisade-end",
+      "x": -14.3,
+      "z": 3,
+      "yaw": 1.57079632679
+    },
+    {
+      "id": "wall-right",
+      "asset": "palisade-straight",
+      "x": 9.7,
+      "z": 14,
+      "yaw": 0
+    },
+    {
+      "id": "wall-right-end",
+      "asset": "palisade-end",
+      "x": 12.7,
+      "z": 14,
+      "yaw": 0
+    },
+    {
+      "id": "wood-crossing",
+      "asset": "timber-bridge",
+      "x": 23,
+      "z": 4,
+      "yaw": 1.57079632679,
+      "elevation": 0,
+      "grounding": false
+    },
+    {
+      "id": "stone-crossing",
+      "asset": "stone-bridge",
+      "x": 23,
+      "z": -15,
+      "yaw": 1.57079632679,
+      "elevation": 0,
+      "grounding": false
+    }
+  ],
+  "infrastructureGrade": {
+    "x": 9,
+    "z": 0,
+    "width": 66,
+    "depth": 58,
+    "height": 0,
+    "blend": 6
+  },
+  "infrastructureWater": {
+    "centerX": 23,
+    "halfWidth": 4,
+    "level": -0.65,
+    "depth": 1.4,
+    "bankWidth": 3,
+    "meander": 0.45,
+    "extent": 60
+  },
+  "infrastructureLandmarks": {
+    "lane": {
+      "z": 27,
+      "yaw": 0
+    },
+    "gate": {
+      "x": 3.7,
+      "z": 16.6,
+      "yaw": 0
+    },
+    "store": {
+      "x": -2.3,
+      "z": -1,
+      "yaw": -1.57079632679
+    },
+    "timber": {
+      "x": 13.8,
+      "z": 4,
+      "yaw": 1.57079632679
+    },
+    "stone": {
+      "x": 13.8,
+      "z": -15,
+      "yaw": 1.57079632679
+    }
   },
   "scene": [
     {

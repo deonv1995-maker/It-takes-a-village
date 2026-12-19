@@ -131,6 +131,11 @@ def main():
  for key,r in civic['buildings'].items():
   part,m=build_civic(key,r);manifest['buildings'][key]={'label':r['label'],'description':r['description'],**m,'model':export(part,key)}
  manifest['civic']=list(civic['buildings']);manifest['civicScene']=civic['scene'];manifest['civicGrade']=civic['grade']
+ from infrastructure_geometry import build_infrastructure
+ infra=json.loads((OUT/'infrastructure_recipes.json').read_text())
+ for key,r in infra['buildings'].items():
+  part,m=build_infrastructure(key,r);manifest['buildings'][key]={'label':r['label'],'description':r['description'],**m,'model':export(part,key)}
+ manifest['infrastructure']=list(infra['buildings']);manifest['infrastructureScene']=infra['scene'];manifest['infrastructureGrade']=infra['grade'];manifest['infrastructureWater']=infra['water'];manifest['infrastructureLandmarks']=infra['landmarks']
  # All positions in metres, local +Z faces the village lane.
  manifest['scene']=[
   {'id':'cottage-west','asset':'cottage','x':-6.8,'z':18,'yaw':1.37},

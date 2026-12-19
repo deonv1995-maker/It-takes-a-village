@@ -27,7 +27,7 @@ def shell(p,r,fy,ground=True):
    u=(j-(count-1)/2)*BAY;x=cx+c*u;z=cz-s*u;shape='doorway' if kind=='passage' else kind
    p.add(resize_y(wall(shape,r['fill']),h/WALL_H),(x,fy,z),yaw);parts.append('wall-'+shape)
    if ground:
-    p.add(foundation(BAY,.43,.59),(x,fy,z),yaw)
+    p.add(foundation(BAY,.43,.59),(x,fy+r.get('foundationOffset',0),z),yaw)
     intervals=[(-1,1)] if shape not in ('doorway','open') else ([(-1,-.53),(.53,1)] if shape=='doorway' else [(-1,-.84),(.84,1)])
     for a,b in intervals:
      q=(a+b)*.5

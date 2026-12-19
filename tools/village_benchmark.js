@@ -26,7 +26,7 @@ function prepareVillage(){
 }
 function villageFloor(x,z,base){
  let y=base;
- for(let t of sceneInstances){if(!t.a.floorHeight)continue;let [u,v]=localXZ(x,z,t);let zones=t.a.floorZones||[{x:0,z:0,width:t.a.width,depth:t.a.depth,height:t.a.floorHeight}];for(let q of zones)if(Math.abs(u-q.x)<=q.width/2+.08&&Math.abs(v-q.z)<=q.depth/2+.08)y=Math.max(y,t.y+q.height)}
+ for(let t of sceneInstances){if(!t.a.floorHeight)continue;let [u,v]=localXZ(x,z,t);let zones=t.a.floorZones||[{x:0,z:0,width:t.a.width,depth:t.a.depth,height:t.a.floorHeight}];for(let q of zones)if(Math.abs(u-q.x)<=q.width/2+.08&&Math.abs(v-q.z)<=q.depth/2+.08)y=Math.max(y,t.y+q.height+(q.riseZ||0)*Math.max(-.5,Math.min(.5,(v-q.z)/q.depth)))}
  return y;
 }
 function villageBlocked(x,z){
