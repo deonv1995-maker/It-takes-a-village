@@ -1,0 +1,1997 @@
+{
+  "version": 1,
+  "unit": "metres",
+  "stageOrder": [
+    "blueprint",
+    "foundation",
+    "frame",
+    "walls",
+    "roof",
+    "complete"
+  ],
+  "stageInfo": {
+    "blueprint": {
+      "label": "Marked-out blueprint",
+      "description": "Ground-level footprint, bay lines and doorway markers without collision."
+    },
+    "foundation": {
+      "label": "Stone foundation and floor",
+      "description": "Stone footing, raised plank platform and entrance steps; no wall collision."
+    },
+    "frame": {
+      "label": "Structural timber frame",
+      "description": "Actual wall posts, cross braces and entrance framing, with no wall infill."
+    },
+    "walls": {
+      "label": "Partial wall infill",
+      "description": "Alternating installed wall bays share the same posts and doorway positions."
+    },
+    "roof": {
+      "label": "Roof framework",
+      "description": "Fully infilled walls, exposed original rafters and ridge, with chimney where applicable."
+    },
+    "complete": {
+      "label": "Completed structure",
+      "description": "The approved original finished building, with roof covering, doors and fitted fixtures."
+    }
+  },
+  "assets": {
+    "cottage-blueprint": {
+      "width": 6.0,
+      "depth": 4.0,
+      "floorHeight": 0,
+      "colliders": [],
+      "components": [
+        "marked-footprint"
+      ],
+      "height": 0.36,
+      "model": {
+        "path": "art/construction/models/cottage-blueprint.glb",
+        "triangles": 280,
+        "vertices": 528,
+        "bytes": 109416,
+        "sha256": "f635913555bcfe5577f0f5a8458af84e99bb409efa74c490fcd7a357db1bce29"
+      },
+      "label": "Marked-out blueprint",
+      "description": "Ground-level footprint, bay lines and doorway markers without collision.",
+      "buildingId": "cottage",
+      "stageId": "blueprint",
+      "stageIndex": 0
+    },
+    "cottage-foundation": {
+      "width": 6.0,
+      "depth": 4.0,
+      "floorHeight": 0.2,
+      "colliders": [],
+      "components": [
+        "floor",
+        "entry-step"
+      ],
+      "height": 0.217,
+      "model": {
+        "path": "art/construction/models/cottage-foundation.glb",
+        "triangles": 276,
+        "vertices": 552,
+        "bytes": 182672,
+        "sha256": "0598f5464bc731f7ec4b095b3dff1794ad0d79c0eac9ae5a79eac0765f72af22"
+      },
+      "label": "Stone foundation and floor",
+      "description": "Stone footing, raised plank platform and entrance steps; no wall collision.",
+      "buildingId": "cottage",
+      "stageId": "foundation",
+      "stageIndex": 1
+    },
+    "cottage-frame": {
+      "width": 6.0,
+      "depth": 4.0,
+      "floorHeight": 0.2,
+      "colliders": [
+        {
+          "x": -2.0,
+          "z": 2.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": -0.765,
+          "z": 2.0,
+          "halfX": 0.235,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": 0.765,
+          "z": 2.0,
+          "halfX": 0.235,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": 2.0,
+          "z": 2.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": 2.0,
+          "z": -2.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 3.141592653589793
+        },
+        {
+          "x": 0.0,
+          "z": -2.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 3.141592653589793
+        },
+        {
+          "x": -2.0,
+          "z": -2.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 3.141592653589793
+        },
+        {
+          "x": -3.0,
+          "z": -1.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": -1.5707963267948966
+        },
+        {
+          "x": -3.0,
+          "z": 1.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": -1.5707963267948966
+        },
+        {
+          "x": 3.0,
+          "z": 1.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 1.5707963267948966
+        },
+        {
+          "x": 3.0,
+          "z": -1.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 1.5707963267948966
+        },
+        {
+          "x": -0.94,
+          "z": 3.0300000000000002,
+          "halfX": 0.085,
+          "halfZ": 0.085,
+          "yaw": 0
+        },
+        {
+          "x": 0.94,
+          "z": 3.0300000000000002,
+          "halfX": 0.085,
+          "halfZ": 0.085,
+          "yaw": 0
+        }
+      ],
+      "components": [
+        "floor",
+        "frame-window",
+        "frame-doorway",
+        "entry-step",
+        "frame-window",
+        "frame-solid",
+        "frame-solid",
+        "frame-window",
+        "frame-solid",
+        "frame-window",
+        "frame-window",
+        "frame-solid"
+      ],
+      "height": 2.8350000000000004,
+      "model": {
+        "path": "art/construction/models/cottage-frame.glb",
+        "triangles": 5120,
+        "vertices": 8856,
+        "bytes": 659268,
+        "sha256": "d39ff295a12b0d02e8a7581a6d28699a5627173c89ac0715bf7595d60e9ba761"
+      },
+      "label": "Structural timber frame",
+      "description": "Actual wall posts, cross braces and entrance framing, with no wall infill.",
+      "buildingId": "cottage",
+      "stageId": "frame",
+      "stageIndex": 2
+    },
+    "cottage-walls": {
+      "width": 6.0,
+      "depth": 4.0,
+      "floorHeight": 0.2,
+      "colliders": [
+        {
+          "x": -2.0,
+          "z": 2.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": -0.765,
+          "z": 2.0,
+          "halfX": 0.235,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": 0.765,
+          "z": 2.0,
+          "halfX": 0.235,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": 2.0,
+          "z": 2.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": 2.0,
+          "z": -2.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 3.141592653589793
+        },
+        {
+          "x": 0.0,
+          "z": -2.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 3.141592653589793
+        },
+        {
+          "x": -2.0,
+          "z": -2.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 3.141592653589793
+        },
+        {
+          "x": -3.0,
+          "z": -1.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": -1.5707963267948966
+        },
+        {
+          "x": -3.0,
+          "z": 1.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": -1.5707963267948966
+        },
+        {
+          "x": 3.0,
+          "z": 1.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 1.5707963267948966
+        },
+        {
+          "x": 3.0,
+          "z": -1.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 1.5707963267948966
+        },
+        {
+          "x": -0.94,
+          "z": 3.0300000000000002,
+          "halfX": 0.085,
+          "halfZ": 0.085,
+          "yaw": 0
+        },
+        {
+          "x": 0.94,
+          "z": 3.0300000000000002,
+          "halfX": 0.085,
+          "halfZ": 0.085,
+          "yaw": 0
+        }
+      ],
+      "components": [
+        "floor",
+        "wall-window",
+        "frame-doorway",
+        "entry-step",
+        "wall-window",
+        "frame-solid",
+        "wall-solid",
+        "frame-window",
+        "wall-solid",
+        "frame-window",
+        "frame-window",
+        "wall-solid"
+      ],
+      "height": 2.8350000000000004,
+      "model": {
+        "path": "art/construction/models/cottage-walls.glb",
+        "triangles": 5644,
+        "vertices": 9840,
+        "bytes": 774088,
+        "sha256": "751fe8fd52e12e0fe8b3381c2840bd6447af7ca46deea641627e5a2fa73b22a0"
+      },
+      "label": "Partial wall infill",
+      "description": "Alternating installed wall bays share the same posts and doorway positions.",
+      "buildingId": "cottage",
+      "stageId": "walls",
+      "stageIndex": 3
+    },
+    "cottage-roof": {
+      "width": 6.0,
+      "depth": 4.0,
+      "floorHeight": 0.2,
+      "colliders": [
+        {
+          "x": -2.0,
+          "z": 2.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": -0.765,
+          "z": 2.0,
+          "halfX": 0.235,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": 0.765,
+          "z": 2.0,
+          "halfX": 0.235,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": 2.0,
+          "z": 2.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": 2.0,
+          "z": -2.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 3.141592653589793
+        },
+        {
+          "x": 0.0,
+          "z": -2.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 3.141592653589793
+        },
+        {
+          "x": -2.0,
+          "z": -2.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 3.141592653589793
+        },
+        {
+          "x": -3.0,
+          "z": -1.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": -1.5707963267948966
+        },
+        {
+          "x": -3.0,
+          "z": 1.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": -1.5707963267948966
+        },
+        {
+          "x": 3.0,
+          "z": 1.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 1.5707963267948966
+        },
+        {
+          "x": 3.0,
+          "z": -1.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 1.5707963267948966
+        },
+        {
+          "x": -1.6800000000000002,
+          "z": -1.54,
+          "halfX": 0.83,
+          "halfZ": 0.48,
+          "yaw": 0
+        },
+        {
+          "x": -0.94,
+          "z": 3.0300000000000002,
+          "halfX": 0.085,
+          "halfZ": 0.085,
+          "yaw": 0
+        },
+        {
+          "x": 0.94,
+          "z": 3.0300000000000002,
+          "halfX": 0.085,
+          "halfZ": 0.085,
+          "yaw": 0
+        }
+      ],
+      "components": [
+        "floor",
+        "wall-window",
+        "wall-doorway",
+        "entry-step",
+        "wall-window",
+        "wall-solid",
+        "wall-solid",
+        "wall-window",
+        "wall-solid",
+        "wall-window",
+        "wall-window",
+        "wall-solid",
+        "roof-frame",
+        "roof-frame",
+        "roof-frame",
+        "roof-frame",
+        "fireplace",
+        "chimney"
+      ],
+      "height": 5.790000000000001,
+      "model": {
+        "path": "art/construction/models/cottage-roof.glb",
+        "triangles": 7864,
+        "vertices": 13824,
+        "bytes": 962760,
+        "sha256": "4b066606ff8d8576fac64442585e200e6db0fdfc0c33ef94cec68b64f7ddffd5"
+      },
+      "label": "Roof framework",
+      "description": "Fully infilled walls, exposed original rafters and ridge, with chimney where applicable.",
+      "buildingId": "cottage",
+      "stageId": "roof",
+      "stageIndex": 4
+    },
+    "cottage-complete": {
+      "label": "Completed structure",
+      "description": "The approved original finished building, with roof covering, doors and fitted fixtures.",
+      "width": 6.0,
+      "depth": 4.0,
+      "floorHeight": 0.2,
+      "colliders": [
+        {
+          "x": -2.0,
+          "z": 2.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": -0.765,
+          "z": 2.0,
+          "halfX": 0.235,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": 0.765,
+          "z": 2.0,
+          "halfX": 0.235,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": 2.0,
+          "z": 2.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": 2.0,
+          "z": -2.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 3.141592653589793
+        },
+        {
+          "x": 0.0,
+          "z": -2.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 3.141592653589793
+        },
+        {
+          "x": -2.0,
+          "z": -2.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 3.141592653589793
+        },
+        {
+          "x": -3.0,
+          "z": -1.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": -1.5707963267948966
+        },
+        {
+          "x": -3.0,
+          "z": 1.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": -1.5707963267948966
+        },
+        {
+          "x": 3.0,
+          "z": 1.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 1.5707963267948966
+        },
+        {
+          "x": 3.0,
+          "z": -1.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 1.5707963267948966
+        },
+        {
+          "x": -1.6800000000000002,
+          "z": -1.54,
+          "halfX": 0.83,
+          "halfZ": 0.48,
+          "yaw": 0
+        },
+        {
+          "x": -0.94,
+          "z": 3.0300000000000002,
+          "halfX": 0.085,
+          "halfZ": 0.085,
+          "yaw": 0
+        },
+        {
+          "x": 0.94,
+          "z": 3.0300000000000002,
+          "halfX": 0.085,
+          "halfZ": 0.085,
+          "yaw": 0
+        }
+      ],
+      "components": [
+        "floor",
+        "wall-window",
+        "wall-doorway",
+        "door",
+        "wall-window",
+        "wall-solid",
+        "wall-solid",
+        "wall-window",
+        "wall-solid",
+        "wall-window",
+        "wall-window",
+        "wall-solid",
+        "roof-thatch",
+        "roof-thatch",
+        "roof-thatch",
+        "roof-thatch",
+        "fireplace",
+        "chimney"
+      ],
+      "height": 5.720000000000001,
+      "model": {
+        "path": "art/architecture/models/cottage.glb",
+        "triangles": 8442,
+        "vertices": 14932,
+        "bytes": 1105420,
+        "sha256": "8eb5d64081456c7cb9109f1e8f42821a91ecc7e82ab2ecc49e97a6682493cc8c"
+      },
+      "residential": true,
+      "stories": 1,
+      "buildingId": "cottage",
+      "stageId": "complete",
+      "stageIndex": 5
+    },
+    "workshop-blueprint": {
+      "width": 6.0,
+      "depth": 4.0,
+      "floorHeight": 0,
+      "colliders": [],
+      "components": [
+        "marked-footprint"
+      ],
+      "height": 0.36,
+      "model": {
+        "path": "art/construction/models/workshop-blueprint.glb",
+        "triangles": 316,
+        "vertices": 600,
+        "bytes": 112800,
+        "sha256": "8af4fc4d8a6f50cc9a668ee3395f3607f79b1833fd5d5d3901fe7d2e492cf808"
+      },
+      "label": "Marked-out blueprint",
+      "description": "Ground-level footprint, bay lines and doorway markers without collision.",
+      "buildingId": "workshop",
+      "stageId": "blueprint",
+      "stageIndex": 0
+    },
+    "workshop-foundation": {
+      "width": 6.0,
+      "depth": 4.0,
+      "floorHeight": 0.2,
+      "colliders": [],
+      "components": [
+        "floor"
+      ],
+      "height": 0.217,
+      "model": {
+        "path": "art/construction/models/workshop-foundation.glb",
+        "triangles": 300,
+        "vertices": 600,
+        "bytes": 184928,
+        "sha256": "e82009b64434e575edd4adcb0dff05d415c7e8002418a84201c17094f308f351"
+      },
+      "label": "Stone foundation and floor",
+      "description": "Stone footing, raised plank platform and entrance steps; no wall collision.",
+      "buildingId": "workshop",
+      "stageId": "foundation",
+      "stageIndex": 1
+    },
+    "workshop-frame": {
+      "width": 6.0,
+      "depth": 4.0,
+      "floorHeight": 0.2,
+      "colliders": [
+        {
+          "x": -2.92,
+          "z": 2.0,
+          "halfX": 0.08,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": -1.08,
+          "z": 2.0,
+          "halfX": 0.08,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": -0.92,
+          "z": 2.0,
+          "halfX": 0.08,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": 0.92,
+          "z": 2.0,
+          "halfX": 0.08,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": 2.0,
+          "z": 2.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": 2.0,
+          "z": -2.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 3.141592653589793
+        },
+        {
+          "x": 0.0,
+          "z": -2.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 3.141592653589793
+        },
+        {
+          "x": -2.0,
+          "z": -2.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 3.141592653589793
+        },
+        {
+          "x": -3.0,
+          "z": -1.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": -1.5707963267948966
+        },
+        {
+          "x": -3.0,
+          "z": 1.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": -1.5707963267948966
+        },
+        {
+          "x": 3.0,
+          "z": 1.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 1.5707963267948966
+        },
+        {
+          "x": 3.0,
+          "z": -1.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 1.5707963267948966
+        }
+      ],
+      "components": [
+        "floor",
+        "frame-open",
+        "frame-open",
+        "frame-window",
+        "frame-solid",
+        "frame-solid",
+        "frame-window",
+        "frame-solid",
+        "frame-window",
+        "frame-window",
+        "frame-solid"
+      ],
+      "height": 2.8350000000000004,
+      "model": {
+        "path": "art/construction/models/workshop-frame.glb",
+        "triangles": 4780,
+        "vertices": 8280,
+        "bytes": 631900,
+        "sha256": "cac4a51fa1da79021fdcbcf4bc48fd545b8629afaf2ce801650ea113c4c986c9"
+      },
+      "label": "Structural timber frame",
+      "description": "Actual wall posts, cross braces and entrance framing, with no wall infill.",
+      "buildingId": "workshop",
+      "stageId": "frame",
+      "stageIndex": 2
+    },
+    "workshop-walls": {
+      "width": 6.0,
+      "depth": 4.0,
+      "floorHeight": 0.2,
+      "colliders": [
+        {
+          "x": -2.92,
+          "z": 2.0,
+          "halfX": 0.08,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": -1.08,
+          "z": 2.0,
+          "halfX": 0.08,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": -0.92,
+          "z": 2.0,
+          "halfX": 0.08,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": 0.92,
+          "z": 2.0,
+          "halfX": 0.08,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": 2.0,
+          "z": 2.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": 2.0,
+          "z": -2.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 3.141592653589793
+        },
+        {
+          "x": 0.0,
+          "z": -2.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 3.141592653589793
+        },
+        {
+          "x": -2.0,
+          "z": -2.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 3.141592653589793
+        },
+        {
+          "x": -3.0,
+          "z": -1.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": -1.5707963267948966
+        },
+        {
+          "x": -3.0,
+          "z": 1.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": -1.5707963267948966
+        },
+        {
+          "x": 3.0,
+          "z": 1.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 1.5707963267948966
+        },
+        {
+          "x": 3.0,
+          "z": -1.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 1.5707963267948966
+        }
+      ],
+      "components": [
+        "floor",
+        "wall-open",
+        "frame-open",
+        "wall-window",
+        "frame-solid",
+        "wall-solid",
+        "frame-window",
+        "wall-solid",
+        "frame-window",
+        "frame-window",
+        "wall-solid"
+      ],
+      "height": 2.8350000000000004,
+      "model": {
+        "path": "art/construction/models/workshop-walls.glb",
+        "triangles": 5096,
+        "vertices": 8880,
+        "bytes": 728572,
+        "sha256": "4aef233cc7051b1edddfb8f4defe715d85c2bf370ab0cc47db6075f947af9066"
+      },
+      "label": "Partial wall infill",
+      "description": "Alternating installed wall bays share the same posts and doorway positions.",
+      "buildingId": "workshop",
+      "stageId": "walls",
+      "stageIndex": 3
+    },
+    "workshop-roof": {
+      "width": 6.0,
+      "depth": 4.0,
+      "floorHeight": 0.2,
+      "colliders": [
+        {
+          "x": -2.92,
+          "z": 2.0,
+          "halfX": 0.08,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": -1.08,
+          "z": 2.0,
+          "halfX": 0.08,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": -0.92,
+          "z": 2.0,
+          "halfX": 0.08,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": 0.92,
+          "z": 2.0,
+          "halfX": 0.08,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": 2.0,
+          "z": 2.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": 2.0,
+          "z": -2.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 3.141592653589793
+        },
+        {
+          "x": 0.0,
+          "z": -2.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 3.141592653589793
+        },
+        {
+          "x": -2.0,
+          "z": -2.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 3.141592653589793
+        },
+        {
+          "x": -3.0,
+          "z": -1.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": -1.5707963267948966
+        },
+        {
+          "x": -3.0,
+          "z": 1.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": -1.5707963267948966
+        },
+        {
+          "x": 3.0,
+          "z": 1.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 1.5707963267948966
+        },
+        {
+          "x": 3.0,
+          "z": -1.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 1.5707963267948966
+        }
+      ],
+      "components": [
+        "floor",
+        "wall-open",
+        "wall-open",
+        "wall-window",
+        "wall-solid",
+        "wall-solid",
+        "wall-window",
+        "wall-solid",
+        "wall-window",
+        "wall-window",
+        "wall-solid",
+        "roof-frame",
+        "roof-frame",
+        "roof-frame",
+        "roof-frame"
+      ],
+      "height": 4.758000000000001,
+      "model": {
+        "path": "art/construction/models/workshop-roof.glb",
+        "triangles": 7024,
+        "vertices": 12312,
+        "bytes": 891204,
+        "sha256": "fcc4bc63a8dd00deb7ea4651a6ebdf83aa6ec4e2a23399413fe097a0a0478ca9"
+      },
+      "label": "Roof framework",
+      "description": "Fully infilled walls, exposed original rafters and ridge, with chimney where applicable.",
+      "buildingId": "workshop",
+      "stageId": "roof",
+      "stageIndex": 4
+    },
+    "workshop-complete": {
+      "label": "Completed structure",
+      "description": "The approved original finished building, with roof covering, doors and fitted fixtures.",
+      "width": 6.0,
+      "depth": 4.0,
+      "floorHeight": 0.2,
+      "colliders": [
+        {
+          "x": -2.92,
+          "z": 2.0,
+          "halfX": 0.08,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": -1.08,
+          "z": 2.0,
+          "halfX": 0.08,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": -0.92,
+          "z": 2.0,
+          "halfX": 0.08,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": 0.92,
+          "z": 2.0,
+          "halfX": 0.08,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": 2.0,
+          "z": 2.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": 2.0,
+          "z": -2.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 3.141592653589793
+        },
+        {
+          "x": 0.0,
+          "z": -2.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 3.141592653589793
+        },
+        {
+          "x": -2.0,
+          "z": -2.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 3.141592653589793
+        },
+        {
+          "x": -3.0,
+          "z": -1.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": -1.5707963267948966
+        },
+        {
+          "x": -3.0,
+          "z": 1.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": -1.5707963267948966
+        },
+        {
+          "x": 3.0,
+          "z": 1.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 1.5707963267948966
+        },
+        {
+          "x": 3.0,
+          "z": -1.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 1.5707963267948966
+        },
+        {
+          "x": -1.5,
+          "z": -1.3,
+          "halfX": 0.94,
+          "halfZ": 0.34,
+          "yaw": 0
+        },
+        {
+          "x": 1.62,
+          "z": -1.3,
+          "halfX": 0.94,
+          "halfZ": 0.34,
+          "yaw": 0
+        }
+      ],
+      "components": [
+        "floor",
+        "wall-open",
+        "wall-open",
+        "wall-window",
+        "wall-solid",
+        "wall-solid",
+        "wall-window",
+        "wall-solid",
+        "wall-window",
+        "wall-window",
+        "wall-solid",
+        "roof-shingle",
+        "roof-shingle",
+        "roof-shingle",
+        "roof-shingle",
+        "workbench"
+      ],
+      "height": 4.760000000000001,
+      "model": {
+        "path": "art/architecture/models/workshop.glb",
+        "triangles": 7780,
+        "vertices": 13692,
+        "bytes": 1035496,
+        "sha256": "334a31160e0185630c2fdee4e15e95fce883df4c40c36071e65839a047a827d0"
+      },
+      "buildingId": "workshop",
+      "stageId": "complete",
+      "stageIndex": 5
+    },
+    "storehouse-blueprint": {
+      "width": 4.0,
+      "depth": 6.0,
+      "floorHeight": 0,
+      "colliders": [],
+      "components": [
+        "marked-footprint"
+      ],
+      "height": 0.36,
+      "model": {
+        "path": "art/construction/models/storehouse-blueprint.glb",
+        "triangles": 280,
+        "vertices": 528,
+        "bytes": 109420,
+        "sha256": "87532effa6a5a5e61851eea5847d32312f9fae3b8365825e37bffaf82d14e427"
+      },
+      "label": "Marked-out blueprint",
+      "description": "Ground-level footprint, bay lines and doorway markers without collision.",
+      "buildingId": "storehouse",
+      "stageId": "blueprint",
+      "stageIndex": 0
+    },
+    "storehouse-foundation": {
+      "width": 4.0,
+      "depth": 6.0,
+      "floorHeight": 0.2,
+      "colliders": [],
+      "components": [
+        "floor",
+        "entry-step"
+      ],
+      "height": 0.217,
+      "model": {
+        "path": "art/construction/models/storehouse-foundation.glb",
+        "triangles": 276,
+        "vertices": 552,
+        "bytes": 182672,
+        "sha256": "7596df72fa1b7b14c42b9888f9ba0542f8127c79dbcfda4e7377010f9ce304c5"
+      },
+      "label": "Stone foundation and floor",
+      "description": "Stone footing, raised plank platform and entrance steps; no wall collision.",
+      "buildingId": "storehouse",
+      "stageId": "foundation",
+      "stageIndex": 1
+    },
+    "storehouse-frame": {
+      "width": 4.0,
+      "depth": 6.0,
+      "floorHeight": 0.2,
+      "colliders": [
+        {
+          "x": -1.765,
+          "z": 3.0,
+          "halfX": 0.235,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": -0.235,
+          "z": 3.0,
+          "halfX": 0.235,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": 1.0,
+          "z": 3.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": 1.0,
+          "z": -3.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 3.141592653589793
+        },
+        {
+          "x": -1.0,
+          "z": -3.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 3.141592653589793
+        },
+        {
+          "x": -2.0,
+          "z": -2.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": -1.5707963267948966
+        },
+        {
+          "x": -2.0,
+          "z": 0.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": -1.5707963267948966
+        },
+        {
+          "x": -2.0,
+          "z": 2.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": -1.5707963267948966
+        },
+        {
+          "x": 2.0,
+          "z": 2.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 1.5707963267948966
+        },
+        {
+          "x": 2.0,
+          "z": 0.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 1.5707963267948966
+        },
+        {
+          "x": 2.0,
+          "z": -2.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 1.5707963267948966
+        }
+      ],
+      "components": [
+        "floor",
+        "frame-doorway",
+        "entry-step",
+        "frame-solid",
+        "frame-solid",
+        "frame-solid",
+        "frame-solid",
+        "frame-window",
+        "frame-solid",
+        "frame-solid",
+        "frame-solid",
+        "frame-solid"
+      ],
+      "height": 2.8350000000000004,
+      "model": {
+        "path": "art/construction/models/storehouse-frame.glb",
+        "triangles": 4308,
+        "vertices": 7464,
+        "bytes": 593168,
+        "sha256": "3d5a558d5489ba2b9363f4554b22d1f721d71a6d294a86def74427589bd010c2"
+      },
+      "label": "Structural timber frame",
+      "description": "Actual wall posts, cross braces and entrance framing, with no wall infill.",
+      "buildingId": "storehouse",
+      "stageId": "frame",
+      "stageIndex": 2
+    },
+    "storehouse-walls": {
+      "width": 4.0,
+      "depth": 6.0,
+      "floorHeight": 0.2,
+      "colliders": [
+        {
+          "x": -1.765,
+          "z": 3.0,
+          "halfX": 0.235,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": -0.235,
+          "z": 3.0,
+          "halfX": 0.235,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": 1.0,
+          "z": 3.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": 1.0,
+          "z": -3.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 3.141592653589793
+        },
+        {
+          "x": -1.0,
+          "z": -3.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 3.141592653589793
+        },
+        {
+          "x": -2.0,
+          "z": -2.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": -1.5707963267948966
+        },
+        {
+          "x": -2.0,
+          "z": 0.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": -1.5707963267948966
+        },
+        {
+          "x": -2.0,
+          "z": 2.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": -1.5707963267948966
+        },
+        {
+          "x": 2.0,
+          "z": 2.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 1.5707963267948966
+        },
+        {
+          "x": 2.0,
+          "z": 0.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 1.5707963267948966
+        },
+        {
+          "x": 2.0,
+          "z": -2.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 1.5707963267948966
+        }
+      ],
+      "components": [
+        "floor",
+        "wall-doorway",
+        "entry-step",
+        "frame-solid",
+        "frame-solid",
+        "wall-solid",
+        "wall-solid",
+        "frame-window",
+        "wall-solid",
+        "frame-solid",
+        "wall-solid",
+        "frame-solid"
+      ],
+      "height": 2.8350000000000004,
+      "model": {
+        "path": "art/construction/models/storehouse-walls.glb",
+        "triangles": 4392,
+        "vertices": 7632,
+        "bytes": 601088,
+        "sha256": "970f303d57aeb9c3391f5b4c36434b2d921245ff7546cfffd4025c4510306df6"
+      },
+      "label": "Partial wall infill",
+      "description": "Alternating installed wall bays share the same posts and doorway positions.",
+      "buildingId": "storehouse",
+      "stageId": "walls",
+      "stageIndex": 3
+    },
+    "storehouse-roof": {
+      "width": 4.0,
+      "depth": 6.0,
+      "floorHeight": 0.2,
+      "colliders": [
+        {
+          "x": -1.765,
+          "z": 3.0,
+          "halfX": 0.235,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": -0.235,
+          "z": 3.0,
+          "halfX": 0.235,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": 1.0,
+          "z": 3.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": 1.0,
+          "z": -3.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 3.141592653589793
+        },
+        {
+          "x": -1.0,
+          "z": -3.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 3.141592653589793
+        },
+        {
+          "x": -2.0,
+          "z": -2.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": -1.5707963267948966
+        },
+        {
+          "x": -2.0,
+          "z": 0.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": -1.5707963267948966
+        },
+        {
+          "x": -2.0,
+          "z": 2.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": -1.5707963267948966
+        },
+        {
+          "x": 2.0,
+          "z": 2.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 1.5707963267948966
+        },
+        {
+          "x": 2.0,
+          "z": 0.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 1.5707963267948966
+        },
+        {
+          "x": 2.0,
+          "z": -2.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 1.5707963267948966
+        }
+      ],
+      "components": [
+        "floor",
+        "wall-doorway",
+        "entry-step",
+        "wall-solid",
+        "wall-solid",
+        "wall-solid",
+        "wall-solid",
+        "wall-window",
+        "wall-solid",
+        "wall-solid",
+        "wall-solid",
+        "wall-solid",
+        "roof-frame",
+        "roof-frame",
+        "roof-frame",
+        "roof-frame",
+        "roof-frame",
+        "roof-frame"
+      ],
+      "height": 4.638000000000001,
+      "model": {
+        "path": "art/construction/models/storehouse-roof.glb",
+        "triangles": 6000,
+        "vertices": 10440,
+        "bytes": 734248,
+        "sha256": "88978cf325447e0462f7c01d9dfdad75425d2e7fd0a8d9e7fe8c26cbdab10c90"
+      },
+      "label": "Roof framework",
+      "description": "Fully infilled walls, exposed original rafters and ridge, with chimney where applicable.",
+      "buildingId": "storehouse",
+      "stageId": "roof",
+      "stageIndex": 4
+    },
+    "storehouse-complete": {
+      "label": "Completed structure",
+      "description": "The approved original finished building, with roof covering, doors and fitted fixtures.",
+      "width": 4.0,
+      "depth": 6.0,
+      "floorHeight": 0.2,
+      "colliders": [
+        {
+          "x": -1.765,
+          "z": 3.0,
+          "halfX": 0.235,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": -0.235,
+          "z": 3.0,
+          "halfX": 0.235,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": 1.0,
+          "z": 3.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": 1.0,
+          "z": -3.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 3.141592653589793
+        },
+        {
+          "x": -1.0,
+          "z": -3.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 3.141592653589793
+        },
+        {
+          "x": -2.0,
+          "z": -2.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": -1.5707963267948966
+        },
+        {
+          "x": -2.0,
+          "z": 0.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": -1.5707963267948966
+        },
+        {
+          "x": -2.0,
+          "z": 2.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": -1.5707963267948966
+        },
+        {
+          "x": 2.0,
+          "z": 2.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 1.5707963267948966
+        },
+        {
+          "x": 2.0,
+          "z": 0.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 1.5707963267948966
+        },
+        {
+          "x": 2.0,
+          "z": -2.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 1.5707963267948966
+        }
+      ],
+      "components": [
+        "floor",
+        "wall-doorway",
+        "door",
+        "wall-solid",
+        "wall-solid",
+        "wall-solid",
+        "wall-solid",
+        "wall-window",
+        "wall-solid",
+        "wall-solid",
+        "wall-solid",
+        "wall-solid",
+        "roof-shingle",
+        "roof-shingle",
+        "roof-shingle",
+        "roof-shingle",
+        "roof-shingle",
+        "roof-shingle"
+      ],
+      "height": 4.640000000000001,
+      "model": {
+        "path": "art/architecture/models/storehouse.glb",
+        "triangles": 6636,
+        "vertices": 11660,
+        "bytes": 870816,
+        "sha256": "f7b3ec26aa195764d56d5434e4f58d142455ec7f2008094b726a84bf9752b3ac"
+      },
+      "buildingId": "storehouse",
+      "stageId": "complete",
+      "stageIndex": 5
+    }
+  },
+  "families": {
+    "cottage": {
+      "label": "Hearthside cottage",
+      "description": "Tall thatched gables, stone hearth, timber porch and open door.",
+      "stages": [
+        "cottage-blueprint",
+        "cottage-foundation",
+        "cottage-frame",
+        "cottage-walls",
+        "cottage-roof",
+        "cottage-complete"
+      ],
+      "entrances": [
+        {
+          "x": 0.0,
+          "z": 2.0,
+          "kind": "doorway"
+        }
+      ],
+      "layout": [
+        {
+          "id": "blueprint",
+          "asset": "cottage-blueprint",
+          "x": -12,
+          "z": 14,
+          "yaw": 1.5707963267948966,
+          "elevation": 0,
+          "grounding": false
+        },
+        {
+          "id": "foundation",
+          "asset": "cottage-foundation",
+          "x": 12,
+          "z": 14,
+          "yaw": -1.5707963267948966,
+          "elevation": 0,
+          "grounding": false
+        },
+        {
+          "id": "frame",
+          "asset": "cottage-frame",
+          "x": -12,
+          "z": 0,
+          "yaw": 1.5707963267948966,
+          "elevation": 0,
+          "grounding": false
+        },
+        {
+          "id": "walls",
+          "asset": "cottage-walls",
+          "x": 12,
+          "z": 0,
+          "yaw": -1.5707963267948966,
+          "elevation": 0,
+          "grounding": false
+        },
+        {
+          "id": "roof",
+          "asset": "cottage-roof",
+          "x": -12,
+          "z": -14,
+          "yaw": 1.5707963267948966,
+          "elevation": 0,
+          "grounding": false
+        },
+        {
+          "id": "complete",
+          "asset": "cottage-complete",
+          "x": 12,
+          "z": -14,
+          "yaw": -1.5707963267948966,
+          "elevation": 0,
+          "grounding": false
+        }
+      ],
+      "landmarks": {
+        "lane": {
+          "z": 27,
+          "yaw": 0
+        },
+        "blueprint": {
+          "x": -7.3,
+          "z": 14,
+          "yaw": 4.71238898038469
+        },
+        "foundation": {
+          "x": 7.3,
+          "z": 14,
+          "yaw": 1.5707963267948966
+        },
+        "frame": {
+          "x": -7.3,
+          "z": 0,
+          "yaw": 4.71238898038469
+        },
+        "walls": {
+          "x": 7.3,
+          "z": 0,
+          "yaw": 1.5707963267948966
+        },
+        "roof": {
+          "x": -7.3,
+          "z": -14,
+          "yaw": 4.71238898038469
+        },
+        "complete": {
+          "x": 7.3,
+          "z": -14,
+          "yaw": 1.5707963267948966
+        }
+      }
+    },
+    "workshop": {
+      "label": "Open-front carpenter's workshop",
+      "description": "Two open working bays, plank workbench and low timber shingle roof.",
+      "stages": [
+        "workshop-blueprint",
+        "workshop-foundation",
+        "workshop-frame",
+        "workshop-walls",
+        "workshop-roof",
+        "workshop-complete"
+      ],
+      "entrances": [
+        {
+          "x": -2.0,
+          "z": 2.0,
+          "kind": "open"
+        },
+        {
+          "x": 0.0,
+          "z": 2.0,
+          "kind": "open"
+        }
+      ],
+      "layout": [
+        {
+          "id": "blueprint",
+          "asset": "workshop-blueprint",
+          "x": -12,
+          "z": 14,
+          "yaw": 1.5707963267948966,
+          "elevation": 0,
+          "grounding": false
+        },
+        {
+          "id": "foundation",
+          "asset": "workshop-foundation",
+          "x": 12,
+          "z": 14,
+          "yaw": -1.5707963267948966,
+          "elevation": 0,
+          "grounding": false
+        },
+        {
+          "id": "frame",
+          "asset": "workshop-frame",
+          "x": -12,
+          "z": 0,
+          "yaw": 1.5707963267948966,
+          "elevation": 0,
+          "grounding": false
+        },
+        {
+          "id": "walls",
+          "asset": "workshop-walls",
+          "x": 12,
+          "z": 0,
+          "yaw": -1.5707963267948966,
+          "elevation": 0,
+          "grounding": false
+        },
+        {
+          "id": "roof",
+          "asset": "workshop-roof",
+          "x": -12,
+          "z": -14,
+          "yaw": 1.5707963267948966,
+          "elevation": 0,
+          "grounding": false
+        },
+        {
+          "id": "complete",
+          "asset": "workshop-complete",
+          "x": 12,
+          "z": -14,
+          "yaw": -1.5707963267948966,
+          "elevation": 0,
+          "grounding": false
+        }
+      ],
+      "landmarks": {
+        "lane": {
+          "z": 27,
+          "yaw": 0
+        },
+        "blueprint": {
+          "x": -7.3,
+          "z": 14,
+          "yaw": 4.71238898038469
+        },
+        "foundation": {
+          "x": 7.3,
+          "z": 14,
+          "yaw": 1.5707963267948966
+        },
+        "frame": {
+          "x": -7.3,
+          "z": 0,
+          "yaw": 4.71238898038469
+        },
+        "walls": {
+          "x": 7.3,
+          "z": 0,
+          "yaw": 1.5707963267948966
+        },
+        "roof": {
+          "x": -7.3,
+          "z": -14,
+          "yaw": 4.71238898038469
+        },
+        "complete": {
+          "x": 7.3,
+          "z": -14,
+          "yaw": 1.5707963267948966
+        }
+      }
+    },
+    "storehouse": {
+      "label": "Timber storehouse",
+      "description": "Narrower, deeper plank-clad building, stone footing and sheltered entrance.",
+      "stages": [
+        "storehouse-blueprint",
+        "storehouse-foundation",
+        "storehouse-frame",
+        "storehouse-walls",
+        "storehouse-roof",
+        "storehouse-complete"
+      ],
+      "entrances": [
+        {
+          "x": -1.0,
+          "z": 3.0,
+          "kind": "doorway"
+        }
+      ],
+      "layout": [
+        {
+          "id": "blueprint",
+          "asset": "storehouse-blueprint",
+          "x": -12,
+          "z": 14,
+          "yaw": 1.5707963267948966,
+          "elevation": 0,
+          "grounding": false
+        },
+        {
+          "id": "foundation",
+          "asset": "storehouse-foundation",
+          "x": 12,
+          "z": 14,
+          "yaw": -1.5707963267948966,
+          "elevation": 0,
+          "grounding": false
+        },
+        {
+          "id": "frame",
+          "asset": "storehouse-frame",
+          "x": -12,
+          "z": 0,
+          "yaw": 1.5707963267948966,
+          "elevation": 0,
+          "grounding": false
+        },
+        {
+          "id": "walls",
+          "asset": "storehouse-walls",
+          "x": 12,
+          "z": 0,
+          "yaw": -1.5707963267948966,
+          "elevation": 0,
+          "grounding": false
+        },
+        {
+          "id": "roof",
+          "asset": "storehouse-roof",
+          "x": -12,
+          "z": -14,
+          "yaw": 1.5707963267948966,
+          "elevation": 0,
+          "grounding": false
+        },
+        {
+          "id": "complete",
+          "asset": "storehouse-complete",
+          "x": 12,
+          "z": -14,
+          "yaw": -1.5707963267948966,
+          "elevation": 0,
+          "grounding": false
+        }
+      ],
+      "landmarks": {
+        "lane": {
+          "z": 27,
+          "yaw": 0
+        },
+        "blueprint": {
+          "x": -7.3,
+          "z": 14,
+          "yaw": 4.71238898038469
+        },
+        "foundation": {
+          "x": 7.3,
+          "z": 14,
+          "yaw": 1.5707963267948966
+        },
+        "frame": {
+          "x": -7.3,
+          "z": 0,
+          "yaw": 4.71238898038469
+        },
+        "walls": {
+          "x": 7.3,
+          "z": 0,
+          "yaw": 1.5707963267948966
+        },
+        "roof": {
+          "x": -7.3,
+          "z": -14,
+          "yaw": 4.71238898038469
+        },
+        "complete": {
+          "x": 7.3,
+          "z": -14,
+          "yaw": 1.5707963267948966
+        }
+      }
+    }
+  },
+  "grade": {
+    "x": 0,
+    "z": 0,
+    "width": 42,
+    "depth": 44,
+    "height": 0,
+    "blend": 6
+  }
+}

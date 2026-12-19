@@ -42,16 +42,17 @@ class Part:
 def rect(p,mat,x0,x1,y0,y1,z=0,depth=.18,tint=(1,1,1)):
  if x1-x0>.001 and y1-y0>.001:p.box(mat,((x0+x1)/2,(y0+y1)/2,z),(x1-x0,y1-y0,depth),tint)
 
-def wall(kind='solid',fill='plaster'):
+def wall(kind='solid',fill='plaster',frame_only=False):
  p=Part();h=WALL_H
  # Continuous wall pieces around actual voids, not overlay textures.
  if kind=='doorway':x0,x1,y0,y1=-.53,.53,0,2.14
  elif kind=='window':x0,x1,y0,y1=-.46,.46,.94,1.92
  elif kind=='open':x0,x1,y0,y1=-.84,.84,0,2.38
  else:x0=x1=0;y0=y1=0
- if kind=='solid':rect(p,fill,-1,1,0,h,tint=(.96,.96,.91))
- else:
-  rect(p,fill,-1,x0,0,h);rect(p,fill,x1,1,0,h);rect(p,fill,x0,x1,0,y0);rect(p,fill,x0,x1,y1,h)
+ if not frame_only:
+  if kind=='solid':rect(p,fill,-1,1,0,h,tint=(.96,.96,.91))
+  else:
+   rect(p,fill,-1,x0,0,h);rect(p,fill,x1,1,0,h);rect(p,fill,x0,x1,0,y0);rect(p,fill,x0,x1,y1,h)
  # Bevel-cut structural timbers with real opening framing.
  for z in [-.105,.105]:
   for x in [-.92,.92]:p.beam((x,.02,z),(x,h,z),.155,.135)
@@ -68,7 +69,7 @@ def wall(kind='solid',fill='plaster'):
   if kind=='window':
    p.beam((0,y0,z+.025),(0,y1,z+.025),.055,.07)
    p.beam((x0,(y0+y1)/2,z+.025),(x1,(y0+y1)/2,z+.025),.05,.07)
- if kind=='window':
+ if kind=='window' and not frame_only:
   p.add(shutter(),(-.70,.95,.25),-.13);p.add(shutter(),(.70,.95,.25),.13)
   p.box('timber',(0,.91,.24),(1.18,.13,.37))
  return p

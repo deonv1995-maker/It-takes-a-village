@@ -110,3 +110,7 @@ Nine original infrastructure models complete the initial building catalogue: res
 ### Tools, equipment and harvested materials — Alpha 10C
 
 [Equipment and resource pack](art/equipment/README.md): thirty standalone GLBs, 8,465 total unique triangles, with twelve handheld grip/working-point anchors and four workstations. The isolated equipment yard uses two existing workshops, 7 workbenches, 3 other stations and 26 independent items (38 placements). Benches expose model-derived surface bounds and height for deterministic display packing. Actual GLB imports, deterministic builds and all benchmark regression tests pass; gear, resources and stations remain art only. No phone GPU measurements or gameplay-equipment architecture changes. Next: construction-stage variants (10D).
+
+### Construction Stage Art — Alpha 10D
+
+[Construction stage kit](art/construction/README.md): three base building families each demonstrate six stages (15 new GLBs plus the three original, unchanged completed models). Actual model renders, a touch-friendly stage inspector and three walkable construction yards. Geometry derives from existing recipes with stage-specific traversal metadata rather than duplicate buildings. This is art preproduction, not playable construction or NPC jobs.

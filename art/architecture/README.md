@@ -144,4 +144,8 @@ node tools/test_forest_benchmark.cjs dist infrastructure
 python tools/test_forest_shaders.py dist/infrastructure/index.html
 ```
 
-The gallery includes actual model renders, two storage roof cutaways and an illustrative environment using the actual assets in their authored positions. Collision/floor tests sample both entire bridge decks, verify gates, walls, seam, corner, rails, water blocking, slopes, and shortcut clearance. Prior assets are unchanged byte-for-byte. Native shader compilation and mocked runtime checks are not genuine mobile GPU profiling. Final LOD, interactive props, construction stages, expanded crop/orchard art and world integration remain open.
+The gallery includes actual model renders, two storage roof cutaways and an illustrative environment using the actual assets in their authored positions. Collision/floor tests sample both entire bridge decks, verify gates, walls, seam, corner, rails, water blocking, slopes, and shortcut clearance. Prior assets are unchanged byte-for-byte. Native shader compilation and mocked runtime checks are not genuine mobile GPU profiling. Final LOD, interactive props, construction stages for additional building families, expanded crop/orchard art and world integration remain open.
+
+## Progressive construction stage geometry (Alpha 10D)
+
+The original cottage, open-front workshop and generic storehouse now support optional incomplete stage generation via the same architecture recipe builder. See [construction art](../construction/README.md) for stage policy, generated manifest and inspection yards. The completed models and metadata are unchanged; stage adapters for other building recipes remain open.

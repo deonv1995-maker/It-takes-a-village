@@ -28,7 +28,17 @@ def step(p,x,z,wide=1.35):
  p.box('masonry',(x,.065,z+.23),(wide,.13,.48))
  p.box('masonry',(x,.147,z+.04),(wide,.14,.43))
 
-def building(key,r):
+# Construction stage identifiers are stable art metadata, not gameplay rules.
+# The default full build follows the original operations in their original order.
+BUILD_STAGES=('foundation','frame','walls','roof','complete')
+def timber_only(part):
+ result=Part()
+ if 'timber' in part.meshes:result.meshes['timber']=part.meshes['timber']
+ return result
+
+def building(key,r,stage='complete'):
+ level=BUILD_STAGES.index(stage)
+ framed=level>=1;walls=level>=2;roof=level>=3;complete=level==4
  p=Part();w=r['widthBays']*BAY;d=r['depthBays']*BAY;fy=.20;ey=fy+WALL_H;rise=r['rise'];fill=r['fill'];coll=[];parts=[]
  # The continuous floor/foundation is lower than the doorway threshold; ground layout levels
  # the footprint at the benchmark. Foundation walls extend below grade.
@@ -38,49 +48,59 @@ def building(key,r):
   c,s=math.cos(yaw),math.sin(yaw)
   for j,kind in enumerate(r['walls'][side]):
    u=(j-(count-1)/2)*BAY;x=cx+c*u;z=cz-s*u
-   p.add(wall(kind,fill),(x,fy,z),yaw);parts.append('wall-'+kind)
+   if framed:
+    # Partial walls alternate infilled bays, leaving recognizable exposed frames.
+    installed=roof or (walls and (j+(side in ('back','right')))%2==0)
+    p.add(wall(kind,fill,frame_only=not installed),(x,fy,z),yaw)
+    parts.append(('wall-' if installed else 'frame-')+kind)
    p.add(foundation(BAY,.36,.49),(x,fy,z),yaw)
    # Collider intervals around the actual voids, local building frame.
    intervals=[(-1,1)] if kind not in ('doorway','open') else ([(-1,-.53),(.53,1)] if kind=='doorway' else [(-1,-.84),(.84,1)])
-   for l,h in intervals:
+   for l,h in intervals if framed else []:
     u0=(l+h)/2;coll.append({'x':round(x+c*u0,5),'z':round(z-s*u0,5),'halfX':round((h-l)/2,5),'halfZ':.13,'yaw':yaw})
    if side=='front' and kind=='doorway':
-    if r['door']:
+    if r['door'] and complete:
      # Door leaf hinged inward at left hand jamb; aperture remains navigable.
      angle=math.pi*.48;p.add(door(),(x-.53+math.cos(angle)*.515,fy,z-math.sin(angle)*.515),angle)
      # Rotate leaf inward (-Z) instead of an exterior barrier.
-    step(p,x,d/2);parts.append('door')
+    step(p,x,d/2);parts.append('door' if complete else 'entry-step')
    if side=='front' and kind=='open':step(p,x,d/2,1.75)
- # Roof split into standard two metre bays; same authoring function as roof modules.
- for side in [-1,1]:
-  run=w/2+.43
-  for j in range(r['depthBays']):
-   # Extend gable eaves beyond the ends, snapped onto continuous seams.
-   length=2.0+(.36 if j in (0,r['depthBays']-1) else 0)
-   z=(j-(r['depthBays']-1)/2)*2 + (-.18 if j==0 else .18 if j==r['depthBays']-1 else 0)
-   p.add(roof_half(r['roof'],run,rise,length,-side),(side*run,ey,z))
-   parts.append('roof-'+r['roof'])
- for z,yaw in [(d/2,0),(-d/2,math.pi)]:p.add(gable(w,rise-.05,fill,max(.05,rise*.43/(w/2+.43)-.05)),(0,ey-.015,z),yaw)
- p.beam((0,ey+rise+.025,-d/2-.48),(0,ey+rise+.025,d/2+.48),.18 if r['roof']=='thatch' else .14,.18)
- # Exposed flying ridge timbers at gable tips.
- for z in [-d/2-.37,d/2+.37]:
-  for s in [-1,1]:p.beam((s*.46,ey+rise-.27,z),(-s*.10,ey+rise+.15,z),.12,.12)
- if r['hearth']:
+ # Roof assembly and the skeleton share the same roof parts and transforms.
+ if roof:
+  # Roof split into standard two metre bays; same authoring function as roof modules.
+  for side in [-1,1]:
+   run=w/2+.43
+   for j in range(r['depthBays']):
+    length=2.0+(.36 if j in (0,r['depthBays']-1) else 0)
+    z=(j-(r['depthBays']-1)/2)*2 + (-.18 if j==0 else .18 if j==r['depthBays']-1 else 0)
+    part=roof_half(r['roof'],run,rise,length,-side)
+    p.add(part if complete else timber_only(part),(side*run,ey,z))
+    parts.append('roof-'+r['roof'] if complete else 'roof-frame')
+  for z,yaw in [(d/2,0),(-d/2,math.pi)]:
+   part=gable(w,rise-.05,fill,max(.05,rise*.43/(w/2+.43)-.05))
+   p.add(part if complete else timber_only(part),(0,ey-.015,z),yaw)
+  p.beam((0,ey+rise+.025,-d/2-.48),(0,ey+rise+.025,d/2+.48),.18 if r['roof']=='thatch' else .14,.18)
+  for z in [-d/2-.37,d/2+.37]:
+   for s in [-1,1]:p.beam((s*.46,ey+rise-.27,z),(-s*.10,ey+rise+.15,z),.12,.12)
+ if r['hearth'] and roof:
   hx=-w*.28;hz=-d/2+.46;p.add(fireplace(),(hx,fy,hz));parts.append('fireplace')
   p.add(chimney(ey+rise+.65-(fy+1.86)),(hx,fy+1.86,hz-.11));parts.append('chimney')
   coll.append({'x':hx,'z':hz,'halfX':.83,'halfZ':.48,'yaw':0})
- if r['porch']:
+ if r['porch'] and framed:
   # Lean-to porch roof built from the same generic roof strip (rotated to run along depth).
   for x in [-.94,.94]:p.beam((x,0,d/2+1.03),(x,2.18,d/2+1.03),.15,.15)
   p.beam((-1.13,2.19,d/2+1.03),(1.13,2.19,d/2+1.03),.15,.17)
-  p.add(roof_half('thatch',1.40,.51,2.46,1),(0,2.24,d/2+1.24),math.pi/2)
+  if roof:
+   part=roof_half('thatch',1.40,.51,2.46,1)
+   p.add(part if complete else timber_only(part),(0,2.24,d/2+1.24),math.pi/2)
   for x in [-.94,.94]:
    p.beam((x,1.65,d/2+1.03),(x,2.18,d/2+.54),.10,.10)
    coll.append({'x':x,'z':d/2+1.03,'halfX':.085,'halfZ':.085,'yaw':0})
- if r['bench']:
+ if r['bench'] and complete:
   p.add(bench(),(-w*.25,fy,-d/2+.70));p.add(bench(),(w*.27,fy,-d/2+.70));parts.append('workbench')
   for x in (-w*.25,w*.27):coll.append({'x':x,'z':-d/2+.70,'halfX':.94,'halfZ':.34,'yaw':0})
- return p,{'width':w,'depth':d,'floorHeight':fy,'colliders':coll,'components':parts,'height':ey+rise+.65 if r['hearth'] else ey+rise+.20}
+ height=(ey+rise+.65 if r['hearth'] else ey+rise+.20) if complete else max(v[1] for m in p.meshes.values() for v in m.p)
+ return p,{'width':w,'depth':d,'floorHeight':fy,'colliders':coll,'components':parts,'height':height}
 
 def main():
  make_textures()
