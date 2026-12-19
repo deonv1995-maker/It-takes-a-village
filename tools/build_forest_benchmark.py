@@ -15,7 +15,18 @@ for key,v in vegetation.items():
  model=root/v['model']['path'];shutil.copy2(model,dist/'vegetation'/model.name)
  veg[key]=dict(v,model={'url':'../vegetation/'+model.name,'triangles':v['model']['triangles']})
 for file in (root/'art/vegetation/previews').glob('*.jpg'):shutil.copy2(file,dist/'vegetation-previews'/file.name)
+ground=json.loads((root/'art/terrain/manifest.json').read_text())
+for d in ('terrain-models','terrain-textures','terrain-previews','terrain-gallery'):(dist/d).mkdir(exist_ok=True)
+terrain_data={'layers':[],'assets':{}}
+for layer in ground['layers']:
+ src=root/layer['path'];shutil.copy2(src,dist/'terrain-textures'/src.name)
+ terrain_data['layers'].append(dict(layer,url='../terrain-textures/'+src.name))
+for key,v in ground['assets'].items():
+ model=root/v['model']['path'];shutil.copy2(model,dist/'terrain-models'/model.name)
+ terrain_data['assets'][key]=dict(v,model={'url':'../terrain-models/'+model.name,'triangles':v['model']['triangles']})
+for file in (root/'art/terrain/previews').glob('*.jpg'):shutil.copy2(file,dist/'terrain-previews'/file.name)
 template=(root/'tools/forest_benchmark_template.html').read_text()
+template=template.replace('__GROUND_DATA__',json.dumps(terrain_data,separators=(',',':'))).replace('__TERRAIN_MODULE__',(root/'tools/terrain_benchmark.js').read_text())
 (dist/'forest/index.html').write_text(template.replace('__FOREST_DATA__',json.dumps(data,separators=(',',':'))).replace('__VEG_DATA__',json.dumps(veg,separators=(',',':'))))
 studio=dist/'index.html';s=studio.read_text()
 if 'href="forest/"' not in s:
@@ -31,3 +42,17 @@ if 'href="vegetation-gallery/"' not in studio_text:
  studio_text=studio_text.replace('<a href="forest/"','<a href="vegetation-gallery/" style="color:#e6eddb;background:#344938;border:1px solid #758771;padding:10px;border-radius:7px;text-decoration:none;font-size:13px">Vegetation</a><a href="forest/"',1)
  studio.write_text(studio_text)
 print('Built',dist/'forest/index.html')
+
+# Use the same gallery presentation as the vegetation pack.
+surface_tiles=''.join(f'<article><img loading="lazy" src="../terrain-textures/{html.escape(layer["key"])}.jpg" alt="{html.escape(layer["key"])} tiling material"><div><h2>{html.escape(layer["key"].title())}</h2><p>Repeating ground material</p></div></article>' for layer in ground['layers'])
+stone_tiles=''.join(f'<article><img loading="lazy" src="../terrain-previews/{html.escape(key)}.jpg" alt="{html.escape(v["label"])} rendered from actual GLB"><div><h2>{html.escape(v["label"])}</h2><p>{v["model"]["triangles"]:,} triangles</p></div></article>' for key,v in ground['assets'].items())
+page=gallery.joinpath('index.html').read_text().replace('Vegetation Pack 01','Terrain Pack 01').replace('Forest Floor','Ground &amp; Stone').replace(' · rendered models',' · surfaces and rendered models').replace(tiles,surface_tiles+stone_tiles)
+(dist/'terrain-gallery/index.html').write_text(page)
+s=studio.read_text()
+if 'href="terrain-gallery/"' not in s:
+ s=s.replace('<a href="vegetation-gallery/"','<a href="terrain-gallery/" style="color:#e6eddb;background:#344938;border:1px solid #758771;padding:10px;border-radius:7px;text-decoration:none;font-size:13px">Terrain</a><a href="vegetation-gallery/"',1)
+if 'class="studio-nav"' not in s:
+ s=s.replace('<a href="terrain-gallery/"','<nav class="studio-nav" aria-label="Asset studios"><a href="terrain-gallery/"',1).replace('</a></header>','</a></nav></header>',1)
+ s=s.replace('</style>','header{flex-wrap:wrap}.studio-nav{display:flex;flex-wrap:wrap;gap:7px}.studio-nav a{display:inline-flex;align-items:center;min-height:44px}@media(max-width:480px){.studio-nav{width:100%}.studio-nav a{flex:1;justify-content:center}}</style>',1)
+studio.write_text(s)
+

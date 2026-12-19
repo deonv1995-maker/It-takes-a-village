@@ -1,11 +1,11 @@
-# Woodland Testing Ground — Alpha 02
+# Woodland Testing Ground — Alpha 03
 
 A deliberately limited, walkable mobile-browser benchmark for the V2 oak, birch and Scots pine GLB assets and Vegetation Pack 01. It is not the final world map or game renderer.
 
 ## Features
 - Fixed deterministic tree distribution, three adjustable densities (80, 160, 240 trees), varied tree scale and rotation.
 - Touch movement joystick, drag-to-look, desktop keyboard movement, reset position and simple trunk-cylinder collision.
-- Procedural terrain and winding trail for scale and navigation testing. Materials are placeholders pending the vegetation and terrain packs.
+- Procedural terrain and winding trail for scale and navigation testing. Alpha 03 replaces the placeholder color with four repeating original ground surfaces.
 - Shared model textures by species; per-species and per-LOD instanced draw groups; 19 m near-detail threshold, 73 m render-distance threshold and coarse view-direction culling. These values are experimental, not locked game budgets.
 - Frame-rate readout, submitted trees, estimated submitted triangle count including terrain, and draw calls.
 - Hosted as a separate route in the existing private asset studio. The previous Tree Studio and rendered-view fallback remain available.
@@ -28,3 +28,11 @@ Test performance at all three densities and check visibility, silhouette, LOD tr
 - Rebuild vegetation before updating the hosted benchmark: `python tools/build_vegetation.py`; render previews with Blender as described in the pack README; then run the existing hosted studio and benchmark build steps.
 - The updated mocked test loads all 15 GLBs, verifies the cover toggle and complete deterministic candidate set, and exercises input and draw submission. It is not a GPU benchmark. Actual mobile frame rates, alpha overdraw and visual review remain open.
 - Next: review the forest cover balance on device and produce the rocks and terrain materials pack.
+
+## Alpha 03 — natural ground and rocks
+- The ground uses one WebGL2 texture array, four 256×256 mipmapped repeat layers (approximately 2 m per tile), macro-scale color variation, a smooth irregular trail edge, and slope/patch-driven exposed stone. No normal map or extra render pass yet.
+- Six original opaque rock models (48–168 triangles each), two shared material textures, and 420 seeded instance candidates with per-type distance culling, tree/trail avoidance and large-rock cylindrical collision hints. Small rocks are decorative, not harvestable.
+- Ground detail checkbox compares the original procedural ground with the textured ground and rocks. Existing tree and cover controls remain.
+- Rebuild with `python tools/build_terrain.py` and `blender -b -t 4 --python tools/render_terrain.py` before the existing hosted build steps. Run `node tools/test_forest_benchmark.cjs dist` (25 asset downloads, density/cover/detail controls, trail clearance, first-frame submission) and optional Linux native shader compilation: `python tools/test_forest_shaders.py dist/forest/index.html`.
+- Verified actual GLB imports and triangle counts, byte-identical regenerated GLBs/materials, successful GLES 3 shader compile/link, mocked renderer control flow and rendered gallery in cloud browser. The cloud browser cannot initialize WebGL2; therefore actual interactive GPU rendering and frame rate remain unverified on this environment. No performance estimate based on mocked FPS.
+- Next milestone: a small modular building kit and an inhabited settlement art benchmark. Water, terrain relief/lighting and performance profiling remain open; no gameplay or final renderer decisions are implied.
