@@ -73,3 +73,7 @@ Define the visual asset standard, select camera and deployment targets before sp
 ### Village Architecture Pack 01 — Village Alpha 04
 
 [Modular architecture assets](art/architecture/README.md): six original surface textures, 17 reusable metre-scale parts and three recipe-assembled buildings. Separate walkable village benchmark uses the same renderer as Woodland Alpha 03, with a seven-instance layout, graded building footprints, actual door/window openings, wall collision hints, raised floor traversal, and an architecture gallery with native GLB downloads. Verified deterministic outputs, Blender imports, mock runtime for both routes and native GLES 3 shader link; real mobile GPU performance is undetermined.
+
+## Settlement catalogue
+
+[Building catalogue and agricultural land design](docs/settlement-catalogue.md): approved initial building list with a separate fishing hut and dock, plus proposed modular agricultural land parcels and an updated art production sequence. No farming gameplay has been implemented yet.
