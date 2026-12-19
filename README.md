@@ -98,3 +98,7 @@ Six distinctive commercial/community structures and a separate stone plaza: tave
 ### Infrastructure pack — Alpha 09
 
 Nine original infrastructure models complete the initial building catalogue: resource depot, food store, timber bridge, three-arch bridge, watchtower, gatehouse, and three palisade modules. [Infrastructure specifications](art/architecture/README.md) document reusable connection metadata, walkable bridge profiles and an isolated riverside test. Same renderer and material library; mock traversal, collision, seam and regression tests validate the art benchmark. Watchtower upper deck, gate mechanisms and storage are not interactive yet. Next: standalone furnishings/props and construction-stage kits.
+
+### Standalone furniture and interior pack — Alpha 10A
+
+[Interior asset kit](art/props/README.md): fourteen independently reusable original GLBs, 6,256 triangles combined, using existing materials. Separate furnished-home benchmark uses the existing two residential models and 19 independent props. Parent floor/surface anchors, meaningful collision footprints and a rendered gallery support consistent assembly. Mocked traversal, clearances and attachment heights are validated; no dynamic lighting, inventory, placement gameplay or measured phone FPS. Next: exterior village decorations, equipment and construction-stage variants.

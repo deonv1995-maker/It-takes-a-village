@@ -72,3 +72,6 @@ build_town(dist,template)
 
 from build_infrastructure_benchmark import build_infrastructure
 build_infrastructure(dist,template)
+
+from build_props_benchmark import build_props
+build_props(dist,template)
