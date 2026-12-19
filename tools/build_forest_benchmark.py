@@ -84,3 +84,6 @@ build_equipment_benchmark(dist,template)
 
 from build_construction_benchmark import build_construction_benchmark
 build_construction_benchmark(dist,template)
+
+from build_wildlife_benchmark import build_wildlife_benchmark
+build_wildlife_benchmark(dist,template)

@@ -18,6 +18,9 @@ function villageGround(x,z,base){
  let pad=isField?2.6:1.75;let f=Math.max(0,Math.min(1,(dist-pad)/(4.5-pad)));f=f*f*(3-2*f);
  return rawHeight(nearest.x,nearest.z)*(1-f)+base*f
 }
+// Assets without explicit LODs keep the previous single-model behavior.
+function sceneModels(a){return a.lods||[a.model]}
+function sceneLOD(a,distance){return sceneModels(a).length>1&&distance>SCENE.lodDistance?1:0}
 const sceneInstances=[];
 function prepareVillage(){
  for(let t of SCENE.layout){
@@ -40,6 +43,6 @@ function villageBlocked(x,z){
 }
 function submitVillage(){
  let tris=0,count=0;
- for(let t of sceneInstances){let distance=Math.hypot(t.x-px,t.z-pz);if(distance>83)continue;let g=groups[t.asset+0];if(!g)continue;g.placements.push(t.x,t.y,t.z,t.angle,1);tris+=g.triangles;count++}
+ for(let t of sceneInstances){let distance=Math.hypot(t.x-px,t.z-pz);if(distance>83)continue;let g=groups[t.asset+sceneLOD(t.a,distance)];if(!g)continue;g.placements.push(t.x,t.y,t.z,t.angle,1);tris+=g.triangles;count++}
  return {tris,count};
 }

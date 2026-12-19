@@ -114,3 +114,7 @@ Nine original infrastructure models complete the initial building catalogue: res
 ### Construction Stage Art — Alpha 10D
 
 [Construction stage kit](art/construction/README.md): three base building families each demonstrate six stages (15 new GLBs plus the three original, unchanged completed models). Actual model renders, a touch-friendly stage inspector and three walkable construction yards. Geometry derives from existing recipes with stage-specific traversal metadata rather than duplicate buildings. This is art preproduction, not playable construction or NPC jobs.
+
+### Wildlife Pack 01 — Alpha 11A
+
+[Wildlife catalogue and model pipeline](art/wildlife/README.md): eight original metre-scale animal variants (seven species), two model LODs each, one shared opaque fur texture, and semantic authoring anchors. Mobile-friendly rendered gallery and a separate walkable meadow with fourteen posed animals. Static assets can now opt into distance-based LODs without changing existing single-model scenes. Not yet skinned, animated, interactive, or profiled on a physical phone.

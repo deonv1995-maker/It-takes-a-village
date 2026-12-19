@@ -1,0 +1,1796 @@
+{
+  "version": 1,
+  "unit": "metres",
+  "axes": {
+    "up": "+Y",
+    "forward": "+Z",
+    "ground": "XZ"
+  },
+  "pose": "static-alert",
+  "assets": {
+    "red-deer-stag": {
+      "label": "Red deer \u2014 stag",
+      "species": "red-deer",
+      "variant": "stag",
+      "habitats": [
+        "woodland-edge",
+        "river-meadow"
+      ],
+      "description": "Tall stag, branching antlers, tapering legs, warm russet coat and pale rump.",
+      "kind": "wildlife",
+      "width": 0.7058,
+      "depth": 1.968,
+      "height": 2.0812,
+      "bounds": {
+        "min": [
+          -0.352912,
+          0.0,
+          -0.808235
+        ],
+        "max": [
+          0.352912,
+          2.081184,
+          0.983992
+        ]
+      },
+      "colliders": [],
+      "floorHeight": 0,
+      "anchors": {
+        "spine": [
+          0,
+          0.96,
+          0
+        ],
+        "neck": [
+          0,
+          1.08,
+          0.43
+        ],
+        "head": [
+          0,
+          1.43,
+          0.61
+        ],
+        "nose": [
+          0,
+          1.38,
+          0.958
+        ],
+        "ear.L.base": [
+          -0.075,
+          1.47,
+          0.55
+        ],
+        "ear.L.tip": [
+          -0.25,
+          1.64,
+          0.46
+        ],
+        "front.L.root": [
+          -0.095,
+          0.96,
+          0.34
+        ],
+        "front.L.upper": [
+          -0.135,
+          0.83,
+          0.35
+        ],
+        "front.L.joint": [
+          -0.16,
+          0.74,
+          0.36
+        ],
+        "front.L.lower": [
+          -0.17,
+          0.3,
+          0.37
+        ],
+        "front.L.ankle": [
+          -0.17,
+          0.12,
+          0.37
+        ],
+        "front.L.contact": [
+          -0.17,
+          0.065,
+          0.39
+        ],
+        "hind.L.root": [
+          -0.088,
+          0.91,
+          -0.43
+        ],
+        "hind.L.upper": [
+          -0.13,
+          0.79,
+          -0.42
+        ],
+        "hind.L.joint": [
+          -0.18,
+          0.68,
+          -0.39
+        ],
+        "hind.L.lower": [
+          -0.18,
+          0.3,
+          -0.49
+        ],
+        "hind.L.ankle": [
+          -0.18,
+          0.16,
+          -0.48
+        ],
+        "hind.L.contact": [
+          -0.18,
+          0.065,
+          -0.43
+        ],
+        "ear.R.base": [
+          0.075,
+          1.47,
+          0.55
+        ],
+        "ear.R.tip": [
+          0.25,
+          1.64,
+          0.46
+        ],
+        "front.R.root": [
+          0.095,
+          0.96,
+          0.34
+        ],
+        "front.R.upper": [
+          0.135,
+          0.83,
+          0.35
+        ],
+        "front.R.joint": [
+          0.16,
+          0.74,
+          0.36
+        ],
+        "front.R.lower": [
+          0.17,
+          0.3,
+          0.37
+        ],
+        "front.R.ankle": [
+          0.17,
+          0.12,
+          0.37
+        ],
+        "front.R.contact": [
+          0.17,
+          0.065,
+          0.39
+        ],
+        "hind.R.root": [
+          0.088,
+          0.91,
+          -0.43
+        ],
+        "hind.R.upper": [
+          0.13,
+          0.79,
+          -0.42
+        ],
+        "hind.R.joint": [
+          0.18,
+          0.68,
+          -0.39
+        ],
+        "hind.R.lower": [
+          0.18,
+          0.3,
+          -0.49
+        ],
+        "hind.R.ankle": [
+          0.18,
+          0.16,
+          -0.48
+        ],
+        "hind.R.contact": [
+          0.18,
+          0.065,
+          -0.43
+        ],
+        "tail": [
+          0,
+          0.98,
+          -0.59
+        ]
+      },
+      "model": {
+        "path": "art/wildlife/models/red-deer-stag-lod0.glb",
+        "triangles": 3628,
+        "vertices": 1880,
+        "bytes": 109348,
+        "sha256": "49669259649a1a74904560d23c0051de5863428cd72df87cedbaf1e4053e6df4",
+        "lod": 0
+      },
+      "lods": [
+        {
+          "path": "art/wildlife/models/red-deer-stag-lod0.glb",
+          "triangles": 3628,
+          "vertices": 1880,
+          "bytes": 109348,
+          "sha256": "49669259649a1a74904560d23c0051de5863428cd72df87cedbaf1e4053e6df4",
+          "lod": 0
+        },
+        {
+          "path": "art/wildlife/models/red-deer-stag-lod1.glb",
+          "triangles": 2004,
+          "vertices": 1068,
+          "bytes": 63896,
+          "sha256": "b22ee7f7bc7f5b19db785ffc1172b72f09361305cfd18b0c3afa5b6e6a700097",
+          "lod": 1
+        }
+      ]
+    },
+    "red-deer-doe": {
+      "label": "Red deer \u2014 doe",
+      "species": "red-deer",
+      "variant": "doe",
+      "scale": 0.9,
+      "habitats": [
+        "woodland-edge",
+        "river-meadow"
+      ],
+      "description": "Antlerless deer with a slender neck, rounded haunches and softer tawny coat.",
+      "kind": "wildlife",
+      "width": 0.5235,
+      "depth": 1.7712,
+      "height": 1.4789,
+      "bounds": {
+        "min": [
+          -0.261728,
+          0.0,
+          -0.727412
+        ],
+        "max": [
+          0.261728,
+          1.478922,
+          0.885593
+        ]
+      },
+      "colliders": [],
+      "floorHeight": 0,
+      "anchors": {
+        "spine": [
+          0.0,
+          0.864,
+          0.0
+        ],
+        "neck": [
+          0.0,
+          0.972,
+          0.387
+        ],
+        "head": [
+          0.0,
+          1.287,
+          0.549
+        ],
+        "nose": [
+          0.0,
+          1.242,
+          0.8622
+        ],
+        "ear.L.base": [
+          -0.0675,
+          1.323,
+          0.495
+        ],
+        "ear.L.tip": [
+          -0.225,
+          1.476,
+          0.414
+        ],
+        "front.L.root": [
+          -0.0855,
+          0.864,
+          0.306
+        ],
+        "front.L.upper": [
+          -0.1215,
+          0.747,
+          0.315
+        ],
+        "front.L.joint": [
+          -0.144,
+          0.666,
+          0.324
+        ],
+        "front.L.lower": [
+          -0.153,
+          0.27,
+          0.333
+        ],
+        "front.L.ankle": [
+          -0.153,
+          0.108,
+          0.333
+        ],
+        "front.L.contact": [
+          -0.153,
+          0.0585,
+          0.351
+        ],
+        "hind.L.root": [
+          -0.0792,
+          0.819,
+          -0.387
+        ],
+        "hind.L.upper": [
+          -0.117,
+          0.711,
+          -0.378
+        ],
+        "hind.L.joint": [
+          -0.162,
+          0.612,
+          -0.351
+        ],
+        "hind.L.lower": [
+          -0.162,
+          0.27,
+          -0.441
+        ],
+        "hind.L.ankle": [
+          -0.162,
+          0.144,
+          -0.432
+        ],
+        "hind.L.contact": [
+          -0.162,
+          0.0585,
+          -0.387
+        ],
+        "ear.R.base": [
+          0.0675,
+          1.323,
+          0.495
+        ],
+        "ear.R.tip": [
+          0.225,
+          1.476,
+          0.414
+        ],
+        "front.R.root": [
+          0.0855,
+          0.864,
+          0.306
+        ],
+        "front.R.upper": [
+          0.1215,
+          0.747,
+          0.315
+        ],
+        "front.R.joint": [
+          0.144,
+          0.666,
+          0.324
+        ],
+        "front.R.lower": [
+          0.153,
+          0.27,
+          0.333
+        ],
+        "front.R.ankle": [
+          0.153,
+          0.108,
+          0.333
+        ],
+        "front.R.contact": [
+          0.153,
+          0.0585,
+          0.351
+        ],
+        "hind.R.root": [
+          0.0792,
+          0.819,
+          -0.387
+        ],
+        "hind.R.upper": [
+          0.117,
+          0.711,
+          -0.378
+        ],
+        "hind.R.joint": [
+          0.162,
+          0.612,
+          -0.351
+        ],
+        "hind.R.lower": [
+          0.162,
+          0.27,
+          -0.441
+        ],
+        "hind.R.ankle": [
+          0.162,
+          0.144,
+          -0.432
+        ],
+        "hind.R.contact": [
+          0.162,
+          0.0585,
+          -0.387
+        ],
+        "tail": [
+          0.0,
+          0.882,
+          -0.531
+        ]
+      },
+      "model": {
+        "path": "art/wildlife/models/red-deer-doe-lod0.glb",
+        "triangles": 3180,
+        "vertices": 1640,
+        "bytes": 96096,
+        "sha256": "851247a8436bd023e7bff3e5dc3dcd9c202be997f4d83f210a3871e89d14a68f",
+        "lod": 0
+      },
+      "lods": [
+        {
+          "path": "art/wildlife/models/red-deer-doe-lod0.glb",
+          "triangles": 3180,
+          "vertices": 1640,
+          "bytes": 96096,
+          "sha256": "851247a8436bd023e7bff3e5dc3dcd9c202be997f4d83f210a3871e89d14a68f",
+          "lod": 0
+        },
+        {
+          "path": "art/wildlife/models/red-deer-doe-lod1.glb",
+          "triangles": 1736,
+          "vertices": 918,
+          "bytes": 55688,
+          "sha256": "5a23bdda78955b630af02f055c9f1bb0917b95ec4403f3a8cd777644112d410f",
+          "lod": 1
+        }
+      ]
+    },
+    "brown-hare": {
+      "label": "Brown hare",
+      "species": "brown-hare",
+      "variant": "adult",
+      "habitats": [
+        "meadow",
+        "woodland-floor"
+      ],
+      "description": "Long, swept ears, folded powerful hind legs and mottled brown fur.",
+      "kind": "wildlife",
+      "width": 0.384,
+      "depth": 0.844,
+      "height": 0.7736,
+      "bounds": {
+        "min": [
+          -0.192,
+          0.0,
+          -0.372979
+        ],
+        "max": [
+          0.192,
+          0.773573,
+          0.421996
+        ]
+      },
+      "colliders": [],
+      "floorHeight": 0,
+      "anchors": {
+        "nose": [
+          0,
+          0.348856,
+          0.408
+        ],
+        "spine": [
+          0,
+          0.268856,
+          0
+        ],
+        "neck": [
+          0,
+          0.348856,
+          0.18
+        ],
+        "head": [
+          0,
+          0.408856,
+          0.23
+        ],
+        "ear.L.base": [
+          -0.039,
+          0.448856,
+          0.23
+        ],
+        "ear.L.tip": [
+          -0.097,
+          0.772856,
+          0.108
+        ],
+        "front.L.root": [
+          -0.071,
+          0.288856,
+          0.145
+        ],
+        "front.L.joint": [
+          -0.08,
+          0.158856,
+          0.17
+        ],
+        "front.L.contact": [
+          -0.08,
+          0.033856,
+          0.24
+        ],
+        "hind.L.root": [
+          -0.105,
+          0.288856,
+          -0.16
+        ],
+        "hind.L.joint": [
+          -0.13,
+          0.148856,
+          -0.085
+        ],
+        "hind.L.contact": [
+          -0.13,
+          0.033856,
+          -0.09
+        ],
+        "ear.R.base": [
+          0.039,
+          0.448856,
+          0.23
+        ],
+        "ear.R.tip": [
+          0.097,
+          0.772856,
+          0.108
+        ],
+        "front.R.root": [
+          0.071,
+          0.288856,
+          0.145
+        ],
+        "front.R.joint": [
+          0.08,
+          0.158856,
+          0.17
+        ],
+        "front.R.contact": [
+          0.08,
+          0.033856,
+          0.24
+        ],
+        "hind.R.root": [
+          0.105,
+          0.288856,
+          -0.16
+        ],
+        "hind.R.joint": [
+          0.13,
+          0.148856,
+          -0.085
+        ],
+        "hind.R.contact": [
+          0.13,
+          0.033856,
+          -0.09
+        ],
+        "tail": [
+          0,
+          0.258856,
+          -0.275
+        ]
+      },
+      "model": {
+        "path": "art/wildlife/models/brown-hare-lod0.glb",
+        "triangles": 2836,
+        "vertices": 1464,
+        "bytes": 86284,
+        "sha256": "c9689704bd6873f5680ee9d2d96acb6c7d0fd3a8722d038a0cd7158e1bb7c1f4",
+        "lod": 0
+      },
+      "lods": [
+        {
+          "path": "art/wildlife/models/brown-hare-lod0.glb",
+          "triangles": 2836,
+          "vertices": 1464,
+          "bytes": 86284,
+          "sha256": "c9689704bd6873f5680ee9d2d96acb6c7d0fd3a8722d038a0cd7158e1bb7c1f4",
+          "lod": 0
+        },
+        {
+          "path": "art/wildlife/models/brown-hare-lod1.glb",
+          "triangles": 1456,
+          "vertices": 774,
+          "bytes": 47664,
+          "sha256": "90343e287150e1b236e6145f33757580b6e4dacf99b40c86434c784a481c472c",
+          "lod": 1
+        }
+      ]
+    },
+    "european-rabbit": {
+      "label": "European rabbit",
+      "species": "european-rabbit",
+      "variant": "adult",
+      "scale": 0.7,
+      "habitats": [
+        "meadow",
+        "woodland-edge"
+      ],
+      "description": "Compact grey-brown rabbit with rounded shorter ears, folded hind legs and a soft pale tail.",
+      "kind": "wildlife",
+      "width": 0.2688,
+      "depth": 0.5908,
+      "height": 0.4345,
+      "bounds": {
+        "min": [
+          -0.1344,
+          0.0,
+          -0.261085
+        ],
+        "max": [
+          0.1344,
+          0.434539,
+          0.295397
+        ]
+      },
+      "colliders": [],
+      "floorHeight": 0,
+      "anchors": {
+        "nose": [
+          0.0,
+          0.244199,
+          0.2856
+        ],
+        "spine": [
+          0.0,
+          0.188199,
+          0.0
+        ],
+        "neck": [
+          0.0,
+          0.244199,
+          0.126
+        ],
+        "head": [
+          0.0,
+          0.286199,
+          0.161
+        ],
+        "ear.L.base": [
+          -0.0273,
+          0.314199,
+          0.161
+        ],
+        "ear.L.tip": [
+          -0.0567,
+          0.433199,
+          0.1099
+        ],
+        "front.L.root": [
+          -0.0497,
+          0.202199,
+          0.1015
+        ],
+        "front.L.joint": [
+          -0.056,
+          0.111199,
+          0.119
+        ],
+        "front.L.contact": [
+          -0.056,
+          0.023699,
+          0.168
+        ],
+        "hind.L.root": [
+          -0.0735,
+          0.202199,
+          -0.112
+        ],
+        "hind.L.joint": [
+          -0.091,
+          0.104199,
+          -0.0595
+        ],
+        "hind.L.contact": [
+          -0.091,
+          0.023699,
+          -0.063
+        ],
+        "ear.R.base": [
+          0.0273,
+          0.314199,
+          0.161
+        ],
+        "ear.R.tip": [
+          0.0567,
+          0.433199,
+          0.1099
+        ],
+        "front.R.root": [
+          0.0497,
+          0.202199,
+          0.1015
+        ],
+        "front.R.joint": [
+          0.056,
+          0.111199,
+          0.119
+        ],
+        "front.R.contact": [
+          0.056,
+          0.023699,
+          0.168
+        ],
+        "hind.R.root": [
+          0.0735,
+          0.202199,
+          -0.112
+        ],
+        "hind.R.joint": [
+          0.091,
+          0.104199,
+          -0.0595
+        ],
+        "hind.R.contact": [
+          0.091,
+          0.023699,
+          -0.063
+        ],
+        "tail": [
+          0.0,
+          0.181199,
+          -0.1925
+        ]
+      },
+      "model": {
+        "path": "art/wildlife/models/european-rabbit-lod0.glb",
+        "triangles": 2836,
+        "vertices": 1464,
+        "bytes": 86292,
+        "sha256": "79efaf77b06ab078429f58bb7e9e2655497157fb110dc622b62cc5179f26fc71",
+        "lod": 0
+      },
+      "lods": [
+        {
+          "path": "art/wildlife/models/european-rabbit-lod0.glb",
+          "triangles": 2836,
+          "vertices": 1464,
+          "bytes": 86292,
+          "sha256": "79efaf77b06ab078429f58bb7e9e2655497157fb110dc622b62cc5179f26fc71",
+          "lod": 0
+        },
+        {
+          "path": "art/wildlife/models/european-rabbit-lod1.glb",
+          "triangles": 1456,
+          "vertices": 774,
+          "bytes": 47672,
+          "sha256": "a45cf5f8f99a30a43b6a1f3a071a9c8db7d72be88ef64398563b55d72beb51e8",
+          "lod": 1
+        }
+      ]
+    },
+    "red-fox": {
+      "label": "Red fox",
+      "species": "red-fox",
+      "variant": "adult",
+      "habitats": [
+        "woodland-edge",
+        "scrub"
+      ],
+      "description": "Pointed muzzle, dark stocking feet, cream underside and a broad white-tipped tail.",
+      "kind": "wildlife",
+      "width": 0.3683,
+      "depth": 2.2882,
+      "height": 0.8175,
+      "bounds": {
+        "min": [
+          -0.184163,
+          0.0,
+          -1.144081
+        ],
+        "max": [
+          0.184163,
+          0.817519,
+          0.730313
+        ]
+      },
+      "colliders": [],
+      "floorHeight": 0,
+      "anchors": {
+        "spine": [
+          0.0,
+          0.476,
+          0.0
+        ],
+        "neck": [
+          0.0,
+          0.5372,
+          0.306
+        ],
+        "head": [
+          0.0,
+          0.5848,
+          0.442
+        ],
+        "nose": [
+          0.0,
+          0.5508,
+          0.70856
+        ],
+        "ear.L.base": [
+          -0.051,
+          0.6392,
+          0.3944
+        ],
+        "ear.L.tip": [
+          -0.1088,
+          0.816,
+          0.3604
+        ],
+        "front.L.root": [
+          -0.051,
+          0.4964,
+          0.2448
+        ],
+        "front.L.upper": [
+          -0.0884,
+          0.4216,
+          0.272
+        ],
+        "front.L.joint": [
+          -0.1156,
+          0.34,
+          0.2924
+        ],
+        "front.L.lower": [
+          -0.1156,
+          0.1156,
+          0.2992
+        ],
+        "front.L.contact": [
+          -0.1156,
+          0.02448,
+          0.3162
+        ],
+        "hind.L.root": [
+          -0.05168,
+          0.476,
+          -0.2924
+        ],
+        "hind.L.upper": [
+          -0.0884,
+          0.4012,
+          -0.2856
+        ],
+        "hind.L.joint": [
+          -0.1224,
+          0.3332,
+          -0.2244
+        ],
+        "hind.L.lower": [
+          -0.1224,
+          0.0952,
+          -0.3264
+        ],
+        "hind.L.contact": [
+          -0.1224,
+          0.02448,
+          -0.2856
+        ],
+        "ear.R.base": [
+          0.051,
+          0.6392,
+          0.3944
+        ],
+        "ear.R.tip": [
+          0.1088,
+          0.816,
+          0.3604
+        ],
+        "front.R.root": [
+          0.051,
+          0.4964,
+          0.2448
+        ],
+        "front.R.upper": [
+          0.0884,
+          0.4216,
+          0.272
+        ],
+        "front.R.joint": [
+          0.1156,
+          0.34,
+          0.2924
+        ],
+        "front.R.lower": [
+          0.1156,
+          0.1156,
+          0.2992
+        ],
+        "front.R.contact": [
+          0.1156,
+          0.02448,
+          0.3162
+        ],
+        "hind.R.root": [
+          0.05168,
+          0.476,
+          -0.2924
+        ],
+        "hind.R.upper": [
+          0.0884,
+          0.4012,
+          -0.2856
+        ],
+        "hind.R.joint": [
+          0.1224,
+          0.3332,
+          -0.2244
+        ],
+        "hind.R.lower": [
+          0.1224,
+          0.0952,
+          -0.3264
+        ],
+        "hind.R.contact": [
+          0.1224,
+          0.02448,
+          -0.2856
+        ],
+        "tail": [
+          0.0,
+          0.4556,
+          -0.3944
+        ]
+      },
+      "model": {
+        "path": "art/wildlife/models/red-fox-lod0.glb",
+        "triangles": 3948,
+        "vertices": 2040,
+        "bytes": 118300,
+        "sha256": "2e39ebeacc9a886ffe2c182188819f0e8ca962b377855b6c75c08ac942d0fc8e",
+        "lod": 0
+      },
+      "lods": [
+        {
+          "path": "art/wildlife/models/red-fox-lod0.glb",
+          "triangles": 3948,
+          "vertices": 2040,
+          "bytes": 118300,
+          "sha256": "2e39ebeacc9a886ffe2c182188819f0e8ca962b377855b6c75c08ac942d0fc8e",
+          "lod": 0
+        },
+        {
+          "path": "art/wildlife/models/red-fox-lod1.glb",
+          "triangles": 2328,
+          "vertices": 1230,
+          "bytes": 72964,
+          "sha256": "7717d3d0fdf66692a4eb08e5e631ff56667e19c1b91a377b8a387cefe534c553",
+          "lod": 1
+        }
+      ]
+    },
+    "grey-wolf": {
+      "label": "Grey wolf",
+      "species": "grey-wolf",
+      "variant": "adult",
+      "habitats": [
+        "deep-woodland",
+        "upland"
+      ],
+      "description": "Broad chest, long muzzle, upright ears and a tapered grey tail.",
+      "kind": "wildlife",
+      "width": 0.5417,
+      "depth": 3.1229,
+      "height": 1.1222,
+      "bounds": {
+        "min": [
+          -0.270827,
+          0.0,
+          -1.561431
+        ],
+        "max": [
+          0.270827,
+          1.122233,
+          1.07399
+        ]
+      },
+      "colliders": [],
+      "floorHeight": 0,
+      "anchors": {
+        "spine": [
+          0.0,
+          0.7,
+          0.0
+        ],
+        "neck": [
+          0.0,
+          0.79,
+          0.45
+        ],
+        "head": [
+          0.0,
+          0.86,
+          0.65
+        ],
+        "nose": [
+          0.0,
+          0.81,
+          1.042
+        ],
+        "ear.L.base": [
+          -0.075,
+          0.94,
+          0.58
+        ],
+        "ear.L.tip": [
+          -0.16,
+          1.12,
+          0.53
+        ],
+        "front.L.root": [
+          -0.075,
+          0.73,
+          0.36
+        ],
+        "front.L.upper": [
+          -0.13,
+          0.62,
+          0.4
+        ],
+        "front.L.joint": [
+          -0.17,
+          0.5,
+          0.43
+        ],
+        "front.L.lower": [
+          -0.17,
+          0.17,
+          0.44
+        ],
+        "front.L.contact": [
+          -0.17,
+          0.036,
+          0.465
+        ],
+        "hind.L.root": [
+          -0.076,
+          0.7,
+          -0.43
+        ],
+        "hind.L.upper": [
+          -0.13,
+          0.59,
+          -0.42
+        ],
+        "hind.L.joint": [
+          -0.18,
+          0.49,
+          -0.33
+        ],
+        "hind.L.lower": [
+          -0.18,
+          0.14,
+          -0.48
+        ],
+        "hind.L.contact": [
+          -0.18,
+          0.036,
+          -0.42
+        ],
+        "ear.R.base": [
+          0.075,
+          0.94,
+          0.58
+        ],
+        "ear.R.tip": [
+          0.16,
+          1.12,
+          0.53
+        ],
+        "front.R.root": [
+          0.075,
+          0.73,
+          0.36
+        ],
+        "front.R.upper": [
+          0.13,
+          0.62,
+          0.4
+        ],
+        "front.R.joint": [
+          0.17,
+          0.5,
+          0.43
+        ],
+        "front.R.lower": [
+          0.17,
+          0.17,
+          0.44
+        ],
+        "front.R.contact": [
+          0.17,
+          0.036,
+          0.465
+        ],
+        "hind.R.root": [
+          0.076,
+          0.7,
+          -0.43
+        ],
+        "hind.R.upper": [
+          0.13,
+          0.59,
+          -0.42
+        ],
+        "hind.R.joint": [
+          0.18,
+          0.49,
+          -0.33
+        ],
+        "hind.R.lower": [
+          0.18,
+          0.14,
+          -0.48
+        ],
+        "hind.R.contact": [
+          0.18,
+          0.036,
+          -0.42
+        ],
+        "tail": [
+          0.0,
+          0.67,
+          -0.58
+        ]
+      },
+      "model": {
+        "path": "art/wildlife/models/grey-wolf-lod0.glb",
+        "triangles": 3948,
+        "vertices": 2040,
+        "bytes": 118304,
+        "sha256": "bd723b5c2ec699cac22bd6474266fd9411ecbc5a31ba0a5c764db60e5adc8a10",
+        "lod": 0
+      },
+      "lods": [
+        {
+          "path": "art/wildlife/models/grey-wolf-lod0.glb",
+          "triangles": 3948,
+          "vertices": 2040,
+          "bytes": 118304,
+          "sha256": "bd723b5c2ec699cac22bd6474266fd9411ecbc5a31ba0a5c764db60e5adc8a10",
+          "lod": 0
+        },
+        {
+          "path": "art/wildlife/models/grey-wolf-lod1.glb",
+          "triangles": 2328,
+          "vertices": 1230,
+          "bytes": 72968,
+          "sha256": "c682f897e95ad549fbf615f9ff315762c9e2241c99aeaf61a5be19dbad946b5a",
+          "lod": 1
+        }
+      ]
+    },
+    "wild-boar": {
+      "label": "Wild boar",
+      "species": "wild-boar",
+      "variant": "adult",
+      "habitats": [
+        "deep-woodland",
+        "woodland-floor"
+      ],
+      "description": "Heavy shoulders, dark bristled back, cloven hooves, broad snout and curved tusks.",
+      "kind": "wildlife",
+      "width": 0.58,
+      "depth": 2.24,
+      "height": 1.0328,
+      "bounds": {
+        "min": [
+          -0.29,
+          0.0,
+          -0.910994
+        ],
+        "max": [
+          0.29,
+          1.032835,
+          1.119986
+        ]
+      },
+      "colliders": [],
+      "floorHeight": 0,
+      "anchors": {
+        "nose": [
+          0,
+          0.458,
+          1.075
+        ],
+        "spine": [
+          0,
+          0.65,
+          0
+        ],
+        "neck": [
+          0,
+          0.65,
+          0.53
+        ],
+        "head": [
+          0,
+          0.59,
+          0.73
+        ],
+        "ear.L.base": [
+          -0.115,
+          0.76,
+          0.52
+        ],
+        "ear.L.tip": [
+          -0.235,
+          1.03,
+          0.44
+        ],
+        "front.L.root": [
+          -0.108,
+          0.64,
+          0.35
+        ],
+        "front.L.upper": [
+          -0.155,
+          0.52,
+          0.35
+        ],
+        "front.L.joint": [
+          -0.19,
+          0.43,
+          0.36
+        ],
+        "front.L.lower": [
+          -0.19,
+          0.43,
+          0.36
+        ],
+        "front.L.ankle": [
+          -0.19,
+          0.23,
+          0.38
+        ],
+        "front.L.contact": [
+          -0.19,
+          0.065,
+          0.39
+        ],
+        "hind.L.root": [
+          -0.1,
+          0.62,
+          -0.47
+        ],
+        "hind.L.upper": [
+          -0.16,
+          0.49,
+          -0.46
+        ],
+        "hind.L.joint": [
+          -0.2,
+          0.39,
+          -0.43
+        ],
+        "hind.L.lower": [
+          -0.2,
+          0.39,
+          -0.43
+        ],
+        "hind.L.ankle": [
+          -0.2,
+          0.2,
+          -0.5
+        ],
+        "hind.L.contact": [
+          -0.2,
+          0.065,
+          -0.47
+        ],
+        "ear.R.base": [
+          0.115,
+          0.76,
+          0.52
+        ],
+        "ear.R.tip": [
+          0.235,
+          1.03,
+          0.44
+        ],
+        "front.R.root": [
+          0.108,
+          0.64,
+          0.35
+        ],
+        "front.R.upper": [
+          0.155,
+          0.52,
+          0.35
+        ],
+        "front.R.joint": [
+          0.19,
+          0.43,
+          0.36
+        ],
+        "front.R.lower": [
+          0.19,
+          0.43,
+          0.36
+        ],
+        "front.R.ankle": [
+          0.19,
+          0.23,
+          0.38
+        ],
+        "front.R.contact": [
+          0.19,
+          0.065,
+          0.39
+        ],
+        "hind.R.root": [
+          0.1,
+          0.62,
+          -0.47
+        ],
+        "hind.R.upper": [
+          0.16,
+          0.49,
+          -0.46
+        ],
+        "hind.R.joint": [
+          0.2,
+          0.39,
+          -0.43
+        ],
+        "hind.R.lower": [
+          0.2,
+          0.39,
+          -0.43
+        ],
+        "hind.R.ankle": [
+          0.2,
+          0.2,
+          -0.5
+        ],
+        "hind.R.contact": [
+          0.2,
+          0.065,
+          -0.47
+        ],
+        "tail": [
+          0,
+          0.64,
+          -0.64
+        ]
+      },
+      "model": {
+        "path": "art/wildlife/models/wild-boar-lod0.glb",
+        "triangles": 3232,
+        "vertices": 1674,
+        "bytes": 97900,
+        "sha256": "53e5fd4ab59906d559d46d444689397c700d84fafac9039db684a304ce76a023",
+        "lod": 0
+      },
+      "lods": [
+        {
+          "path": "art/wildlife/models/wild-boar-lod0.glb",
+          "triangles": 3232,
+          "vertices": 1674,
+          "bytes": 97900,
+          "sha256": "53e5fd4ab59906d559d46d444689397c700d84fafac9039db684a304ce76a023",
+          "lod": 0
+        },
+        {
+          "path": "art/wildlife/models/wild-boar-lod1.glb",
+          "triangles": 1806,
+          "vertices": 961,
+          "bytes": 57996,
+          "sha256": "d095045e2ce32b51107bf4b4305c23873bec8cccd1f9c2908da9d3fb4bc5ac20",
+          "lod": 1
+        }
+      ]
+    },
+    "badger": {
+      "label": "Badger",
+      "species": "badger",
+      "variant": "adult",
+      "habitats": [
+        "woodland-floor",
+        "scrub"
+      ],
+      "description": "Low stocky silhouette, dark digging feet, pale head and characteristic dark facial stripes.",
+      "kind": "wildlife",
+      "width": 0.4003,
+      "depth": 1.346,
+      "height": 0.4841,
+      "bounds": {
+        "min": [
+          -0.20016,
+          0.0,
+          -0.633395
+        ],
+        "max": [
+          0.20016,
+          0.484066,
+          0.672993
+        ]
+      },
+      "colliders": [],
+      "floorHeight": 0,
+      "anchors": {
+        "nose": [
+          0,
+          0.232287,
+          0.65
+        ],
+        "spine": [
+          0,
+          0.288287,
+          0
+        ],
+        "neck": [
+          0,
+          0.268287,
+          0.26
+        ],
+        "head": [
+          0,
+          0.288287,
+          0.35
+        ],
+        "ear.L.base": [
+          -0.096,
+          0.348287,
+          0.34
+        ],
+        "ear.L.tip": [
+          -0.121,
+          0.446287,
+          0.33
+        ],
+        "front.L.root": [
+          -0.075,
+          0.283287,
+          0.22
+        ],
+        "front.L.upper": [
+          -0.113,
+          0.213287,
+          0.22
+        ],
+        "front.L.joint": [
+          -0.113,
+          0.213287,
+          0.22
+        ],
+        "front.L.lower": [
+          -0.13,
+          0.138287,
+          0.235
+        ],
+        "front.L.ankle": [
+          -0.13,
+          0.138287,
+          0.235
+        ],
+        "front.L.contact": [
+          -0.14,
+          0.063287,
+          0.255
+        ],
+        "hind.L.root": [
+          -0.075,
+          0.283287,
+          -0.3
+        ],
+        "hind.L.upper": [
+          -0.113,
+          0.213287,
+          -0.3
+        ],
+        "hind.L.joint": [
+          -0.113,
+          0.213287,
+          -0.3
+        ],
+        "hind.L.lower": [
+          -0.13,
+          0.138287,
+          -0.285
+        ],
+        "hind.L.ankle": [
+          -0.13,
+          0.138287,
+          -0.285
+        ],
+        "hind.L.contact": [
+          -0.14,
+          0.063287,
+          -0.265
+        ],
+        "ear.R.base": [
+          0.096,
+          0.348287,
+          0.34
+        ],
+        "ear.R.tip": [
+          0.121,
+          0.446287,
+          0.33
+        ],
+        "front.R.root": [
+          0.075,
+          0.283287,
+          0.22
+        ],
+        "front.R.upper": [
+          0.113,
+          0.213287,
+          0.22
+        ],
+        "front.R.joint": [
+          0.113,
+          0.213287,
+          0.22
+        ],
+        "front.R.lower": [
+          0.13,
+          0.138287,
+          0.235
+        ],
+        "front.R.ankle": [
+          0.13,
+          0.138287,
+          0.235
+        ],
+        "front.R.contact": [
+          0.14,
+          0.063287,
+          0.255
+        ],
+        "hind.R.root": [
+          0.075,
+          0.283287,
+          -0.3
+        ],
+        "hind.R.upper": [
+          0.113,
+          0.213287,
+          -0.3
+        ],
+        "hind.R.joint": [
+          0.113,
+          0.213287,
+          -0.3
+        ],
+        "hind.R.lower": [
+          0.13,
+          0.138287,
+          -0.285
+        ],
+        "hind.R.ankle": [
+          0.13,
+          0.138287,
+          -0.285
+        ],
+        "hind.R.contact": [
+          0.14,
+          0.063287,
+          -0.265
+        ],
+        "tail": [
+          0,
+          0.288287,
+          -0.39
+        ]
+      },
+      "model": {
+        "path": "art/wildlife/models/badger-lod0.glb",
+        "triangles": 3324,
+        "vertices": 1726,
+        "bytes": 100736,
+        "sha256": "b110e8fdf75423d2604d6a43d712ca61c9faeb37738c721f1dd910a0c84a0980",
+        "lod": 0
+      },
+      "lods": [
+        {
+          "path": "art/wildlife/models/badger-lod0.glb",
+          "triangles": 3324,
+          "vertices": 1726,
+          "bytes": 100736,
+          "sha256": "b110e8fdf75423d2604d6a43d712ca61c9faeb37738c721f1dd910a0c84a0980",
+          "lod": 0
+        },
+        {
+          "path": "art/wildlife/models/badger-lod1.glb",
+          "triangles": 2018,
+          "vertices": 1073,
+          "bytes": 64196,
+          "sha256": "a22338a512fd871f2eb906926f57c7796af627dc087e03c2f122388c80b1ea91",
+          "lod": 1
+        }
+      ]
+    }
+  },
+  "layout": [
+    {
+      "id": "deer-1",
+      "asset": "red-deer-stag",
+      "x": -6.6,
+      "z": 13,
+      "yaw": 1.57,
+      "grounding": false
+    },
+    {
+      "id": "deer-2",
+      "asset": "red-deer-doe",
+      "x": -8.7,
+      "z": 11.6,
+      "yaw": 1.15,
+      "grounding": false
+    },
+    {
+      "id": "deer-3",
+      "asset": "red-deer-doe",
+      "x": -8.4,
+      "z": 14.6,
+      "yaw": 1.94,
+      "grounding": false
+    },
+    {
+      "id": "hare-1",
+      "asset": "brown-hare",
+      "x": 6.2,
+      "z": 13,
+      "yaw": -1.57,
+      "grounding": false
+    },
+    {
+      "id": "hare-2",
+      "asset": "brown-hare",
+      "x": 7.2,
+      "z": 14.1,
+      "yaw": -2.08,
+      "grounding": false
+    },
+    {
+      "id": "hare-3",
+      "asset": "european-rabbit",
+      "x": 7.5,
+      "z": 12.2,
+      "yaw": -1.0,
+      "grounding": false
+    },
+    {
+      "id": "hare-4",
+      "asset": "european-rabbit",
+      "x": 7.9,
+      "z": 13.4,
+      "yaw": -1.65,
+      "grounding": false
+    },
+    {
+      "id": "fox-1",
+      "asset": "red-fox",
+      "x": -6.0,
+      "z": 3,
+      "yaw": 1.57,
+      "grounding": false
+    },
+    {
+      "id": "wolf-1",
+      "asset": "grey-wolf",
+      "x": 6.3,
+      "z": 3,
+      "yaw": -1.57,
+      "grounding": false
+    },
+    {
+      "id": "wolf-2",
+      "asset": "grey-wolf",
+      "x": 8.4,
+      "z": 4.7,
+      "yaw": -2.0,
+      "grounding": false
+    },
+    {
+      "id": "boar-1",
+      "asset": "wild-boar",
+      "x": -6.0,
+      "z": -7,
+      "yaw": 1.57,
+      "grounding": false
+    },
+    {
+      "id": "boar-2",
+      "asset": "wild-boar",
+      "x": -8.3,
+      "z": -5.8,
+      "yaw": 1.91,
+      "grounding": false
+    },
+    {
+      "id": "badger-1",
+      "asset": "badger",
+      "x": 6.0,
+      "z": -7,
+      "yaw": -1.57,
+      "grounding": false
+    },
+    {
+      "id": "badger-2",
+      "asset": "badger",
+      "x": 7.5,
+      "z": -8.2,
+      "yaw": -1.05,
+      "grounding": false
+    }
+  ],
+  "landmarks": {
+    "lane": {
+      "label": "Meadow approach",
+      "x": 0,
+      "z": 24,
+      "yaw": 0
+    },
+    "deer": {
+      "label": "Deer meadow",
+      "x": -3.35,
+      "z": 13,
+      "yaw": -1.5707963267948966,
+      "pitch": -0.18784
+    },
+    "hare": {
+      "label": "Hare and rabbit clearing",
+      "x": 4.05,
+      "z": 13,
+      "yaw": 1.5707963267948966,
+      "pitch": -0.54306
+    },
+    "fox": {
+      "label": "Fox",
+      "x": -2.75,
+      "z": 3,
+      "yaw": -1.5707963267948966,
+      "pitch": -0.37383
+    },
+    "wolf": {
+      "label": "Wolf",
+      "x": 3.05,
+      "z": 3,
+      "yaw": 1.5707963267948966,
+      "pitch": -0.33089
+    },
+    "boar": {
+      "label": "Boar",
+      "x": -2.75,
+      "z": -7,
+      "yaw": -1.5707963267948966,
+      "pitch": -0.34363
+    },
+    "badger": {
+      "label": "Badger",
+      "x": 3.85,
+      "z": -7,
+      "yaw": 1.5707963267948966,
+      "pitch": -0.5928
+    }
+  },
+  "grade": {
+    "x": 0,
+    "z": 3,
+    "width": 32,
+    "depth": 37,
+    "height": 0,
+    "blend": 5
+  },
+  "spawnZ": 24,
+  "lodDistance": 12
+}
