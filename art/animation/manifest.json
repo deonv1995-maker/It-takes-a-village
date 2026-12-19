@@ -1,0 +1,196 @@
+{
+  "version": 1,
+  "unit": "metres",
+  "axes": {
+    "up": "+Y",
+    "forward": "+Z"
+  },
+  "clips": {
+    "idle": {
+      "seconds": 2.4,
+      "loop": true
+    },
+    "walk": {
+      "seconds": 1.2,
+      "loop": true
+    },
+    "work": {
+      "seconds": 1.6,
+      "loop": true
+    },
+    "graze": {
+      "seconds": 2.4,
+      "loop": true
+    },
+    "peck": {
+      "seconds": 1.6,
+      "loop": true
+    }
+  },
+  "assets": {
+    "villager-man": {
+      "pack": "characters",
+      "rig": "humanoid",
+      "clips": [
+        "idle",
+        "walk",
+        "work"
+      ],
+      "label": "Village resident",
+      "height": 1.7379,
+      "bounds": {
+        "min": [
+          -0.38896,
+          0.0,
+          -0.152527
+        ],
+        "max": [
+          0.38896,
+          1.737865,
+          0.167631
+        ]
+      },
+      "lods": [
+        {
+          "path": "art/animation/models/villager-man-lod0.glb",
+          "source": "art/characters/models/villager-man-lod0.glb",
+          "sha256": "1cc44ab13cb0a32bbd9f9509da664347e49a2fb6f88e7f392fbbc40034658902",
+          "bytes": 302920,
+          "jointCount": 17,
+          "triangles": 6892
+        },
+        {
+          "path": "art/animation/models/villager-man-lod1.glb",
+          "source": "art/characters/models/villager-man-lod1.glb",
+          "sha256": "946f33d6ac3157fa97d0c04088cd2ce7c41f70886011c1bade13fbb29b2a34d6",
+          "bytes": 165476,
+          "jointCount": 17,
+          "triangles": 3456
+        }
+      ]
+    },
+    "red-deer-doe": {
+      "pack": "wildlife",
+      "rig": "quadruped",
+      "clips": [
+        "idle",
+        "walk",
+        "graze"
+      ],
+      "label": "Red deer \u2014 doe",
+      "height": 1.4789,
+      "bounds": {
+        "min": [
+          -0.261728,
+          0.0,
+          -0.727412
+        ],
+        "max": [
+          0.261728,
+          1.478922,
+          0.885593
+        ]
+      },
+      "lods": [
+        {
+          "path": "art/animation/models/red-deer-doe-lod0.glb",
+          "source": "art/wildlife/models/red-deer-doe-lod0.glb",
+          "sha256": "2006116c336e6481c2ca9fc8985c809e5dbd9ca38bc7017b22d8461beec38963",
+          "bytes": 151900,
+          "jointCount": 17,
+          "triangles": 3180
+        },
+        {
+          "path": "art/animation/models/red-deer-doe-lod1.glb",
+          "source": "art/wildlife/models/red-deer-doe-lod1.glb",
+          "sha256": "ac307789792d62f7c7d2d79e3bd3b058d39dbea0e7d7b99e0178875cb24cc764",
+          "bytes": 94132,
+          "jointCount": 17,
+          "triangles": 1736
+        }
+      ]
+    },
+    "cow": {
+      "pack": "livestock",
+      "rig": "quadruped",
+      "clips": [
+        "idle",
+        "walk",
+        "graze"
+      ],
+      "label": "Dairy cow",
+      "height": 1.6341,
+      "bounds": {
+        "min": [
+          -0.392764,
+          0.0,
+          -1.137919
+        ],
+        "max": [
+          0.392764,
+          1.634103,
+          1.624985
+        ]
+      },
+      "lods": [
+        {
+          "path": "art/animation/models/cow-lod0.glb",
+          "source": "art/livestock/models/cow-lod0.glb",
+          "sha256": "4b0b5241def7723f0a7b67709050dd3ae0cc17ad8933b09163f234359a3dc005",
+          "bytes": 174136,
+          "jointCount": 17,
+          "triangles": 3704
+        },
+        {
+          "path": "art/animation/models/cow-lod1.glb",
+          "source": "art/livestock/models/cow-lod1.glb",
+          "sha256": "4a1572789a1d79a26bf22a8e8bf299ba52947945e1bd1f6ff4897868af33ad87",
+          "bytes": 106052,
+          "jointCount": 17,
+          "triangles": 2002
+        }
+      ]
+    },
+    "hen": {
+      "pack": "livestock",
+      "rig": "poultry",
+      "clips": [
+        "idle",
+        "walk",
+        "peck"
+      ],
+      "label": "Brown hen",
+      "height": 0.5041,
+      "bounds": {
+        "min": [
+          -0.167192,
+          0.0,
+          -0.322599
+        ],
+        "max": [
+          0.167192,
+          0.504144,
+          0.354401
+        ]
+      },
+      "lods": [
+        {
+          "path": "art/animation/models/hen-lod0.glb",
+          "source": "art/livestock/models/hen-lod0.glb",
+          "sha256": "3c2c40b4dbf9213c6b427276c17668a38f640effc4b3f33c1e8fd1937dfa6e50",
+          "bytes": 147856,
+          "jointCount": 13,
+          "triangles": 3128
+        },
+        {
+          "path": "art/animation/models/hen-lod1.glb",
+          "source": "art/livestock/models/hen-lod1.glb",
+          "sha256": "9e94fe1cef87f3ae522d7060c7c639844cb6927542fa18d3cef58b76f93f2129",
+          "bytes": 96016,
+          "jointCount": 13,
+          "triangles": 1832
+        }
+      ]
+    }
+  }
+}

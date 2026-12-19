@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "fps": 24,
+  "samplesPerCycle": 24,
+  "assets": {
+    "villager-man": {"pack": "characters", "rig": "humanoid", "clips": ["idle", "walk", "work"]},
+    "red-deer-doe": {"pack": "wildlife", "rig": "quadruped", "clips": ["idle", "walk", "graze"]},
+    "cow": {"pack": "livestock", "rig": "quadruped", "clips": ["idle", "walk", "graze"]},
+    "hen": {"pack": "livestock", "rig": "poultry", "clips": ["idle", "walk", "peck"]}
+  },
+  "clips": {
+    "idle": {"seconds": 2.4, "loop": true},
+    "walk": {"seconds": 1.2, "loop": true},
+    "work": {"seconds": 1.6, "loop": true},
+    "graze": {"seconds": 2.4, "loop": true},
+    "peck": {"seconds": 1.6, "loop": true}
+  }
+}

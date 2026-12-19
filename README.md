@@ -126,3 +126,7 @@ Nine original infrastructure models complete the initial building catalogue: res
 ### Character Pack 01 — Alpha 11C
 
 [Character and first-person arm catalogue](art/characters/README.md): 12 original villager presets and four independent hand/forearm poses (32 GLBs including both LODs). Shared anatomy, facial/wardrobe recipe definitions, semantic authoring anchors, and a grip origin compatible with existing equipment. Image-first gallery and a separate walkable character yard. Static stylized art only; rigging, actual runtime outfit customization, gameplay, and phone profiling remain pending.
+
+### Animation Foundation — Alpha 11D.1
+
+[Reusable rigging and motion study](art/animation/README.md): eight derived skinned GLBs covering both LODs of a villager, deer, cow and hen. Three anchor-driven rig families and twelve looping clip studies. Static assets and all existing walkable benchmarks remain unchanged. Separate animation gallery shows native model renders and offers both GLB downloads. Automated bind/weight/animation contracts and native GLB imports validate the foundation. Initial motions remain approximate and in-place; broader coverage, IK, first-person rigging, runtime animation and real mobile GPU tests remain pending.

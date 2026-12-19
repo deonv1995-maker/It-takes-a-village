@@ -91,3 +91,7 @@ The /livestock/ route has 19 posed livestock instances and six reused agricultur
 ### Alpha 11C — Character inspection yard
 
 The character yard adds twelve static world meshes, each with near/far LOD and a non-solid authored ground placement. The same mobile input, scene startup, terrain, vegetation, renderer and distance LOD system are reused; hands are gallery-only, not world submissions. Image previews and download links are independently available without WebGL; real mobile GPU measurement remains outstanding.
+
+## Alpha 11D.1 — animation gallery
+
+The image-first /animation-gallery/ route previews twelve native-rendered loops from four derived skinned models and supplies both GLB detail levels. It does not extend the static WebGL renderer or introduce a separate live renderer. Original observation routes remain static. Tests validate joint weights, bind poses, unchanged source attributes, clip channels and timing; native Blender imports verify both detail models. Real mobile animation integration and performance remain unmeasured.

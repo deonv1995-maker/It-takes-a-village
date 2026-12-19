@@ -1,0 +1,66 @@
+"""Derive independent skinned GLBs from the existing static art assets.
+No modifications to original meshes/materials or to the benchmark renderer.
+"""
+import struct,json,hashlib
+from pathlib import Path
+import numpy as np
+from animation_rig import Rig, rotations
+ROOT=Path(__file__).resolve().parents[1]; OUT=ROOT/'art/animation'
+
+def read_glb(path):
+    raw=path.read_bytes();magic,ver,size=struct.unpack_from('<4sII',raw)
+    assert magic==b'glTF' and ver==2 and size==len(raw)
+    n,kind=struct.unpack_from('<I4s',raw,12);assert kind==b'JSON'
+    d=json.loads(raw[20:20+n]);length,kind=struct.unpack_from('<I4s',raw,20+n);assert kind==b'BIN\0'
+    return d,bytearray(raw[28+n:28+n+length])
+def accessor(d,buf,i):
+    a=d['accessors'][i];v=d['bufferViews'][a['bufferView']]
+    typ={'SCALAR':1,'VEC2':2,'VEC3':3,'VEC4':4,'MAT4':16}[a['type']]
+    dtype={5126:'<f4',5123:'<u2',5125:'<u4',5121:'u1'}[a['componentType']]
+    return np.frombuffer(buf,dtype=dtype,count=a['count']*typ,offset=v.get('byteOffset',0)+a.get('byteOffset',0)).reshape(-1,typ)
+def encode(d,b):
+    d['buffers'][0]['byteLength']=len(b)
+    j=json.dumps(d,separators=(',',':')).encode();j+=b' '*((-len(j))%4);b+=b'\0'*((-len(b))%4)
+    return struct.pack('<4sII',b'glTF',2,28+len(j)+len(b))+struct.pack('<I4s',len(j),b'JSON')+j+struct.pack('<I4s',len(b),b'BIN\0')+b
+def derive(source,spec,family,clips,config,target):
+    d,b=read_glb(source);rig=Rig(spec,family);p=d['meshes'][0]['primitives'][0];pos=accessor(d,b,p['attributes']['POSITION']).copy()
+    def append(a,typ,component,target=None,bounds=False):
+        while len(b)%4:b.append(0)
+        off=len(b);data=a.tobytes();b.extend(data);v={'buffer':0,'byteOffset':off,'byteLength':len(data)}
+        if target:v['target']=target
+        d['bufferViews'].append(v);acc={'bufferView':len(d['bufferViews'])-1,'componentType':component,'count':len(a),'type':typ}
+        if bounds:acc.update(min=[float(a.min())],max=[float(a.max())])
+        d['accessors'].append(acc);return len(d['accessors'])-1
+    joints,weights=rig.weights(pos);p['attributes']['JOINTS_0']=append(joints,'VEC4',5123,34962);p['attributes']['WEIGHTS_0']=append(weights,'VEC4',5126,34962)
+    nodes=d['nodes'];bind=[]
+    for name,parent,h,_ in rig.bones:
+        ph=rig.bones[rig.lookup[parent]][2] if parent else np.zeros(3)
+        nodes.append({'name':name,'translation':(h-ph).tolist()})
+        m=np.eye(4,dtype='<f4');m[:3,3]=-h;bind.append(m.T.flatten())
+    for name,parent,_,_ in rig.bones:
+        if parent:nodes[1+rig.lookup[parent]].setdefault('children',[]).append(1+rig.lookup[name])
+    d['skins']=[{'name':family,'skeleton':1,'joints':list(range(1,len(nodes))),'inverseBindMatrices':append(np.array(bind,dtype='<f4'),'MAT4',5126)}]
+    nodes[0]['skin']=0;d['scenes'][0]['nodes']=[0,1]
+    d['animations']=[]
+    for clip in clips:
+        duration=config['clips'][clip]['seconds'];count=config['samplesPerCycle'];times=np.linspace(0,duration,count+1,dtype='<f4')
+        ta=append(times,'SCALAR',5126,bounds=True);frames=[rotations(rig,clip,i/count) for i in range(count+1)]
+        channels=[];samplers=[]
+        for name in rig.lookup:
+            if not any(name in f for f in frames):continue
+            q=np.array([f.get(name,[0,0,0,1]) for f in frames],dtype='<f4');q[-1]=q[0]
+            samplers.append({'input':ta,'output':append(q,'VEC4',5126),'interpolation':'LINEAR'})
+            channels.append({'sampler':len(samplers)-1,'target':{'node':1+rig.lookup[name],'path':'rotation'}})
+        d['animations'].append({'name':clip,'channels':channels,'samplers':samplers,'extras':{'loop':True,'inPlace':True}})
+    d['asset']['generator']='ITAV Animation Foundation 01'
+    target.write_bytes(encode(d,b));return {'path':str(target.relative_to(ROOT)),'source':str(source.relative_to(ROOT)),'sha256':hashlib.sha256(target.read_bytes()).hexdigest(),'bytes':target.stat().st_size,'jointCount':len(rig.bones),'triangles':spec['lods'][int(target.stem[-1])]['triangles']}
+def main():
+    recipe=json.loads((OUT/'recipes.json').read_text());(OUT/'models').mkdir(exist_ok=True)
+    m={'version':1,'unit':'metres','axes':{'up':'+Y','forward':'+Z'},'clips':recipe['clips'],'assets':{}}
+    for key,v in recipe['assets'].items():
+        spec=json.loads((ROOT/'art'/v['pack']/'manifest.json').read_text())['assets'][key]
+        lods=[derive(ROOT/l['path'],spec,v['rig'],v['clips'],recipe,OUT/'models'/f'{key}-lod{i}.glb') for i,l in enumerate(spec['lods'])]
+        m['assets'][key]={**v,'label':spec['label'],'height':spec['height'],'bounds':spec['bounds'],'lods':lods}
+        print(key,lods[0]['jointCount'],'joints',len(v['clips']),'clips',flush=True)
+    (OUT/'manifest.json').write_text(json.dumps(m,indent=2)+'\n')
+if __name__=='__main__':main()
