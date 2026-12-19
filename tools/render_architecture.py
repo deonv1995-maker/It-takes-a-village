@@ -1,10 +1,12 @@
 """Render actual GLBs and verify model import, triangle counts and materials in Blender."""
-import bpy,json,math
+import bpy,json,math,sys
 from pathlib import Path
 from mathutils import Vector
 ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/'art/architecture';P=OUT/'previews';P.mkdir(exist_ok=True);manifest=json.loads((OUT/'manifest.json').read_text())
+requested=set(sys.argv[sys.argv.index('--')+1:]) if '--' in sys.argv else set()
 for group in ('modules','buildings'):
  for key,spec in manifest[group].items():
+  if requested and key not in requested:continue
   bpy.ops.wm.read_factory_settings(use_empty=True)
   bpy.ops.import_scene.gltf(filepath=str(ROOT/spec['model']['path']))
   objs=[o for o in bpy.context.selected_objects if o.type=='MESH'];assert len(objs)==1
@@ -19,3 +21,6 @@ for group in ('modules','buildings'):
   s=bpy.context.scene;s.camera=cam;world=bpy.data.worlds.new('Studio');s.world=world;world.use_nodes=True;world.node_tree.nodes.get('Background').inputs[0].default_value=(.76,.83,.69,1);world.node_tree.nodes.get('Background').inputs[1].default_value=.62
   bpy.ops.object.light_add(type='SUN');light=bpy.context.object;light.rotation_euler=(.43,-.56,-.36);light.data.energy=2.2;light.data.angle=.12
   s.render.engine='CYCLES';s.cycles.samples=18 if group=='buildings' else 12;s.cycles.use_denoising=False;s.render.threads_mode='FIXED';s.render.threads=4;s.render.resolution_x=740 if group=='buildings' else 360;s.render.resolution_y=600 if group=='buildings' else 360;s.render.resolution_percentage=100;s.render.image_settings.file_format='JPEG';s.render.image_settings.quality=91;s.render.filepath=str(P/f'{key}.jpg');bpy.ops.render.render(write_still=True)
+
+  if spec.get('residential') and requested:
+   eye=center+Vector((-span*1.5,span*2.5,span*1.25));cam.location=eye;cam.rotation_euler=(center-eye).to_track_quat('-Z','Y').to_euler();s.render.filepath=str(P/f'{key}-rear.jpg');bpy.ops.render.render(write_still=True)

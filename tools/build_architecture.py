@@ -109,6 +109,12 @@ def main():
   manifest['modules'][key]={'label':label,'model':export(part,key)}
  for key,r in json.loads((OUT/'assembly_recipes.json').read_text()).items():
   part,m=building(key,r);manifest['buildings'][key]={'label':r['label'],'description':r['description'],**m,'model':export(part,key)}
+ from residential_geometry import build_residence
+ residential=json.loads((OUT/'residential_recipes.json').read_text())
+ for key,r in residential['buildings'].items():
+  part,m=build_residence(key,r);manifest['buildings'][key]={'label':r['label'],'description':r['description'],**m,'model':export(part,key)}
+ for key in residential['existing']:manifest['buildings'][key]['residential']=True;manifest['buildings'][key]['stories']=1
+ manifest['residential']=[*residential['existing'],*residential['buildings']]
  # All positions in metres, local +Z faces the village lane.
  manifest['scene']=[
   {'id':'cottage-west','asset':'cottage','x':-6.8,'z':18,'yaw':1.37},
@@ -119,6 +125,7 @@ def main():
   {'id':'gate-west','asset':'gate','x':-3.8,'z':25.13,'yaw':.08,'width':2.05,'depth':.25},
   {'id':'fence-west-2','asset':'fence','x':-7.79,'z':25.48,'yaw':.08,'width':2.05,'depth':.25}
  ]
+ manifest['scene'].extend(residential['scene'])
  (OUT/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
  for group in ['modules','buildings']:
   for key,s in manifest[group].items():print(key,s['model']['triangles'],s['model']['bytes'])

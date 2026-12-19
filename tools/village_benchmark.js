@@ -4,7 +4,7 @@
 const villageActive=SCENE.layout.length>0;
 function localXZ(x,z,t){let dx=x-t.x,dz=z-t.z,c=Math.cos(t.yaw),s=Math.sin(t.yaw);return [dx*c-dz*s,dx*s+dz*c]}
 function extents(t){let a=SCENE.assets[t.asset];return [t.width||a.width||2,t.depth||a.depth||2]}
-function footprintDistance(x,z,t){let [u,v]=localXZ(x,z,t),[w,d]=extents(t);return Math.hypot(Math.max(0,Math.abs(u)-w/2),Math.max(0,Math.abs(v)-d/2))}
+function footprintDistance(x,z,t){let [u,v]=localXZ(x,z,t),[w,d]=extents(t);let zones=SCENE.assets[t.asset].floorZones||[{x:0,z:0,width:w,depth:d}];return Math.min(...zones.map(q=>Math.hypot(Math.max(0,Math.abs(u-q.x)-q.width/2),Math.max(0,Math.abs(v-q.z)-q.depth/2))))}
 function villageAvoid(x,z,pad=0){return villageActive&&SCENE.layout.some(t=>footprintDistance(x,z,t)<pad)}
 function villageTreeAvoid(x,z){return villageActive&&(((x/15)**2+((z-14)/21)**2<1)||villageAvoid(x,z,3.2))}
 function villageGround(x,z,base){
@@ -23,7 +23,7 @@ function prepareVillage(){
 }
 function villageFloor(x,z,base){
  let y=base;
- for(let t of sceneInstances){if(!t.a.floorHeight)continue;let [u,v]=localXZ(x,z,t);if(Math.abs(u)<=t.a.width/2+.08&&Math.abs(v)<=t.a.depth/2+.08)y=Math.max(y,t.y+t.a.floorHeight)}
+ for(let t of sceneInstances){if(!t.a.floorHeight)continue;let [u,v]=localXZ(x,z,t);let zones=t.a.floorZones||[{x:0,z:0,width:t.a.width,depth:t.a.depth,height:t.a.floorHeight}];for(let q of zones)if(Math.abs(u-q.x)<=q.width/2+.08&&Math.abs(v-q.z)<=q.depth/2+.08)y=Math.max(y,t.y+q.height)}
  return y;
 }
 function villageBlocked(x,z){

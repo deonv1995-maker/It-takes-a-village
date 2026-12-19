@@ -1,0 +1,33 @@
+{
+  "existing": ["cottage"],
+  "buildings": {
+    "family-house": {
+      "label": "Family longhouse",
+      "description": "Asymmetric shingled roof, covered family veranda, whitewashed timber walls and a broad one-storey layout.",
+      "kind": "family",
+      "main": {"widthBays":4,"depthBays":3,"roof":"shingle","roofAxis":"x","rise":2.04,"ridgeOffset":-0.55,"fill":"plaster","wallHeight":2.62,"walls":{"front":["window","doorway","window","window"],"back":["solid","window","solid","window"],"left":["window","solid","window"],"right":["solid","window","solid"]}},
+      "hearth":true,"veranda":true
+    },
+    "farmhouse": {
+      "label": "Large farmhouse",
+      "description": "L-shaped thatched living house with a lower shingled plank-clad service wing, two real entrances and an internal connecting doorway.",
+      "kind":"farmhouse",
+      "main": {"widthBays":4,"depthBays":3,"roof":"thatch","roofAxis":"z","rise":2.72,"ridgeOffset":0,"fill":"plaster","wallHeight":2.62,"walls":{"front":["window","doorway","window","window"],"back":["solid","window","solid","window"],"left":["solid","window","solid"],"right":["window","passage","solid"]}},
+      "wing": {"x":6,"z":-1,"widthBays":2,"depthBays":2,"roof":"shingle","roofAxis":"z","rise":1.28,"ridgeOffset":0,"fill":"planks","wallHeight":2.38,"walls":{"front":["doorway","window"],"back":["solid","solid"],"left":["none","none"],"right":["window","solid"]}},
+      "hearth":true,"veranda":false
+    },
+    "manor-house": {
+      "label":"Two-storey manor",
+      "description":"Masonry ground level, projecting timber-framed upper storey, pitched shingle roof, twin chimney stacks and a sheltered entrance.",
+      "kind":"manor",
+      "main": {"widthBays":5,"depthBays":3,"roof":"shingle","roofAxis":"x","rise":2.14,"ridgeOffset":0,"fill":"masonry","wallHeight":2.85,"walls":{"front":["window","window","doorway","window","window"],"back":["solid","window","solid","window","solid"],"left":["window","solid","window"],"right":["window","solid","window"]}},
+      "upper": {"x":0,"z":0.18,"widthBays":5,"depthBays":3,"roof":"shingle","roofAxis":"x","rise":2.52,"ridgeOffset":0,"fill":"plaster","wallHeight":2.44,"walls":{"front":["window","window","window","window","window"],"back":["window","solid","window","solid","window"],"left":["window","solid","window"],"right":["window","solid","window"]}},
+      "hearth":true,"veranda":false
+    }
+  },
+  "scene": [
+    {"id":"family-east","asset":"family-house","x":11.4,"z":-1.7,"yaw":-1.47},
+    {"id":"farmhouse-east","asset":"farmhouse","x":14.2,"z":-20.5,"yaw":-1.51},
+    {"id":"manor-west","asset":"manor-house","x":-12.2,"z":-17.0,"yaw":1.48}
+  ]
+}

@@ -77,3 +77,8 @@ Define the visual asset standard, select camera and deployment targets before sp
 ## Settlement catalogue
 
 [Building catalogue and agricultural land design](docs/settlement-catalogue.md): approved initial building list with a separate fishing hut and dock, plus proposed modular agricultural land parcels and an updated art production sequence. No farming gameplay has been implemented yet.
+
+
+### Residential Pack — Village Alpha 05
+
+Four residential silhouettes share the original architectural materials: the existing cottage, family longhouse with veranda, L-shaped farmhouse with accessible service wing, and two-storey manor. [Residential recipes and asset specifications](art/architecture/README.md). Six assembled buildings in the gallery; ten scene placements. Model imports, deterministic GLB generation, native shader linking and mocked collision/floor/loading tests passed. Architectural LODs, upper-storey navigation, final furnishings and real phone profiling remain open. Next: agricultural buildings and field/crop visuals.

@@ -317,7 +317,9 @@
         "vertices": 14932,
         "bytes": 1105420,
         "sha256": "8eb5d64081456c7cb9109f1e8f42821a91ecc7e82ab2ecc49e97a6682493cc8c"
-      }
+      },
+      "residential": true,
+      "stories": 1
     },
     "workshop": {
       "label": "Open-front carpenter's workshop",
@@ -565,8 +567,659 @@
         "bytes": 870816,
         "sha256": "f7b3ec26aa195764d56d5434e4f58d142455ec7f2008094b726a84bf9752b3ac"
       }
+    },
+    "family-house": {
+      "label": "Family longhouse",
+      "description": "Asymmetric shingled roof, covered family veranda, whitewashed timber walls and a broad one-storey layout.",
+      "width": 8.0,
+      "depth": 6.0,
+      "floorHeight": 0.2,
+      "floorZones": [
+        {
+          "x": 0.0,
+          "z": 0.0,
+          "width": 8.0,
+          "depth": 6.0,
+          "height": 0.2
+        },
+        {
+          "x": -0.7,
+          "z": 3.56,
+          "width": 4.9,
+          "depth": 1.5,
+          "height": 0.24
+        }
+      ],
+      "colliders": [
+        {
+          "x": -3.0,
+          "z": 3.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": -1.765,
+          "z": 3.0,
+          "halfX": 0.235,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": -0.235,
+          "z": 3.0,
+          "halfX": 0.235,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": 1.0,
+          "z": 3.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": 3.0,
+          "z": 3.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": 3.0,
+          "z": -3.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 3.141592653589793
+        },
+        {
+          "x": 1.0,
+          "z": -3.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 3.141592653589793
+        },
+        {
+          "x": -1.0,
+          "z": -3.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 3.141592653589793
+        },
+        {
+          "x": -3.0,
+          "z": -3.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 3.141592653589793
+        },
+        {
+          "x": -4.0,
+          "z": -2.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": -1.5707963267948966
+        },
+        {
+          "x": -4.0,
+          "z": 0.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": -1.5707963267948966
+        },
+        {
+          "x": -4.0,
+          "z": 2.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": -1.5707963267948966
+        },
+        {
+          "x": 4.0,
+          "z": 2.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 1.5707963267948966
+        },
+        {
+          "x": 4.0,
+          "z": 0.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 1.5707963267948966
+        },
+        {
+          "x": 4.0,
+          "z": -2.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 1.5707963267948966
+        },
+        {
+          "x": -2.24,
+          "z": -2.54,
+          "halfX": 0.83,
+          "halfZ": 0.48,
+          "yaw": 0
+        },
+        {
+          "x": -3.0700000000000003,
+          "z": 4.19,
+          "halfX": 0.09,
+          "halfZ": 0.09,
+          "yaw": 0
+        },
+        {
+          "x": 1.67,
+          "z": 4.19,
+          "halfX": 0.09,
+          "halfZ": 0.09,
+          "yaw": 0
+        },
+        {
+          "x": 0.25,
+          "z": 4.19,
+          "halfX": 0.09,
+          "halfZ": 0.09,
+          "yaw": 0
+        }
+      ],
+      "components": [
+        "floor",
+        "wall-window",
+        "wall-doorway",
+        "door",
+        "wall-window",
+        "wall-window",
+        "wall-solid",
+        "wall-window",
+        "wall-solid",
+        "wall-window",
+        "wall-window",
+        "wall-solid",
+        "wall-window",
+        "wall-solid",
+        "wall-window",
+        "wall-solid",
+        "fireplace",
+        "chimney",
+        "post",
+        "roof-shingle",
+        "floor"
+      ],
+      "height": 5.510000000000001,
+      "stories": 1,
+      "residential": true,
+      "model": {
+        "path": "art/architecture/models/family-house.glb",
+        "triangles": 12116,
+        "vertices": 21464,
+        "bytes": 1403532,
+        "sha256": "f2b54da0193ee93a4d49f36e13ce05a41e1ea31b0c5948c7998e1d37270aa8dd"
+      }
+    },
+    "farmhouse": {
+      "label": "Large farmhouse",
+      "description": "L-shaped thatched living house with a lower shingled plank-clad service wing, two real entrances and an internal connecting doorway.",
+      "width": 12.0,
+      "depth": 6.0,
+      "floorHeight": 0.2,
+      "floorZones": [
+        {
+          "x": -2.0,
+          "z": 0.0,
+          "width": 8.0,
+          "depth": 6.0,
+          "height": 0.2
+        },
+        {
+          "x": 4.0,
+          "z": -1.0,
+          "width": 4.0,
+          "depth": 4.0,
+          "height": 0.2
+        }
+      ],
+      "colliders": [
+        {
+          "x": -5.0,
+          "z": 3.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": -3.7649999999999997,
+          "z": 3.0,
+          "halfX": 0.235,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": -2.235,
+          "z": 3.0,
+          "halfX": 0.235,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": -1.0,
+          "z": 3.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": 1.0,
+          "z": 3.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": 1.0,
+          "z": -3.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 3.141592653589793
+        },
+        {
+          "x": -1.0,
+          "z": -3.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 3.141592653589793
+        },
+        {
+          "x": -3.0,
+          "z": -3.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 3.141592653589793
+        },
+        {
+          "x": -5.0,
+          "z": -3.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 3.141592653589793
+        },
+        {
+          "x": -6.0,
+          "z": -2.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": -1.5707963267948966
+        },
+        {
+          "x": -6.0,
+          "z": 0.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": -1.5707963267948966
+        },
+        {
+          "x": -6.0,
+          "z": 2.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": -1.5707963267948966
+        },
+        {
+          "x": 2.0,
+          "z": 2.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 1.5707963267948966
+        },
+        {
+          "x": 2.0,
+          "z": 0.765,
+          "halfX": 0.235,
+          "halfZ": 0.13,
+          "yaw": 1.5707963267948966
+        },
+        {
+          "x": 2.0,
+          "z": -0.765,
+          "halfX": 0.235,
+          "halfZ": 0.13,
+          "yaw": 1.5707963267948966
+        },
+        {
+          "x": 2.0,
+          "z": -2.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 1.5707963267948966
+        },
+        {
+          "x": -4.24,
+          "z": -2.54,
+          "halfX": 0.83,
+          "halfZ": 0.48,
+          "yaw": 0
+        },
+        {
+          "x": 2.2350000000000003,
+          "z": 1.0,
+          "halfX": 0.235,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": 3.7649999999999997,
+          "z": 1.0,
+          "halfX": 0.235,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": 5.0,
+          "z": 1.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": 5.0,
+          "z": -3.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 3.141592653589793
+        },
+        {
+          "x": 3.0,
+          "z": -3.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 3.141592653589793
+        },
+        {
+          "x": 6.0,
+          "z": 0.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 1.5707963267948966
+        },
+        {
+          "x": 6.0,
+          "z": -2.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 1.5707963267948966
+        }
+      ],
+      "components": [
+        "floor",
+        "wall-window",
+        "wall-doorway",
+        "door",
+        "wall-window",
+        "wall-window",
+        "wall-solid",
+        "wall-window",
+        "wall-solid",
+        "wall-window",
+        "wall-solid",
+        "wall-window",
+        "wall-solid",
+        "wall-window",
+        "wall-doorway",
+        "wall-solid",
+        "fireplace",
+        "chimney",
+        "floor",
+        "wall-doorway",
+        "door",
+        "wall-window",
+        "wall-solid",
+        "wall-solid",
+        "wall-window",
+        "wall-solid"
+      ],
+      "height": 6.190000000000001,
+      "stories": 1,
+      "residential": true,
+      "model": {
+        "path": "art/architecture/models/farmhouse.glb",
+        "triangles": 15940,
+        "vertices": 28160,
+        "bytes": 1811524,
+        "sha256": "8d9228d363a796d24427a69c9fdee27e703c4dc78a43c5a6b962e5854b54cdeb"
+      }
+    },
+    "manor-house": {
+      "label": "Two-storey manor",
+      "description": "Masonry ground level, projecting timber-framed upper storey, pitched shingle roof, twin chimney stacks and a sheltered entrance.",
+      "width": 10.0,
+      "depth": 6.0,
+      "floorHeight": 0.2,
+      "floorZones": [
+        {
+          "x": 0.0,
+          "z": 0.0,
+          "width": 10.0,
+          "depth": 6.0,
+          "height": 0.2
+        },
+        {
+          "x": 0.0,
+          "z": 3.65,
+          "width": 2.72,
+          "depth": 1.45,
+          "height": 0.22
+        }
+      ],
+      "colliders": [
+        {
+          "x": -4.0,
+          "z": 3.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": -2.0,
+          "z": 3.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": -0.765,
+          "z": 3.0,
+          "halfX": 0.235,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": 0.765,
+          "z": 3.0,
+          "halfX": 0.235,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": 2.0,
+          "z": 3.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": 4.0,
+          "z": 3.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": 4.0,
+          "z": -3.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 3.141592653589793
+        },
+        {
+          "x": 2.0,
+          "z": -3.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 3.141592653589793
+        },
+        {
+          "x": 0.0,
+          "z": -3.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 3.141592653589793
+        },
+        {
+          "x": -2.0,
+          "z": -3.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 3.141592653589793
+        },
+        {
+          "x": -4.0,
+          "z": -3.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 3.141592653589793
+        },
+        {
+          "x": -5.0,
+          "z": -2.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": -1.5707963267948966
+        },
+        {
+          "x": -5.0,
+          "z": 0.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": -1.5707963267948966
+        },
+        {
+          "x": -5.0,
+          "z": 2.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": -1.5707963267948966
+        },
+        {
+          "x": 5.0,
+          "z": 2.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 1.5707963267948966
+        },
+        {
+          "x": 5.0,
+          "z": 0.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 1.5707963267948966
+        },
+        {
+          "x": 5.0,
+          "z": -2.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 1.5707963267948966
+        },
+        {
+          "x": -1.13,
+          "z": 4.22,
+          "halfX": 0.19,
+          "halfZ": 0.19,
+          "yaw": 0
+        },
+        {
+          "x": 1.13,
+          "z": 4.22,
+          "halfX": 0.19,
+          "halfZ": 0.19,
+          "yaw": 0
+        },
+        {
+          "x": -3.2,
+          "z": -2.52,
+          "halfX": 0.83,
+          "halfZ": 0.48,
+          "yaw": 0
+        },
+        {
+          "x": 3.2,
+          "z": -2.52,
+          "halfX": 0.83,
+          "halfZ": 0.48,
+          "yaw": 0
+        }
+      ],
+      "components": [
+        "floor",
+        "wall-window",
+        "wall-window",
+        "wall-doorway",
+        "door",
+        "wall-window",
+        "wall-window",
+        "wall-solid",
+        "wall-window",
+        "wall-solid",
+        "wall-window",
+        "wall-solid",
+        "wall-window",
+        "wall-solid",
+        "wall-window",
+        "wall-window",
+        "wall-solid",
+        "wall-window",
+        "floor",
+        "wall-window",
+        "wall-window",
+        "wall-window",
+        "wall-window",
+        "wall-window",
+        "wall-window",
+        "wall-solid",
+        "wall-window",
+        "wall-solid",
+        "wall-window",
+        "wall-window",
+        "wall-solid",
+        "wall-window",
+        "wall-window",
+        "wall-solid",
+        "wall-window",
+        "fireplace",
+        "chimney",
+        "fireplace",
+        "chimney"
+      ],
+      "height": 8.700000000000001,
+      "stories": 2,
+      "residential": true,
+      "model": {
+        "path": "art/architecture/models/manor-house.glb",
+        "triangles": 26106,
+        "vertices": 46086,
+        "bytes": 2570856,
+        "sha256": "23eb0524d6b25ec705593b93285e33822a656694d8424cafc6498b3d832e135d"
+      }
     }
   },
+  "residential": [
+    "cottage",
+    "family-house",
+    "farmhouse",
+    "manor-house"
+  ],
   "scene": [
     {
       "id": "cottage-west",
@@ -625,6 +1278,27 @@
       "yaw": 0.08,
       "width": 2.05,
       "depth": 0.25
+    },
+    {
+      "id": "family-east",
+      "asset": "family-house",
+      "x": 11.4,
+      "z": -1.7,
+      "yaw": -1.47
+    },
+    {
+      "id": "farmhouse-east",
+      "asset": "farmhouse",
+      "x": 14.2,
+      "z": -20.5,
+      "yaw": -1.51
+    },
+    {
+      "id": "manor-west",
+      "asset": "manor-house",
+      "x": -12.2,
+      "z": -17.0,
+      "yaw": 1.48
     }
   ]
 }
