@@ -1,0 +1,630 @@
+{
+  "version": 1,
+  "unit": "metres",
+  "bayWidth": 2.0,
+  "wallHeight": 2.62,
+  "materials": [
+    "timber",
+    "plaster",
+    "thatch",
+    "shingle",
+    "masonry",
+    "planks"
+  ],
+  "modules": {
+    "wall-solid": {
+      "label": "Timber frame and lime plaster wall",
+      "model": {
+        "path": "art/architecture/models/wall-solid.glb",
+        "triangles": 404,
+        "vertices": 696,
+        "bytes": 183908,
+        "sha256": "f4c918c7479918bd275f7091c80f2a7d182a662cca9749c94596bfecac82f85f"
+      }
+    },
+    "wall-window": {
+      "label": "Framed window and wooden shutters",
+      "model": {
+        "path": "art/architecture/models/wall-window.glb",
+        "triangles": 804,
+        "vertices": 1416,
+        "bytes": 291892,
+        "sha256": "c9a81f6143c2b501005d622bea3c35390ca821311ef7bf9d1b055f581db8ddbd"
+      }
+    },
+    "wall-doorway": {
+      "label": "Open framed doorway",
+      "model": {
+        "path": "art/architecture/models/wall-doorway.glb",
+        "triangles": 372,
+        "vertices": 648,
+        "bytes": 181520,
+        "sha256": "82bb3b98343b8150aab08f57702bfa3ed71de74fd867c5729f91666f8fcd2a0f"
+      }
+    },
+    "wall-open": {
+      "label": "Open workshop wall bay",
+      "model": {
+        "path": "art/architecture/models/wall-open.glb",
+        "triangles": 372,
+        "vertices": 648,
+        "bytes": 181516,
+        "sha256": "524907fea1f1cce6c645714de3d24e5922e2800bd827fdbc8ab62e74753418d3"
+      }
+    },
+    "foundation": {
+      "label": "Stone foundation span",
+      "model": {
+        "path": "art/architecture/models/foundation.glb",
+        "triangles": 24,
+        "vertices": 48,
+        "bytes": 85120,
+        "sha256": "0bb44c78eae3888989d4feb68164958c11574c3e7479866e041e1123ed675e4c"
+      }
+    },
+    "floor": {
+      "label": "Plank floor section",
+      "model": {
+        "path": "art/architecture/models/floor.glb",
+        "triangles": 12,
+        "vertices": 24,
+        "bytes": 75332,
+        "sha256": "a12ff30aca0a7fbcb569f64919c14549733011895ee3c84727a804d1e01f98c2"
+      }
+    },
+    "post": {
+      "label": "Bevel-cut timber post",
+      "model": {
+        "path": "art/architecture/models/post.glb",
+        "triangles": 28,
+        "vertices": 48,
+        "bytes": 84776,
+        "sha256": "d69d166f4612f25097d70ef669b3f554954ed57183b6925b20724a04a46ed86f"
+      }
+    },
+    "roof-thatch": {
+      "label": "Thatch roof half bay",
+      "model": {
+        "path": "art/architecture/models/roof-thatch.glb",
+        "triangles": 154,
+        "vertices": 280,
+        "bytes": 186168,
+        "sha256": "bfc3ae5a6747c109f86b22b40799238ab6fe1899e2223796c689266fd977879d"
+      }
+    },
+    "roof-shingle": {
+      "label": "Split timber shingle roof half bay",
+      "model": {
+        "path": "art/architecture/models/roof-shingle.glb",
+        "triangles": 154,
+        "vertices": 280,
+        "bytes": 174824,
+        "sha256": "ebddcb9c081ac051e86b4188a7bde1a25bd95d2f97add60d11a4f2024f20b360"
+      }
+    },
+    "gable": {
+      "label": "Timber frame gable",
+      "model": {
+        "path": "art/architecture/models/gable.glb",
+        "triangles": 338,
+        "vertices": 582,
+        "bytes": 178520,
+        "sha256": "a95ecca9e2e2f51a439bd830848af93c78c051f4a176e14e7c764ee97968d8a9"
+      }
+    },
+    "door": {
+      "label": "Braced plank door",
+      "model": {
+        "path": "art/architecture/models/door.glb",
+        "triangles": 156,
+        "vertices": 288,
+        "bytes": 170040,
+        "sha256": "0a24d7a9a0cc104002759d252b7ba5100352251df230915843da1edab8dc18dd"
+      }
+    },
+    "fireplace": {
+      "label": "Open stone hearth",
+      "model": {
+        "path": "art/architecture/models/fireplace.glb",
+        "triangles": 112,
+        "vertices": 216,
+        "bytes": 175148,
+        "sha256": "df4e4d8f486bb48182d81eb611a17044c30a7a6dca87e87267fbe61e7da4aa87"
+      }
+    },
+    "chimney": {
+      "label": "Hollow stone chimney",
+      "model": {
+        "path": "art/architecture/models/chimney.glb",
+        "triangles": 96,
+        "vertices": 192,
+        "bytes": 91852,
+        "sha256": "7540842a966ec706d36b8b394d7300347cdc2aedcf352401d1ba96f3be51fbb1"
+      }
+    },
+    "fence": {
+      "label": "Timber fence span",
+      "model": {
+        "path": "art/architecture/models/fence.glb",
+        "triangles": 136,
+        "vertices": 240,
+        "bytes": 93900,
+        "sha256": "b6e77cf81e91a640b7c58ff04ad35feee40ac189f9c4b785e9f32c8470b6936c"
+      }
+    },
+    "gate": {
+      "label": "Braced wooden gate",
+      "model": {
+        "path": "art/architecture/models/gate.glb",
+        "triangles": 360,
+        "vertices": 624,
+        "bytes": 186072,
+        "sha256": "6878d9b2a3ce9aa7a81ac2eb33122780e8cb56f059212885697ffbfbf5b52a57"
+      }
+    },
+    "workbench": {
+      "label": "Carpenter\u2019s workbench",
+      "model": {
+        "path": "art/architecture/models/workbench.glb",
+        "triangles": 208,
+        "vertices": 360,
+        "bytes": 173424,
+        "sha256": "e647d152b994d6715c985322864703f2000668183fdb343075fb5bb5d30c5cd2"
+      }
+    },
+    "well": {
+      "label": "Roofed village well",
+      "model": {
+        "path": "art/architecture/models/well.glb",
+        "triangles": 1004,
+        "vertices": 1904,
+        "bytes": 407772,
+        "sha256": "0f63b84f49f4fbf762f9a294fe776b4a4391ab41fad10312acd87c5b519cdc10"
+      }
+    }
+  },
+  "buildings": {
+    "cottage": {
+      "label": "Hearthside cottage",
+      "description": "Tall thatched gables, stone hearth, timber porch and open door.",
+      "width": 6.0,
+      "depth": 4.0,
+      "floorHeight": 0.2,
+      "colliders": [
+        {
+          "x": -2.0,
+          "z": 2.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": -0.765,
+          "z": 2.0,
+          "halfX": 0.235,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": 0.765,
+          "z": 2.0,
+          "halfX": 0.235,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": 2.0,
+          "z": 2.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": 2.0,
+          "z": -2.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 3.141592653589793
+        },
+        {
+          "x": 0.0,
+          "z": -2.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 3.141592653589793
+        },
+        {
+          "x": -2.0,
+          "z": -2.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 3.141592653589793
+        },
+        {
+          "x": -3.0,
+          "z": -1.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": -1.5707963267948966
+        },
+        {
+          "x": -3.0,
+          "z": 1.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": -1.5707963267948966
+        },
+        {
+          "x": 3.0,
+          "z": 1.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 1.5707963267948966
+        },
+        {
+          "x": 3.0,
+          "z": -1.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 1.5707963267948966
+        },
+        {
+          "x": -1.6800000000000002,
+          "z": -1.54,
+          "halfX": 0.83,
+          "halfZ": 0.48,
+          "yaw": 0
+        },
+        {
+          "x": -0.94,
+          "z": 3.0300000000000002,
+          "halfX": 0.085,
+          "halfZ": 0.085,
+          "yaw": 0
+        },
+        {
+          "x": 0.94,
+          "z": 3.0300000000000002,
+          "halfX": 0.085,
+          "halfZ": 0.085,
+          "yaw": 0
+        }
+      ],
+      "components": [
+        "floor",
+        "wall-window",
+        "wall-doorway",
+        "door",
+        "wall-window",
+        "wall-solid",
+        "wall-solid",
+        "wall-window",
+        "wall-solid",
+        "wall-window",
+        "wall-window",
+        "wall-solid",
+        "roof-thatch",
+        "roof-thatch",
+        "roof-thatch",
+        "roof-thatch",
+        "fireplace",
+        "chimney"
+      ],
+      "height": 5.720000000000001,
+      "model": {
+        "path": "art/architecture/models/cottage.glb",
+        "triangles": 8442,
+        "vertices": 14932,
+        "bytes": 1105420,
+        "sha256": "8eb5d64081456c7cb9109f1e8f42821a91ecc7e82ab2ecc49e97a6682493cc8c"
+      }
+    },
+    "workshop": {
+      "label": "Open-front carpenter's workshop",
+      "description": "Two open working bays, plank workbench and low timber shingle roof.",
+      "width": 6.0,
+      "depth": 4.0,
+      "floorHeight": 0.2,
+      "colliders": [
+        {
+          "x": -2.92,
+          "z": 2.0,
+          "halfX": 0.08,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": -1.08,
+          "z": 2.0,
+          "halfX": 0.08,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": -0.92,
+          "z": 2.0,
+          "halfX": 0.08,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": 0.92,
+          "z": 2.0,
+          "halfX": 0.08,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": 2.0,
+          "z": 2.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": 2.0,
+          "z": -2.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 3.141592653589793
+        },
+        {
+          "x": 0.0,
+          "z": -2.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 3.141592653589793
+        },
+        {
+          "x": -2.0,
+          "z": -2.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 3.141592653589793
+        },
+        {
+          "x": -3.0,
+          "z": -1.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": -1.5707963267948966
+        },
+        {
+          "x": -3.0,
+          "z": 1.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": -1.5707963267948966
+        },
+        {
+          "x": 3.0,
+          "z": 1.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 1.5707963267948966
+        },
+        {
+          "x": 3.0,
+          "z": -1.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 1.5707963267948966
+        },
+        {
+          "x": -1.5,
+          "z": -1.3,
+          "halfX": 0.94,
+          "halfZ": 0.34,
+          "yaw": 0
+        },
+        {
+          "x": 1.62,
+          "z": -1.3,
+          "halfX": 0.94,
+          "halfZ": 0.34,
+          "yaw": 0
+        }
+      ],
+      "components": [
+        "floor",
+        "wall-open",
+        "wall-open",
+        "wall-window",
+        "wall-solid",
+        "wall-solid",
+        "wall-window",
+        "wall-solid",
+        "wall-window",
+        "wall-window",
+        "wall-solid",
+        "roof-shingle",
+        "roof-shingle",
+        "roof-shingle",
+        "roof-shingle",
+        "workbench"
+      ],
+      "height": 4.760000000000001,
+      "model": {
+        "path": "art/architecture/models/workshop.glb",
+        "triangles": 7780,
+        "vertices": 13692,
+        "bytes": 1035496,
+        "sha256": "334a31160e0185630c2fdee4e15e95fce883df4c40c36071e65839a047a827d0"
+      }
+    },
+    "storehouse": {
+      "label": "Timber storehouse",
+      "description": "Narrower, deeper plank-clad building, stone footing and sheltered entrance.",
+      "width": 4.0,
+      "depth": 6.0,
+      "floorHeight": 0.2,
+      "colliders": [
+        {
+          "x": -1.765,
+          "z": 3.0,
+          "halfX": 0.235,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": -0.235,
+          "z": 3.0,
+          "halfX": 0.235,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": 1.0,
+          "z": 3.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 0
+        },
+        {
+          "x": 1.0,
+          "z": -3.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 3.141592653589793
+        },
+        {
+          "x": -1.0,
+          "z": -3.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 3.141592653589793
+        },
+        {
+          "x": -2.0,
+          "z": -2.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": -1.5707963267948966
+        },
+        {
+          "x": -2.0,
+          "z": 0.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": -1.5707963267948966
+        },
+        {
+          "x": -2.0,
+          "z": 2.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": -1.5707963267948966
+        },
+        {
+          "x": 2.0,
+          "z": 2.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 1.5707963267948966
+        },
+        {
+          "x": 2.0,
+          "z": 0.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 1.5707963267948966
+        },
+        {
+          "x": 2.0,
+          "z": -2.0,
+          "halfX": 1.0,
+          "halfZ": 0.13,
+          "yaw": 1.5707963267948966
+        }
+      ],
+      "components": [
+        "floor",
+        "wall-doorway",
+        "door",
+        "wall-solid",
+        "wall-solid",
+        "wall-solid",
+        "wall-solid",
+        "wall-window",
+        "wall-solid",
+        "wall-solid",
+        "wall-solid",
+        "wall-solid",
+        "roof-shingle",
+        "roof-shingle",
+        "roof-shingle",
+        "roof-shingle",
+        "roof-shingle",
+        "roof-shingle"
+      ],
+      "height": 4.640000000000001,
+      "model": {
+        "path": "art/architecture/models/storehouse.glb",
+        "triangles": 6636,
+        "vertices": 11660,
+        "bytes": 870816,
+        "sha256": "f7b3ec26aa195764d56d5434e4f58d142455ec7f2008094b726a84bf9752b3ac"
+      }
+    }
+  },
+  "scene": [
+    {
+      "id": "cottage-west",
+      "asset": "cottage",
+      "x": -6.8,
+      "z": 18,
+      "yaw": 1.37
+    },
+    {
+      "id": "workshop-east",
+      "asset": "workshop",
+      "x": 9.3,
+      "z": 11.2,
+      "yaw": -1.48
+    },
+    {
+      "id": "storehouse-north",
+      "asset": "storehouse",
+      "x": -7.6,
+      "z": -0.3,
+      "yaw": 1.15
+    },
+    {
+      "id": "well",
+      "asset": "well",
+      "x": 8.2,
+      "z": 25.9,
+      "yaw": 0.12,
+      "width": 2.25,
+      "depth": 2.1,
+      "radius": 1.0
+    },
+    {
+      "id": "fence-west-1",
+      "asset": "fence",
+      "x": -5.8,
+      "z": 25.3,
+      "yaw": 0.08,
+      "width": 2.05,
+      "depth": 0.25
+    },
+    {
+      "id": "gate-west",
+      "asset": "gate",
+      "x": -3.8,
+      "z": 25.13,
+      "yaw": 0.08,
+      "width": 2.05,
+      "depth": 0.25
+    },
+    {
+      "id": "fence-west-2",
+      "asset": "fence",
+      "x": -7.79,
+      "z": 25.48,
+      "yaw": 0.08,
+      "width": 2.05,
+      "depth": 0.25
+    }
+  ]
+}

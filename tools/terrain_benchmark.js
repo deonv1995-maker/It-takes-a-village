@@ -29,7 +29,7 @@ function generateRocks(){
   if(random()<.59){z=(random()-.5)*108;x=pathX(z)+(random()<.5?-1:1)*(2.05+Math.pow(random(),1.35)*9.5)}
   else{x=(random()-.5)*110;z=(random()-.5)*110}
   if(Math.abs(x)>55||Math.abs(z)>55||Math.hypot(x-pathX(32),z-32)<3)continue;
-  const edge=Math.abs(x-pathX(z));if(edge<2.05)continue;
+  const edge=Math.abs(x-pathX(z));if(edge<2.05||villageAvoid(x,z,1.2))continue;
   const slope=Math.hypot(height(x+.5,z)-height(x-.5,z),height(x,z+.5)-height(x,z-.5));
   const field=.5+.5*Math.sin(x*.23+Math.sin(z*.15))*Math.cos(z*.18);
   const nearTree=trees.some(t=>Math.hypot(t.x-x,t.z-z)<5.2);

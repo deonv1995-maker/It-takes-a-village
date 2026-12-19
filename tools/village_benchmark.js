@@ -1,0 +1,42 @@
+// Optional village scene layer for the shared woodland benchmark renderer.
+// Scene definitions are generated from the architecture manifest; the woodland
+// route gets an empty scene, preserving its original distribution and inputs.
+const villageActive=SCENE.layout.length>0;
+function localXZ(x,z,t){let dx=x-t.x,dz=z-t.z,c=Math.cos(t.yaw),s=Math.sin(t.yaw);return [dx*c-dz*s,dx*s+dz*c]}
+function extents(t){let a=SCENE.assets[t.asset];return [t.width||a.width||2,t.depth||a.depth||2]}
+function footprintDistance(x,z,t){let [u,v]=localXZ(x,z,t),[w,d]=extents(t);return Math.hypot(Math.max(0,Math.abs(u)-w/2),Math.max(0,Math.abs(v)-d/2))}
+function villageAvoid(x,z,pad=0){return villageActive&&SCENE.layout.some(t=>footprintDistance(x,z,t)<pad)}
+function villageTreeAvoid(x,z){return villageActive&&(((x/15)**2+((z-14)/21)**2<1)||villageAvoid(x,z,3.2))}
+function villageGround(x,z,base){
+ if(!villageActive)return base;
+ let nearest=null,dist=Infinity;
+ for(let t of SCENE.layout){if(!SCENE.assets[t.asset].floorHeight)continue;let d=footprintDistance(x,z,t);if(d<dist){nearest=t;dist=d}}
+ if(!nearest||dist>=4.5)return base;
+ let f=Math.max(0,Math.min(1,(dist-1.75)/2.75));f=f*f*(3-2*f);
+ return rawHeight(nearest.x,nearest.z)*(1-f)+base*f
+}
+const sceneInstances=[];
+function prepareVillage(){
+ for(let t of SCENE.layout){
+  let a=SCENE.assets[t.asset];sceneInstances.push({...t,a,y:surfaceHeight(t.x,t.z),angle:t.yaw,scale:1})
+ }
+}
+function villageFloor(x,z,base){
+ let y=base;
+ for(let t of sceneInstances){if(!t.a.floorHeight)continue;let [u,v]=localXZ(x,z,t);if(Math.abs(u)<=t.a.width/2+.08&&Math.abs(v)<=t.a.depth/2+.08)y=Math.max(y,t.y+t.a.floorHeight)}
+ return y;
+}
+function villageBlocked(x,z){
+ for(let t of sceneInstances){
+  let [u,v]=localXZ(x,z,t);
+  if(t.radius&&Math.hypot(u,v)<t.radius+.33)return true;
+  if(t.a.colliders){for(let box of t.a.colliders){let [a,b]=localXZ(u,v,box);if(Math.abs(a)<box.halfX+.30&&Math.abs(b)<box.halfZ+.30)return true}}
+  else if(t.asset==='fence'||t.asset==='gate'){let [w,d]=extents(t);if(Math.abs(u)<w/2+.25&&Math.abs(v)<d/2+.25)return true}
+ }
+ return false;
+}
+function submitVillage(){
+ let tris=0,count=0;
+ for(let t of sceneInstances){let distance=Math.hypot(t.x-px,t.z-pz);if(distance>83)continue;let g=groups[t.asset+0];if(!g)continue;g.placements.push(t.x,t.y,t.z,t.angle,1);tris+=g.triangles;count++}
+ return {tris,count};
+}

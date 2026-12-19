@@ -69,3 +69,7 @@ Define the visual asset standard, select camera and deployment targets before sp
 ### Terrain Pack 01 — Woodland Alpha 03
 
 [Terrain and stone asset collection](art/terrain/README.md): four original tiled ground surfaces, six low-poly opaque rock GLBs and rendered previews. Terrain blends soil, moss, worn trail and exposed stone; 420 deterministic rock placements avoid the trail and tree trunks. Added a ground-detail comparison toggle. Native GLES 3 shader compile/link, deterministic model generation, Blender imports, and mocked browser startup/input checks passed. The preview browser lacks WebGL 2, so actual mobile rendering and performance still require device review.
+
+### Village Architecture Pack 01 — Village Alpha 04
+
+[Modular architecture assets](art/architecture/README.md): six original surface textures, 17 reusable metre-scale parts and three recipe-assembled buildings. Separate walkable village benchmark uses the same renderer as Woodland Alpha 03, with a seven-instance layout, graded building footprints, actual door/window openings, wall collision hints, raised floor traversal, and an architecture gallery with native GLB downloads. Verified deterministic outputs, Blender imports, mock runtime for both routes and native GLES 3 shader link; real mobile GPU performance is undetermined.

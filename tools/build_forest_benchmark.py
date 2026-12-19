@@ -27,7 +27,8 @@ for key,v in ground['assets'].items():
 for file in (root/'art/terrain/previews').glob('*.jpg'):shutil.copy2(file,dist/'terrain-previews'/file.name)
 template=(root/'tools/forest_benchmark_template.html').read_text()
 template=template.replace('__GROUND_DATA__',json.dumps(terrain_data,separators=(',',':'))).replace('__TERRAIN_MODULE__',(root/'tools/terrain_benchmark.js').read_text())
-(dist/'forest/index.html').write_text(template.replace('__FOREST_DATA__',json.dumps(data,separators=(',',':'))).replace('__VEG_DATA__',json.dumps(veg,separators=(',',':'))))
+template=template.replace('__VILLAGE_MODULE__',(root/'tools/village_benchmark.js').read_text()).replace('__FOREST_DATA__',json.dumps(data,separators=(',',':'))).replace('__VEG_DATA__',json.dumps(veg,separators=(',',':')))
+(dist/'forest/index.html').write_text(template.replace('__SCENE_DATA__','{"assets":{},"layout":[]}'))
 studio=dist/'index.html';s=studio.read_text()
 if 'href="forest/"' not in s:
  s=s.replace('<div class="version">Asset pack 01 · v2</div>','<a href="forest/" style="color:#e6eddb;background:#344938;border:1px solid #758771;padding:10px;border-radius:7px;text-decoration:none;font-size:13px">Woodland Test</a>')
@@ -56,3 +57,6 @@ if 'class="studio-nav"' not in s:
  s=s.replace('</style>','header{flex-wrap:wrap}.studio-nav{display:flex;flex-wrap:wrap;gap:7px}.studio-nav a{display:inline-flex;align-items:center;min-height:44px}@media(max-width:480px){.studio-nav{width:100%}.studio-nav a{flex:1;justify-content:center}}</style>',1)
 studio.write_text(s)
 
+
+from build_village_benchmark import build_village
+build_village(dist,template)

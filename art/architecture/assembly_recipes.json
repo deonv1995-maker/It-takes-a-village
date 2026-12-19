@@ -1,0 +1,23 @@
+{
+  "cottage": {
+    "label": "Hearthside cottage",
+    "widthBays": 3, "depthBays": 2, "rise": 2.25, "roof": "thatch", "fill": "plaster",
+    "walls": {"front": ["window", "doorway", "window"], "back": ["solid", "solid", "window"], "left": ["solid", "window"], "right": ["window", "solid"]},
+    "door": true, "porch": true, "hearth": true, "bench": false,
+    "description": "Tall thatched gables, stone hearth, timber porch and open door."
+  },
+  "workshop": {
+    "label": "Open-front carpenter's workshop",
+    "widthBays": 3, "depthBays": 2, "rise": 1.74, "roof": "shingle", "fill": "plaster",
+    "walls": {"front": ["open", "open", "window"], "back": ["solid", "solid", "window"], "left": ["solid", "window"], "right": ["window", "solid"]},
+    "door": false, "porch": false, "hearth": false, "bench": true,
+    "description": "Two open working bays, plank workbench and low timber shingle roof."
+  },
+  "storehouse": {
+    "label": "Timber storehouse",
+    "widthBays": 2, "depthBays": 3, "rise": 1.62, "roof": "shingle", "fill": "planks",
+    "walls": {"front": ["doorway", "solid"], "back": ["solid", "solid"], "left": ["solid", "window", "solid"], "right": ["solid", "solid", "solid"]},
+    "door": true, "porch": false, "hearth": false, "bench": false,
+    "description": "Narrower, deeper plank-clad building, stone footing and sheltered entrance."
+  }
+}
