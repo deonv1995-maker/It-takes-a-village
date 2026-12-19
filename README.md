@@ -106,3 +106,7 @@ Nine original infrastructure models complete the initial building catalogue: res
 ### Outdoor village details — Alpha 10B
 
 [Outdoor village kit](art/outdoor/README.md): fifteen original independent GLBs (6,471 total unique triangles), including containers, carts, cloth, yard and street furniture. Existing cottage, trading post and woodcutter lodge form a separate decorated-yard benchmark with 26 new prop placements. Model imports, deterministic generation, mock traversal, ground contact, door/road clearance and all previous benchmark checks passed. All props remain static; real phone performance is not measured. Next: tools and workstation equipment (10C), then construction-stage art (10D).
+
+### Tools, equipment and harvested materials — Alpha 10C
+
+[Equipment and resource pack](art/equipment/README.md): thirty standalone GLBs, 8,465 total unique triangles, with twelve handheld grip/working-point anchors and four workstations. The isolated equipment yard uses two existing workshops, 7 workbenches, 3 other stations and 26 independent items (38 placements). Benches expose model-derived surface bounds and height for deterministic display packing. Actual GLB imports, deterministic builds and all benchmark regression tests pass; gear, resources and stations remain art only. No phone GPU measurements or gameplay-equipment architecture changes. Next: construction-stage variants (10D).

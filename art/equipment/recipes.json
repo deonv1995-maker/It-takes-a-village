@@ -1,0 +1,64 @@
+{
+  "version":1,
+  "assets":{
+    "stone-axe":{"category":"Woodworking and mining","label":"Bound stone axe","description":"Chipped stone head lashed to a curved wood handle."},
+    "iron-axe":{"category":"Woodworking and mining","label":"Forged woodcutting axe","description":"Broad iron cutting head with a tapered oak haft."},
+    "hammer":{"category":"Woodworking and mining","label":"Iron building hammer","description":"Short wood handle with double-faced forged head."},
+    "pickaxe":{"category":"Woodworking and mining","label":"Double-ended pickaxe","description":"Curved iron points and a shaped wooden shaft."},
+    "shovel":{"category":"Farming and earthwork","label":"Iron digging shovel","description":"Rounded spade blade, ash handle and cross grip."},
+    "hoe":{"category":"Farming and earthwork","label":"Field hoe","description":"Broad forged working blade and long timber handle."},
+    "sickle":{"category":"Farming and earthwork","label":"Harvest sickle","description":"Crescent-shaped iron blade with short shaped handle."},
+    "scythe":{"category":"Farming and earthwork","label":"Long harvesting scythe","description":"Swept iron blade, long haft and offset side grips."},
+    "fishing-rod":{"category":"Fishing","label":"Reed fishing rod","description":"Tapered pole with wrapped handle, cord and float in a resting pose."},
+    "fishing-net":{"category":"Fishing","label":"Float-line fishing net","description":"Geometric open mesh with bound edges and timber floats."},
+    "hand-saw":{"category":"Workshop hand tools","label":"Carpenter's hand saw","description":"Serrated iron blade and open D-shaped wood grip."},
+    "utility-knife":{"category":"Workshop hand tools","label":"Work knife","description":"Compact utility knife with an iron blade and shaped grip."},
+    "unlit-torch":{"category":"Workshop hand tools","label":"Wrapped torch","description":"Wooden handle and cloth-bound head, intentionally unlit."},
+    "workbench":{"category":"Workshop stations","label":"Carpenter's workbench","description":"Heavy trestle bench with usable plank top and side-mounted vice."},
+    "anvil":{"category":"Workshop stations","label":"Stump-mounted anvil","description":"Forged iron anvil with tapered horn and timber stump."},
+    "grindstone":{"category":"Workshop stations","label":"Cranked sharpening stone","description":"Stone wheel supported on a timber frame with a hand crank."},
+    "spinning-wheel":{"category":"Workshop stations","label":"Village spinning wheel","description":"Spoked drive wheel, timber treadle and spindle support."},
+    "stick":{"category":"Gathered materials","label":"Fallen branch","description":"Irregular bark-covered branch with a small fork."},
+    "loose-stone":{"category":"Gathered materials","label":"Loose stone","description":"Faceted grey field stone, sized as an individual resource."},
+    "iron-ore":{"category":"Gathered materials","label":"Iron ore fragment","description":"Dark rock with reddish-brown mineral inclusions."},
+    "clay-lump":{"category":"Gathered materials","label":"Clay lump","description":"Irregular reddish clay chunks."},
+    "cut-log":{"category":"Gathered materials","label":"Cut timber log","description":"Meter-long bark-covered log with visible cut ends and branch stub."},
+    "wood-plank":{"category":"Gathered materials","label":"Sawn plank","description":"Cut timber board with lightly uneven edges."},
+    "wheat-sheaf":{"category":"Harvested crops","label":"Wheat sheaf","description":"Tied golden stems and simplified ears of grain."},
+    "flax-bundle":{"category":"Harvested crops","label":"Flax bundle","description":"Tied green stems with small blue flower heads."},
+    "grass-bundle":{"category":"Harvested crops","label":"Grass bundle","description":"Loose green leaves bundled with a simple tie."},
+    "berries":{"category":"Harvested crops","label":"Wild berries","description":"Cluster of stylised red berries with a few leaves."},
+    "river-fish":{"category":"Fishing","label":"River fish","description":"Silver-green fish with fins, eye and forked tail, a harvested item."},
+    "tanned-hide":{"category":"Animal products","label":"Prepared hide","description":"Laid-out irregular leather hide."},
+    "raw-meat":{"category":"Animal products","label":"Meat portion","description":"Stylised food resource with pale marbling, not a carcass."}
+  },
+  "buildings":[
+    {"id":"carpenter","asset":"carpenter-workshop","x":-14.5,"z":6,"yaw":1.57079632679},
+    {"id":"forge","asset":"blacksmith","x":14.5,"z":-7,"yaw":-1.57079632679}
+  ],
+  "stations":[
+    {"id":"anvil-station","asset":"anvil","x":11.3,"z":-2.7,"yaw":0.25},
+    {"id":"sharpening-station","asset":"grindstone","x":11.1,"z":-0.7,"yaw":-0.25},
+    {"id":"spinning-station","asset":"spinning-wheel","x":-10.7,"z":-8.1,"yaw":1.57079632679}
+  ],
+  "displays":[
+    {"id":"wood-tools","label":"Woodworking and mining tools","asset":"workbench","x":-7.2,"z":12,"yaw":1.57079632679,"items":["stone-axe","iron-axe","hammer","pickaxe"]},
+    {"id":"farm-tools","label":"Farming tools","asset":"workbench","x":-7.2,"z":5.7,"yaw":1.57079632679,"items":["shovel","hoe","sickle","scythe"]},
+    {"id":"workshop-tools","label":"Workshop hand tools","asset":"workbench","x":-7.2,"z":-0.8,"yaw":1.57079632679,"items":["hand-saw","utility-knife","unlit-torch"]},
+    {"id":"fishing-gear","label":"Fishing equipment and catch","asset":"workbench","x":7.2,"z":12,"yaw":-1.57079632679,"items":["fishing-rod","fishing-net","river-fish"]},
+    {"id":"materials","label":"Gathered materials","asset":"workbench","x":7.2,"z":5.7,"yaw":-1.57079632679,"items":["stick","loose-stone","iron-ore","clay-lump","cut-log","wood-plank"]},
+    {"id":"crops","label":"Harvested crops","asset":"workbench","x":7.2,"z":-0.8,"yaw":-1.57079632679,"items":["wheat-sheaf","flax-bundle","grass-bundle","berries"]},
+    {"id":"animal-products","label":"Animal products","asset":"workbench","x":-7.2,"z":-8.3,"yaw":1.57079632679,"items":["tanned-hide","raw-meat"]}
+  ],
+  "grade":{"x":0,"z":0,"width":45,"depth":34,"height":0,"blend":6},
+  "landmarks":{
+    "lane":{"z":20,"yaw":0},
+    "wood":{"x":-4.9,"z":12,"yaw":-1.57079632679},
+    "farm":{"x":-3.9,"z":5.7,"yaw":-1.57079632679},
+    "workshop":{"x":-4.9,"z":-0.8,"yaw":-1.57079632679},
+    "fish":{"x":4.9,"z":12,"yaw":1.57079632679},
+    "materials":{"x":4.9,"z":5.7,"yaw":1.57079632679},
+    "crops":{"x":4.9,"z":-0.8,"yaw":1.57079632679},
+    "animal":{"x":-4.9,"z":-8.3,"yaw":-1.57079632679}
+  }
+}

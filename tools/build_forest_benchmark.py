@@ -78,3 +78,6 @@ build_props(dist,template)
 
 from build_outdoor_benchmark import build_outdoor_benchmark
 build_outdoor_benchmark(dist,template)
+
+from build_equipment_benchmark import build_equipment_benchmark
+build_equipment_benchmark(dist,template)

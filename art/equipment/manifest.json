@@ -1,0 +1,1859 @@
+{
+  "version": 1,
+  "unit": "metres",
+  "axes": {
+    "up": "+Y",
+    "handheldLongAxis": "+X",
+    "restingPlane": "XZ"
+  },
+  "assets": {
+    "stone-axe": {
+      "width": 0.78,
+      "depth": 0.384,
+      "height": 0.094,
+      "floorHeight": 0,
+      "colliders": [],
+      "surfaces": {},
+      "bounds": {
+        "min": [
+          -0.29265,
+          0,
+          -0.047
+        ],
+        "max": [
+          0.39,
+          0.094,
+          0.192
+        ]
+      },
+      "grip": {
+        "position": [
+          -0.13999999999999999,
+          0.047,
+          -0.014
+        ],
+        "handleAxis": [
+          1,
+          0,
+          0
+        ],
+        "palmNormal": [
+          0,
+          1,
+          0
+        ],
+        "workingPoint": [
+          0.22999999999999995,
+          0.047,
+          0.184
+        ]
+      },
+      "kind": "handheld",
+      "label": "Bound stone axe",
+      "category": "Woodworking and mining",
+      "description": "Chipped stone head lashed to a curved wood handle.",
+      "model": {
+        "path": "art/equipment/models/stone-axe.glb",
+        "triangles": 276,
+        "vertices": 492,
+        "bytes": 195188,
+        "sha256": "2be3e47229e60e14bc6a64c9800c9d67a75969ecbb61fe135b1437c9f9d1c2b2"
+      }
+    },
+    "iron-axe": {
+      "width": 1.0,
+      "depth": 0.384,
+      "height": 0.074,
+      "floorHeight": 0,
+      "colliders": [],
+      "surfaces": {},
+      "bounds": {
+        "min": [
+          -0.40085,
+          0,
+          -0.04699
+        ],
+        "max": [
+          0.5,
+          0.074,
+          0.192
+        ]
+      },
+      "grip": {
+        "position": [
+          -0.25,
+          0.037,
+          -0.014
+        ],
+        "handleAxis": [
+          1,
+          0,
+          0
+        ],
+        "palmNormal": [
+          0,
+          1,
+          0
+        ],
+        "workingPoint": [
+          0.33999999999999997,
+          0.037,
+          0.184
+        ]
+      },
+      "kind": "handheld",
+      "label": "Forged woodcutting axe",
+      "category": "Woodworking and mining",
+      "description": "Broad iron cutting head with a tapered oak haft.",
+      "model": {
+        "path": "art/equipment/models/iron-axe.glb",
+        "triangles": 136,
+        "vertices": 252,
+        "bytes": 107224,
+        "sha256": "5eacdda5017907a2bf674831d317bfef7cb57be25e6fa55272d81d7ba7a492ae"
+      }
+    },
+    "hammer": {
+      "width": 0.46,
+      "depth": 0.248,
+      "height": 0.092,
+      "floorHeight": 0,
+      "colliders": [],
+      "surfaces": {},
+      "bounds": {
+        "min": [
+          -0.20929,
+          0,
+          -0.124
+        ],
+        "max": [
+          0.23,
+          0.092,
+          0.124
+        ]
+      },
+      "grip": {
+        "position": [
+          -0.10999999999999999,
+          0.046,
+          -0.008
+        ],
+        "handleAxis": [
+          1,
+          0,
+          0
+        ],
+        "palmNormal": [
+          0,
+          1,
+          0
+        ],
+        "workingPoint": [
+          0.18,
+          0.046,
+          0.124
+        ]
+      },
+      "kind": "handheld",
+      "label": "Iron building hammer",
+      "category": "Woodworking and mining",
+      "description": "Short wood handle with double-faced forged head.",
+      "model": {
+        "path": "art/equipment/models/hammer.glb",
+        "triangles": 168,
+        "vertices": 312,
+        "bytes": 110032,
+        "sha256": "756dcacd7052e0107ec2728bfdafaab774bd6a5cc221c4f1a0d87c65ae0b9f98"
+      }
+    },
+    "pickaxe": {
+      "width": 0.92193,
+      "depth": 0.68697,
+      "height": 0.092,
+      "floorHeight": 0,
+      "colliders": [],
+      "surfaces": {},
+      "bounds": {
+        "min": [
+          -0.44252,
+          0,
+          -0.34349
+        ],
+        "max": [
+          0.46097,
+          0.092,
+          0.34316
+        ]
+      },
+      "grip": {
+        "position": [
+          -0.25,
+          0.046,
+          -0.006
+        ],
+        "handleAxis": [
+          1,
+          0,
+          0
+        ],
+        "palmNormal": [
+          0,
+          1,
+          0
+        ],
+        "workingPoint": [
+          0.24,
+          0.046,
+          -0.34
+        ]
+      },
+      "kind": "handheld",
+      "label": "Double-ended pickaxe",
+      "category": "Woodworking and mining",
+      "description": "Curved iron points and a shaped wooden shaft.",
+      "model": {
+        "path": "art/equipment/models/pickaxe.glb",
+        "triangles": 212,
+        "vertices": 400,
+        "bytes": 114224,
+        "sha256": "6b109421bac02a463f4aad6e54a9ca42928bf50647e11eab4e1fce319e9609cb"
+      }
+    },
+    "shovel": {
+      "width": 1.37,
+      "depth": 0.26,
+      "height": 0.076,
+      "floorHeight": 0,
+      "colliders": [],
+      "surfaces": {},
+      "bounds": {
+        "min": [
+          -0.43297,
+          0,
+          -0.13
+        ],
+        "max": [
+          0.685,
+          0.076,
+          0.13
+        ]
+      },
+      "grip": {
+        "position": [
+          -0.285,
+          0.038,
+          0
+        ],
+        "handleAxis": [
+          1,
+          0,
+          0
+        ],
+        "palmNormal": [
+          0,
+          1,
+          0
+        ],
+        "workingPoint": [
+          0.685,
+          0.038,
+          0
+        ]
+      },
+      "kind": "handheld",
+      "label": "Iron digging shovel",
+      "category": "Farming and earthwork",
+      "description": "Rounded spade blade, ash handle and cross grip.",
+      "model": {
+        "path": "art/equipment/models/shovel.glb",
+        "triangles": 170,
+        "vertices": 310,
+        "bytes": 109964,
+        "sha256": "911f9b53c9328d73cc91bc17ac33da70e7b7be1002abde091305b211bcf700cd"
+      }
+    },
+    "hoe": {
+      "width": 1.2,
+      "depth": 0.39,
+      "height": 0.068,
+      "floorHeight": 0,
+      "colliders": [],
+      "surfaces": {},
+      "bounds": {
+        "min": [
+          -0.52181,
+          0,
+          -0.034
+        ],
+        "max": [
+          0.6,
+          0.068,
+          0.195
+        ]
+      },
+      "grip": {
+        "position": [
+          -0.34,
+          0.034,
+          0
+        ],
+        "handleAxis": [
+          1,
+          0,
+          0
+        ],
+        "palmNormal": [
+          0,
+          1,
+          0
+        ],
+        "workingPoint": [
+          0.48000000000000004,
+          0.034,
+          0.195
+        ]
+      },
+      "kind": "handheld",
+      "label": "Field hoe",
+      "category": "Farming and earthwork",
+      "description": "Broad forged working blade and long timber handle.",
+      "model": {
+        "path": "art/equipment/models/hoe.glb",
+        "triangles": 136,
+        "vertices": 252,
+        "bytes": 107232,
+        "sha256": "f44bea0072dee67636186b9baec87a8cd041bc14d6f1e9842cd4bd32808b606b"
+      }
+    },
+    "sickle": {
+      "width": 0.65722,
+      "depth": 0.85924,
+      "height": 0.06,
+      "floorHeight": 0,
+      "colliders": [],
+      "surfaces": {},
+      "bounds": {
+        "min": [
+          -0.11984,
+          0,
+          -0.03488
+        ],
+        "max": [
+          0.32861,
+          0.06,
+          0.42962
+        ]
+      },
+      "grip": {
+        "position": [
+          -0.057,
+          0.03,
+          0
+        ],
+        "handleAxis": [
+          1,
+          0,
+          0
+        ],
+        "palmNormal": [
+          0,
+          1,
+          0
+        ],
+        "workingPoint": [
+          -0.0033945766728859794,
+          0.03,
+          0.40216900300986924
+        ]
+      },
+      "kind": "handheld",
+      "label": "Harvest sickle",
+      "category": "Farming and earthwork",
+      "description": "Crescent-shaped iron blade with short shaped handle.",
+      "model": {
+        "path": "art/equipment/models/sickle.glb",
+        "triangles": 208,
+        "vertices": 400,
+        "bytes": 114236,
+        "sha256": "d06dd0bc10db7afb0c60b72b0e49a6331f5291e8c790ec11f11efb06ae20babc"
+      }
+    },
+    "scythe": {
+      "width": 1.546,
+      "depth": 1.08,
+      "height": 0.07,
+      "floorHeight": 0,
+      "colliders": [],
+      "surfaces": {},
+      "bounds": {
+        "min": [
+          -0.77211,
+          0,
+          -0.22717
+        ],
+        "max": [
+          0.773,
+          0.07,
+          0.54
+        ]
+      },
+      "grip": {
+        "position": [
+          -0.335,
+          0.035,
+          -0.17
+        ],
+        "handleAxis": [
+          1,
+          0,
+          0
+        ],
+        "palmNormal": [
+          0,
+          1,
+          0
+        ],
+        "workingPoint": [
+          0.16300000000000003,
+          0.035,
+          0.54
+        ]
+      },
+      "kind": "handheld",
+      "label": "Long harvesting scythe",
+      "category": "Farming and earthwork",
+      "description": "Swept iron blade, long haft and offset side grips.",
+      "model": {
+        "path": "art/equipment/models/scythe.glb",
+        "triangles": 288,
+        "vertices": 544,
+        "bytes": 120988,
+        "sha256": "7f8f71c6cb556625b25d423caff0543a002d87613e57340c924d1c5f58b091b2"
+      }
+    },
+    "fishing-rod": {
+      "width": 1.8216,
+      "depth": 0.3256,
+      "height": 0.048,
+      "floorHeight": 0,
+      "colliders": [],
+      "surfaces": {},
+      "bounds": {
+        "min": [
+          -0.9103,
+          0,
+          -0.024
+        ],
+        "max": [
+          0.9108,
+          0.048,
+          0.1628
+        ]
+      },
+      "grip": {
+        "position": [
+          -0.76,
+          0.024,
+          0
+        ],
+        "handleAxis": [
+          1,
+          0,
+          0
+        ],
+        "palmNormal": [
+          0,
+          1,
+          0
+        ],
+        "workingPoint": [
+          0.91,
+          0.024,
+          0.1
+        ]
+      },
+      "kind": "handheld",
+      "label": "Reed fishing rod",
+      "category": "Fishing",
+      "description": "Tapered pole with wrapped handle, cord and float in a resting pose.",
+      "model": {
+        "path": "art/equipment/models/fishing-rod.glb",
+        "triangles": 556,
+        "vertices": 984,
+        "bytes": 162548,
+        "sha256": "8a46868fad238973466a8292e47de8cab32c6569d59e5becc80e8ecc3d742633"
+      }
+    },
+    "fishing-net": {
+      "width": 1.38425,
+      "depth": 0.846,
+      "height": 0.06998,
+      "floorHeight": 0,
+      "colliders": [],
+      "surfaces": {},
+      "bounds": {
+        "min": [
+          -0.69212,
+          0,
+          -0.423
+        ],
+        "max": [
+          0.69212,
+          0.06998,
+          0.41212
+        ]
+      },
+      "grip": null,
+      "kind": "equipment",
+      "label": "Float-line fishing net",
+      "category": "Fishing",
+      "description": "Geometric open mesh with bound edges and timber floats.",
+      "model": {
+        "path": "art/equipment/models/fishing-net.glb",
+        "triangles": 848,
+        "vertices": 1640,
+        "bytes": 180400,
+        "sha256": "9b57510ddd81e4c4a6ea9fafddfb85eb6fdbb16b3f946553d1392c6d2628373a"
+      }
+    },
+    "hand-saw": {
+      "width": 0.96,
+      "depth": 0.29959,
+      "height": 0.0725,
+      "floorHeight": 0,
+      "colliders": [],
+      "surfaces": {},
+      "bounds": {
+        "min": [
+          -0.39198,
+          0,
+          -0.1496
+        ],
+        "max": [
+          0.48,
+          0.0725,
+          0.1498
+        ]
+      },
+      "grip": {
+        "position": [
+          -0.36,
+          0.035,
+          0
+        ],
+        "handleAxis": [
+          1,
+          0,
+          0
+        ],
+        "palmNormal": [
+          0,
+          1,
+          0
+        ],
+        "workingPoint": [
+          0.43,
+          0.035,
+          0.043
+        ]
+      },
+      "kind": "handheld",
+      "label": "Carpenter's hand saw",
+      "category": "Workshop hand tools",
+      "description": "Serrated iron blade and open D-shaped wood grip.",
+      "model": {
+        "path": "art/equipment/models/hand-saw.glb",
+        "triangles": 165,
+        "vertices": 339,
+        "bytes": 111116,
+        "sha256": "88d4fc69af6adddbefaea0a1bea9423a470fe89a16593d483b39071cd03b71f8"
+      }
+    },
+    "utility-knife": {
+      "width": 0.44,
+      "depth": 0.068,
+      "height": 0.045,
+      "floorHeight": 0,
+      "colliders": [],
+      "surfaces": {},
+      "bounds": {
+        "min": [
+          -0.18203,
+          0,
+          -0.03
+        ],
+        "max": [
+          0.22,
+          0.045,
+          0.034
+        ]
+      },
+      "grip": {
+        "position": [
+          -0.13,
+          0.0225,
+          0
+        ],
+        "handleAxis": [
+          1,
+          0,
+          0
+        ],
+        "palmNormal": [
+          0,
+          1,
+          0
+        ],
+        "workingPoint": [
+          0.22,
+          0.0225,
+          -0.006
+        ]
+      },
+      "kind": "handheld",
+      "label": "Work knife",
+      "category": "Workshop hand tools",
+      "description": "Compact utility knife with an iron blade and shaped grip.",
+      "model": {
+        "path": "art/equipment/models/utility-knife.glb",
+        "triangles": 82,
+        "vertices": 154,
+        "bytes": 102552,
+        "sha256": "a3f93040a2371536ae15c55bf3dc432c859b57a45eaf0e1ec3ae65268c1644a2"
+      }
+    },
+    "unlit-torch": {
+      "width": 0.68,
+      "depth": 0.146,
+      "height": 0.146,
+      "floorHeight": 0,
+      "colliders": [],
+      "surfaces": {},
+      "bounds": {
+        "min": [
+          -0.30814,
+          0,
+          -0.073
+        ],
+        "max": [
+          0.34,
+          0.146,
+          0.073
+        ]
+      },
+      "grip": {
+        "position": [
+          -0.16499999999999998,
+          0.073,
+          -0.008
+        ],
+        "handleAxis": [
+          1,
+          0,
+          0
+        ],
+        "palmNormal": [
+          0,
+          1,
+          0
+        ],
+        "workingPoint": [
+          0.33999999999999997,
+          0.073,
+          0
+        ]
+      },
+      "kind": "handheld",
+      "label": "Wrapped torch",
+      "category": "Workshop hand tools",
+      "description": "Wooden handle and cloth-bound head, intentionally unlit.",
+      "model": {
+        "path": "art/equipment/models/unlit-torch.glb",
+        "triangles": 232,
+        "vertices": 416,
+        "bytes": 122864,
+        "sha256": "1fd11236215f1b60de33358af80b4ec85a99fc0717ade9733f043c27426988f2"
+      }
+    },
+    "workbench": {
+      "width": 2.86,
+      "depth": 1.38,
+      "height": 0.96,
+      "floorHeight": 0,
+      "colliders": [
+        {
+          "x": -0.05249999999999999,
+          "z": 0.045999999999999985,
+          "halfX": 1.3775,
+          "halfZ": 0.6439999999999999,
+          "yaw": 0
+        }
+      ],
+      "surfaces": {
+        "top": 0.96
+      },
+      "bounds": {
+        "min": [
+          -1.43,
+          0,
+          -0.598
+        ],
+        "max": [
+          1.325,
+          0.96,
+          0.69
+        ]
+      },
+      "grip": null,
+      "displaySurface": {
+        "height": 0.96,
+        "bounds": [
+          -1.28,
+          1.28,
+          -0.57,
+          0.57
+        ]
+      },
+      "kind": "station",
+      "label": "Carpenter's workbench",
+      "category": "Workshop stations",
+      "description": "Heavy trestle bench with usable plank top and side-mounted vice.",
+      "model": {
+        "path": "art/equipment/models/workbench.glb",
+        "triangles": 376,
+        "vertices": 672,
+        "bytes": 200988,
+        "sha256": "f1f9f5c48bd8b34e7a98bef920a380c71434b4174a865686d09f06c4a1c6bdf6"
+      }
+    },
+    "anvil": {
+      "width": 0.86239,
+      "depth": 0.58,
+      "height": 0.925,
+      "floorHeight": 0,
+      "colliders": [
+        {
+          "x": 0.058097022314126,
+          "z": 0.0,
+          "halfX": 0.373097022314126,
+          "halfZ": 0.29,
+          "yaw": 0
+        }
+      ],
+      "surfaces": {
+        "top": 0.89
+      },
+      "bounds": {
+        "min": [
+          -0.315,
+          0,
+          -0.29
+        ],
+        "max": [
+          0.43119,
+          0.925,
+          0.29
+        ]
+      },
+      "grip": null,
+      "kind": "station",
+      "label": "Stump-mounted anvil",
+      "category": "Workshop stations",
+      "description": "Forged iron anvil with tapered horn and timber stump.",
+      "model": {
+        "path": "art/equipment/models/anvil.glb",
+        "triangles": 180,
+        "vertices": 332,
+        "bytes": 184824,
+        "sha256": "7914f6506d16e608c25c1685f75f25c68e6f91c31736a7835503aabf67a98883"
+      }
+    },
+    "grindstone": {
+      "width": 1.44,
+      "depth": 0.94446,
+      "height": 1.25229,
+      "floorHeight": 0,
+      "colliders": [
+        {
+          "x": 0.09499999999999997,
+          "z": 0.0,
+          "halfX": 0.625,
+          "halfZ": 0.4722277956021831,
+          "yaw": 0
+        }
+      ],
+      "surfaces": {},
+      "bounds": {
+        "min": [
+          -0.53,
+          0,
+          -0.47223
+        ],
+        "max": [
+          0.72,
+          1.25229,
+          0.47223
+        ]
+      },
+      "grip": null,
+      "kind": "station",
+      "label": "Cranked sharpening stone",
+      "category": "Workshop stations",
+      "description": "Stone wheel supported on a timber frame with a hand crank.",
+      "model": {
+        "path": "art/equipment/models/grindstone.glb",
+        "triangles": 356,
+        "vertices": 600,
+        "bytes": 206328,
+        "sha256": "7ca49a6250facf6ca914d0b1485edf408d33fbdee5af278c83f48cd0139d4abb"
+      }
+    },
+    "spinning-wheel": {
+      "width": 1.17,
+      "depth": 0.83844,
+      "height": 1.42099,
+      "floorHeight": 0,
+      "colliders": [
+        {
+          "x": 0.0,
+          "z": -5.551115123125783e-17,
+          "halfX": 0.585,
+          "halfZ": 0.4192190022381842,
+          "yaw": 0
+        }
+      ],
+      "surfaces": {},
+      "bounds": {
+        "min": [
+          -0.585,
+          0,
+          -0.41922
+        ],
+        "max": [
+          0.585,
+          1.42099,
+          0.41922
+        ]
+      },
+      "grip": null,
+      "kind": "station",
+      "label": "Village spinning wheel",
+      "category": "Workshop stations",
+      "description": "Spoked drive wheel, timber treadle and spindle support.",
+      "model": {
+        "path": "art/equipment/models/spinning-wheel.glb",
+        "triangles": 668,
+        "vertices": 1184,
+        "bytes": 225260,
+        "sha256": "95c7adc2c20cbdc1c73aac337a720b89a18ce7ff564114e50cf9fb8419abd76a"
+      }
+    },
+    "stick": {
+      "width": 0.60961,
+      "depth": 0.26937,
+      "height": 0.07189,
+      "floorHeight": 0,
+      "colliders": [],
+      "surfaces": {},
+      "bounds": {
+        "min": [
+          -0.3048,
+          0,
+          -0.04
+        ],
+        "max": [
+          0.27226,
+          0.07189,
+          0.13469
+        ]
+      },
+      "grip": null,
+      "kind": "resource",
+      "label": "Fallen branch",
+      "category": "Gathered materials",
+      "description": "Irregular bark-covered branch with a small fork.",
+      "model": {
+        "path": "art/equipment/models/stick.glb",
+        "triangles": 104,
+        "vertices": 192,
+        "bytes": 91680,
+        "sha256": "bfd1237459f5e0fa8e3e2f7373927bd0d956d3f49a3949fc1df6e8d2d01a3e6a"
+      }
+    },
+    "loose-stone": {
+      "width": 0.26634,
+      "depth": 0.22157,
+      "height": 0.17803,
+      "floorHeight": 0,
+      "colliders": [],
+      "surfaces": {},
+      "bounds": {
+        "min": [
+          -0.13027,
+          0,
+          -0.10183
+        ],
+        "max": [
+          0.13317,
+          0.17803,
+          0.11079
+        ]
+      },
+      "grip": null,
+      "kind": "resource",
+      "label": "Loose stone",
+      "category": "Gathered materials",
+      "description": "Faceted grey field stone, sized as an individual resource.",
+      "model": {
+        "path": "art/equipment/models/loose-stone.glb",
+        "triangles": 68,
+        "vertices": 126,
+        "bytes": 88928,
+        "sha256": "3daddda776e4446b9d4fca31bc6db81adfe97c42c1d8fc04f69c3c69fa95b324"
+      }
+    },
+    "iron-ore": {
+      "width": 0.32618,
+      "depth": 0.29494,
+      "height": 0.2519,
+      "floorHeight": 0,
+      "colliders": [],
+      "surfaces": {},
+      "bounds": {
+        "min": [
+          -0.14696,
+          0,
+          -0.12055
+        ],
+        "max": [
+          0.16309,
+          0.2519,
+          0.14747
+        ]
+      },
+      "grip": null,
+      "kind": "resource",
+      "label": "Iron ore fragment",
+      "category": "Gathered materials",
+      "description": "Dark rock with reddish-brown mineral inclusions.",
+      "model": {
+        "path": "art/equipment/models/iron-ore.glb",
+        "triangles": 340,
+        "vertices": 630,
+        "bytes": 125516,
+        "sha256": "65ca61a48586a46e82e2b064e1d62db41664c9135923ccc80b98d550948559be"
+      }
+    },
+    "clay-lump": {
+      "width": 0.40383,
+      "depth": 0.30061,
+      "height": 0.20979,
+      "floorHeight": 0,
+      "colliders": [],
+      "surfaces": {},
+      "bounds": {
+        "min": [
+          -0.17743,
+          0,
+          -0.12463
+        ],
+        "max": [
+          0.20191,
+          0.20979,
+          0.15031
+        ]
+      },
+      "grip": null,
+      "kind": "resource",
+      "label": "Clay lump",
+      "category": "Gathered materials",
+      "description": "Irregular reddish clay chunks.",
+      "model": {
+        "path": "art/equipment/models/clay-lump.glb",
+        "triangles": 204,
+        "vertices": 378,
+        "bytes": 25896,
+        "sha256": "9818ded91cddb82e948bd4e70db4208c2985b53a889ec32445b89371e5f7432a"
+      }
+    },
+    "cut-log": {
+      "width": 1.00351,
+      "depth": 0.29598,
+      "height": 0.33787,
+      "floorHeight": 0,
+      "colliders": [],
+      "surfaces": {},
+      "bounds": {
+        "min": [
+          -0.50175,
+          0,
+          -0.13499
+        ],
+        "max": [
+          0.50175,
+          0.33787,
+          0.14799
+        ]
+      },
+      "grip": null,
+      "kind": "resource",
+      "label": "Cut timber log",
+      "category": "Gathered materials",
+      "description": "Meter-long bark-covered log with visible cut ends and branch stub.",
+      "model": {
+        "path": "art/equipment/models/cut-log.glb",
+        "triangles": 56,
+        "vertices": 96,
+        "bytes": 161120,
+        "sha256": "3a3304fd76594aca45f14faee53a27e33b1cb3b1006bcd2f6dbba251843cc0c1"
+      }
+    },
+    "wood-plank": {
+      "width": 1.16,
+      "depth": 0.2,
+      "height": 0.053,
+      "floorHeight": 0,
+      "colliders": [],
+      "surfaces": {},
+      "bounds": {
+        "min": [
+          -0.57,
+          0,
+          -0.1
+        ],
+        "max": [
+          0.58,
+          0.053,
+          0.1
+        ]
+      },
+      "grip": null,
+      "kind": "resource",
+      "label": "Sawn plank",
+      "category": "Gathered materials",
+      "description": "Cut timber board with lightly uneven edges.",
+      "model": {
+        "path": "art/equipment/models/wood-plank.glb",
+        "triangles": 22,
+        "vertices": 46,
+        "bytes": 158656,
+        "sha256": "f464b664306aa0d96e7ef49ba39d1369aaba8e7ea3d78c4b498954b52d2bb9a5"
+      }
+    },
+    "wheat-sheaf": {
+      "width": 0.83825,
+      "depth": 0.23291,
+      "height": 0.11214,
+      "floorHeight": 0,
+      "colliders": [],
+      "surfaces": {},
+      "bounds": {
+        "min": [
+          -0.35509,
+          0,
+          -0.11382
+        ],
+        "max": [
+          0.41913,
+          0.11214,
+          0.11645
+        ]
+      },
+      "grip": null,
+      "kind": "resource",
+      "label": "Wheat sheaf",
+      "category": "Harvested crops",
+      "description": "Tied golden stems and simplified ears of grain.",
+      "model": {
+        "path": "art/equipment/models/wheat-sheaf.glb",
+        "triangles": 682,
+        "vertices": 1262,
+        "bytes": 157120,
+        "sha256": "945d94260f852cfb359fc6c8b690d975fd0b24b142bdf233841b60333f161225"
+      }
+    },
+    "flax-bundle": {
+      "width": 0.74335,
+      "depth": 0.2294,
+      "height": 0.11473,
+      "floorHeight": 0,
+      "colliders": [],
+      "surfaces": {},
+      "bounds": {
+        "min": [
+          -0.34837,
+          0,
+          -0.07792
+        ],
+        "max": [
+          0.37168,
+          0.11473,
+          0.1147
+        ]
+      },
+      "grip": null,
+      "kind": "resource",
+      "label": "Flax bundle",
+      "category": "Harvested crops",
+      "description": "Tied green stems with small blue flower heads.",
+      "model": {
+        "path": "art/equipment/models/flax-bundle.glb",
+        "triangles": 838,
+        "vertices": 1574,
+        "bytes": 179464,
+        "sha256": "cd4f61af15ca5a940b700af81a1cb7c4300918dc893e166a6c28f76c3404322f"
+      }
+    },
+    "grass-bundle": {
+      "width": 0.54122,
+      "depth": 0.16473,
+      "height": 0.09789,
+      "floorHeight": 0,
+      "colliders": [],
+      "surfaces": {},
+      "bounds": {
+        "min": [
+          -0.2,
+          0,
+          -0.05894
+        ],
+        "max": [
+          0.27061,
+          0.09789,
+          0.08237
+        ]
+      },
+      "grip": null,
+      "kind": "resource",
+      "label": "Grass bundle",
+      "category": "Harvested crops",
+      "description": "Loose green leaves bundled with a simple tie.",
+      "model": {
+        "path": "art/equipment/models/grass-bundle.glb",
+        "triangles": 88,
+        "vertices": 160,
+        "bytes": 22292,
+        "sha256": "37b590cd4842da9e77c92799da7d7115dc30b3a0c916aa1c351c1d408f546cdd"
+      }
+    },
+    "berries": {
+      "width": 0.286,
+      "depth": 0.24927,
+      "height": 0.10091,
+      "floorHeight": 0,
+      "colliders": [],
+      "surfaces": {},
+      "bounds": {
+        "min": [
+          -0.08153,
+          0,
+          -0.12464
+        ],
+        "max": [
+          0.143,
+          0.10091,
+          0.12344
+        ]
+      },
+      "grip": null,
+      "kind": "resource",
+      "label": "Wild berries",
+      "category": "Harvested crops",
+      "description": "Cluster of stylised red berries with a few leaves.",
+      "model": {
+        "path": "art/equipment/models/berries.glb",
+        "triangles": 686,
+        "vertices": 1272,
+        "bytes": 68164,
+        "sha256": "55138d5206d1e11c03b431d4dd540969c65fbd6ec34c918a23c86d10b7b949af"
+      }
+    },
+    "river-fish": {
+      "width": 0.72,
+      "depth": 0.28,
+      "height": 0.12934,
+      "floorHeight": 0,
+      "colliders": [],
+      "surfaces": {},
+      "bounds": {
+        "min": [
+          -0.36,
+          0,
+          -0.14
+        ],
+        "max": [
+          0.23,
+          0.12934,
+          0.14
+        ]
+      },
+      "grip": null,
+      "kind": "resource",
+      "label": "River fish",
+      "category": "Fishing",
+      "description": "Silver-green fish with fins, eye and forked tail, a harvested item.",
+      "model": {
+        "path": "art/equipment/models/river-fish.glb",
+        "triangles": 236,
+        "vertices": 442,
+        "bytes": 41660,
+        "sha256": "d4c7dadec60cf16f2a0244078c91dd19f84b68be1a52ebfd16990753c134585e"
+      }
+    },
+    "tanned-hide": {
+      "width": 0.72,
+      "depth": 0.58,
+      "height": 0.013,
+      "floorHeight": 0,
+      "colliders": [],
+      "surfaces": {},
+      "bounds": {
+        "min": [
+          -0.31,
+          0,
+          -0.29
+        ],
+        "max": [
+          0.36,
+          0.013,
+          0.29
+        ]
+      },
+      "grip": null,
+      "kind": "resource",
+      "label": "Prepared hide",
+      "category": "Animal products",
+      "description": "Laid-out irregular leather hide.",
+      "model": {
+        "path": "art/equipment/models/tanned-hide.glb",
+        "triangles": 10,
+        "vertices": 30,
+        "bytes": 8456,
+        "sha256": "ec6de55bf30313591fa83dba58cfcf72f0fc0673235b14f5316204988c4fffbb"
+      }
+    },
+    "raw-meat": {
+      "width": 0.34164,
+      "depth": 0.21522,
+      "height": 0.10223,
+      "floorHeight": 0,
+      "colliders": [],
+      "surfaces": {},
+      "bounds": {
+        "min": [
+          -0.16984,
+          0,
+          -0.10761
+        ],
+        "max": [
+          0.17082,
+          0.10223,
+          0.1065
+        ]
+      },
+      "grip": null,
+      "kind": "resource",
+      "label": "Meat portion",
+      "category": "Animal products",
+      "description": "Stylised food resource with pale marbling, not a carcass.",
+      "model": {
+        "path": "art/equipment/models/raw-meat.glb",
+        "triangles": 74,
+        "vertices": 138,
+        "bytes": 14580,
+        "sha256": "ee00165ab61d0e464b20047d6bb73854a0ca7ebb7b0e3173b9bc17b28a335819"
+      }
+    }
+  },
+  "scene": [
+    {
+      "id": "carpenter",
+      "asset": "carpenter-workshop",
+      "x": -14.5,
+      "z": 6,
+      "yaw": 1.57079632679
+    },
+    {
+      "id": "forge",
+      "asset": "blacksmith",
+      "x": 14.5,
+      "z": -7,
+      "yaw": -1.57079632679
+    },
+    {
+      "id": "anvil-station",
+      "asset": "anvil",
+      "x": 11.3,
+      "z": -2.7,
+      "yaw": 0.25,
+      "grounding": false,
+      "elevation": 0
+    },
+    {
+      "id": "sharpening-station",
+      "asset": "grindstone",
+      "x": 11.1,
+      "z": -0.7,
+      "yaw": -0.25,
+      "grounding": false,
+      "elevation": 0
+    },
+    {
+      "id": "spinning-station",
+      "asset": "spinning-wheel",
+      "x": -10.7,
+      "z": -8.1,
+      "yaw": 1.57079632679,
+      "grounding": false,
+      "elevation": 0
+    },
+    {
+      "id": "wood-tools",
+      "asset": "workbench",
+      "x": -7.2,
+      "z": 12,
+      "yaw": 1.57079632679,
+      "grounding": false,
+      "elevation": 0
+    },
+    {
+      "id": "wood-tools-pickaxe",
+      "asset": "pickaxe",
+      "parent": "wood-tools",
+      "surface": "top",
+      "localX": -0.615195,
+      "localZ": -0.14183,
+      "x": -7.34183,
+      "z": 12.615195,
+      "yaw": 1.57079632679,
+      "elevation": 0.96,
+      "grounding": false
+    },
+    {
+      "id": "wood-tools-hammer",
+      "asset": "hammer",
+      "parent": "wood-tools",
+      "surface": "top",
+      "localX": 0.100065,
+      "localZ": -0.141995,
+      "x": -7.341995,
+      "z": 11.899935,
+      "yaw": 1.57079632679,
+      "elevation": 0.96,
+      "grounding": false
+    },
+    {
+      "id": "wood-tools-stone-axe",
+      "asset": "stone-axe",
+      "parent": "wood-tools",
+      "surface": "top",
+      "localX": 0.667715,
+      "localZ": -0.214495,
+      "x": -7.414495,
+      "z": 11.332285,
+      "yaw": 1.57079632679,
+      "elevation": 0.96,
+      "grounding": false
+    },
+    {
+      "id": "wood-tools-iron-axe",
+      "asset": "iron-axe",
+      "parent": "wood-tools",
+      "surface": "top",
+      "localX": -0.049575,
+      "localZ": 0.29332,
+      "x": -6.90668,
+      "z": 12.049575,
+      "yaw": 1.57079632679,
+      "elevation": 0.96,
+      "grounding": false
+    },
+    {
+      "id": "farm-tools",
+      "asset": "workbench",
+      "x": -7.2,
+      "z": 5.7,
+      "yaw": 1.57079632679,
+      "grounding": false,
+      "elevation": 0
+    },
+    {
+      "id": "farm-tools-scythe",
+      "asset": "scythe",
+      "parent": "farm-tools",
+      "surface": "top",
+      "localX": -0.24717,
+      "localZ": -0.308915,
+      "x": -7.508915,
+      "z": 5.94717,
+      "yaw": 1.57079632679,
+      "elevation": 0.96,
+      "grounding": false
+    },
+    {
+      "id": "farm-tools-sickle",
+      "asset": "sickle",
+      "parent": "farm-tools",
+      "surface": "top",
+      "localX": 0.69067,
+      "localZ": -0.34987,
+      "x": -7.54987,
+      "z": 5.00933,
+      "yaw": 1.57079632679,
+      "elevation": 0.96,
+      "grounding": false
+    },
+    {
+      "id": "farm-tools-shovel",
+      "asset": "shovel",
+      "parent": "farm-tools",
+      "surface": "top",
+      "localX": -0.70942,
+      "localZ": 0.406085,
+      "x": -6.793915,
+      "z": 6.40942,
+      "yaw": 1.57079632679,
+      "elevation": 0.96,
+      "grounding": false
+    },
+    {
+      "id": "farm-tools-hoe",
+      "asset": "hoe",
+      "parent": "farm-tools",
+      "surface": "top",
+      "localX": 0.54239,
+      "localZ": 0.325585,
+      "x": -6.874415,
+      "z": 5.15761,
+      "yaw": 1.57079632679,
+      "elevation": 0.96,
+      "grounding": false
+    },
+    {
+      "id": "workshop-tools",
+      "asset": "workbench",
+      "x": -7.2,
+      "z": -0.8,
+      "yaw": 1.57079632679,
+      "grounding": false,
+      "elevation": 0
+    },
+    {
+      "id": "workshop-tools-hand-saw",
+      "asset": "hand-saw",
+      "parent": "workshop-tools",
+      "surface": "top",
+      "localX": -0.614095,
+      "localZ": -0.0001,
+      "x": -7.2001,
+      "z": -0.185905,
+      "yaw": 1.57079632679,
+      "elevation": 0.96,
+      "grounding": false
+    },
+    {
+      "id": "workshop-tools-unlit-torch",
+      "asset": "unlit-torch",
+      "parent": "workshop-tools",
+      "surface": "top",
+      "localX": 0.219045,
+      "localZ": 0.0,
+      "x": -7.2,
+      "z": -1.019045,
+      "yaw": 1.57079632679,
+      "elevation": 0.96,
+      "grounding": false
+    },
+    {
+      "id": "workshop-tools-utility-knife",
+      "asset": "utility-knife",
+      "parent": "workshop-tools",
+      "surface": "top",
+      "localX": 0.786075,
+      "localZ": -0.002,
+      "x": -7.202,
+      "z": -1.586075,
+      "yaw": 1.57079632679,
+      "elevation": 0.96,
+      "grounding": false
+    },
+    {
+      "id": "fishing-gear",
+      "asset": "workbench",
+      "x": 7.2,
+      "z": 12,
+      "yaw": -1.57079632679,
+      "grounding": false,
+      "elevation": 0
+    },
+    {
+      "id": "fishing-gear-fishing-net",
+      "asset": "fishing-net",
+      "parent": "fishing-gear",
+      "surface": "top",
+      "localX": -0.3175,
+      "localZ": -0.11046,
+      "x": 7.31046,
+      "z": 11.6825,
+      "yaw": -1.57079632679,
+      "elevation": 0.96,
+      "grounding": false
+    },
+    {
+      "id": "fishing-gear-river-fish",
+      "asset": "river-fish",
+      "parent": "fishing-gear",
+      "surface": "top",
+      "localX": 0.77962,
+      "localZ": -0.1159,
+      "x": 7.3159,
+      "z": 12.77962,
+      "yaw": -1.57079632679,
+      "elevation": 0.96,
+      "grounding": false
+    },
+    {
+      "id": "fishing-gear-fishing-rod",
+      "asset": "fishing-rod",
+      "parent": "fishing-gear",
+      "surface": "top",
+      "localX": -0.00025,
+      "localZ": 0.37066,
+      "x": 6.82934,
+      "z": 11.99975,
+      "yaw": -1.57079632679,
+      "elevation": 0.96,
+      "grounding": false
+    },
+    {
+      "id": "materials",
+      "asset": "workbench",
+      "x": 7.2,
+      "z": 5.7,
+      "yaw": -1.57079632679,
+      "grounding": false,
+      "elevation": 0
+    },
+    {
+      "id": "materials-cut-log",
+      "asset": "cut-log",
+      "parent": "materials",
+      "surface": "top",
+      "localX": -0.543915,
+      "localZ": -0.129,
+      "x": 7.329,
+      "z": 5.156085,
+      "yaw": -1.57079632679,
+      "elevation": 0.96,
+      "grounding": false
+    },
+    {
+      "id": "materials-clay-lump",
+      "asset": "clay-lump",
+      "parent": "materials",
+      "surface": "top",
+      "localX": 0.180265,
+      "localZ": -0.13534,
+      "x": 7.33534,
+      "z": 5.880265,
+      "yaw": -1.57079632679,
+      "elevation": 0.96,
+      "grounding": false
+    },
+    {
+      "id": "materials-iron-ore",
+      "asset": "iron-ore",
+      "parent": "materials",
+      "surface": "top",
+      "localX": 0.574135,
+      "localZ": -0.13596,
+      "x": 7.33596,
+      "z": 6.274135,
+      "yaw": -1.57079632679,
+      "elevation": 0.96,
+      "grounding": false
+    },
+    {
+      "id": "materials-loose-stone",
+      "asset": "loose-stone",
+      "parent": "materials",
+      "surface": "top",
+      "localX": 0.912495,
+      "localZ": -0.12698,
+      "x": 7.32698,
+      "z": 6.612495,
+      "yaw": -1.57079632679,
+      "elevation": 0.96,
+      "grounding": false
+    },
+    {
+      "id": "materials-wood-plank",
+      "asset": "wood-plank",
+      "parent": "materials",
+      "surface": "top",
+      "localX": -0.31603,
+      "localZ": 0.16399,
+      "x": 7.03601,
+      "z": 5.38397,
+      "yaw": -1.57079632679,
+      "elevation": 0.96,
+      "grounding": false
+    },
+    {
+      "id": "materials-stick",
+      "asset": "stick",
+      "parent": "materials",
+      "surface": "top",
+      "localX": 0.61377,
+      "localZ": 0.116645,
+      "x": 7.083355,
+      "z": 6.31377,
+      "yaw": -1.57079632679,
+      "elevation": 0.96,
+      "grounding": false
+    },
+    {
+      "id": "crops",
+      "asset": "workbench",
+      "x": 7.2,
+      "z": -0.8,
+      "yaw": -1.57079632679,
+      "grounding": false,
+      "elevation": 0
+    },
+    {
+      "id": "crops-berries",
+      "asset": "berries",
+      "parent": "crops",
+      "surface": "top",
+      "localX": -1.080675,
+      "localZ": 0.0006,
+      "x": 7.1994,
+      "z": -1.880675,
+      "yaw": -1.57079632679,
+      "elevation": 0.96,
+      "grounding": false
+    },
+    {
+      "id": "crops-wheat-sheaf",
+      "asset": "wheat-sheaf",
+      "parent": "crops",
+      "surface": "top",
+      "localX": -0.537585,
+      "localZ": -0.001315,
+      "x": 7.201315,
+      "z": -1.337585,
+      "yaw": -1.57079632679,
+      "elevation": 0.96,
+      "grounding": false
+    },
+    {
+      "id": "crops-flax-bundle",
+      "asset": "flax-bundle",
+      "parent": "crops",
+      "surface": "top",
+      "localX": 0.274915,
+      "localZ": -0.01839,
+      "x": 7.21839,
+      "z": -0.525085,
+      "yaw": -1.57079632679,
+      "elevation": 0.96,
+      "grounding": false
+    },
+    {
+      "id": "crops-grass-bundle",
+      "asset": "grass-bundle",
+      "parent": "crops",
+      "surface": "top",
+      "localX": 0.891595,
+      "localZ": -0.011715,
+      "x": 7.211715,
+      "z": 0.091595,
+      "yaw": -1.57079632679,
+      "elevation": 0.96,
+      "grounding": false
+    },
+    {
+      "id": "animal-products",
+      "asset": "workbench",
+      "x": -7.2,
+      "z": -8.3,
+      "yaw": 1.57079632679,
+      "grounding": false,
+      "elevation": 0
+    },
+    {
+      "id": "animal-products-tanned-hide",
+      "asset": "tanned-hide",
+      "parent": "animal-products",
+      "surface": "top",
+      "localX": -0.21783,
+      "localZ": 0.0,
+      "x": -7.2,
+      "z": -8.08217,
+      "yaw": 1.57079632679,
+      "elevation": 0.96,
+      "grounding": false
+    },
+    {
+      "id": "animal-products-raw-meat",
+      "asset": "raw-meat",
+      "parent": "animal-products",
+      "surface": "top",
+      "localX": 0.35701,
+      "localZ": 0.000555,
+      "x": -7.199445,
+      "z": -8.65701,
+      "yaw": 1.57079632679,
+      "elevation": 0.96,
+      "grounding": false
+    }
+  ],
+  "grade": {
+    "x": 0,
+    "z": 0,
+    "width": 45,
+    "depth": 34,
+    "height": 0,
+    "blend": 6
+  },
+  "landmarks": {
+    "lane": {
+      "z": 20,
+      "yaw": 0
+    },
+    "wood": {
+      "x": -4.9,
+      "z": 12,
+      "yaw": -1.57079632679
+    },
+    "farm": {
+      "x": -3.9,
+      "z": 5.7,
+      "yaw": -1.57079632679
+    },
+    "workshop": {
+      "x": -4.9,
+      "z": -0.8,
+      "yaw": -1.57079632679
+    },
+    "fish": {
+      "x": 4.9,
+      "z": 12,
+      "yaw": 1.57079632679
+    },
+    "materials": {
+      "x": 4.9,
+      "z": 5.7,
+      "yaw": 1.57079632679
+    },
+    "crops": {
+      "x": 4.9,
+      "z": -0.8,
+      "yaw": 1.57079632679
+    },
+    "animal": {
+      "x": -4.9,
+      "z": -8.3,
+      "yaw": -1.57079632679
+    }
+  },
+  "displays": [
+    {
+      "id": "wood-tools",
+      "label": "Woodworking and mining tools",
+      "asset": "workbench",
+      "x": -7.2,
+      "z": 12,
+      "yaw": 1.57079632679,
+      "items": [
+        "stone-axe",
+        "iron-axe",
+        "hammer",
+        "pickaxe"
+      ]
+    },
+    {
+      "id": "farm-tools",
+      "label": "Farming tools",
+      "asset": "workbench",
+      "x": -7.2,
+      "z": 5.7,
+      "yaw": 1.57079632679,
+      "items": [
+        "shovel",
+        "hoe",
+        "sickle",
+        "scythe"
+      ]
+    },
+    {
+      "id": "workshop-tools",
+      "label": "Workshop hand tools",
+      "asset": "workbench",
+      "x": -7.2,
+      "z": -0.8,
+      "yaw": 1.57079632679,
+      "items": [
+        "hand-saw",
+        "utility-knife",
+        "unlit-torch"
+      ]
+    },
+    {
+      "id": "fishing-gear",
+      "label": "Fishing equipment and catch",
+      "asset": "workbench",
+      "x": 7.2,
+      "z": 12,
+      "yaw": -1.57079632679,
+      "items": [
+        "fishing-rod",
+        "fishing-net",
+        "river-fish"
+      ]
+    },
+    {
+      "id": "materials",
+      "label": "Gathered materials",
+      "asset": "workbench",
+      "x": 7.2,
+      "z": 5.7,
+      "yaw": -1.57079632679,
+      "items": [
+        "stick",
+        "loose-stone",
+        "iron-ore",
+        "clay-lump",
+        "cut-log",
+        "wood-plank"
+      ]
+    },
+    {
+      "id": "crops",
+      "label": "Harvested crops",
+      "asset": "workbench",
+      "x": 7.2,
+      "z": -0.8,
+      "yaw": -1.57079632679,
+      "items": [
+        "wheat-sheaf",
+        "flax-bundle",
+        "grass-bundle",
+        "berries"
+      ]
+    },
+    {
+      "id": "animal-products",
+      "label": "Animal products",
+      "asset": "workbench",
+      "x": -7.2,
+      "z": -8.3,
+      "yaw": 1.57079632679,
+      "items": [
+        "tanned-hide",
+        "raw-meat"
+      ]
+    }
+  ]
+}
