@@ -27,8 +27,8 @@ def source_spec(key, entry):
     pack=json.loads((ROOT/'art'/entry['pack']/'manifest.json').read_text())
     return pack[entry.get('group','assets')][entry.get('source',key)]
 
-def derive(source,spec,family,clips,config,target,item=None):
-    d,b=read_glb(source);rig=Rig(spec,family);p=d['meshes'][0]['primitives'][0];pos=accessor(d,b,p['attributes']['POSITION']).copy()
+def derive(source,spec,family,clips,config,target,item=None,rig_factory=Rig):
+    d,b=read_glb(source);rig=rig_factory(spec,family);p=d['meshes'][0]['primitives'][0];pos=accessor(d,b,p['attributes']['POSITION']).copy()
     def append(a,typ,component,target=None,bounds=False):
         while len(b)%4:b.append(0)
         off=len(b);data=a.tobytes();b.extend(data);v={'buffer':0,'byteOffset':off,'byteLength':len(data)}
@@ -36,6 +36,7 @@ def derive(source,spec,family,clips,config,target,item=None):
         d['bufferViews'].append(v);acc={'bufferView':len(d['bufferViews'])-1,'componentType':component,'count':len(a),'type':typ}
         if bounds:acc.update(min=[float(a.min())],max=[float(a.max())])
         d['accessors'].append(acc);return len(d['accessors'])-1
+    if hasattr(rig,'set_surface_uv'):rig.set_surface_uv(accessor(d,b,p['attributes']['TEXCOORD_0']).copy())
     joints,weights=rig.weights(pos,accessor(d,b,p['indices']).reshape(-1,3));p['attributes']['JOINTS_0']=append(joints,'VEC4',5123,34962);p['attributes']['WEIGHTS_0']=append(weights,'VEC4',5126,34962)
     nodes=d['nodes'];bind=[]
     for name,parent,h,_ in rig.bones:

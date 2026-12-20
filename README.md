@@ -174,3 +174,6 @@ The female pilot has a continuous fitted wool dress, surface-fitted apron and be
 ### Alpha 11E.2a — hair LOD review fix
 
 Protected the female crown topology from decimation after reproducing LOD1 scalp holes in native GLB renders. Both LODs now have matching crown coverage at the reported angle. Added actual low-detail fallback and crown comparison views; stable models and the approved male remain unchanged.
+
+### Alpha 11E.3 — character motion review
+Independent skinned male/female pilot GLBs at both LODs reuse the existing humanoid contract and idle/walk clips. See [character motion pilot](art/character-pilot-rig/README.md) for build/test commands and known clearance, foot planting and first-person limitations. Approved static masters and stable gameplay assets remain unchanged.

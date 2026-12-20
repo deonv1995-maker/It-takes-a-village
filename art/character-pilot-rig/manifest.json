@@ -1,0 +1,100 @@
+{
+  "version": "11E.3",
+  "fps": 24,
+  "previewFrames": 12,
+  "unit": "metres",
+  "clips": {
+    "idle": {
+      "seconds": 2.4,
+      "loop": true
+    },
+    "walk": {
+      "seconds": 1.2,
+      "loop": true
+    }
+  },
+  "assets": {
+    "pilot-man": {
+      "label": "Village labourer",
+      "height": 1.811121,
+      "bounds": {
+        "min": [
+          -0.371596,
+          0.0,
+          -0.166531
+        ],
+        "max": [
+          0.371596,
+          1.811121,
+          0.296125
+        ]
+      },
+      "gender": "male",
+      "rig": "humanoid",
+      "pack": "characters",
+      "clips": [
+        "idle",
+        "walk"
+      ],
+      "lods": [
+        {
+          "path": "art/character-pilot-rig/models/pilot-man-lod0.glb",
+          "source": "art/character-pilot/models/pilot-man-lod0.glb",
+          "sha256": "4bc0443563530466cf3c055d3dfb7c995bf15f331f419aec2cfeee5833200d97",
+          "bytes": 1226848,
+          "jointCount": 17,
+          "triangles": 12479
+        },
+        {
+          "path": "art/character-pilot-rig/models/pilot-man-lod1.glb",
+          "source": "art/character-pilot/models/pilot-man-lod1.glb",
+          "sha256": "f38ce7e2aeaa7e5e65c8ff0a13f9749cb1be2b448b446d46701231f9c7beecbf",
+          "bytes": 918964,
+          "jointCount": 17,
+          "triangles": 5913
+        }
+      ]
+    },
+    "pilot-woman": {
+      "label": "Village artisan",
+      "height": 1.672899,
+      "bounds": {
+        "min": [
+          -0.314247,
+          0.0,
+          -0.192322
+        ],
+        "max": [
+          0.314247,
+          1.672899,
+          0.229449
+        ]
+      },
+      "gender": "female",
+      "rig": "humanoid",
+      "pack": "characters",
+      "clips": [
+        "idle",
+        "walk"
+      ],
+      "lods": [
+        {
+          "path": "art/character-pilot-rig/models/pilot-woman-lod0.glb",
+          "source": "art/character-pilot/models/pilot-woman-lod0.glb",
+          "sha256": "136750629250f3b5f692fac81ec9f545092b0878cdf641177a5f5f54f65aac53",
+          "bytes": 1291776,
+          "jointCount": 17,
+          "triangles": 12845
+        },
+        {
+          "path": "art/character-pilot-rig/models/pilot-woman-lod1.glb",
+          "source": "art/character-pilot/models/pilot-woman-lod1.glb",
+          "sha256": "a6c086e3f6e9550a394decc4c569d8a28709f4a99301400b25412cc97ebfab76",
+          "bytes": 986836,
+          "jointCount": 17,
+          "triangles": 6407
+        }
+      ]
+    }
+  }
+}
