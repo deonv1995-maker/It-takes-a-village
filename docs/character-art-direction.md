@@ -37,3 +37,7 @@ After the owner accepted the female hair correction, prioritize a shared humanoi
 ### Alpha 11E.3a — walk deformation review
 
 Use the shared humanoid joints but solve ankle paths from anatomy and stance/swing phases for the pilot; the existing stable animation pack is unchanged. Cloth-boundary weights and apron-underlayer binding are separate from the controller. A bounded walk-only apron clearance target leaves the original neutral geometry unchanged. Preserve the shared clip names and inspect both LODs from front/side; runtime terrain IK and movement-speed matching, detailed hand articulation, first-person parity and larger actions remain separate gates.
+
+### Alpha 11E.4 — anatomical first-person foundation
+
+Extract first-person hands and sleeves directly from the accepted body/wardrobe authoring pipeline rather than creating a second visual style. The viewmodel retains the existing canonical equipment grip socket and adds individual anatomical finger joints, independent of the 17-joint world-character rig. Use separate camera-space assets with no gameplay ownership. The isolated 4-hand/2-equipment review pack verifies embedded atlas parity and attachment contracts; detailed contact, two-handed tools, animation actions, hand combinations and mobile runtime acceptance remain outstanding.

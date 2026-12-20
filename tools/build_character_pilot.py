@@ -72,7 +72,7 @@ def normals(p,faces):
   ids=[i for i,u in f];a,b,c=p[ids];q=np.cross(b-a,c-a)
   for i in ids:n[i]+=q
  return np.asarray([unit(x) for x in n])
-def build(gender,hair,stature):
+def build(gender,hair,stature,include_finger_anchors=False):
  base,tuv,groups=obj('base.obj')
  p=morph(base,'caucasian-'+gender+'-young');body=groups['body'];ids=group_ids(body)
  lo=p[ids].min(0);hi=p[ids].max(0);scale=stature/(hi[1]-lo[1]);ground=lo[1];zcenter=joint(p,groups,'pelvis')[2]
@@ -191,6 +191,10 @@ def build(gender,hair,stature):
  anchors['eyes']=(.5*(np.array(anchors['eyes'])+np.asarray(pose(J('r-eye'))))).tolist()
  for side,key in [('l','L'),('r','R')]:
   for tag,n in [('shoulder','shoulder'),('elbow','elbow'),('wrist','hand'),('palm','hand-2'),('hip','upper-leg'),('knee','knee'),('ankle','ankle'),('foot','foot-1')]:anchors[tag+'.'+key]=pose(J(side+'-'+n)).tolist()
+ if include_finger_anchors:
+  for side,key in (('l','L'),('r','R')):
+   for f in range(1,6):
+    for i in range(1,5):anchors[f'finger.{key}.{f}.{i}']=pose(J(f'{side}-finger-{f}-{i}')).tolist()
  return pieces,file,anchors
 def main():
  cfg=json.loads((OUT/'recipes.json').read_text());requested=set(sys.argv[1:]);assert requested<=set(cfg),'Unknown character ID'

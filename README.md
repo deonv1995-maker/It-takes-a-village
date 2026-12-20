@@ -180,3 +180,6 @@ Independent skinned male/female pilot GLBs at both LODs reuse the existing human
 
 ### Alpha 11E.3a — gait and garment refinement
 The isolated character motion pilot now solves stance/swing ankle targets and uses garment-specific binding and a walk-only apron clearance shape. Ground-contact regression checks and side-angle native renders cover both LODs; static character masters and stable animation models remain unchanged.
+
+### Alpha 11E.4 — first-person hand review
+Four anatomical left/right male/female arms share the approved character skin and wardrobe source. Independent 18-joint finger rigs and canonical axe/torch attachment examples are available in the [first-person hand pilot](art/character-pilot-hands/README.md). Existing stable world-character and equipment packs remain unchanged.
