@@ -12,7 +12,10 @@ def table(p,x,z,w=1.7,d=.76,y=0):
  for u in [-1,1]:
   for v in [-1,1]:p.beam((x+u*(w/2-.15),y,z+v*(d/2-.13)),(x+u*(w/2-.15),y+.8,z+v*(d/2-.13)),.115,.115)
  return collider(x,z,w,d)
-def seat(p,x,z,w=1.7,d=.34,y=0,back=False):
+def seat(p,x,z,w=1.7,d=.34,y=0,back=False,yaw=0):
+ # Local seat faces +Z, rotate model and collision together.
+ if yaw:
+  q=Part();seat(q,0,0,w,d,y,back);p.add(q,(x,0,z),yaw);return collider(x,z,w,d,yaw)
  p.box('planks',(x,y+.46,z),(w,.105,d),(.82,.79,.68))
  for u in [-1,1]:
   p.beam((x+u*(w/2-.16),y,z),(x+u*(w/2-.16),y+.42,z),.15,.23)
@@ -34,13 +37,13 @@ def loaf(p,x,y,z,r=.16):
 def stall(p,x,z,yaw,color,goods):
  q=Part()
  for u in [-1.3,1.3]:
-  for v in [-.80,.80]:q.beam((u,0,v),(u,2.44 if v<0 else 1.99,v),.12,.12)
- q.beam((-1.39,2.44,-.80),(1.39,2.44,-.80),.13,.13);q.beam((-1.39,1.99,.80),(1.39,1.99,.80),.13,.13)
+  for v in [-1.35,.80]:q.beam((u,0,v),(u,2.44 if v<0 else 1.99,v),.12,.12)
+ q.beam((-1.39,2.44,-1.35),(1.39,2.44,-1.35),.13,.13);q.beam((-1.39,1.99,.80),(1.39,1.99,.80),.13,.13)
  for i in range(7):
   a=-1.52+i*3.04/7;b=a+3.04/7;tint=color if i%2 else (.99,.96,.86)
-  q.face('linen',[(a,2.45,-.98),(b,2.45,-.98),(b,1.94,1.03),(a,1.94,1.03)],tint=tint)
+  q.face('linen',[(a,2.45,-1.50),(b,2.45,-1.50),(b,1.94,1.03),(a,1.94,1.03)],tint=tint)
   q.face('linen',[(a,1.94,1.03),(b,1.94,1.03),(b,1.79,1.03),(a,1.79,1.03)],tint=tint)
- table(q,0,.34,2.55,.75);q.box('planks',(0,.43,.71),(2.52,.7,.12),(.87,.84,.71))
+ table(q,0,.44,2.55,.75);q.box('planks',(0,.43,.81),(2.52,.7,.12),(.87,.84,.71))
  for i in range(4):
   xx=-.92+.61*i
   if goods=='food':
@@ -49,9 +52,9 @@ def stall(p,x,z,yaw,color,goods):
     a=j*math.tau/5;lathe(q,'linen',(xx+.115*math.cos(a),1.04,.36+.115*math.sin(a)),[(0,.06),(.055,.085),(.12,.06)],6,[(.68,.37,.12),(.40,.57,.16),(.78,.46,.17)][i%3])
   elif goods=='pottery':pot(q,xx,.92,.32,.19,.28+(.10 if i%2 else 0),(.90+.02*i,.87,.73))
   else:sack(q,xx,.92,.32,.18,.29+(.09 if i%2 else 0))
- for xx in [-.80,.74]:crate(q,xx,0,-.48,.60,.44,.52)
+ for xx in [-.80,.74]:crate(q,xx,0,-1.73,.60,.44,.52)
  p.add(q,(x,0,z),yaw)
- c,s=math.cos(yaw),math.sin(yaw);return [collider(x+s*.34,z+c*.34,2.55,.75,yaw)]+[collider(x+c*u+s*v,z-s*u+c*v,.13,.13,yaw) for u in [-1.3,1.3] for v in [-.8,.8]]
+ c,s=math.cos(yaw),math.sin(yaw);return [collider(x+s*.49,z+c*.49,2.55,.86,yaw)]+[collider(x+c*u+s*v,z-s*u+c*v,.13,.13,yaw) for u in [-1.3,1.3] for v in [-1.35,.8]]+[collider(x+c*u-s*1.73,z-s*u-c*1.73,.60,.52,yaw) for u in [-.80,.74]]
 def arch_portal(p,z,y,wall_h):
  # A true arch: segmented wedge masonry around the void, packed wall above.
  r=.78;ro=.98;spring=1.64;n=12
@@ -89,20 +92,21 @@ def tavern(p,r):
  cols=lean_veranda(p,main,-.7,5.0,1.48,'thatch');coll+=cols;zones.append(dict(x=-.7,z=3+.592,width=4.9,depth=1.58,height=.24))
  p.add(fireplace(),(-2.6,.2,-2.46));p.add(chimney(h+.55-(.2+1.86)),(-2.6,.2+1.86,-2.57));coll.append(collider(-2.6,-2.46,1.65,1.04));h+=.55
  # Serving bar at rear of the hall, two communal tables with benches.
- p.box('planks',(1.9,.71,-2.17),(3.2,1.02,.66),(.93,.87,.72));p.box('timber',(1.9,1.28,-2.17),(3.34,.12,.80));coll.append(collider(1.9,-2.17,3.34,.80))
- for x in [.82,2.07,3.05]:barrel(p,x,.20,-2.76,.29,.62)
- for x in [-2.46,1.42]:
-  coll.append(table(p,x,.15,1.65,.75,.2))
-  for z in [-.71,1.0]:coll.append(seat(p,x,z,1.6,.34,.2))
-  for i in range(3):pot(p,x-.55+i*.55,1.12,.13,.095,.16,(.9,.85,.72))
+ p.box('planks',(1.9,.71,-.85),(3.2,1.02,.66),(.93,.87,.72));p.box('timber',(1.9,1.28,-.85),(3.34,.12,.80));coll.append(collider(1.9,-.85,3.34,.80))
+ for x in [.82,2.07,3.05]:
+  barrel(p,x,.20,-2.65,.29,.62);coll.append(collider(x,-2.65,.58,.58))
+ for x,z in [(-2.46,.55),(1.42,1.43)]:
+  coll.append(table(p,x,z,1.65,.75,.2))
+  for dz in [-.85,.85]:coll.append(seat(p,x,z+dz,1.6,.34,.2))
+  for i in range(3):pot(p,x-.55+i*.55,1.12,z,.095,.16,(.9,.85,.72))
  # Kitchen workbench and storage, connecting aperture free.
- p.add(bench(),(6.38,.20,-2.31));coll.append(collider(6.38,-2.31,1.87,.65))
+ p.add(bench(),(5.65,.20,-2.45));coll.append(collider(5.65,-2.45,1.87,.65))
  # projecting carved lantern sign outside.
  p.beam((-3.37,2.42,3.04),(-3.37,2.42,4.06),.13,.13)
  for z in [3.47,3.83]:p.beam((-3.37,2.42,z),(-3.37,2.09,z),.035,.035,mat='iron')
  p.box('planks',(-3.37,1.80,3.65),(.095,.59,.67),(.85,.77,.60))
  p.box('iron',(-3.432,1.83,3.65),(.021,.37,.15),(.66,.54,.26));p.box('linen',(-3.45,1.83,3.65),(.017,.22,.13),(.98,.79,.35))
- stations=[anchor('serving-counter',1.9,-2.17),anchor('common-room',0,.15),anchor('hearth',-2.6,-2.46),anchor('kitchen',6.38,-2.31)]
+ stations=[anchor('serving-counter',1.9,-.85),anchor('common-room',0,.15),anchor('hearth',-2.6,-2.46),anchor('kitchen',5.65,-2.45)]
  # Center union 12m wide. Entrance in world-local coordinates shifts by -2m.
  for t in coll:t['x']-=2
  for t in zones:t['x']-=2
@@ -126,16 +130,16 @@ def build_civic(key,r):
   b=shell(p,r,fy);coll=b['colliders'];parts=b['parts'];w,d=b['w'],b['d'];h=roof(p,r,b);zones=[dict(x=0,z=0,width=w,depth=d,height=fy)]
   if k=='trading':
    # Counter across one open bay, other bays/door stay traversable.
-   p.add(bench(),(-2.9,fy,2.25));coll.append(collider(-2.9,2.25,1.87,.65))
-   p.box('planks',(-2.9,fy+.46,2.66),(1.7,.86,.15),(.89,.83,.68))
-   for i in range(3):pot(p,-3.4+i*.5,fy+1.02,2.25,.12,.22)
-   for x in [-2.9,2.7]:
+   p.add(bench(),(-2.9,fy,1.42));coll.append(collider(-2.9,1.47,1.87,.86))
+   p.box('planks',(-2.9,fy+.46,1.83),(1.7,.86,.15),(.89,.83,.68))
+   for i in range(3):pot(p,-3.4+i*.5,fy+1.02,1.42,.12,.22)
+   for x in [-2.9,1.70]:
     shelf(p,x,-2.48,1.65)
     for j in range(3):sack(p,x-.54+j*.54,fy+.35,-2.48,.18,.32);pot(p,x-.54+j*.54,fy+.94,-2.48,.15,.26)
     coll.append(collider(x,-2.48,1.65,.43))
-   for i in range(3):crate(p,2.85,fy,i*.58-1.52,.72,.6,.52)
-   barrel(p,2.78,fy,1.2,.32,.65);coll.append(collider(2.85,-.75,.75,1.72));coll.append(collider(2.78,1.2,.64,.64))
-   stations=[anchor('trade-counter',-2.9,2.25),anchor('goods-storage',2.7,-2.48),anchor('cargo-drop',0,-.6)]
+   for i in range(3):crate(p,2.35,fy,i*.58-.95,.72,.6,.52)
+   barrel(p,2.78,fy,1.2,.32,.65);coll.append(collider(2.35,-.37,.75,1.72));coll.append(collider(2.78,1.2,.64,.64))
+   stations=[anchor('trade-counter',-2.9,1.42),anchor('goods-storage',1.70,-2.48),anchor('cargo-drop',0,-.6)]
   elif k=='bakery':
    # Stone oven body with clay dome, genuine recessed hearth opening.
    x=-1.87;z=-1.1
@@ -166,7 +170,7 @@ def build_civic(key,r):
    coll.append(table(p,0,-3.10,3.91,.86,.46))
    for x in [-1.37,0,1.37]:coll.append(seat(p,x,-3.70,.84,.34,.46,True))
    for x in [-2.57,2.57]:
-    for z in [-.37,1.03,2.38]:coll.append(seat(p,x,z,2.24,.40,fy,True))
+    for z in [-.37,1.03,2.38]:coll.append(seat(p,x,z,2.24,.40,fy,True,math.pi))
    p.box('planks',(0,1.07,-.99),(.69,.16,.49));p.beam((0,fy,-.99),(0,.99,-.99),.16,.25);coll.append(collider(0,-.99,.69,.49))
    stations=[anchor('council-table',0,-3.10),anchor('speaker-lectern',0,-.99),anchor('public-seating',2.57,1.03)]
   elif k=='chapel':
@@ -187,7 +191,7 @@ def build_civic(key,r):
    lathe(p,'iron',(0,lower+.22,z),[(0,.46),(.06,.47),(.18,.34),(.57,.21),(.62,.11),(.74,.09)],14,(.79,.61,.34),False)
    h=top+1.87
    for x in [-1.57,1.57]:
-    for zz in [-.72,.48,1.68,2.65]:coll.append(seat(p,x,zz,1.86,.42,fy,True))
+    for zz in [-.95,.22,1.39,2.56]:coll.append(seat(p,x,zz,1.86,.42,fy,True,math.pi))
    p.box('masonry',(0,.32,-3.03),(2.68,.25,1.38));zones.append(dict(x=0,z=-3.03,width=2.68,depth=1.38,height=.445))
    p.box('masonry',(0,.88,-3.0),(1.55,.88,.68));p.box('masonry',(0,1.37,-3.0),(1.78,.16,.87));coll.append(collider(0,-3.0,1.78,.87))
    for x in [-.56,.56]:p.box('linen',(x,1.53,-3.0),(.08,.18,.08),(.98,.94,.74))

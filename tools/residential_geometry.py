@@ -16,9 +16,18 @@ def resize_y(src,factor):
 def step():
  p=Part();p.box('masonry',(0,.065,.23),(1.38,.13,.48));p.box('masonry',(0,.147,.04),(1.38,.14,.43));return p
 
-def shell(p,r,fy,ground=True):
+def shell(p,r,fy,ground=True,opening=None):
  w=r['widthBays']*BAY;d=r['depthBays']*BAY;h=r['wallHeight'];ox=r.get('x',0);oz=r.get('z',0);coll=[];parts=[]
- p.add(floor(w,d),(ox,fy,oz));parts.append('floor')
+ # The stair opening and walkable deck use the exact same rectangles.
+ rects=[(ox-w/2,ox+w/2,oz-d/2,oz+d/2)]
+ if opening:
+  x0,x1,z0,z1=opening;a,b,c,e=rects[0]
+  rects=[(a,x0,c,e),(x1,b,c,e),(x0,x1,c,z0),(x0,x1,z1,e)]
+ deck=[]
+ for a,b,c,e in rects:
+  p.add(floor(b-a,e-c),((a+b)/2,fy,(c+e)/2))
+  deck.append(dict(x=(a+b)/2,z=(c+e)/2,width=b-a,depth=e-c,height=fy,level=1))
+ parts.append('floor')
  for side,count,yaw,cx,cz in [('front',r['widthBays'],0,ox,oz+d/2),('back',r['widthBays'],math.pi,ox,oz-d/2),('left',r['depthBays'],-math.pi/2,ox-w/2,oz),('right',r['depthBays'],math.pi/2,ox+w/2,oz)]:
   assert len(r['walls'][side])==count
   c,s=math.cos(yaw),math.sin(yaw)
@@ -26,16 +35,40 @@ def shell(p,r,fy,ground=True):
    if kind=='none':continue
    u=(j-(count-1)/2)*BAY;x=cx+c*u;z=cz-s*u;shape='doorway' if kind=='passage' else kind
    p.add(resize_y(wall(shape,r['fill']),h/WALL_H),(x,fy,z),yaw);parts.append('wall-'+shape)
-   if ground:
-    p.add(foundation(BAY,.43,.59),(x,fy+r.get('foundationOffset',0),z),yaw)
+   if ground:p.add(foundation(BAY,.43,.59),(x,fy+r.get('foundationOffset',0),z),yaw)
+   if ground or opening:
     intervals=[(-1,1)] if shape not in ('doorway','open') else ([(-1,-.53),(.53,1)] if shape=='doorway' else [(-1,-.84),(.84,1)])
     for a,b in intervals:
      q=(a+b)*.5
      coll.append(dict(x=round(x+c*q,5),z=round(z-s*q,5),halfX=round((b-a)/2,5),halfZ=.13,yaw=yaw))
-    if kind=='doorway':
+    if ground and kind=='doorway':
      a=math.pi*.48;u=-.53+math.cos(a)*.515;v=-math.sin(a)*.515
      p.add(resize_y(door(),h/WALL_H),(x+c*u+s*v,fy,z-s*u+c*v),yaw+a);p.add(step(),(x,fy-.20,z),yaw);parts.append('door')
- return {'x':ox,'z':oz,'w':w,'d':d,'y':fy,'ey':fy+h,'colliders':coll,'parts':parts}
+ return {'x':ox,'z':oz,'w':w,'d':d,'y':fy,'ey':fy+h,'colliders':coll,'parts':parts,'deck':deck}
+
+def staircase(p,opening,low,high):
+ """Straight timber stair, 16 individual treads and guarded deck opening.
+ Coordinates shared by mesh and walkability; positive X ascends."""
+ x0,x1,z0,z1=opening;run=x1-x0;w=z1-z0;z=(z0+z1)/2;n=16;r=(high-low)/n;t=run/n
+ for i in range(n):
+  x=x0+(i+.5)*t;y=low+(i+1)*r
+  p.box('planks',(x,y-.045,z),(t,.09,w),(.87,.81,.70))
+  p.box('timber',(x-t/2+.025,y-r/2,z),(.05,r,w),(.78,.74,.65))
+ for zz in [z0+.07,z1-.07]:
+  p.beam((x0,low+.06,zz),(x1,high-.12,zz),.15,.19)
+  p.beam((x0,low+1.02,zz),(x1,high+1.02,zz),.10,.11)
+  for i in range(0,n+1,4):
+   x=x0+i*t;y=low+i*r;p.beam((x,y,zz),(x,y+1.02,zz),.10,.10)
+  # Upper guard is independent of the sloped rail below.
+  p.beam((x0,high+1.02,zz),(x1,high+1.02,zz),.10,.11)
+  for x in [x0,(x0+x1)/2,x1]:p.beam((x,high,zz),(x,high+1.02,zz),.10,.10)
+ p.beam((x0,high+1.02,z0+.07),(x0,high+1.02,z1-.07),.10,.11)
+ coll=[dict(x=(x0+x1)/2,z=zz,halfX=run/2,halfZ=.06,yaw=0,minY=high-.04,maxY=high+1.1) for zz in [z0+.07,z1-.07]]
+ coll.append(dict(x=x0,z=z,halfX=.06,halfZ=w/2,yaw=0,minY=high-.04,maxY=high+1.1))
+ # Stair stringers and handrail prevent stepping off at elevated height.
+ coll.extend(dict(x=(x0+x1)/2,z=zz,halfX=run/2,halfZ=.06,yaw=0,minY=low,maxY=high,rampX=[x0,x1,low,high]) for zz in [z0+.07,z1-.07])
+ zone=dict(x=(x0+x1)/2,z=z,width=run,depth=w,height=(low+high)/2,riseX=high-low,level=1,stair=True)
+ return zone,coll
 
 def end_gable(width,peak,offset,left_edge,right_edge,fill):
  p=Part();half=width/2
@@ -87,7 +120,13 @@ def build_residence(key,r):
  p=Part();fy=.20;main=shell(p,r['main'],fy);coll=main['colliders'][:];parts=main['parts'][:];zones=[dict(x=main['x'],z=main['z'],width=main['w'],depth=main['d'],height=fy)]
  bounds=[(-main['w']/2,main['w']/2,-main['d']/2,main['d']/2)];peak=0
  if r['kind']=='manor':
-  upper=shell(p,r['upper'],main['ey']+.04,ground=False);parts+=upper['parts'];peak=roof(p,r['upper'],upper)
+  opening=tuple(r['stairs']['opening']);upper_y=main['ey']+.04
+  upper=shell(p,r['upper'],upper_y,ground=False,opening=opening);parts+=upper['parts'];peak=roof(p,r['upper'],upper)
+  for box in coll:box.update(minY=fy-.25,maxY=upper_y-.14)
+  for box in upper['colliders']:box.update(minY=upper_y-.14,maxY=upper['ey'])
+  coll+=upper['colliders'];zones+=upper['deck']
+  stair,guards=staircase(p,opening,fy,upper_y);zones.append(stair);coll+=guards;parts+=['staircase','stair-guard']
+
   # Horizontal timber belt and short supporting corbels articulate the real upper storey.
   for z in [-main['d']/2,main['d']/2]:
    p.beam((-main['w']/2,main['ey'],z),(main['w']/2,main['ey'],z),.24,.24)
@@ -121,6 +160,8 @@ def build_residence(key,r):
  # Center the union footprint. Collision and room footprints share the same local origin.
  x0=min(a[0] for a in bounds);x1=max(a[1] for a in bounds);z0=min(a[2] for a in bounds);z1=max(a[3] for a in bounds);cx=(x0+x1)/2;cz=(z0+z1)/2
  centered=Part().add(p,(-cx,0,-cz))
- for t in coll:t['x']-=cx;t['z']-=cz
+ for t in coll:
+  t['x']-=cx;t['z']-=cz
+  if 'rampX' in t:t['rampX'][0]-=cx;t['rampX'][1]-=cx
  for t in zones:t['x']-=cx;t['z']-=cz
  return centered,dict(width=x1-x0,depth=z1-z0,floorHeight=fy,floorZones=zones,colliders=coll,components=parts,height=peak+.65,stories=2 if r['kind']=='manor' else 1,residential=True)

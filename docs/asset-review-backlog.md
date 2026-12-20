@@ -6,10 +6,12 @@ Feedback from the project owner's review of the private Asset Studio.
 |---|---|---|---|
 | 1 | Well overlapping stones and visible ground beneath | Non-intersecting wedge masonry; closed basin; recessed water with surface detail | Geometry and static water texture updated in 11D.2 |
 | 1 | Hoe head resembles an axe | Transverse draw-hoe blade perpendicular to handle; working anchor at cutting edge | Geometry updated in 11D.2 |
-| 2 | Upper floor inaccessible | Actual stairs, opening, railings, headroom, collision and traversal tests; future NPC navigation uses same walkable geometry | Pending |
-| 2 | Furniture in doors, tight space behind counters and reversed benches | Verify full-size player paths and entrance clearances, orient seating toward intended surface; use shared placement/collision data | Pending |
+| 2 | Upper floor inaccessible | Actual stairs, opening, railings, headroom, collision and traversal tests; future NPC navigation uses same walkable geometry | 16-step manor stair, deck opening, level-aware floors and guards in 11D.3; player traversal tested; NPC navigation not integrated |
+| 2 | Furniture in doors, tight space behind counters and reversed benches | Verify full-size player paths and entrance clearances, orient seating toward intended surface; use shared placement/collision data | 11D.3 tavern, trading post, marketplace, meeting hall and chapel corrected; tested specific entrance and work routes |
 | 3 | Livestock, wildlife and villagers resemble smooth joined shapes | Believable anatomy, continuous silhouettes, localized fur/feather/skin/cloth texture detail; preserve rig, grip and LOD contracts and check deformation | Pending |
 | 4 | Hunting equipment | Separate hunting catalogue for spear, bow, arrows, quiver, traps and harvested goods | Pending |
 | 5 | Armour and battle equipment | Separate equipment catalogue for armour, sword, shield, clubs and long spear; consistent wearable/handheld anchors | Pending |
 
 Keep these corrections incremental and preserve the approved painterly stylized realism. Asset previews are inspection scenes. They do not establish final game mechanics. Well water is opaque and static in this revision; animated ripples and reflection are future rendering work.
+
+11D.3 introduces opt-in elevated floor zones and vertical collider ranges. The stair uses a smooth collision ramp under actual treads, with grounded walking on the lower level unless a connected ramp is reached. The building recipe owns the opening dimensions. This does not introduce general-purpose physics or NPC pathfinding.

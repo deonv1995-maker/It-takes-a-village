@@ -18,10 +18,11 @@
     },
     "manor-house": {
       "label":"Two-storey manor",
-      "description":"Masonry ground level, projecting timber-framed upper storey, pitched shingle roof, twin chimney stacks and a sheltered entrance.",
+      "description":"Masonry ground level, projecting timber-framed upper storey, pitched shingle roof, twin chimney stacks, a sheltered entrance and a usable timber staircase with guarded upper landing.",
       "kind":"manor",
       "main": {"widthBays":5,"depthBays":3,"roof":"shingle","roofAxis":"x","rise":2.14,"ridgeOffset":0,"fill":"masonry","wallHeight":2.85,"walls":{"front":["window","window","doorway","window","window"],"back":["solid","window","solid","window","solid"],"left":["window","solid","window"],"right":["window","solid","window"]}},
       "upper": {"x":0,"z":0.18,"widthBays":5,"depthBays":3,"roof":"shingle","roofAxis":"x","rise":2.52,"ridgeOffset":0,"fill":"plaster","wallHeight":2.44,"walls":{"front":["window","window","window","window","window"],"back":["window","solid","window","solid","window"],"left":["window","solid","window"],"right":["window","solid","window"]}},
+      "stairs":{"opening":[-3.65,1.15,-1.11,0.41]},
       "hearth":true,"veranda":false
     }
   },

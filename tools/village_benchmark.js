@@ -27,17 +27,36 @@ function prepareVillage(){
   let a=SCENE.assets[t.asset];sceneInstances.push({...t,a,y:t.elevation??surfaceHeight(t.x,t.z),angle:t.yaw,scale:1})
  }
 }
-function villageFloor(x,z,base){
+// Multilevel surfaces require a reachable previous foot height; ground-only
+// scenes retain the original floor behavior. Coordinates are local to each model.
+const STEP_UP=.25;
+function villageFloor(x,z,base,previous=base){
  let y=base;
- for(let t of sceneInstances){if(!t.a.floorHeight)continue;let [u,v]=localXZ(x,z,t);let zones=t.a.floorZones||[{x:0,z:0,width:t.a.width,depth:t.a.depth,height:t.a.floorHeight}];for(let q of zones)if(Math.abs(u-q.x)<=q.width/2+.08&&Math.abs(v-q.z)<=q.depth/2+.08)y=Math.max(y,t.y+q.height+(q.riseZ||0)*Math.max(-.5,Math.min(.5,(v-q.z)/q.depth)))}
+ for(let t of sceneInstances){
+  if(!t.a.floorHeight)continue;
+  let [u,v]=localXZ(x,z,t);let zones=t.a.floorZones||[{x:0,z:0,width:t.a.width,depth:t.a.depth,height:t.a.floorHeight}];
+  for(let q of zones){
+   const pad=q.level?.015:.08;
+   if(Math.abs(u-q.x)>q.width/2+pad||Math.abs(v-q.z)>q.depth/2+pad)continue;
+   const height=t.y+q.height+(q.riseZ||0)*Math.max(-.5,Math.min(.5,(v-q.z)/q.depth))+(q.riseX||0)*Math.max(-.5,Math.min(.5,(u-q.x)/q.width));
+   if(!q.level||height<=previous+STEP_UP)y=Math.max(y,height);
+  }
+ }
  return y;
 }
-function villageBlocked(x,z){
+function villageBlocked(x,z,feet=null){
  for(let t of sceneInstances){
   let [u,v]=localXZ(x,z,t);
   if(t.radius&&Math.hypot(u,v)<t.radius+.33)return true;
-  if(t.a.colliders){for(let box of t.a.colliders){let [a,b]=localXZ(u,v,box);if(Math.abs(a)<box.halfX+.30&&Math.abs(b)<box.halfZ+.30)return true}}
-  else if(t.asset==='fence'||t.asset==='gate'){let [w,d]=extents(t);if(Math.abs(u)<w/2+.25&&Math.abs(v)<d/2+.25)return true}
+  if(t.a.colliders){
+   let localFeet=feet===null?t.a.floorHeight||0:feet-t.y;
+   for(let box of t.a.colliders){
+    let min=box.minY??-Infinity,max=box.maxY??Infinity;
+    if(box.rampX){let [a,b,low,high]=box.rampX;let h=low+(high-low)*Math.max(0,Math.min(1,(u-a)/(b-a)));min=h-.18;max=h+1.1}
+    if(localFeet<min||localFeet>=max)continue;
+    let [a,b]=localXZ(u,v,box);if(Math.abs(a)<box.halfX+.30&&Math.abs(b)<box.halfZ+.30)return true
+   }
+  }else if(t.asset==='fence'||t.asset==='gate'){let [w,d]=extents(t);if(Math.abs(u)<w/2+.25&&Math.abs(v)<d/2+.25)return true}
  }
  return false;
 }
