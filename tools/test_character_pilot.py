@@ -17,3 +17,26 @@ for key,a in m['assets'].items():
         assert set(('POSITION','NORMAL','TEXCOORD_0','COLOR_0'))<=set(p['attributes'])
     for suffix in ('','-front','-profile','-face'):assert (BASE/'previews'/f'{key}{suffix}.jpg').stat().st_size>1000
     print(key, [l['triangles'] for l in a['lods']], 'validated')
+
+# Geometry-level regression for the exact reported bug: a clipped torso ring
+# must extend downwards with shared boundary vertices and outward face winding.
+import numpy as np
+from garment_fit import clip_shell,extend_tunic,belt_mesh
+N=24;v=[];f=[]
+for y in (0.,1.):
+    for j in range(N):
+        a=2*math.pi*j/N;v.append(np.array([math.sin(a),y,math.cos(a)]))
+for j in range(N):
+    k=(j+1)%N;f.extend(((j,k,N+j),(k,N+k,N+j)))
+v,f=clip_shell(v,f,[(1,-1,-.25)])
+base_count=len(f);base,center,hem=extend_tunic(v,f,.25,-1.)
+assert len(base)==len(hem) and all(v[i][1]<-.9 for i in hem)
+assert set(base)<=set(i for t in f[base_count:] for i in t)
+for t in f[base_count:]:
+    a,b,c=[v[i] for i in t];normal=np.cross(b-a,c-a);radial=(a+b+c)/3-center;radial[1]=0
+    assert np.dot(normal,radial)>0,'Inward-facing tunic extension'
+bv,bf=belt_mesh(v,base,center,.25)
+for t in bf:
+    a,b,c=[bv[i] for i in t];normal=np.cross(b-a,c-a);radial=(a+b+c)/3-center;radial[1]=0
+    assert np.dot(normal,radial)>0,'Inward-facing belt'
+print('Continuous hem and outward winding verified')

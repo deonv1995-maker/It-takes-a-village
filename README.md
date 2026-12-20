@@ -162,3 +162,7 @@ The three reviewed NPCs now share one named topology profile (`tailored-v1`), wi
 ### Character anatomy pilot — Alpha 11E.1 (review only)
 
 [Two-character pilot](art/character-pilot/README.md) uses CC0 anatomical source meshes and original wardrobe studies, with four static GLBs, two LODs per character and actual rendered angles. The existing character yard and animation pack are unchanged. Garment fit, hair, rigging, deformation and phone testing remain open; do not promote the pilot to the stable NPC catalogue yet.
+
+### Alpha 11E.1a — character garment correction
+
+Corrected the collar ring and male tunic geometry reported in the mobile preview. The robe now extends from its fitted torso boundary with outward winding, without relying on cloth physics. Stable catalogue and rig assets remain unchanged.

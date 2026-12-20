@@ -10,6 +10,7 @@ import numpy as np
 from PIL import Image
 from asset_geometry import Mesh,unit
 from gltf_asset import write_glb
+from garment_fit import clip_shell,extend_tunic,belt_mesh
 ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/'art/character-pilot';SRC=OUT/'source'
 def read(name):return gzip.decompress((SRC/(name+'.gz')).read_bytes()).decode()
 def obj(name):
@@ -133,8 +134,25 @@ def build(gender,hair,stature):
   return np.array(base)*v
  def wrinkle(q):
   return .065+.045*math.sin(q[1]*3.7+q[0]*4.5)*math.sin(q[2]*4.5+q[0]*2)+(.055 if not upper(q) else .025)
- piece('woven clothes',p,tuv,tights,'cloth',fabric,lambda q:clothe(q) and not boot(q),wrinkle)
- piece('boots',p,tuv,tights,'leather',(.26,.17,.10),lambda q:clothe(q) and boot(q),lambda q:.105+.025*math.sin(q[1]*7))
+ # Offset the helper shell, then clip to clean neck and sleeve boundaries.
+ waist=pel+.7;hem=pel-2.0;raw_normals=normals(p,tights);shell=np.asarray([q+raw_normals[i]*wrinkle(q) for i,q in enumerate(p)])
+ def plain_piece(name,v,f,material,col,transform=pose):
+  piece(name,np.asarray(v),np.zeros((1,2)),[tuple((i,0) for i in t) for t in f],material,col,transform=transform)
+ upper_faces=[[i for i,u in f] for f in tights]
+ torso,tf=clip_shell(shell,upper_faces,[(1,1,neck+.03),(0,1,cut+.20),(0,-1,cut+.20),(1,-1,-waist)])
+ if gender=='male':
+  boundary,center,lower=extend_tunic(torso,tf,waist,hem)
+  def tunic_pose(q):
+   # Arm relaxation must never pull the hem sideways at hip height.
+   w=float(smooth((q[1]-waist)/.8));return normed(q)*(1-w)+pose(q)*w
+  plain_piece('continuous wool tunic',torso,tf,'cloth',lambda q,n: np.array((.52,.43,.29))*(.92+.05*math.sin(q[1]*3.9+q[0]*3)),tunic_pose)
+  bv,bf=belt_mesh(torso,boundary,center,waist);plain_piece('fitted belt',bv,bf,'leather',(.23,.14,.075),tunic_pose)
+  # Leave trousers under the hem; no competing shell through the tunic.
+  pants,pf=clip_shell(shell,upper_faces,[(1,1,hem+.18),(1,-1,-(knee-.64))]);plain_piece('work trousers',pants,pf,'cloth',(.24,.24,.19))
+ else:
+  plain_piece('woven bodice',torso,tf,'cloth',fabric)
+ boot_shell=np.asarray([q+raw_normals[i]*(.105+.025*math.sin(q[1]*7)) for i,q in enumerate(p)])
+ boot_v,boot_f=clip_shell(boot_shell,upper_faces,[(1,1,knee-.50)]);plain_piece('boots',boot_v,boot_f,'leather',(.26,.17,.10))
  # Original tunic hem / full skirt, with varied pleats and weighted hems.
  def rings(name,rows,color,kind,pleat=.05,sides=40,front_only=False):
   pp=[];uv=[];ff=[]
@@ -147,7 +165,7 @@ def build(gender,hair,stature):
   for i in range(len(rows)-1):
    for j in range(sides):
     a=i*(sides+1)+j;b=a+1;c=a+sides+1;d=c+1
-    ff.extend([((a,a),(c,c),(b,b)),((b,b),(c,c),(d,d))])
+    ff.extend([((a,a),(b,b),(c,c)),((b,b),(d,d),(c,c))])
   piece(name,np.asarray(pp),np.asarray(uv),ff,kind,color,transform=normed)
  # Get cross-sectional torso and hip dimensions from helper geometry.
  q=p[group_ids(tights)]
@@ -157,28 +175,21 @@ def build(gender,hair,stature):
   x=max(abs(r[:,0]))+.10;z0=r[:,2].min();z1=r[:,2].max()
   return x,(z1-z0)/2+.09,(z1+z0)/2
  waist=pel+.7;wx,wz,cz=band(waist)
- if gender=='male':
-  rows=[]
-  for y in (pel-2.0,pel-1.8,pel-.9,pel,waist):
-   rx,rz,z=band(y);rows.append((y,max(rx+.42,wx*1.22),max(rz+.40,wz*1.25),z))
-  rings('split-waist tunic hem',rows,(.52,.43,.29),'cloth',.055)
- else:
+ if gender=='female':
   rows=[(ground+.65,wx*1.65,wz*1.70,cz),(ground+1.0,wx*1.63,wz*1.65,cz),(pel-3.2,wx*1.36,wz*1.4,cz),(pel-1.5,wx*1.18,wz*1.23,cz),(waist,wx*1.02,wz*1.02,cz)]
   rings('long wool skirt',rows,(.22,.31,.24),'cloth',.09)
   rows2=[(y,rx*1.04,rz+.19,cz+.07) for y,rx,rz,cz in rows[1:]]
   rings('linen front apron',rows2,(.64,.50,.32),'cloth',.055,28,True)
- # Collar follows the actual neck cross-section and covers the shell boundary.
- neckpoints=p[ids];neckpoints=neckpoints[(abs(neckpoints[:,1]-neck)<.24)&(abs(neckpoints[:,0])<1.15)]
- nx=max(abs(neckpoints[:,0]))+.10;nz=(neckpoints[:,2].max()-neckpoints[:,2].min())/2+.12;nc=(neckpoints[:,2].max()+neckpoints[:,2].min())/2
- rings('neck binding',[(neck-.38,nx*1.35,nz*1.3,nc),(neck-.08,nx*.99,nz*.99,nc)],(.38,.31,.21) if gender=='male' else (.21,.30,.21),'cloth',.008,32)
- rings('belt',[(waist-.13,wx*1.26,wz*1.28,cz),(waist+.07,wx*1.25,wz*1.28,cz)],(.22,.13,.075),'leather',.012)
+ if gender=='female':
+  rings('belt',[(waist-.13,wx*1.10,wz*1.10,cz),(waist+.07,wx*1.09,wz*1.10,cz)],(.22,.13,.075),'leather',.005)
  # Solid buckle shape with bevel-like inset shading via small closed boxes.
  def box(name,x,y,z,sx,sy,sz,col):
   pp=np.array([(x+i*sx,y+j*sy,z+k*sz) for i in (-1,1) for j in (-1,1) for k in (-1,1)])
   faces=[(0,1,3,2),(4,6,7,5),(0,4,5,1),(2,3,7,6),(0,2,6,4),(1,5,7,3)];ff=[]
   for a,b,c,d in faces:ff.extend([((a,0),(b,0),(c,0)),((a,0),(c,0),(d,0))])
   piece(name,pp,np.array([[.5,.5]]),ff,'metal',col,transform=normed)
- box('buckle',0,waist-.025,cz+wz*1.28+.045,.16,.10,.045,(.47,.34,.18))
+ buckle_z=max(v[2] for v in bv)+.04 if gender=='male' else cz+wz*1.10+.045
+ box('buckle',0,waist-.025,buckle_z,.16,.10,.045,(.47,.34,.18))
  anchors={k:pose(J(n)).tolist() for k,n in {'head':'head','neck':'neck','pelvis':'pelvis','spine':'spine-2','eyes':'l-eye'}.items()}
  anchors['eyes']=(.5*(np.array(anchors['eyes'])+np.asarray(pose(J('r-eye'))))).tolist()
  for side,key in [('l','L'),('r','R')]:
@@ -192,7 +203,7 @@ def main():
   lods=[]
   with tempfile.TemporaryDirectory() as d:
    d=Path(d);raw=d/'input.json';raw.write_text(json.dumps(pieces))
-   for lod,target in enumerate((12500,5700)):
+   for lod,target in enumerate((12200,5500)):
     dst=d/'mesh.json';subprocess.run(['blender','-b','-t','4','--python-exit-code','1','-P',str(Path(__file__).with_name('decimate_character_pilot.py')),'--',str(raw),str(dst),str(target)],check=True,stdout=subprocess.DEVNULL)
     m=Mesh()
     for r in json.loads(dst.read_text()):

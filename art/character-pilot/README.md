@@ -5,5 +5,9 @@ Two separate static character studies; **not** a replacement for the existing NP
 Build from repository root using `python tools/build_character_pilot.py` (NumPy, Pillow, Blender on PATH), then `blender -b -t 4 --python-exit-code 1 -P tools/render_character_pilot.py`. Build the review gallery after the normal studio root exists with `python tools/build_character_pilot_gallery.py dist`. Run `python tools/test_character_pilot.py`.
 
 - Both static models have one atlas/material, metres, +Y up, +Z forward, grounded bounds, named semantic anchors and two LODs within the existing near-character triangle limit. The gallery exposes actual GLBs and native-model renders.
-- The anatomy is improved, but the sleeve and boot joins, collar, belt fit, garment folds and hair geometry require another pass. No skinning, weights, deformation testing, or phone profiling is claimed. The low LOD is a decimated review mesh, not a deformation-ready asset.
+- The anatomy is improved, but the sleeve and boot joins, fine belt fit, garment folds and hair geometry require another pass. No skinning, weights, deformation testing, or phone profiling is claimed. The low LOD is a decimated review mesh, not a deformation-ready asset.
 - Do not move these into the stable character catalogue, yard or animation sources until the art quality and deformation gates in `docs/character-art-direction.md` are satisfied. Keep the existing animation/AI and renderer interfaces intact.
+
+## Alpha 11E.1a — neckline and tunic clearance
+
+The owner identified a raised collar ring and the apparent upturned lower robe in the live mobile preview. A separate collar surface and inward-wound garment rings caused the visible fitting/lighting artifacts; cloth simulation would not correct them. The upper shell is now clipped to clean neck and sleeve boundaries, the male tunic shares its clipped waist vertices with a downward extension, and the belt fits that cross section. Both LODs are regenerated; trousers and boots have controlled overlaps. No cloth simulation or gameplay/rig changes. Static render and winding regression checks gate the isolated pilot.
