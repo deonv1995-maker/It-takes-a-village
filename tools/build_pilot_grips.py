@@ -1,4 +1,4 @@
-"""Build isolated Alpha 11E.5 grip studies from committed 11E.4 sources."""
+"""Build isolated Alpha 11E.5a grip studies from committed 11E.4 sources."""
 import copy,hashlib,json
 import numpy as np
 from scipy.spatial.transform import Rotation
@@ -57,32 +57,57 @@ def build():
     old=json.loads((OLD/'manifest.json').read_text())['assets'];equipment=json.loads((ROOT/'art/equipment/manifest.json').read_text())['assets']
     (OUT/'models').mkdir(parents=True,exist_ok=True)
     (OUT/'previews').mkdir(exist_ok=True)
-    manifest={'version':'11E.5','fps':24,'previewFrames':12,'unit':'metres','clips':CFG['clips'],'assets':{}}
+    manifest={'version':'11E.5a','fps':24,'previewFrames':12,'unit':'metres','clips':CFG['clips'],'assets':{}}
     for key,(character,tool,side,spacing) in RECIPES.items():
         item=equipment[tool];station=item['grip']['position'][0];studies=[]
         for hand,x in [(side,station)]+([('L',station+spacing)] if spacing else []):
             source_spec=copy.deepcopy(old[character+'-'+hand.lower()]);source=ROOT/source_spec['sourceGeometry']['path']
             source_spec['lods']=[source_spec['sourceGeometry']]
-            pose,pivot,metrics,center,actual=solve(source,source_spec,item,x)
+            pose,pivot,metrics,center,actual,tool_rotation=solve(source,source_spec,item,x,hand,roll=45 if studies else 0)
             source_spec['anchors']['grip']=pivot.tolist()
             temp=OUT/'models'/f'.{key}-{hand}-lod0.glb'
             lod=derive(source,source_spec,'first-person',['carry'],CFG,temp,item=item if not studies else None,rig_factory=PilotHandRig,pose_fn=lambda *_:(pose,{}))
             d,b=read_glb(temp);temp.unlink()
-            studies.append((d,b,{'side':hand,'source':str(source.relative_to(ROOT)),'triangles':lod['triangles'],'center':center.tolist(),'station':actual.tolist(),'pivot':pivot.tolist(),'metrics':metrics}))
+            if not studies:
+                node=next(n for n in d['nodes'] if n.get('mesh')==1)
+                node['rotation']=Rotation.from_matrix(tool_rotation).as_quat().tolist()
+                node['translation']=(-tool_rotation@np.array(item['grip']['position'])).tolist()
+            studies.append((d,b,{'side':hand,'source':str(source.relative_to(ROOT)),'triangles':lod['triangles'],'center':center.tolist(),'station':actual.tolist(),'pivot':pivot.tolist(),'metrics':metrics,'toolRotation':tool_rotation.tolist()}))
         d,b,primary=studies[0];roots=d['scenes'][0]['nodes'].copy()
         if spacing:
             sd,sb,support=studies[1]
             # Both hands use the same tool-frame shaft measurements. The support
             # assembly is placed directly on the second station, not on a second tool.
-            offset=np.array(primary['center'])+np.array(support['station'])-np.array(primary['station'])-np.array(support['center'])
+            primaryR=np.array(primary['toolRotation']);supportR=np.array(support['toolRotation'])
+            orient=primaryR@supportR.T
+            offset=np.array(primary['center'])+primaryR@(np.array(support['station'])-np.array(primary['station']))-orient@np.array(support['center'])
             extra=merge((d,b),(sd,sb))
-            group=len(d['nodes']);d['nodes'].append({'name':'support/shaft-station','translation':offset.tolist(),'children':extra});roots.append(group)
-            support['offset']=offset.tolist()
+            group=len(d['nodes']);d['nodes'].append({'name':'support/shaft-station','translation':offset.tolist(),'rotation':Rotation.from_matrix(orient).as_quat().tolist(),'children':extra});roots.append(group)
+            support['offset']=offset.tolist();support['orientation']=orient.tolist()
         carry_root(d,b,roots)
-        d['asset']['generator']='ITAV 11E.5 contact review'
+        # A separate camera-space mount positions the rig as held by a player.
+        # Camera is at the origin, looking down -Z with Y up. The grip axis
+        # points toward the working end, and the arm approaches from below.
+        local_x=np.array(primary['toolRotation'])[:,0]
+        if spacing:
+            axis=np.array([-.73,.36,-.58]);direction=np.array([-.28,.36,-.89]);at=np.array([.19,-.24,-.54])
+        elif tool=='unlit-torch':
+            axis=np.array([-.43,.88,.18]);direction=np.array([.40,.42,-.82]);at=np.array([-.18,-.20,-.63])
+        else:
+            axis=np.array([.43,.88,.18]);direction=np.array([-.40,.42,-.82]);at=np.array([.18,-.20,-.63])
+        x=axis/np.linalg.norm(axis)
+        z=direction-x*np.dot(direction,x);z/=np.linalg.norm(z)
+        y=np.cross(z,x)
+        local_z=np.array([0.,0.,1.])-local_x*local_x[2];local_z/=np.linalg.norm(local_z)
+        local_y=np.cross(local_z,local_x)
+        R=np.column_stack([x,y,z])@np.column_stack([local_x,local_y,local_z]).T
+        translation=at-R@np.array(primary['center'])
+        mount=len(d['nodes']);d['nodes'].append({'name':'viewmodel/camera-mount','rotation':Rotation.from_matrix(R).as_quat().tolist(),'translation':translation.tolist(),'children':d['scenes'][0]['nodes']})
+        d['scenes'][0]['nodes']=[mount]
+        d['asset']['generator']='ITAV 11E.5a ergonomic carry review'
         target=OUT/'models'/f'{key}-lod0.glb';target.write_bytes(encode(d,b))
         hands=[s[2] for s in studies]
-        manifest['assets'][key]={'label':character.split('-')[-1].title()+' · '+item['label']+(' · two hands' if spacing else ''),'pack':'hands','side':side,'tool':tool,'clips':['carry'],'hands':hands,'lods':[{'path':str(target.relative_to(ROOT)),'sha256':hashlib.sha256(target.read_bytes()).hexdigest(),'triangles':sum(x['triangles'] for x in hands),'jointCount':18*len(hands)}]}
+        manifest['assets'][key]={'label':character.split('-')[-1].title()+' · '+item['label']+(' · two hands' if spacing else ''),'pack':'hands','side':side,'tool':tool,'clips':['carry'],'hands':hands,'mount':{'rotation':R.tolist(),'translation':translation.tolist(),'grip':at.tolist(),'axis':x.tolist()},'lods':[{'path':str(target.relative_to(ROOT)),'sha256':hashlib.sha256(target.read_bytes()).hexdigest(),'triangles':sum(x['triangles'] for x in hands),'jointCount':18*len(hands)}]}
         print(key,[[round(v['closestMetres']*1000,1) for v in x['metrics'].values()] for x in hands],flush=True)
     (OUT/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
 if __name__=='__main__':build()

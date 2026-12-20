@@ -45,3 +45,6 @@ Extract first-person hands and sleeves directly from the accepted body/wardrobe 
 ### Alpha 11E.5 — shaft-relative contact studies
 
 Keep equipment source geometry and approved arm geometry immutable. Solve finger contact using measured canonical shaft sections and deformed skin vertices, not one universal curl. Two-handed review assemblies use a single equipment mesh, separate hand rigs and a shared carry transform; future runtime tool actions must preserve shaft-relative attachment and handle transitions independently of gameplay ownership. The sampled contact tolerances are an art-review gate, not physical collision guarantees. Runtime reach, tool actions, elbow IK, mobile profiling and owner visual approval remain pending.
+
+### Alpha 11E.5a — camera-space carry validation
+The horizontal 11E.5 pose was not accepted by the owner. Use a separate camera-space mount (camera at origin, looking down -Z with +Y up); the tool's working end must face an ergonomic carry direction and the thumb orientation must be side-specific. Validate the palm wrap and two-handed tool attachment with actual exported GLB renders from the first-person camera and separate full-tool/contact views. Contacts use sampled convex shaft sections rather than a circumscribed circular proxy. Do not treat static poses as completed runtime IK or action animation.

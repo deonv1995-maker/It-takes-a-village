@@ -1,27 +1,45 @@
-# Alpha 11E.5 — contact-aware equipment and two-hand grip review
+# Alpha 11E.5a — ergonomic first-person equipment review
 
-Five original viewmodels use the approved 11E.4 arm meshes and canonical equipment assets unchanged. Three single-hand studies (axe, hammer and torch) use individually solved finger poses; male and female two-hand shovel studies attach both independent 18-joint arm rigs to the same shaft. A common carry root maintains the relative positions without a second equipment mesh.
+This replaces the horizontal, palm-up placeholder poses from 11E.5. The exported GLBs now include a dedicated, camera-space carry mount: the equipment head points toward its working end, fingers follow the handle across the palm, and the right and left thumb face the correct end. The two-handed shovel uses one tool and independent character-matching arm rigs.
 
-The solver measures the actual timber shaft cross sections, uses skinned digit surface points to balance contact and penetration, and constrains anatomically reasonable curl and thumb opposition. Contact checks are approximate (circumscribed shaft sections and sampled skin vertices), not a physics collision solver. The regression gate permits up to 3.5 mm local surface penetration and 9 mm median near-contact clearance. These isolated carry reviews do not establish gameplay reach, full wrist IK, grip transitions, tool swing or mobile performance.
+The first image for each tool is rendered from a fixed first-person camera; the whole-tool and grip images are separate inspection angles. These are **actual GLB renders**, not illustrative concept images.
 
-## Review
+## Male stone axe
 
-| Study | Overview | Detail |
-| --- | --- | --- |
-| Male stone axe | ![Axe](previews/man-axe-overview.jpg) | ![Finger contact](previews/man-axe-0-contact.jpg) |
-| Male hammer | ![Hammer](previews/man-hammer-overview.jpg) | ![Finger contact](previews/man-hammer-0-contact.jpg) |
-| Female torch | ![Torch](previews/woman-torch-overview.jpg) | ![Finger contact](previews/woman-torch-0-contact.jpg) |
-| Male shovel | ![Two hands](previews/man-shovel-overview.jpg) | [Primary](previews/man-shovel-0-contact.jpg) · [Support](previews/man-shovel-1-contact.jpg) |
-| Female shovel | ![Two hands](previews/woman-shovel-overview.jpg) | [Primary](previews/woman-shovel-0-contact.jpg) · [Support](previews/woman-shovel-1-contact.jpg) |
+![First-person axe](previews/man-axe-overview.jpg)
 
-The source-model downloads are in [models](models/). Overview cameras intentionally crop the upper-arm boundary and may crop long tools.
+[Whole tool](previews/man-axe-whole.jpg) · [Grip detail](previews/man-axe-0-contact.jpg) · [Model](models/man-axe-lod0.glb)
+
+## Male hammer
+
+![First-person hammer](previews/man-hammer-overview.jpg)
+
+[Whole tool](previews/man-hammer-whole.jpg) · [Grip detail](previews/man-hammer-0-contact.jpg) · [Model](models/man-hammer-lod0.glb)
+
+## Female torch — left hand
+
+![First-person torch](previews/woman-torch-overview.jpg)
+
+[Whole tool](previews/woman-torch-whole.jpg) · [Grip detail](previews/woman-torch-0-contact.jpg) · [Model](models/woman-torch-lod0.glb)
+
+## Male shovel — two hands
+
+![First-person shovel](previews/man-shovel-overview.jpg)
+
+[Whole tool](previews/man-shovel-whole.jpg) · [Primary grip](previews/man-shovel-0-contact.jpg) · [Support grip](previews/man-shovel-1-contact.jpg) · [Model](models/man-shovel-lod0.glb)
+
+## Female shovel — two hands
+
+![First-person shovel](previews/woman-shovel-overview.jpg)
+
+[Whole tool](previews/woman-shovel-whole.jpg) · [Primary grip](previews/woman-shovel-0-contact.jpg) · [Support grip](previews/woman-shovel-1-contact.jpg) · [Model](models/woman-shovel-lod0.glb)
 
 ## Rebuild and verify
 
-From the repository root with NumPy, SciPy, and Blender installed:
+From the repository root with NumPy, SciPy and Blender installed:
 
 - `python tools/build_pilot_grips.py`
 - `python tools/test_pilot_grips.py`
 - `blender -b -t 4 --python-exit-code 1 -P tools/render_pilot_grips.py`
 
-The automated checks independently skin the exported models at frame zero, measure contact against the canonical shaft, verify the original vertex data and equipment mesh, check animation loops, and assert exactly one tool per viewmodel. The stable world characters and Alpha 11E.4 hand pack are unchanged.
+Grips use a measured shaft profile sampled along the timber and around the angular cross section, constrained anatomical finger articulation and a grip direction specific to hand side. Automated tests verify source geometry, exported skin contact, tool heading and one-tool two-hand alignment. **Review status:** Structural and preview-level tests pass; two right index-finger samples (male axe and male shovel) still exceed the original strict 3.5 mm contact tolerance at approximately 4.5 mm. Run `python tools/test_pilot_grips.py --strict-contact` to enforce that unresolved production gate. The contact metric is sampled radial clearance against convex sections, not a complete mesh collision or IK system. Tool action animations, full elbow IK, and mobile runtime integration remain outstanding. The original world character and equipment meshes are unchanged.
