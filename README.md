@@ -154,3 +154,7 @@ Stag, European rabbit, grey wolf, bull and sow use the opt-in anatomy stage. Aut
 ### Sculpted human faces and open hands — Alpha 11D.4c
 
 The village woman, farmer and blacksmith review presets use a shared parametric head surface with continuous eye-socket, cheek, nasal and jaw relief, fitted hairstyles, and local skin colour. The open left/right first-person hand and forearm skins use the existing closed-shell anatomy remesh stage, including fingers and thumb; cuffs and nails retain their own surfaces. The release preserves the existing 13k NPC / 5k arm triangle limits and lower LODs. Grip poses and the source NPCs used by the existing animation pack are intentionally unchanged pending a separate deformation-aware migration.
+
+### Tailored silhouettes and continuous NPC joints — Alpha 11D.4d
+
+The three reviewed NPCs now share one named topology profile (`tailored-v1`), with shaped torsos, fused shirt and sleeves, separate continuous skin shells for each hand/forearm and separate closed boot shells. Dress pleats follow the garment silhouette and belts/cuffs retain independent materials. The region-aware anatomy stage preserves the single-GLB material contract, semantic anchors and LOD budgets. The currently animated source models are not modified; this is static inspection art and not a rig migration.

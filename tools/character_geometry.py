@@ -28,25 +28,54 @@ def human(lod,spec):
     def ell(x,y,z,rx,ry,rz,c,s=12):a.ellipsoid(q(x,y,z),q(rx,ry,rz),shade(c,surface(c)),s)
     def t(rows,c,s=8):tube(a,[(q(x,y,z),r*h) for x,y,z,r in rows],c,s,surface(c))
     def anchor(key,x,y,z):a.anchor(key,q(x,y,z))
-    waist=.090*b; hip=.103*b; sh=.127*b
+    refined=bool(spec.get('bodyPass'))
+    a.anatomy_regions={}
+    def region(name,kind,material,c,parts):
+        a.anatomy_regions[name]={'kind':kind,'material':material,'colour':shade(c,material),'parts':parts}
+    waist=(.085 if refined else .090)*b; hip=.103*b; sh=(.121 if refined else .127)*b
+    if refined and spec['role']=='Blacksmith':sh=.132*b
+    shirt_parts=[]
     # Fully clothed torso, natural tapered waist, overlapping garment hem.
-    loft([(0,.438,0,hip*1.23,.085),(0,.47,0,hip*1.19,.083),(0,.52,0,hip*1.10,.079),(0,.59,0,waist,.061),(0,.67,.005,sh*.89,.083),(0,.737,0,sh,.069),(0,.77,0,.085*b,.052),(0,.785,0,.041,.037)],cloth,20)
+    if refined:
+        # Tailored waist, ribcage and sloping trapezius, not a uniform barrel.
+        loft([(0,.438,-.003,hip*1.19,.078),(0,.48,-.005,hip*1.12,.079),(0,.53,-.006,hip*.99,.071),
+              (0,.578,-.005,waist,.064),(0,.62,-.006,waist*1.08,.071),(0,.675,.004,sh*.89,.083),
+              (0,.710,.001,sh*.96,.077),(0,.744,-.005,sh,.061),(0,.770,-.007,.077*b,.046),(0,.787,-.004,.038,.034)],cloth,24)
+        shirt_parts.append(a.surfaces[-1])
+    else:loft([(0,.438,0,hip*1.23,.085),(0,.47,0,hip*1.19,.083),(0,.52,0,hip*1.10,.079),(0,.59,0,waist,.061),(0,.67,.005,sh*.89,.083),(0,.737,0,sh,.069),(0,.77,0,.085*b,.052),(0,.785,0,.041,.037)],cloth,20)
     # Lower hem silhouette differentiates skirts, tunics and artisan aprons.
     skirt=spec['outfit'] in ('dress','apron-dress','shawl')
     if skirt:
-        loft([(0,.115,0,.130*b,.089),(0,.17,0,.129*b,.086),(0,.27,0,.120*b,.081),(0,.43,0,hip*1.25,.087),(0,.51,0,hip*1.13,.082),(0,.55,0,waist*1.12,.071)],accent,22)
+        if refined:
+            # Sway and tapered fabric pleats rather than a rigid cylindrical skirt.
+            def skirt_shape(p,theta,f):
+                x,y,z=p;d=.010*b*(1-.70*f)*(0.65*math.sin(7*theta+.5*f)+.35*math.sin(11*theta+1.4*f))*h
+                return (x+d*math.cos(theta)+.004*h*math.sin(f*math.pi),y+.005*h*math.sin(theta*3+.2)*(1-f)**3,z-d*math.sin(theta))
+            rows=[(0,.113,0,.149*b,.108),(0,.15,-.003,.145*b,.103),(0,.23,-.005,.131*b,.095),(0,.33,-.005,.118*b,.090),(0,.43,0,hip*1.23,.086),(0,.51,0,hip*1.08,.077),(0,.55,0,waist*1.11,.068)]
+            a.loft([tuple(v*h for v in row) for row in rows],shade(accent,'cloth'),32,deform=skirt_shape)
+        else:loft([(0,.115,0,.130*b,.089),(0,.17,0,.129*b,.086),(0,.27,0,.120*b,.081),(0,.43,0,hip*1.25,.087),(0,.51,0,hip*1.13,.082),(0,.55,0,waist*1.12,.071)],accent,22)
     else:
-        loft([(0,.430,0,hip*1.25,.088),(0,.442,0,hip*1.25,.088),(0,.462,0,hip*1.23,.086)],accent,18)
+        if refined:loft([(0,.409,-.003,hip*1.19,.080),(0,.433,-.003,hip*1.20,.082),(0,.462,-.003,hip*1.18,.083)],accent,18)
+        else:loft([(0,.430,0,hip*1.25,.088),(0,.442,0,hip*1.25,.088),(0,.462,0,hip*1.23,.086)],accent,18)
     # Collar layered over neck; dark thin belt and buckle.
     loft([(0,.765,0,.040,.035),(0,.799,0,.033,.032),(0,.829,0,.036,.035)],skin,12)
     loft([(0,.755,0,.059,.043),(0,.776,0,.046,.037),(0,.787,0,.039,.035)],accent,14)
-    loft([(0,.555,0,waist*1.08,.069),(0,.573,0,waist*1.07,.068),(0,.581,0,waist*1.05,.067)],LEATHER,18)
+    if refined:loft([(0,.553,-.004,waist*1.10,.072),(0,.569,-.005,waist*1.085,.070),(0,.581,-.005,waist*1.08,.069)],LEATHER,18)
+    else:loft([(0,.555,0,waist*1.08,.069),(0,.573,0,waist*1.07,.068),(0,.581,0,waist*1.05,.067)],LEATHER,18)
     ell(.005,.568,.071,.018,.011,.005,(.46,.34,.16),8)
     ell(.079*b,.514,.055,.029,.037,.018,LEATHER,10)
     if spec['outfit'] in ('apron','apron-dress'):
         # Apron is a curved front surface, not a second floating torso.
         loft([(0,.27,.092,.084*b,.008),(0,.33,.088,.083*b,.008),(0,.47,.091,.074*b,.009),(0,.56,.077,.063*b,.010),(0,.65,.085,.063*b,.009),(0,.72,.082,.064*b,.010)],LEATHER if spec['role']=='Blacksmith' else LINEN,16)
-        for s in (-1,1):t([(s*.054,.71,.083,.006),(s*.060,.755,.036,.006),(s*.041,.76,-.015,.006)],LEATHER)
+        for s in (-1,1):
+            if refined:
+                # Flat leather strap follows the trapezius from bib to upper back.
+                loft([(s*.051,.704,.084,.007,.0028),(s*.053,.722,.077,.007,.0028),
+                      (s*.054,.741,.061,.007,.0028),(s*.051,.754,.046,.007,.0028),
+                      (s*.043,.768,.027,.007,.0028),(s*.038,.777,.003,.007,.0028),
+                      (s*.041,.767,-.028,.007,.0028),(s*.053,.749,-.052,.007,.0028),
+                      (s*.057,.724,-.067,.007,.0028),(s*.051,.690,-.078,.007,.0028)],LEATHER,10)
+            else:t([(s*.054,.71,.083,.006),(s*.060,.755,.036,.006),(s*.041,.76,-.015,.006)],LEATHER)
     if spec['outfit'] in ('vest','shawl'):
         for s in (-1,1):
             t([(s*.050,.59,.069,.012),(s*.071,.69,.075,.022),(s*.088,.746,.048,.026),(s*.082,.765,-.013,.021)],accent,12)
@@ -56,24 +85,40 @@ def human(lod,spec):
         x=.055*b*s
         # Legs and boots: leg silhouette remains proportional even for dresses.
         loft([(x,.065,-.005,.033,.027),(x,.15,-.004,.032,.037),(x,.25,.009,.039,.035),(x,.35,.002,.049,.047),(x,.49,0,.046,.043)],accent if not skirt else (.25,.22,.16),14)
+        boot_start=len(a.surfaces)
         loft([(x,.023,.005,.039,.041),(x,.065,.005,.037,.045),(x,.112,-.003,.036,.037),(x,.15,-.004,.036,.038)],BOOT,12)
         ell(x,.026,.024,.041,.023,.070,BOOT,14)
         loft([(x,.006,.027,.037,.064),(x,.013,.027,.041,.070),(x,.022,.027,.041,.070)],BOOT,14)
+        if refined:region('boot.'+key,'boot','leather',BOOT,a.surfaces[boot_start:])
         loft([(x,.139,-.003,.039,.039),(x,.149,-.003,.039,.040)],LEATHER,10)
         for keypart,xx,yy,zz in [('hip',x,.46,0),('knee',x,.267,.005),('ankle',x,.065,0),('foot',x,.023,.04)]:anchor(keypart+'.'+key,xx,yy,zz)
         # Continuous arm shape, cuff at different heights by profession.
         shoulder=sh*s;ex=(sh+.038)*s;wx=(sh+.068)*s
         roll=spec['sleeves']=='rolled'; end=.625 if roll else .435
-        loft([(s*sh*.64,.756,0,.036*b,.037),(s*sh*.93,.735,0,.047*b,.045),(s*(sh+.020),.69,-.001,.043*b,.041),(ex,.626,.002,.033*b,.032),*(([(s*(sh+.058),.53,.012,.028,.027),(wx,.435,.021,.023,.022)]) if not roll else [])],cloth,14)
+        if refined:
+            rows=[(s*sh*.59,.751,-.004,.043*b,.041),(s*sh*.88,.736,-.004,.048*b,.046),(s*(sh+.013),.690,-.004,.041*b,.037),(ex,.645,.002,.033*b,.032),(ex,.626,.002,.032*b,.030)]
+            if not roll:rows.extend([(s*(sh+.045),.591,.006,.031,.030),(s*(sh+.059),.536,.011,.028,.026),(wx,.437,.020,.023,.022)])
+            loft(rows,cloth,18);shirt_parts.append(a.surfaces[-1])
+        else:loft([(s*sh*.64,.756,0,.036*b,.037),(s*sh*.93,.735,0,.047*b,.045),(s*(sh+.020),.69,-.001,.043*b,.041),(ex,.626,.002,.033*b,.032),*(([(s*(sh+.058),.53,.012,.028,.027),(wx,.435,.021,.023,.022)]) if not roll else [])],cloth,14)
         loft([(ex if roll else wx,end,.002 if roll else .021,.035 if roll else .026,.035 if roll else .025),(ex if roll else wx,end-.012,.003 if roll else .021,.034 if roll else .025,.033 if roll else .024)],accent,12)
-        if roll:loft([(ex,.627,.002,.029,.028),(s*(sh+.055),.548,.013,.027,.026),(wx,.416,.022,.018,.017)],skin,12)
+        hand_start=len(a.surfaces)
+        if refined and roll:loft([(ex,.628,.003,.029,.027),(s*(sh+.046),.601,.007,.032,.028),(s*(sh+.054),.555,.013,.028,.024),(wx,.444,.020,.018,.016),(wx,.416,.022,.017,.015)],skin,16)
+        elif roll:loft([(ex,.627,.002,.029,.028),(s*(sh+.055),.548,.013,.027,.026),(wx,.416,.022,.018,.017)],skin,12)
         else:loft([(wx,.444,.021,.018,.018),(wx,.416,.022,.018,.017)],skin,10)
-        ell(wx,.397,.025,.022,.033,.015,skin,12)
+        if refined:loft([(wx,.427,.022,.017,.014),(wx,.408,.024,.020,.015),(wx,.390,.028,.021,.013),(wx,.382,.029,.019,.011)],skin,14)
+        else:ell(wx,.397,.025,.022,.033,.015,skin,12)
         for i in range(4):
             xx=wx+s*(i-1.5)*.010
-            t([(xx,.389,.025,.0065),(xx,.365+(abs(i-1.5)*.004),.031,.0055),(xx-s*.001,.351+abs(i-1.5)*.006,.034,.0035)],skin,8)
-        t([(wx-s*.017,.405,.031,.010),(wx-s*.027,.388,.039,.008),(wx-s*.025,.374,.043,.004)],skin,8)
+            if refined:
+                length=[.029,.035,.033,.026][i];r=[.0058,.0060,.0058,.0050][i]
+                t([(xx,.391,.028,r),(xx,.379,.029,r*.93),(xx-s*.001,.379-length*.52,.032,r*.82),(xx-s*.0015,.379-length,.038,r*.58)],skin,10)
+            else:t([(xx,.389,.025,.0065),(xx,.365+(abs(i-1.5)*.004),.031,.0055),(xx-s*.001,.351+abs(i-1.5)*.006,.034,.0035)],skin,8)
+        if refined:
+            t([(wx-s*.016,.408,.029,.008),(wx-s*.023,.395,.036,.007),(wx-s*.025,.383,.040,.005),(wx-s*.021,.376,.042,.0035)],skin,10)
+            region('arm.'+key,'arm','skin',skin,a.surfaces[hand_start:])
+        else:t([(wx-s*.017,.405,.031,.010),(wx-s*.027,.388,.039,.008),(wx-s*.025,.374,.043,.004)],skin,8)
         for keypart,xx,yy,zz in [('shoulder',shoulder,.73,0),('elbow',ex,.626,.002),('wrist',wx,.435,.021),('palm',wx,.397,.025)]:anchor(keypart+'.'+key,xx,yy,zz)
+    if refined:region('shirt','shirt','cloth',cloth,shirt_parts)
     # Head is a single shaped profile, not a spherical placeholder.
     hs=1.13 if child else 1; jaw=spec['jaw']; face_shift= -.014 if child else 0
     def hy(y):return .825+(y-.825)*hs+face_shift

@@ -8,10 +8,8 @@ import numpy as np
 from asset_geometry import Mesh,unit
 from surface_atlas import uv
 BLENDER=Path(__file__).with_name('remesh_anatomy_blender.py')
-def fuse_body(a,settings,lod):
-    old=a.mesh
-    joined=[p for p in a.surfaces if p['material']==a.surface and p['join']]
-    assert len(joined)>=3 and a.anatomy_colour
+def _remesh(old,joined,surface,colour_fn,settings,lod):
+    assert len(joined)>=3 and colour_fn
     selected=set(i for q in joined for i in range(q['start'],q['end']))
     indices=sorted(selected);mapping={i:j for j,i in enumerate(indices)}
     faces=[old.i[i:i+3] for i in range(0,len(old.i),3)]
@@ -32,14 +30,42 @@ def fuse_body(a,settings,lod):
         n=unit(norm);q=(point-lo)/span
         # Mirrored repeat keeps the fur/skin scale more uniform over long torsos.
         def mirrored(x):return abs((x%2)-1)
-        tex=uv(a.surface,mirrored((q[2]+.30*q[0])*2.2),mirrored(q[1]*2.2))
-        colour=a.anatomy_colour(point,n,0)
+        tex=uv(surface,mirrored((q[2]+.30*q[0])*2.2),mirrored(q[1]*2.2))
+        colour=colour_fn(point,n,0)
         result.vert(point,n,tex,tuple(float(np.clip(c,0,1)) for c in colour))
     for face in fused['faces']:result.tri(*face)
     count=len(result.p);triangles=len(result.i)//3
+    stats={'bodyVertices':count,'bodyTriangles':triangles,'sourceVolumes':len(joined),'method':'voxel-union-decimate'}
+    return result, selected, stats
+
+def _append(result,old,faces):
+    count=len(result.p)
     # Preserve all detail primitives byte-for-byte except their relocated indices.
-    ids=sorted(set(i for f in other for i in f));remap={i:count+j for j,i in enumerate(ids)}
+    ids=sorted(set(i for f in faces for i in f));remap={i:count+j for j,i in enumerate(ids)}
     for i in ids:result.vert(np.array(old.p[i]),np.array(old.n[i]),old.uv[i],old.c[i])
-    for f in other:result.tri(*(remap[i] for i in f))
+    for f in faces:result.tri(*(remap[i] for i in f))
+def fuse_body(a,settings,lod):
+    old=a.mesh
+    joined=[p for p in a.surfaces if p['material']==a.surface and p['join']]
+    result,selected,stats=_remesh(old,joined,a.surface,a.anatomy_colour,settings,lod)
+    faces=[old.i[i:i+3] for i in range(0,len(old.i),3) if old.i[i] not in selected]
+    _append(result,old,faces)
     a.mesh=result
-    return {'bodyVertices':count,'bodyTriangles':triangles,'sourceVolumes':len(joined),'method':'voxel-union-decimate'}
+    return stats
+
+def fuse_regions(a,settings,lod):
+    # Multiple disjoint anatomical/garment shells in the single existing GLB.
+    # All selectors refer to the original authored geometry, not shifted indices.
+    old=a.mesh;result=Mesh();used=set();metadata={}
+    for name,region in a.anatomy_regions.items():
+        spec=settings[region['kind']]
+        try:shell,selected,stats=_remesh(old,region['parts'],region['material'],region['colour'],spec,lod)
+        except RuntimeError as exc:raise RuntimeError(f'{name} LOD {lod}: {exc}') from exc
+        assert not used.intersection(selected),name
+        used.update(selected)
+        stats.update(vertexStart=len(result.p),triangleStart=len(result.i)//3)
+        _append(result,shell,[shell.i[i:i+3] for i in range(0,len(shell.i),3)])
+        metadata[name]=stats
+    _append(result,old,[old.i[i:i+3] for i in range(0,len(old.i),3) if old.i[i] not in used])
+    a.mesh=result
+    return metadata

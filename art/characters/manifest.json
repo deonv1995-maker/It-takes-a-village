@@ -220,20 +220,55 @@
       ],
       "description": "Resident wardrobe \u2014 dress, long sleeves, braid hairstyle.",
       "facePass": true,
+      "bodyPass": {
+        "shirt": {
+          "voxel": [
+            0.009,
+            0.015
+          ],
+          "triangles": [
+            1800,
+            800
+          ],
+          "smooth": 5
+        },
+        "arm": {
+          "voxel": [
+            0.0024,
+            0.0038
+          ],
+          "triangles": [
+            580,
+            280
+          ],
+          "smooth": 2
+        },
+        "boot": {
+          "voxel": [
+            0.0045,
+            0.007
+          ],
+          "triangles": [
+            420,
+            240
+          ],
+          "smooth": 3
+        }
+      },
       "kind": "character",
-      "width": 0.679,
-      "depth": 0.3143,
-      "height": 1.6111,
+      "width": 0.6616,
+      "depth": 0.3843,
+      "height": 1.611,
       "bounds": {
         "min": [
-          -0.339504,
+          -0.330792,
           0.0,
-          -0.146224
+          -0.175225
         ],
         "max": [
-          0.339504,
-          1.611099,
-          0.157154
+          0.330792,
+          1.61098,
+          0.192137
         ]
       },
       "colliders": [],
@@ -241,134 +276,260 @@
       "anchors": {
         "hip.L": [
           -0.07986,
-          0.753099,
+          0.75298,
           0.0
         ],
         "knee.L": [
           -0.07986,
-          0.434649,
+          0.43453,
           0.00825
         ],
         "ankle.L": [
           -0.07986,
-          0.101349,
+          0.10123,
           0.0
         ],
         "foot.L": [
           -0.07986,
-          0.032049,
+          0.03193,
           0.066
         ],
         "shoulder.L": [
-          -0.184404,
-          1.198599,
+          -0.175692,
+          1.19848,
           0.0
         ],
         "elbow.L": [
-          -0.247104,
-          1.026999,
+          -0.238392,
+          1.02688,
           0.0033
         ],
         "wrist.L": [
-          -0.296604,
-          0.711849,
+          -0.287892,
+          0.71173,
           0.03465
         ],
         "palm.L": [
-          -0.296604,
-          0.649149,
+          -0.287892,
+          0.64903,
           0.04125
         ],
         "hip.R": [
           0.07986,
-          0.753099,
+          0.75298,
           0.0
         ],
         "knee.R": [
           0.07986,
-          0.434649,
+          0.43453,
           0.00825
         ],
         "ankle.R": [
           0.07986,
-          0.101349,
+          0.10123,
           0.0
         ],
         "foot.R": [
           0.07986,
-          0.032049,
+          0.03193,
           0.066
         ],
         "shoulder.R": [
-          0.184404,
-          1.198599,
+          0.175692,
+          1.19848,
           0.0
         ],
         "elbow.R": [
-          0.247104,
-          1.026999,
+          0.238392,
+          1.02688,
           0.0033
         ],
         "wrist.R": [
-          0.296604,
-          0.711849,
+          0.287892,
+          0.71173,
           0.03465
         ],
         "palm.R": [
-          0.296604,
-          0.649149,
+          0.287892,
+          0.64903,
           0.04125
         ],
         "pelvis": [
           0.0,
-          0.786099,
+          0.78598,
           0.0
         ],
         "spine": [
           0.0,
-          1.050099,
+          1.04998,
           0.0
         ],
         "neck": [
           0.0,
-          1.299249,
+          1.29913,
           0.0
         ],
         "head": [
           0.0,
-          1.490649,
+          1.49053,
           0.0
         ],
         "eyes": [
           0.0,
-          1.477449,
+          1.47733,
           0.08745
         ]
       },
       "model": {
         "path": "art/characters/models/villager-woman-lod0.glb",
-        "triangles": 10562,
-        "vertices": 5781,
-        "bytes": 356024,
-        "sha256": "3f110f4ae9e5a1c688c9bc2fbe8278d1e462e266e507229e44439306fc23c0be",
-        "lod": 0
+        "triangles": 12064,
+        "vertices": 6389,
+        "bytes": 391792,
+        "sha256": "015474420f3c9371fa31667f095061dcbd0ab7b2edf63dfa1cc3b19c90523ba6",
+        "lod": 0,
+        "anatomyRegions": {
+          "boot.L": {
+            "bodyVertices": 212,
+            "bodyTriangles": 420,
+            "sourceVolumes": 3,
+            "method": "voxel-union-decimate",
+            "vertexStart": 0,
+            "triangleStart": 0
+          },
+          "arm.L": {
+            "bodyVertices": 292,
+            "bodyTriangles": 580,
+            "sourceVolumes": 7,
+            "method": "voxel-union-decimate",
+            "vertexStart": 212,
+            "triangleStart": 420
+          },
+          "boot.R": {
+            "bodyVertices": 212,
+            "bodyTriangles": 420,
+            "sourceVolumes": 3,
+            "method": "voxel-union-decimate",
+            "vertexStart": 504,
+            "triangleStart": 1000
+          },
+          "arm.R": {
+            "bodyVertices": 292,
+            "bodyTriangles": 580,
+            "sourceVolumes": 7,
+            "method": "voxel-union-decimate",
+            "vertexStart": 716,
+            "triangleStart": 1420
+          },
+          "shirt": {
+            "bodyVertices": 902,
+            "bodyTriangles": 1800,
+            "sourceVolumes": 3,
+            "method": "voxel-union-decimate",
+            "vertexStart": 1008,
+            "triangleStart": 2000
+          }
+        }
       },
       "lods": [
         {
           "path": "art/characters/models/villager-woman-lod0.glb",
-          "triangles": 10562,
-          "vertices": 5781,
-          "bytes": 356024,
-          "sha256": "3f110f4ae9e5a1c688c9bc2fbe8278d1e462e266e507229e44439306fc23c0be",
-          "lod": 0
+          "triangles": 12064,
+          "vertices": 6389,
+          "bytes": 391792,
+          "sha256": "015474420f3c9371fa31667f095061dcbd0ab7b2edf63dfa1cc3b19c90523ba6",
+          "lod": 0,
+          "anatomyRegions": {
+            "boot.L": {
+              "bodyVertices": 212,
+              "bodyTriangles": 420,
+              "sourceVolumes": 3,
+              "method": "voxel-union-decimate",
+              "vertexStart": 0,
+              "triangleStart": 0
+            },
+            "arm.L": {
+              "bodyVertices": 292,
+              "bodyTriangles": 580,
+              "sourceVolumes": 7,
+              "method": "voxel-union-decimate",
+              "vertexStart": 212,
+              "triangleStart": 420
+            },
+            "boot.R": {
+              "bodyVertices": 212,
+              "bodyTriangles": 420,
+              "sourceVolumes": 3,
+              "method": "voxel-union-decimate",
+              "vertexStart": 504,
+              "triangleStart": 1000
+            },
+            "arm.R": {
+              "bodyVertices": 292,
+              "bodyTriangles": 580,
+              "sourceVolumes": 7,
+              "method": "voxel-union-decimate",
+              "vertexStart": 716,
+              "triangleStart": 1420
+            },
+            "shirt": {
+              "bodyVertices": 902,
+              "bodyTriangles": 1800,
+              "sourceVolumes": 3,
+              "method": "voxel-union-decimate",
+              "vertexStart": 1008,
+              "triangleStart": 2000
+            }
+          }
         },
         {
           "path": "art/characters/models/villager-woman-lod1.glb",
-          "triangles": 4446,
-          "vertices": 2651,
-          "bytes": 181608,
-          "sha256": "a050634ffc4d61d95b57230007b04871d089d3a691b12bd1ae7648fa8f5fccf7",
-          "lod": 1
+          "triangles": 5254,
+          "vertices": 2924,
+          "bytes": 198472,
+          "sha256": "cf1c539f3750ec1315d94807cf96def54fdb829c5bd4b33e4b2d4b5de98465fc",
+          "lod": 1,
+          "anatomyRegions": {
+            "boot.L": {
+              "bodyVertices": 121,
+              "bodyTriangles": 238,
+              "sourceVolumes": 3,
+              "method": "voxel-union-decimate",
+              "vertexStart": 0,
+              "triangleStart": 0
+            },
+            "arm.L": {
+              "bodyVertices": 142,
+              "bodyTriangles": 280,
+              "sourceVolumes": 7,
+              "method": "voxel-union-decimate",
+              "vertexStart": 121,
+              "triangleStart": 238
+            },
+            "boot.R": {
+              "bodyVertices": 121,
+              "bodyTriangles": 238,
+              "sourceVolumes": 3,
+              "method": "voxel-union-decimate",
+              "vertexStart": 263,
+              "triangleStart": 518
+            },
+            "arm.R": {
+              "bodyVertices": 142,
+              "bodyTriangles": 280,
+              "sourceVolumes": 7,
+              "method": "voxel-union-decimate",
+              "vertexStart": 384,
+              "triangleStart": 756
+            },
+            "shirt": {
+              "bodyVertices": 402,
+              "bodyTriangles": 800,
+              "sourceVolumes": 3,
+              "method": "voxel-union-decimate",
+              "vertexStart": 526,
+              "triangleStart": 1036
+            }
+          }
         }
       ]
     },
@@ -403,20 +564,55 @@
       "description": "Farmer wardrobe \u2014 apron dress, rolled sleeves, bun hairstyle.",
       "surfacePass": "cloth",
       "facePass": true,
+      "bodyPass": {
+        "shirt": {
+          "voxel": [
+            0.009,
+            0.015
+          ],
+          "triangles": [
+            1800,
+            800
+          ],
+          "smooth": 5
+        },
+        "arm": {
+          "voxel": [
+            0.0024,
+            0.0038
+          ],
+          "triangles": [
+            580,
+            280
+          ],
+          "smooth": 2
+        },
+        "boot": {
+          "voxel": [
+            0.0045,
+            0.007
+          ],
+          "triangles": [
+            420,
+            240
+          ],
+          "smooth": 3
+        }
+      },
       "kind": "character",
-      "width": 0.7163,
-      "depth": 0.338,
-      "height": 1.6502,
+      "width": 0.6931,
+      "depth": 0.3963,
+      "height": 1.6501,
       "bounds": {
         "min": [
-          -0.358145,
+          -0.346569,
           0.0,
-          -0.155469
+          -0.179504
         ],
         "max": [
-          0.358145,
-          1.650155,
-          0.16898
+          0.346569,
+          1.650061,
+          0.198147
         ]
       },
       "colliders": [],
@@ -424,134 +620,260 @@
       "anchors": {
         "hip.L": [
           -0.089232,
-          0.771355,
+          0.771261,
           0.0
         ],
         "knee.L": [
           -0.089232,
-          0.445185,
+          0.445091,
           0.00845
         ],
         "ankle.L": [
           -0.089232,
-          0.103805,
+          0.103711,
           0.0
         ],
         "foot.L": [
           -0.089232,
-          0.032825,
+          0.032731,
           0.0676
         ],
         "shoulder.L": [
-          -0.206045,
-          1.227655,
+          -0.19631,
+          1.227561,
           0.0
         ],
         "elbow.L": [
-          -0.270265,
-          1.051895,
+          -0.26053,
+          1.051801,
           0.00338
         ],
         "wrist.L": [
-          -0.320965,
-          0.729105,
+          -0.31123,
+          0.729011,
           0.03549
         ],
         "palm.L": [
-          -0.320965,
-          0.664885,
+          -0.31123,
+          0.664791,
           0.04225
         ],
         "hip.R": [
           0.089232,
-          0.771355,
+          0.771261,
           0.0
         ],
         "knee.R": [
           0.089232,
-          0.445185,
+          0.445091,
           0.00845
         ],
         "ankle.R": [
           0.089232,
-          0.103805,
+          0.103711,
           0.0
         ],
         "foot.R": [
           0.089232,
-          0.032825,
+          0.032731,
           0.0676
         ],
         "shoulder.R": [
-          0.206045,
-          1.227655,
+          0.19631,
+          1.227561,
           0.0
         ],
         "elbow.R": [
-          0.270265,
-          1.051895,
+          0.26053,
+          1.051801,
           0.00338
         ],
         "wrist.R": [
-          0.320965,
-          0.729105,
+          0.31123,
+          0.729011,
           0.03549
         ],
         "palm.R": [
-          0.320965,
-          0.664885,
+          0.31123,
+          0.664791,
           0.04225
         ],
         "pelvis": [
           0.0,
-          0.805155,
+          0.805061,
           0.0
         ],
         "spine": [
           0.0,
-          1.075555,
+          1.075461,
           0.0
         ],
         "neck": [
           0.0,
-          1.330745,
+          1.330651,
           0.0
         ],
         "head": [
           0.0,
-          1.526785,
+          1.526691,
           0.0
         ],
         "eyes": [
           0.0,
-          1.513265,
+          1.513171,
           0.08957
         ]
       },
       "model": {
         "path": "art/characters/models/farmer-woman-lod0.glb",
-        "triangles": 9942,
-        "vertices": 5445,
-        "bytes": 337516,
-        "sha256": "8231a18b66b33504050f7f9d3902180c2229666eddb0761954966b4fefc8ec95",
-        "lod": 0
+        "triangles": 11796,
+        "vertices": 6245,
+        "bytes": 383844,
+        "sha256": "6a8ba6ad853547b52c7852c7422bd94b7055e6a0c894cd931134909c1434e88c",
+        "lod": 0,
+        "anatomyRegions": {
+          "boot.L": {
+            "bodyVertices": 212,
+            "bodyTriangles": 420,
+            "sourceVolumes": 3,
+            "method": "voxel-union-decimate",
+            "vertexStart": 0,
+            "triangleStart": 0
+          },
+          "arm.L": {
+            "bodyVertices": 292,
+            "bodyTriangles": 580,
+            "sourceVolumes": 7,
+            "method": "voxel-union-decimate",
+            "vertexStart": 212,
+            "triangleStart": 420
+          },
+          "boot.R": {
+            "bodyVertices": 212,
+            "bodyTriangles": 420,
+            "sourceVolumes": 3,
+            "method": "voxel-union-decimate",
+            "vertexStart": 504,
+            "triangleStart": 1000
+          },
+          "arm.R": {
+            "bodyVertices": 292,
+            "bodyTriangles": 580,
+            "sourceVolumes": 7,
+            "method": "voxel-union-decimate",
+            "vertexStart": 716,
+            "triangleStart": 1420
+          },
+          "shirt": {
+            "bodyVertices": 902,
+            "bodyTriangles": 1800,
+            "sourceVolumes": 3,
+            "method": "voxel-union-decimate",
+            "vertexStart": 1008,
+            "triangleStart": 2000
+          }
+        }
       },
       "lods": [
         {
           "path": "art/characters/models/farmer-woman-lod0.glb",
-          "triangles": 9942,
-          "vertices": 5445,
-          "bytes": 337516,
-          "sha256": "8231a18b66b33504050f7f9d3902180c2229666eddb0761954966b4fefc8ec95",
-          "lod": 0
+          "triangles": 11796,
+          "vertices": 6245,
+          "bytes": 383844,
+          "sha256": "6a8ba6ad853547b52c7852c7422bd94b7055e6a0c894cd931134909c1434e88c",
+          "lod": 0,
+          "anatomyRegions": {
+            "boot.L": {
+              "bodyVertices": 212,
+              "bodyTriangles": 420,
+              "sourceVolumes": 3,
+              "method": "voxel-union-decimate",
+              "vertexStart": 0,
+              "triangleStart": 0
+            },
+            "arm.L": {
+              "bodyVertices": 292,
+              "bodyTriangles": 580,
+              "sourceVolumes": 7,
+              "method": "voxel-union-decimate",
+              "vertexStart": 212,
+              "triangleStart": 420
+            },
+            "boot.R": {
+              "bodyVertices": 212,
+              "bodyTriangles": 420,
+              "sourceVolumes": 3,
+              "method": "voxel-union-decimate",
+              "vertexStart": 504,
+              "triangleStart": 1000
+            },
+            "arm.R": {
+              "bodyVertices": 292,
+              "bodyTriangles": 580,
+              "sourceVolumes": 7,
+              "method": "voxel-union-decimate",
+              "vertexStart": 716,
+              "triangleStart": 1420
+            },
+            "shirt": {
+              "bodyVertices": 902,
+              "bodyTriangles": 1800,
+              "sourceVolumes": 3,
+              "method": "voxel-union-decimate",
+              "vertexStart": 1008,
+              "triangleStart": 2000
+            }
+          }
         },
         {
           "path": "art/characters/models/farmer-woman-lod1.glb",
-          "triangles": 4264,
-          "vertices": 2549,
-          "bytes": 176024,
-          "sha256": "4eae3e1105b67055c25909d5dc89673d4b57b04d95dca1cd73aea7c3304b1389",
-          "lod": 1
+          "triangles": 5240,
+          "vertices": 2920,
+          "bytes": 198208,
+          "sha256": "ffbf437bfec11a4d5193858735afe2fde24674a401c2dde05e17cea1212f43b5",
+          "lod": 1,
+          "anatomyRegions": {
+            "boot.L": {
+              "bodyVertices": 122,
+              "bodyTriangles": 240,
+              "sourceVolumes": 3,
+              "method": "voxel-union-decimate",
+              "vertexStart": 0,
+              "triangleStart": 0
+            },
+            "arm.L": {
+              "bodyVertices": 140,
+              "bodyTriangles": 280,
+              "sourceVolumes": 7,
+              "method": "voxel-union-decimate",
+              "vertexStart": 122,
+              "triangleStart": 240
+            },
+            "boot.R": {
+              "bodyVertices": 122,
+              "bodyTriangles": 240,
+              "sourceVolumes": 3,
+              "method": "voxel-union-decimate",
+              "vertexStart": 262,
+              "triangleStart": 520
+            },
+            "arm.R": {
+              "bodyVertices": 142,
+              "bodyTriangles": 280,
+              "sourceVolumes": 7,
+              "method": "voxel-union-decimate",
+              "vertexStart": 384,
+              "triangleStart": 760
+            },
+            "shirt": {
+              "bodyVertices": 402,
+              "bodyTriangles": 800,
+              "sourceVolumes": 3,
+              "method": "voxel-union-decimate",
+              "vertexStart": 526,
+              "triangleStart": 1040
+            }
+          }
         }
       ]
     },
@@ -767,19 +1089,54 @@
       ],
       "description": "Blacksmith wardrobe \u2014 apron, rolled sleeves, bald hairstyle.",
       "facePass": true,
+      "bodyPass": {
+        "shirt": {
+          "voxel": [
+            0.009,
+            0.015
+          ],
+          "triangles": [
+            1800,
+            800
+          ],
+          "smooth": 5
+        },
+        "arm": {
+          "voxel": [
+            0.0024,
+            0.0038
+          ],
+          "triangles": [
+            580,
+            280
+          ],
+          "smooth": 2
+        },
+        "boot": {
+          "voxel": [
+            0.0045,
+            0.007
+          ],
+          "triangles": [
+            420,
+            240
+          ],
+          "smooth": 3
+        }
+      },
       "kind": "character",
-      "width": 0.8587,
+      "width": 0.8759,
       "depth": 0.358,
-      "height": 1.7478,
+      "height": 1.7477,
       "bounds": {
         "min": [
-          -0.429349,
+          -0.437766,
           0.0,
-          -0.162333
+          -0.156635
         ],
         "max": [
-          0.429349,
-          1.747798,
+          0.437968,
+          1.747706,
           0.178977
         ]
       },
@@ -788,134 +1145,260 @@
       "anchors": {
         "hip.L": [
           -0.116171,
-          0.816998,
+          0.816906,
           0.0
         ],
         "knee.L": [
           -0.116171,
-          0.471528,
+          0.471436,
           0.00895
         ],
         "ankle.L": [
           -0.116171,
-          0.109948,
+          0.109856,
           0.0
         ],
         "foot.L": [
           -0.116171,
-          0.034768,
+          0.034676,
           0.0716
         ],
         "shoulder.L": [
-          -0.268249,
-          1.300298,
+          -0.27881,
+          1.300206,
           0.0
         ],
         "elbow.L": [
-          -0.336269,
-          1.114138,
+          -0.34683,
+          1.114046,
           0.00358
         ],
         "wrist.L": [
-          -0.389969,
-          0.772248,
+          -0.40053,
+          0.772156,
           0.03759
         ],
         "palm.L": [
-          -0.389969,
-          0.704228,
+          -0.40053,
+          0.704136,
           0.04475
         ],
         "hip.R": [
           0.116171,
-          0.816998,
+          0.816906,
           0.0
         ],
         "knee.R": [
           0.116171,
-          0.471528,
+          0.471436,
           0.00895
         ],
         "ankle.R": [
           0.116171,
-          0.109948,
+          0.109856,
           0.0
         ],
         "foot.R": [
           0.116171,
-          0.034768,
+          0.034676,
           0.0716
         ],
         "shoulder.R": [
-          0.268249,
-          1.300298,
+          0.27881,
+          1.300206,
           0.0
         ],
         "elbow.R": [
-          0.336269,
-          1.114138,
+          0.34683,
+          1.114046,
           0.00358
         ],
         "wrist.R": [
-          0.389969,
-          0.772248,
+          0.40053,
+          0.772156,
           0.03759
         ],
         "palm.R": [
-          0.389969,
-          0.704228,
+          0.40053,
+          0.704136,
           0.04475
         ],
         "pelvis": [
           0.0,
-          0.852798,
+          0.852706,
           0.0
         ],
         "spine": [
           0.0,
-          1.139198,
+          1.139106,
           0.0
         ],
         "neck": [
           0.0,
-          1.409488,
+          1.409396,
           0.0
         ],
         "head": [
           0.0,
-          1.617128,
+          1.617036,
           0.0
         ],
         "eyes": [
           0.0,
-          1.602808,
+          1.602716,
           0.09487
         ]
       },
       "model": {
         "path": "art/characters/models/blacksmith-lod0.glb",
-        "triangles": 8940,
-        "vertices": 4924,
-        "bytes": 308580,
-        "sha256": "05adcb96aa710287fa8dcaedea2180ef6322afed104d9686af9cdac08e2eda65",
-        "lod": 0
+        "triangles": 10720,
+        "vertices": 5691,
+        "bytes": 353008,
+        "sha256": "ac1f26ec0058c14b4380b5777e9e2d0a0512e7ce56e9d627588a348adb64b3c1",
+        "lod": 0,
+        "anatomyRegions": {
+          "boot.L": {
+            "bodyVertices": 212,
+            "bodyTriangles": 420,
+            "sourceVolumes": 3,
+            "method": "voxel-union-decimate",
+            "vertexStart": 0,
+            "triangleStart": 0
+          },
+          "arm.L": {
+            "bodyVertices": 292,
+            "bodyTriangles": 580,
+            "sourceVolumes": 7,
+            "method": "voxel-union-decimate",
+            "vertexStart": 212,
+            "triangleStart": 420
+          },
+          "boot.R": {
+            "bodyVertices": 212,
+            "bodyTriangles": 420,
+            "sourceVolumes": 3,
+            "method": "voxel-union-decimate",
+            "vertexStart": 504,
+            "triangleStart": 1000
+          },
+          "arm.R": {
+            "bodyVertices": 292,
+            "bodyTriangles": 580,
+            "sourceVolumes": 7,
+            "method": "voxel-union-decimate",
+            "vertexStart": 716,
+            "triangleStart": 1420
+          },
+          "shirt": {
+            "bodyVertices": 902,
+            "bodyTriangles": 1800,
+            "sourceVolumes": 3,
+            "method": "voxel-union-decimate",
+            "vertexStart": 1008,
+            "triangleStart": 2000
+          }
+        }
       },
       "lods": [
         {
           "path": "art/characters/models/blacksmith-lod0.glb",
-          "triangles": 8940,
-          "vertices": 4924,
-          "bytes": 308580,
-          "sha256": "05adcb96aa710287fa8dcaedea2180ef6322afed104d9686af9cdac08e2eda65",
-          "lod": 0
+          "triangles": 10720,
+          "vertices": 5691,
+          "bytes": 353008,
+          "sha256": "ac1f26ec0058c14b4380b5777e9e2d0a0512e7ce56e9d627588a348adb64b3c1",
+          "lod": 0,
+          "anatomyRegions": {
+            "boot.L": {
+              "bodyVertices": 212,
+              "bodyTriangles": 420,
+              "sourceVolumes": 3,
+              "method": "voxel-union-decimate",
+              "vertexStart": 0,
+              "triangleStart": 0
+            },
+            "arm.L": {
+              "bodyVertices": 292,
+              "bodyTriangles": 580,
+              "sourceVolumes": 7,
+              "method": "voxel-union-decimate",
+              "vertexStart": 212,
+              "triangleStart": 420
+            },
+            "boot.R": {
+              "bodyVertices": 212,
+              "bodyTriangles": 420,
+              "sourceVolumes": 3,
+              "method": "voxel-union-decimate",
+              "vertexStart": 504,
+              "triangleStart": 1000
+            },
+            "arm.R": {
+              "bodyVertices": 292,
+              "bodyTriangles": 580,
+              "sourceVolumes": 7,
+              "method": "voxel-union-decimate",
+              "vertexStart": 716,
+              "triangleStart": 1420
+            },
+            "shirt": {
+              "bodyVertices": 902,
+              "bodyTriangles": 1800,
+              "sourceVolumes": 3,
+              "method": "voxel-union-decimate",
+              "vertexStart": 1008,
+              "triangleStart": 2000
+            }
+          }
         },
         {
           "path": "art/characters/models/blacksmith-lod1.glb",
-          "triangles": 3862,
-          "vertices": 2339,
-          "bytes": 164368,
-          "sha256": "36a0d14876e4a5da9d5603425cbde69f09d6bdad29c50f9919290206cb3821a2",
-          "lod": 1
+          "triangles": 4746,
+          "vertices": 2665,
+          "bytes": 184020,
+          "sha256": "858af6d9554c7431004415b62af5a28e9dfc22f89031038811a6b6fba3f23f33",
+          "lod": 1,
+          "anatomyRegions": {
+            "boot.L": {
+              "bodyVertices": 122,
+              "bodyTriangles": 240,
+              "sourceVolumes": 3,
+              "method": "voxel-union-decimate",
+              "vertexStart": 0,
+              "triangleStart": 0
+            },
+            "arm.L": {
+              "bodyVertices": 142,
+              "bodyTriangles": 280,
+              "sourceVolumes": 7,
+              "method": "voxel-union-decimate",
+              "vertexStart": 122,
+              "triangleStart": 240
+            },
+            "boot.R": {
+              "bodyVertices": 122,
+              "bodyTriangles": 240,
+              "sourceVolumes": 3,
+              "method": "voxel-union-decimate",
+              "vertexStart": 264,
+              "triangleStart": 520
+            },
+            "arm.R": {
+              "bodyVertices": 142,
+              "bodyTriangles": 280,
+              "sourceVolumes": 7,
+              "method": "voxel-union-decimate",
+              "vertexStart": 386,
+              "triangleStart": 760
+            },
+            "shirt": {
+              "bodyVertices": 402,
+              "bodyTriangles": 800,
+              "sourceVolumes": 3,
+              "method": "voxel-union-decimate",
+              "vertexStart": 528,
+              "triangleStart": 1040
+            }
+          }
         }
       ]
     },
@@ -2822,14 +3305,14 @@
       "x": 2.6,
       "z": 18,
       "yaw": 1.5707963267948966,
-      "pitch": -0.32695
+      "pitch": -0.32697
     },
     "farmer-woman": {
       "label": "Farmer \u2014 farmer woman",
       "x": -2.6,
       "z": 10,
       "yaw": -1.5707963267948966,
-      "pitch": -0.31889
+      "pitch": -0.31891
     },
     "woodcutter": {
       "label": "Woodcutter \u2014 woodcutter",
@@ -2843,7 +3326,7 @@
       "x": -2.6,
       "z": 2,
       "yaw": -1.5707963267948966,
-      "pitch": -0.29859
+      "pitch": -0.29861
     },
     "fisher": {
       "label": "Fisher \u2014 fisher",

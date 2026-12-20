@@ -8,6 +8,9 @@ import numpy as np
 ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/'art/characters'
 def main():
     recipe=json.loads((OUT/'recipes.json').read_text());texture=OUT/'textures/cloth-skin.jpg'
+    # Resolve named shared body topology budgets once, before export.
+    for spec in recipe['models'].values():
+        if spec.get('bodyPass'):spec['bodyPass']=recipe['bodyPassProfiles'][spec['bodyPass']]
     y,x=np.mgrid[:128,:128];p=(242+2*np.cos(x*math.tau/8)+2*np.sin(y*math.tau/8)+1.4*np.cos((x+y)*math.tau/16)).astype('uint8')
     Image.fromarray(np.repeat(p[:,:,None],3,axis=2)).save(texture,quality=92,subsampling=0)
     def build(group,fn,kind,grounded,budget):

@@ -21,3 +21,5 @@ Keep these corrections incremental and preserve the approved painterly stylized 
 11D.4b: the stag, rabbit, grey wolf, bull and sow use a single closed remeshed body across torso, neck, head and limbs (tail where suitable). Small features remain separate; the static detail and LOD budgets are checked. The remaining animals and villagers, and migration to deformation-ready animation topology, remain pending. Blender is now required for these opt-in anatomy builds.
 
 11D.4c: static face sculpt and fitted hair for village woman, farmer woman and blacksmith; connected first-person left/right open hand and forearm skin. Facial proportions remain stylized and clothing still uses modular garment geometry. Existing grip poses and animation source models are unchanged; rigged retopology and deformation checks remain pending.
+
+11D.4d: three representative NPC bodies use shaped garments and independent closed shirt, arm and boot regions. Reusable named LOD settings and region tests check component topology, atlas isolation and semantic anchor bounds. Static review only; additional NPC presets and deformation-ready animation work remain pending.

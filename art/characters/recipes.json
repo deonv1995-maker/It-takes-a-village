@@ -61,7 +61,8 @@
         0.2
       ],
       "description": "Resident wardrobe \u2014 dress, long sleeves, braid hairstyle.",
-      "facePass": true
+      "facePass": true,
+      "bodyPass": "tailored-v1"
     },
     "farmer-woman": {
       "label": "Farmer",
@@ -93,7 +94,8 @@
       ],
       "description": "Farmer wardrobe \u2014 apron dress, rolled sleeves, bun hairstyle.",
       "surfacePass": "cloth",
-      "facePass": true
+      "facePass": true,
+      "bodyPass": "tailored-v1"
     },
     "woodcutter": {
       "label": "Woodcutter",
@@ -155,7 +157,8 @@
         0.052
       ],
       "description": "Blacksmith wardrobe \u2014 apron, rolled sleeves, bald hairstyle.",
-      "facePass": true
+      "facePass": true,
+      "bodyPass": "tailored-v1"
     },
     "fisher": {
       "label": "Fisher",
@@ -429,5 +432,42 @@
     },
     "spawnZ": 28,
     "lodDistance": 12
+  },
+  "bodyPassProfiles": {
+    "tailored-v1": {
+      "shirt": {
+        "voxel": [
+          0.009,
+          0.015
+        ],
+        "triangles": [
+          1800,
+          800
+        ],
+        "smooth": 5
+      },
+      "arm": {
+        "voxel": [
+          0.0024,
+          0.0038
+        ],
+        "triangles": [
+          580,
+          280
+        ],
+        "smooth": 2
+      },
+      "boot": {
+        "voxel": [
+          0.0045,
+          0.007
+        ],
+        "triangles": [
+          420,
+          240
+        ],
+        "smooth": 3
+      }
+    }
   }
 }
