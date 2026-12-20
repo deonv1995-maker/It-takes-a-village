@@ -7,6 +7,7 @@ material, no transparency, and the same profile and landmark data at both LODs.
 import math
 import numpy as np
 from asset_geometry import Mesh,vec,unit
+from surface_atlas import uv as surface_uv
 
 def mix(a,b,t):
     return tuple(x*(1-t)+y*t for x,y in zip(a,b))
@@ -15,7 +16,10 @@ def palette(top,side,belly):
     def colour(p,n,f):
         return blend(side,top,n[1]) if n[1]>=0 else blend(side,belly,-n[1])
     return colour
-def solid(c):return lambda p,n,f:c
+def solid(c):
+    def colour(p,n,f):return c
+    colour.surface='smooth'
+    return colour
 DARK=(.048,.035,.025); EYE=(.046,.025,.013); NOSE=(.037,.029,.027)
 CREAM=(.75,.65,.46); HORN=(.53,.43,.30)
 DEER=palette((.24,.105,.038),(.42,.20,.078),(.78,.59,.32))
@@ -27,14 +31,24 @@ HARE=palette((.27,.21,.13),(.48,.35,.20),(.77,.66,.48))
 BADGER=palette((.20,.21,.20),(.41,.42,.39),(.15,.14,.13))
 
 class Animal:
-    def __init__(self,lod):
-        self.mesh=Mesh();self.lod=lod;self.anchors={};self.surfaces={}
+    def __init__(self,lod,surface=None):
+        self.mesh=Mesh();self.lod=lod;self.anchors={};self.surfaces={};self.surface=surface
     def anchor(self,key,p):self.anchors[key]=list(p)
-    def loft(self,profile,colour,sides=14):
+    def loft(self,profile,colour,sides=14,surface=None):
         """Profile rows: x,y,z, lateral radius, orthogonal radius.
         Normals are area-weighted, with a continuous shading field; not solid
         primitives stuck together as toys. Ends are capped at the authored rings.
         """
+        material=surface or getattr(colour,'surface',None) or self.surface
+        if self.surface and not self.lod and len(profile)>=5 and (sides>=16 or (material=='feather' and sides>=10)):
+            # Interpolated profile rings smooth major silhouettes without altering authored joint anchors.
+            source=np.asarray(profile,dtype=float);out=[]
+            for k in range(len(source)-1):
+                a,b=source[k:k+2];p0=source[max(k-1,0)];p3=source[min(k+2,len(source)-1)]
+                mid=.5*(a+b)+.0625*(a+b-p0-p3)
+                mid[3:]=np.maximum(.001,mid[3:])
+                out.extend((a.tolist(),mid.tolist()))
+            out.append(source[-1].tolist());profile=out;sides=max(8,round(sides*.78))
         sides=max(5,round(sides*(.50 if self.lod else 1)))
         centers=[vec(*a[:3]) for a in profile]
         points=[]; colours=[]; uvs=[]; faces=[]
@@ -46,9 +60,16 @@ class Animal:
             for j in range(sides):
                 a=math.tau*j/sides
                 normal=unit(u*math.cos(a)/max(row[3],.001)+v*math.sin(a)/max(row[4],.001))
-                position=p+u*(row[3]*math.cos(a))+v*(row[4]*math.sin(a))
+                radial=1.0
+                if self.surface and material=='cloth':
+                    # Low-amplitude asymmetric drape flutes, tapered at garment ends.
+                    radial+=.045*math.sin(a*6+.7*f)*math.sin(math.pi*f)+.018*math.sin(a*11-2*f)*math.sin(math.pi*f)
+                position=p+u*(row[3]*math.cos(a)*radial)+v*(row[4]*math.sin(a)*radial)
                 # Subtle anisotropic colour granularity, deterministic and continuous.
                 fleck=1+.025*math.sin(position[0]*61+position[2]*29+position[1]*11)+.018*math.cos(position[1]*74-position[2]*23)
+                if self.surface and material in ('fur','hair','feather'):
+                    fleck*=1+.016*math.sin(a*7+f*19)+.012*math.cos(a*11-f*23)
+                if self.surface and material=='cloth':fleck*=1+.06*math.cos(a*6+.7*f)*math.sin(math.pi*f)
                 points.append(position)
                 colours.append(tuple(max(0,min(1,c*fleck)) for c in colour(position,normal,f)))
                 uvs.append([position[0]*2+position[2]*2.8,position[1]*2.4+position[2]*.64])
@@ -64,15 +85,32 @@ class Animal:
             for i in (a,b,c):normals[i]+=n
         start=len(self.mesh.p)
         for p,n,uv,col in zip(points,normals,uvs,colours):self.mesh.vert(p,unit(n),uv,col)
-        for a,b,c in faces:self.mesh.tri(start+a,start+b,start+c)
-    def ellipsoid(self,c,r,colour,sides=12):
+        if self.surface:
+            # UV seam duplicates keep the last quad inside its tile. Shared
+            # geometric normals on both seam copies prevent a visible seam.
+            seam={}
+            for k in range(len(profile)):
+                for j in range(sides):
+                    i=k*sides+j
+                    self.mesh.uv[start+i]=list(surface_uv(material,j/sides,k/(len(profile)-1)))
+                i=k*sides
+                seam[i]=len(self.mesh.p)-start
+                self.mesh.vert(points[i],unit(normals[i]),surface_uv(material,1,k/(len(profile)-1)),colours[i])
+            for a,b,c in faces:
+                ids=(a,b,c)
+                if len({i//sides for i in ids})>1 and any(i%sides==sides-1 for i in ids) and any(i%sides==0 for i in ids):
+                    ids=tuple(seam.get(i,i) for i in ids)
+                self.mesh.tri(*(start+i for i in ids))
+        else:
+            for a,b,c in faces:self.mesh.tri(start+a,start+b,start+c)
+    def ellipsoid(self,c,r,colour,sides=12,surface=None):
         x,y,z=c;rx,ry,rz=r
         profile=[]
         for angle in [-math.pi/2+.025,-math.pi/3,-math.pi/6,0,math.pi/6,math.pi/3,math.pi/2-.025]:
             profile.append((x,y,z+rz*math.sin(angle),rx*math.cos(angle),ry*math.cos(angle)))
-        self.loft(profile,colour,sides)
+        self.loft(profile,colour,sides,surface)
     def limb(self,key,profile,colour,foot='paw'):
-        self.loft(profile,colour,10)
+        self.loft(profile,colour,12 if self.surface else 10)
         for i,n in enumerate(['root','upper','joint','lower','ankle','contact']):
             self.anchor(key+'.'+n,profile[round(i*(len(profile)-1)/5)][:3])
         x,y,z,r,_=profile[-1]
@@ -95,12 +133,12 @@ class Animal:
     def ear(self,key,profile,outer,inside=(.58,.34,.27)):
         def paint(p,n,f):
             return blend(outer,inside,max(0,n[2])*.8) if f<.92 else blend(outer,DARK,.25)
-        self.loft(profile,paint,10);self.anchor(key+'.base',profile[0][:3]);self.anchor(key+'.tip',profile[-1][:3])
+        self.loft(profile,paint,12 if self.surface else 10);self.anchor(key+'.base',profile[0][:3]);self.anchor(key+'.tip',profile[-1][:3])
     def antler(self,rows):
-        self.loft([(*p,r,r) for p,r in rows],palette((.67,.58,.42),HORN,(.40,.31,.22)),8)
+        self.loft([(*p,r,r) for p,r in rows],palette((.67,.58,.42),HORN,(.40,.31,.22)),8,'horn' if self.surface else None)
 
-def deer(lod,stag):
-    a=Animal(lod);coat=DEER if stag else DOE
+def deer(lod,stag,surface=None):
+    a=Animal(lod,surface);coat=DEER if stag else DOE
     # A long back, warmer flanks, tucked belly and rounded rump.
     a.loft([(0,.85,-.68,.025,.055),(0,.88,-.56,.205,.245),(0,.91,-.36,.245,.29),(0,.91,-.10,.221,.27),(0,.94,.19,.226,.285),(0,.97,.37,.21,.29),(0,.98,.52,.14,.215),(0,.99,.58,.037,.09)],coat,18)
     # Neck arcs forward, narrows into the skull. Stag has a fuller throat.
@@ -173,19 +211,24 @@ def boar(lod):
         a.antler([((s*.09,.42,.96),.024),((s*.135,.44,1.01),.024),((s*.16,.51,1.04),.018),((s*.16,.58,1.03),.004)])
     a.loft([(0,.64,-.64,.023,.023),(0,.57,-.78,.018,.019),(0,.47,-.82,.017,.017),(0,.46,-.91,.008,.009)],BOAR,8);a.anchor('tail',(0,.64,-.64));return a
 
-def hare(lod,rabbit=False):
-    a=Animal(lod);coat=palette((.25,.24,.19),(.41,.37,.29),(.76,.70,.57)) if rabbit else HARE
+def hare(lod,rabbit=False,surface=None):
+    a=Animal(lod,surface);coat=palette((.25,.24,.19),(.41,.37,.29),(.76,.70,.57)) if rabbit else HARE
     a.loft([(0,.22,-.30,.025,.044),(0,.25,-.23,.15,.17),(0,.27,-.10,.158,.20),(0,.25,.055,.123,.147),(0,.27,.17,.094,.118),(0,.29,.21,.035,.052)],coat,18)
     a.loft([(0,.28,.12,.08,.085),(0,.36,.18,.085,.093),(0,.40,.24,.078,.081)],coat,12)
     a.loft([(0,.39,.16,.037,.047),(0,.41,.23,.087,.084),(0,.40,.30,.082,.069),(0,.365,.37,.044,.041),(0,.35,.405,.030,.027)],coat,16)
-    a.muzzle((0,.35,.408),(.029,.019,.014));a.eyes(.072,.429,.292,.025 if rabbit else .024)
+    a.muzzle((0,.35,.408),(.029,.019,.014));a.eyes(.072,.429,.292,.020 if surface else .025 if rabbit else .024)
     a.anchor('spine',(0,.27,0));a.anchor('neck',(0,.35,.18));a.anchor('head',(0,.41,.23))
     for s,k in [(-1,'L'),(1,'R')]:
         ear=[(s*.039,.45,.23,.026,.017),(s*.059,.51,.21,.039,.022),(s*.074,.57,.18,.041,.020),(s*.078,.61,.16,.026,.014),(s*.081,.62,.157,.005,.005)] if rabbit else [(s*.039,.45,.23,.026,.017),(s*.059,.53,.197,.036,.022),(s*.077,.65,.145,.032,.017),(s*.092,.74,.113,.020,.009),(s*.097,.774,.108,.004,.003)]
         a.ear('ear.'+k,ear,(.33,.29,.22) if rabbit else (.40,.29,.17),(.65,.43,.36))
         a.ellipsoid((s*.10,.18,-.16),(.092,.15,.15),coat,12)
         for n,rows in [('front',[(s*.071,.29,.145,.035,.045),(s*.080,.16,.17,.027,.027),(s*.080,.070,.185,.021,.026),(s*.080,.035,.24,.026,.029)]),('hind',[(s*.105,.29,-.16,.081,.10),(s*.13,.15,-.085,.052,.057),(s*.13,.075,-.16,.036,.039),(s*.13,.035,-.09,.039,.041)])]:
-            a.loft(rows,HARE,10);a.anchor(n+'.'+k+'.root',rows[0][:3]);a.anchor(n+'.'+k+'.joint',rows[1][:3]);a.anchor(n+'.'+k+'.contact',rows[-1][:3])
+            if surface:
+                # Keep the thigh and the shoulder rooted inside the torso.
+                x,y,z,r,d=rows[0];rows[0]=(x*.62,y,z,r*.70,d*.70)
+                if n=='hind':
+                    x,y,z,r,d=rows[1];rows[1]=(x*.90,y,z,r*1.15,d*1.12)
+            a.loft(rows,coat if surface else HARE,12 if surface else 10);a.anchor(n+'.'+k+'.root',rows[0][:3]);a.anchor(n+'.'+k+'.joint',rows[1][:3]);a.anchor(n+'.'+k+'.contact',rows[-1][:3])
             x,y,z,r,_=rows[-1];a.ellipsoid((x,.025,z+.044),(r,.025,.095 if n=='hind' else .055),coat,10)
     a.ellipsoid((0,.26,-.305),(.055,.059,.068),palette((.40,.32,.23),(.66,.58,.43),(.81,.75,.62)),12);a.anchor('tail',(0,.26,-.275));return a
 
@@ -206,4 +249,4 @@ def badger(lod):
             a.limb(name+'.'+k,[(s*.075,.285,zz,.04,.04),(s*.113,.215,zz,.070,.074),(s*.13,.14,zz+.015,.06,.064),(s*.14,.065,zz+.035,.047,.049)],solid((.09,.088,.08)),'paw')
     a.loft([(0,.30,-.39,.071,.063),(0,.24,-.51,.057,.061),(0,.21,-.63,.013,.014)],BADGER,12);a.anchor('tail',(0,.29,-.39));return a
 
-BUILDERS={'red-deer-stag':lambda l:deer(l,True),'red-deer-doe':lambda l:deer(l,False),'red-fox':lambda l:canid(l,False),'grey-wolf':lambda l:canid(l,True),'wild-boar':boar,'brown-hare':hare,'european-rabbit':lambda l:hare(l,True),'badger':badger}
+BUILDERS={'red-deer-stag':lambda l,surface=None:deer(l,True,surface),'red-deer-doe':lambda l:deer(l,False),'red-fox':lambda l:canid(l,False),'grey-wolf':lambda l:canid(l,True),'wild-boar':boar,'brown-hare':hare,'european-rabbit':lambda l,surface=None:hare(l,True,surface),'badger':badger}

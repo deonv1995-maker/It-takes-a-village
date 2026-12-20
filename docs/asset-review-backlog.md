@@ -8,7 +8,7 @@ Feedback from the project owner's review of the private Asset Studio.
 | 1 | Hoe head resembles an axe | Transverse draw-hoe blade perpendicular to handle; working anchor at cutting edge | Geometry updated in 11D.2 |
 | 2 | Upper floor inaccessible | Actual stairs, opening, railings, headroom, collision and traversal tests; future NPC navigation uses same walkable geometry | 16-step manor stair, deck opening, level-aware floors and guards in 11D.3; player traversal tested; NPC navigation not integrated |
 | 2 | Furniture in doors, tight space behind counters and reversed benches | Verify full-size player paths and entrance clearances, orient seating toward intended surface; use shared placement/collision data | 11D.3 tavern, trading post, marketplace, meeting hall and chapel corrected; tested specific entrance and work routes |
-| 3 | Livestock, wildlife and villagers resemble smooth joined shapes | Believable anatomy, continuous silhouettes, localized fur/feather/skin/cloth texture detail; preserve rig, grip and LOD contracts and check deformation | Pending |
+| 3 | Livestock, wildlife and villagers resemble smooth joined shapes | Believable anatomy, continuous silhouettes, localized fur/feather/skin/cloth texture detail; preserve rig, grip and LOD contracts and check deformation | 11D.4a six representative static models, paired LODs and surface atlas; other presets and animated-source migration pending |
 | 4 | Hunting equipment | Separate hunting catalogue for spear, bow, arrows, quiver, traps and harvested goods | Pending |
 | 5 | Armour and battle equipment | Separate equipment catalogue for armour, sword, shield, clubs and long spear; consistent wearable/handheld anchors | Pending |
 

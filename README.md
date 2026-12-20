@@ -142,3 +142,7 @@ The manor has a 16-tread timber stair, real cutout, upper landing and guardrails
 ### Civic clearance follow-up — Alpha 11D.3.1
 
 The altar and council seating now have approximately 1.3 m of clear space behind them, accessible from either side. Town test shortcuts and regression checks cover both rear aisles.
+
+### Character surface refinement — Alpha 11D.4a
+
+First review subset: red deer stag, European rabbit, bull, rooster, village woman and blacksmith. Both LODs share a compact eight-surface atlas with cylindrical profile UVs and matched seam normals, finer coat/feather detail, skin and hair separation, woven cloth and leather, smoother major profiles and subtle garment folds. Existing animated source models and clips are intentionally unchanged while the new appearance is reviewed. The remaining presets adopt the surface system in a later pass.

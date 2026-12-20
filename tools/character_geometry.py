@@ -6,17 +6,26 @@ SKIN=[(.63,.35,.22),(.39,.19,.11),(.79,.51,.35),(.52,.29,.17),(.25,.12,.073)]
 HAIR=[(.12,.065,.036),(.061,.038,.026),(.32,.14,.046),(.42,.31,.17),(.47,.45,.39)]
 LEATHER=(.16,.088,.05); BOOT=(.09,.063,.042); LINEN=(.62,.51,.35)
 
-def shade(c):
-    return palette(blend(c,(1,1,1),.13),c,blend(c,(.045,.032,.026),.28))
-def tube(a,pts,c,sides=10):
-    a.loft([(*p,r,r*.86) for p,r in pts],shade(c),sides)
+def shade(c,surface=None):
+    colour=palette(blend(c,(1,1,1),.13),c,blend(c,(.045,.032,.026),.28))
+    if surface:colour.surface=surface
+    return colour
+def tube(a,pts,c,sides=10,surface=None):
+    a.loft([(*p,r,r*.86) for p,r in pts],shade(c,surface),sides)
 def human(lod,spec):
-    a=Animal(lod);h=spec['stature'];b=spec['build'];skin=SKIN[spec['skin']];hair=HAIR[spec['hairColor']]
+    a=Animal(lod,spec.get('surfacePass'));h=spec['stature'];b=spec['build'];skin=SKIN[spec['skin']];hair=HAIR[spec['hairColor']]
     cloth=tuple(spec['cloth']);accent=tuple(spec['accent']); child=spec['age']=='child'
+    def surface(c):
+        if not a.surface:return None
+        if c==skin:return 'skin'
+        if c==hair:return 'hair'
+        if c in (LEATHER,BOOT):return 'leather'
+        if c in (cloth,accent,LINEN):return 'cloth'
+        return 'skin' if sum((u-v)**2 for u,v in zip(c,skin))<.15 else 'smooth'
     def q(x,y,z): return (x*h,y*h,z*h)
-    def loft(rows,c,s=16):a.loft([tuple(v*h for v in r) for r in rows],shade(c),s)
-    def ell(x,y,z,rx,ry,rz,c,s=12):a.ellipsoid(q(x,y,z),q(rx,ry,rz),shade(c),s)
-    def t(rows,c,s=8):tube(a,[(q(x,y,z),r*h) for x,y,z,r in rows],c,s)
+    def loft(rows,c,s=16):a.loft([tuple(v*h for v in r) for r in rows],shade(c,surface(c)),s)
+    def ell(x,y,z,rx,ry,rz,c,s=12):a.ellipsoid(q(x,y,z),q(rx,ry,rz),shade(c,surface(c)),s)
+    def t(rows,c,s=8):tube(a,[(q(x,y,z),r*h) for x,y,z,r in rows],c,s,surface(c))
     def anchor(key,x,y,z):a.anchor(key,q(x,y,z))
     waist=.090*b; hip=.103*b; sh=.127*b
     # Fully clothed torso, natural tapered waist, overlapping garment hem.
@@ -74,11 +83,20 @@ def human(lod,spec):
     for s in (-1,1):
         he(s*.050,.88,-.002,.010,.019,.012,skin)
         he(s*.054,.880,.005,.0035,.011,.005,blend(skin,(.24,.095,.06),.27),8)
-        # almond eye sockets and shallow iris, placed against forehead profile.
-        he(s*.022,.899,.043,.015,.006,.006,blend(skin,(.20,.09,.05),.20),12)
-        he(s*.022,.899,.049,.0108,.0042,.0028,(.63,.58,.49),12)
-        he(s*.022,.899,.0515,.0043,.0039,.0018,tuple(spec['eyes']),12)
-        he(s*.022,.899,.053,.002,.0024,.001,(.022,.015,.012),8)
+        # Almond-shaped eyes are seated inside the orbital surface.
+        if a.surface:
+            lid=blend(skin,(.25,.12,.07),.18)
+            he(s*.022,.899,.043,.013,.0052,.0035,lid,14)
+            he(s*.022,.899,.0465,.0098,.0033,.0020,(.55,.50,.44),14)
+            he(s*.022,.899,.0482,.0036,.0031,.0012,tuple(spec['eyes']),12)
+            he(s*.022,.899,.0492,.0018,.0021,.0008,(.022,.015,.012),8)
+            ht([(s*.013,.899,.047,.001),(s*.022,.902,.049,.0012),(s*.031,.899,.044,.001)],lid,10)
+            ht([(s*.013,.898,.0465,.0007),(s*.022,.896,.048,.0009),(s*.031,.899,.044,.0007)],skin,10)
+        else:
+            he(s*.022,.899,.043,.015,.006,.006,blend(skin,(.20,.09,.05),.20),12)
+            he(s*.022,.899,.049,.0108,.0042,.0028,(.63,.58,.49),12)
+            he(s*.022,.899,.0515,.0043,.0039,.0018,tuple(spec['eyes']),12)
+            he(s*.022,.899,.053,.002,.0024,.001,(.022,.015,.012),8)
         ht([(s*.009,.912,.050,.0012),(s*.022,.914,.048,.0019),(s*.034,.911,.041,.001)],hair)
     ht([(0,.910,.050,.0035),(0,.891,.054,.006),(0,.876,.063,.009),(0,.873,.058,.006)],skin,12)
     for s in (-1,1):he(s*.008,.872,.06,.005,.003,.005,skin,10)
@@ -88,7 +106,7 @@ def human(lod,spec):
     # Sculpted hair masses, sideburns and style-specific braids/caps.
     style=spec['hair']
     if style!='bald':
-        hl([(0,.919,-.012,.054,.052),(0,.942,-.012,.057,.061),(0,.967,-.012,.049,.055),(0,.987,-.013,.021,.025),(0,.991,-.013,.003,.005)],hair,22)
+        hl([(0,.919,-.012,.054,.052),(0,.942,-.012,.057,.061),(0,.967,-.012,.049,.055),(0,.987,-.013,.021,.025),(0,.991,-.013,.003,.005)],hair,32 if a.surface else 22)
         he(0,.921,-.036,.051,.043,.030,hair,16)
         for s in (-1,1):
             ht([(s*.039,.952,.020,.017),(s*.049,.927,.023,.012),(s*.049,.904,.017,.007),(s*.046,.882,.006,.003)],hair,10)
@@ -109,7 +127,11 @@ def human(lod,spec):
         for s in [-1,1]:he(s*.046,.925,-.021,.010,.030,.035,hair,12)
     if spec.get('beard'):
         hl([(0,.811,.015,.020,.031),(0,.822,.021,.040,.040),(0,.840,.017,.042,.043),(0,.851,.004,.045,.036)],hair,18)
-        for s in [-1,1]:ht([(s*.009,.860,.059,.005),(s*.024,.856,.042,.006),(s*.036,.844,.029,.006)],hair,10)
+        if a.surface:
+            # A continuous tapered moustache follows the upper lip instead of floating lobes.
+            ht([(-.025,.852,.049,.002),(-.015,.859,.056,.0035),(0,.861,.059,.003),(.015,.859,.056,.0035),(.025,.852,.049,.002)],hair,14)
+        else:
+            for s in [-1,1]:ht([(s*.009,.860,.059,.005),(s*.024,.856,.042,.006),(s*.036,.844,.029,.006)],hair,10)
     anchor('pelvis',0,.48,0);anchor('spine',0,.64,0);anchor('neck',0,.791,0);anchor('head',0,hy(.907),0);anchor('eyes',0,hy(.899),.053*hs)
     return a
 

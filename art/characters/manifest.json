@@ -190,6 +190,7 @@
       ]
     },
     "villager-woman": {
+      "surfacePass": "cloth",
       "label": "Village resident",
       "role": "Resident",
       "age": "adult",
@@ -221,16 +222,16 @@
       "kind": "character",
       "width": 0.679,
       "depth": 0.3143,
-      "height": 1.6292,
+      "height": 1.6299,
       "bounds": {
         "min": [
           -0.339504,
           0.0,
-          -0.145355
+          -0.146224
         ],
         "max": [
           0.339504,
-          1.629249,
+          1.629932,
           0.157154
         ]
       },
@@ -345,27 +346,27 @@
       },
       "model": {
         "path": "art/characters/models/villager-woman-lod0.glb",
-        "triangles": 8680,
-        "vertices": 4484,
-        "bytes": 253424,
-        "sha256": "d6171799d243fb22d0177b8229278b9a6b8aa0d5735da6d4a080b2fc4277ba8a",
+        "triangles": 9906,
+        "vertices": 5534,
+        "bytes": 341220,
+        "sha256": "016caf2b37f0708dfec82a09b392097142779ca3eb0daa4be38e7d4e97307335",
         "lod": 0
       },
       "lods": [
         {
           "path": "art/characters/models/villager-woman-lod0.glb",
-          "triangles": 8680,
-          "vertices": 4484,
-          "bytes": 253424,
-          "sha256": "d6171799d243fb22d0177b8229278b9a6b8aa0d5735da6d4a080b2fc4277ba8a",
+          "triangles": 9906,
+          "vertices": 5534,
+          "bytes": 341220,
+          "sha256": "016caf2b37f0708dfec82a09b392097142779ca3eb0daa4be38e7d4e97307335",
           "lod": 0
         },
         {
           "path": "art/characters/models/villager-woman-lod1.glb",
-          "triangles": 4326,
-          "vertices": 2307,
-          "bytes": 131512,
-          "sha256": "68e4bca78897c88fb797ea2cafdb97bc7f526d8cf4130c1054f4481b7964f0d2",
+          "triangles": 4536,
+          "vertices": 2813,
+          "bytes": 189276,
+          "sha256": "db5277fddd6fc4357fc74513ebf7915e3f5886753372b7a453da0b0317cf0c7e",
           "lod": 1
         }
       ]
@@ -733,6 +734,7 @@
       ]
     },
     "blacksmith": {
+      "surfacePass": "cloth",
       "label": "Blacksmith",
       "role": "Blacksmith",
       "age": "adult",
@@ -769,12 +771,12 @@
         "min": [
           -0.429349,
           0.0,
-          -0.155127
+          -0.162333
         ],
         "max": [
           0.429349,
           1.747798,
-          0.178982
+          0.178977
         ]
       },
       "colliders": [],
@@ -888,27 +890,27 @@
       },
       "model": {
         "path": "art/characters/models/blacksmith-lod0.glb",
-        "triangles": 6892,
-        "vertices": 3572,
-        "bytes": 202564,
-        "sha256": "39e140416e8501b9dcc9778bfe0979ac1c4b478f62b8e1ad93cd62553c3a89e2",
+        "triangles": 7698,
+        "vertices": 4313,
+        "bytes": 274244,
+        "sha256": "d47b8716fd44d4ff99d8303e1af844f8f4c8342cedcedd658a239e2448d54b31",
         "lod": 0
       },
       "lods": [
         {
           "path": "art/characters/models/blacksmith-lod0.glb",
-          "triangles": 6892,
-          "vertices": 3572,
-          "bytes": 202564,
-          "sha256": "39e140416e8501b9dcc9778bfe0979ac1c4b478f62b8e1ad93cd62553c3a89e2",
+          "triangles": 7698,
+          "vertices": 4313,
+          "bytes": 274244,
+          "sha256": "d47b8716fd44d4ff99d8303e1af844f8f4c8342cedcedd658a239e2448d54b31",
           "lod": 0
         },
         {
           "path": "art/characters/models/blacksmith-lod1.glb",
-          "triangles": 3462,
-          "vertices": 1857,
-          "bytes": 106552,
-          "sha256": "f7557553860765aebf23854f09f335def09bbef4ebe18e2d7dda3ee664a17537",
+          "triangles": 3636,
+          "vertices": 2262,
+          "bytes": 159652,
+          "sha256": "c5a81d18eb33169faf5fc20e039451a87f15dbd09d221022782ec00556c44dbb",
           "lod": 1
         }
       ]
@@ -2756,7 +2758,7 @@
       "x": 2.6,
       "z": 18,
       "yaw": 1.5707963267948966,
-      "pitch": -0.32323
+      "pitch": -0.32308
     },
     "farmer-woman": {
       "label": "Farmer \u2014 farmer woman",

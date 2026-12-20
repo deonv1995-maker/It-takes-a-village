@@ -9,6 +9,7 @@
   "pose": "static-alert",
   "assets": {
     "red-deer-stag": {
+      "surfacePass": "fur",
       "label": "Red deer \u2014 stag",
       "species": "red-deer",
       "variant": "stag",
@@ -204,27 +205,27 @@
       },
       "model": {
         "path": "art/wildlife/models/red-deer-stag-lod0.glb",
-        "triangles": 3628,
-        "vertices": 1880,
-        "bytes": 109348,
-        "sha256": "49669259649a1a74904560d23c0051de5863428cd72df87cedbaf1e4053e6df4",
+        "triangles": 4048,
+        "vertices": 2302,
+        "bytes": 163864,
+        "sha256": "89d66d00b394a222c8ee20dd71e7e53ad0965a501148d235dd4d18e30645032b",
         "lod": 0
       },
       "lods": [
         {
           "path": "art/wildlife/models/red-deer-stag-lod0.glb",
-          "triangles": 3628,
-          "vertices": 1880,
-          "bytes": 109348,
-          "sha256": "49669259649a1a74904560d23c0051de5863428cd72df87cedbaf1e4053e6df4",
+          "triangles": 4048,
+          "vertices": 2302,
+          "bytes": 163864,
+          "sha256": "89d66d00b394a222c8ee20dd71e7e53ad0965a501148d235dd4d18e30645032b",
           "lod": 0
         },
         {
           "path": "art/wildlife/models/red-deer-stag-lod1.glb",
-          "triangles": 2004,
-          "vertices": 1068,
-          "bytes": 63896,
-          "sha256": "b22ee7f7bc7f5b19db785ffc1172b72f09361305cfd18b0c3afa5b6e6a700097",
+          "triangles": 2076,
+          "vertices": 1299,
+          "bytes": 107924,
+          "sha256": "4219754145e34e256c6f4b5c59a38d125e64b29abcbbf13b4319829c2a960b95",
           "lod": 1
         }
       ]
@@ -613,6 +614,7 @@
       ]
     },
     "european-rabbit": {
+      "surfacePass": "fur",
       "label": "European rabbit",
       "species": "european-rabbit",
       "variant": "adult",
@@ -625,7 +627,7 @@
       "kind": "wildlife",
       "width": 0.2688,
       "depth": 0.5908,
-      "height": 0.4345,
+      "height": 0.4358,
       "bounds": {
         "min": [
           -0.1344,
@@ -634,7 +636,7 @@
         ],
         "max": [
           0.1344,
-          0.434539,
+          0.435752,
           0.295397
         ]
       },
@@ -643,133 +645,133 @@
       "anchors": {
         "nose": [
           0.0,
-          0.244199,
+          0.245419,
           0.2856
         ],
         "spine": [
           0.0,
-          0.188199,
+          0.189419,
           0.0
         ],
         "neck": [
           0.0,
-          0.244199,
+          0.245419,
           0.126
         ],
         "head": [
           0.0,
-          0.286199,
+          0.287419,
           0.161
         ],
         "ear.L.base": [
           -0.0273,
-          0.314199,
+          0.315419,
           0.161
         ],
         "ear.L.tip": [
           -0.0567,
-          0.433199,
+          0.434419,
           0.1099
         ],
         "front.L.root": [
-          -0.0497,
-          0.202199,
+          -0.030814,
+          0.203419,
           0.1015
         ],
         "front.L.joint": [
           -0.056,
-          0.111199,
+          0.112419,
           0.119
         ],
         "front.L.contact": [
           -0.056,
-          0.023699,
+          0.024919,
           0.168
         ],
         "hind.L.root": [
-          -0.0735,
-          0.202199,
+          -0.04557,
+          0.203419,
           -0.112
         ],
         "hind.L.joint": [
-          -0.091,
-          0.104199,
+          -0.0819,
+          0.105419,
           -0.0595
         ],
         "hind.L.contact": [
           -0.091,
-          0.023699,
+          0.024919,
           -0.063
         ],
         "ear.R.base": [
           0.0273,
-          0.314199,
+          0.315419,
           0.161
         ],
         "ear.R.tip": [
           0.0567,
-          0.433199,
+          0.434419,
           0.1099
         ],
         "front.R.root": [
-          0.0497,
-          0.202199,
+          0.030814,
+          0.203419,
           0.1015
         ],
         "front.R.joint": [
           0.056,
-          0.111199,
+          0.112419,
           0.119
         ],
         "front.R.contact": [
           0.056,
-          0.023699,
+          0.024919,
           0.168
         ],
         "hind.R.root": [
-          0.0735,
-          0.202199,
+          0.04557,
+          0.203419,
           -0.112
         ],
         "hind.R.joint": [
-          0.091,
-          0.104199,
+          0.0819,
+          0.105419,
           -0.0595
         ],
         "hind.R.contact": [
           0.091,
-          0.023699,
+          0.024919,
           -0.063
         ],
         "tail": [
           0.0,
-          0.181199,
+          0.182419,
           -0.1925
         ]
       },
       "model": {
         "path": "art/wildlife/models/european-rabbit-lod0.glb",
-        "triangles": 2836,
-        "vertices": 1464,
-        "bytes": 86292,
-        "sha256": "79efaf77b06ab078429f58bb7e9e2655497157fb110dc622b62cc5179f26fc71",
+        "triangles": 3088,
+        "vertices": 1737,
+        "bytes": 133244,
+        "sha256": "96a4ce30e0bfc11e2595008227cb00093ef801af113d473b0dda9894485e88b1",
         "lod": 0
       },
       "lods": [
         {
           "path": "art/wildlife/models/european-rabbit-lod0.glb",
-          "triangles": 2836,
-          "vertices": 1464,
-          "bytes": 86292,
-          "sha256": "79efaf77b06ab078429f58bb7e9e2655497157fb110dc622b62cc5179f26fc71",
+          "triangles": 3088,
+          "vertices": 1737,
+          "bytes": 133244,
+          "sha256": "96a4ce30e0bfc11e2595008227cb00093ef801af113d473b0dda9894485e88b1",
           "lod": 0
         },
         {
           "path": "art/wildlife/models/european-rabbit-lod1.glb",
-          "triangles": 1456,
-          "vertices": 774,
-          "bytes": 47672,
-          "sha256": "a45cf5f8f99a30a43b6a1f3a071a9c8db7d72be88ef64398563b55d72beb51e8",
+          "triangles": 1508,
+          "vertices": 938,
+          "bytes": 88632,
+          "sha256": "b76fbf426288fdafae54affb24927f9bce8da535282403ab16c4413c0be1d847",
           "lod": 1
         }
       ]

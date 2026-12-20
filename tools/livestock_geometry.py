@@ -27,8 +27,8 @@ def leg(a,key,rows,coat,foot='cloven'):
         for s in [-1,1]:
             a.loft([(x+s*r*.51,.005,z+.027,r*.49,d*1.06),(x+s*r*.51,.029,z+.026,r*.55,d*1.20),(x+s*r*.37,.059,z+.006,r*.40,d*.85),(x+s*r*.32,.076,z,r*.32,d*.65)],solid(HOOF),8)
 
-def poultry(lod,rooster):
-    a=Animal(lod)
+def poultry(lod,rooster,surface=None):
+    a=Animal(lod,surface)
     belly=palette((.31,.12,.047),(.57,.29,.098),(.64,.39,.21)) if not rooster else palette((.28,.080,.025),(.43,.13,.034),(.27,.09,.037))
     cape=palette((.48,.18,.036),(.66,.27,.055),(.76,.39,.13)) if rooster else palette((.46,.24,.085),(.61,.35,.13),(.72,.49,.26))
     wing=palette((.22,.12,.055),(.40,.23,.105),(.53,.31,.16)) if not rooster else palette((.10,.11,.08),(.29,.16,.053),(.43,.18,.04))
@@ -36,12 +36,13 @@ def poultry(lod,rooster):
     body=[(0,.26,-.265,.028,.036),(0,.29,-.20,.105,.115),(0,.30,-.08,.155,.165),(0,.305,.065,.151,.174),(0,.331,.17,.108,.138),(0,.36,.23,.050,.066)]
     loft(a,body,belly,18)
     nh=.55 if rooster else .485
-    loft(a,[(0,.31,.092,.035,.045),(0,.351,.151,.069,.079),(0,.39,.164,.092,.11),(0,nh-.11,.205,.070,.080),(0,nh-.053,.24,.046,.052),(0,nh,.250,.040,.039)],cape,14)
+    def neck_colour(p,n,f):return blend(belly(p,n,f),cape(p,n,f),min(1,max(0,(f-.08)*2.1)))
+    loft(a,[(0,.31,.092,.035,.045),(0,.351,.151,.069,.079),(0,.39,.164,.092,.11),(0,nh-.11,.205,.070,.080),(0,nh-.053,.24,.046,.052),(0,nh,.250,.040,.039)],neck_colour if surface else cape,14)
     loft(a,[(0,nh,.214,.023,.035),(0,nh+.012,.265,.049,.051),(0,nh+.004,.316,.044,.038),(0,nh-.010,.338,.028,.023)],cape,14)
     # A wedge beak, not a spherical snout.
     loft(a,[(0,nh-.013,.329,.033,.025),(0,nh-.015,.361,.025,.018),(0,nh-.023,.402,.003,.004)],palette((.67,.39,.084),(.75,.46,.12),(.43,.24,.054)),10)
     a.anchor('nose',(0,nh-.023,.402));a.eyes(.042,nh+.014,.303,.010,(.35,.19,.045))
-    red=palette((.52,.027,.019),(.62,.036,.020),(.43,.018,.013))
+    red=palette((.52,.027,.019),(.62,.036,.020),(.43,.018,.013));red.surface='skin'
     top=nh+.053
     # Serrated comb with connected base and angled points; smaller in the hen.
     ch=.068 if rooster else .026
@@ -61,7 +62,7 @@ def poultry(lod,rooster):
         a.anchor('wing.'+k+'.root',(s*.10,.342,.145))
         a.anchor('wing.'+k+'.tip',(s*.101,.242,-.219))
         # Digitigrade tarsus and three toes; rear toe for the silhouette.
-        feet=palette((.57,.30,.074),(.63,.37,.105),(.43,.22,.042))
+        feet=palette((.57,.30,.074),(.63,.37,.105),(.43,.22,.042));feet.surface='horn'
         rows=[(s*.077,.236,.045,.035,.037),(s*.086,.156,.017,.017,.019),(s*.088,.079,.015,.011,.012),(s*.088,.025,.035,.013,.013)]
         loft(a,rows,feet,10)
         for i,n in enumerate(['root','joint','ankle','contact']):a.anchor('leg.'+k+'.'+n,rows[i][:3])
@@ -111,8 +112,8 @@ def pig(lod,boar):
     loft(a,rows,coat,8)
     anchors(a,(0,.54,0),(0,.55,.49),(0,.55,.62),(0,.555,-.62));return a
 
-def cattle(lod,bull):
-    a=Animal(lod)
+def cattle(lod,bull,surface=None):
+    a=Animal(lod,surface)
     base=palette((.28,.095,.029),(.43,.19,.07),(.62,.32,.16)) if not bull else palette((.13,.055,.028),(.26,.11,.043),(.36,.16,.07))
     def coat(p,n,f):
         x,y,z=p
@@ -129,7 +130,7 @@ def cattle(lod,bull):
         x,y,z=p;white=max(0,min(1,(.12-abs(x))*10))
         return blend(base(p,n,f),(.86,.81,.67),white*(.35 if bull else .91))
     loft(a,[(0,1.24,.98,.07,.105),(0,1.30,1.13,.184 if bull else .166,.165),(0,1.24,1.30,.17,.143),(0,1.14,1.46,.142,.109),(0,1.10,1.57,.137,.079)],face,18)
-    a.ellipsoid((0,1.102,1.576),(.156,.078,.049),palette((.20,.14,.13),(.25,.16,.15),(.36,.23,.20)),14);a.anchor('nose',(0,1.092,1.576))
+    a.ellipsoid((0,1.102,1.576),(.156,.078,.049),palette((.20,.14,.13),(.25,.16,.15),(.36,.23,.20)),14,'skin' if surface else None);a.anchor('nose',(0,1.092,1.576))
     for s in [-1,1]:a.ellipsoid((s*.062,1.105,1.614),(.024,.019,.008),solid((.045,.027,.025)),8)
     a.eyes(.156 if bull else .148,1.325,1.275,.028)
     for s,k in [(-1,'L'),(1,'R')]:
@@ -247,9 +248,9 @@ def equine(lod,donkey):
     anchors(a,(0,1.11,0),(0,1.28,.66),(0,1.80,.89),(0,1.14,-.97));return a
 
 BUILDERS={
- 'hen':lambda l:poultry(l,False),'rooster':lambda l:poultry(l,True),
+ 'hen':lambda l:poultry(l,False),'rooster':lambda l,surface=None:poultry(l,True,surface),
  'pig-sow':lambda l:pig(l,False),'pig-boar':lambda l:pig(l,True),
- 'cow':lambda l:cattle(l,False),'bull':lambda l:cattle(l,True),
+ 'cow':lambda l:cattle(l,False),'bull':lambda l,surface=None:cattle(l,True,surface),
  'ewe':lambda l:sheep(l,False),'ram':lambda l:sheep(l,True),
  'goat':goat,'horse':lambda l:equine(l,False),'donkey':lambda l:equine(l,True)
 }

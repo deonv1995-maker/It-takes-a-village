@@ -8,7 +8,7 @@ def main():
     recipes=json.loads((OUT/'recipes.json').read_text())
     shared=ROOT/'art/wildlife/textures/fur.jpg'
     if not shared.exists():make_fur_texture(shared)
-    assets=build_models(OUT,recipes,BUILDERS,shared,'livestock','ITAV Livestock Pack 01','Farm animal coat and markings',5000)
+    assets=build_models(OUT,recipes,{k:(lambda lod,k=k,v=v: BUILDERS[k](lod,surface=v["surfacePass"]) if v.get("surfacePass") else BUILDERS[k](lod)) for k,v in recipes["models"].items()},shared,'livestock','ITAV Livestock Pack 01','Farm animal coat and markings',5000)
     yard=recipes['yard'];architecture=json.loads((ROOT/'art/architecture/manifest.json').read_text())['buildings']
     layout=[];landmarks={'lane':{'label':'Farm approach','x':0,'z':yard['spawnZ'],'yaw':0}}
     for p in yard['plots']:

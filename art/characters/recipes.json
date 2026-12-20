@@ -32,6 +32,7 @@
       "description": "Resident wardrobe \u2014 tunic, long sleeves, swept hairstyle."
     },
     "villager-woman": {
+      "surfacePass": "cloth",
       "label": "Village resident",
       "role": "Resident",
       "age": "adult",
@@ -122,6 +123,7 @@
       "description": "Woodcutter wardrobe \u2014 vest, rolled sleeves, swept hairstyle."
     },
     "blacksmith": {
+      "surfacePass": "cloth",
       "label": "Blacksmith",
       "role": "Blacksmith",
       "age": "adult",

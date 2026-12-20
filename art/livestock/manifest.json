@@ -148,6 +148,7 @@
       ]
     },
     "rooster": {
+      "surfacePass": "feather",
       "label": "Rooster",
       "species": "chicken",
       "variant": "rooster",
@@ -155,16 +156,16 @@
       "description": "Rust-red hackles, tall serrated comb, paired wattles and sweeping dark green tail feathers.",
       "kind": "livestock",
       "width": 0.38,
-      "depth": 1.0056,
+      "depth": 1.0058,
       "height": 0.6682,
       "bounds": {
         "min": [
-          -0.189991,
+          -0.188403,
           0.0,
-          -0.502787
+          -0.502896
         ],
         "max": [
-          0.189991,
+          0.189982,
           0.668213,
           0.402729
         ]
@@ -260,27 +261,27 @@
       },
       "model": {
         "path": "art/livestock/models/rooster-lod0.glb",
-        "triangles": 3556,
-        "vertices": 1858,
-        "bytes": 107944,
-        "sha256": "0b62be032b3b7881c8cd798c40a4ed513e4e3c2616582603be6bb16fbee644ce",
+        "triangles": 4270,
+        "vertices": 2475,
+        "bytes": 172804,
+        "sha256": "514a206595cefda7c035ecd7b3c94c05286a4d83882c7ba84adc9771fb00b27c",
         "lod": 0
       },
       "lods": [
         {
           "path": "art/livestock/models/rooster-lod0.glb",
-          "triangles": 3556,
-          "vertices": 1858,
-          "bytes": 107944,
-          "sha256": "0b62be032b3b7881c8cd798c40a4ed513e4e3c2616582603be6bb16fbee644ce",
+          "triangles": 4270,
+          "vertices": 2475,
+          "bytes": 172804,
+          "sha256": "514a206595cefda7c035ecd7b3c94c05286a4d83882c7ba84adc9771fb00b27c",
           "lod": 0
         },
         {
           "path": "art/livestock/models/rooster-lod1.glb",
           "triangles": 2054,
-          "vertices": 1107,
-          "bytes": 65912,
-          "sha256": "6531322b545174470f31967ab0ce76975eea88ce86765345815929d6ca43bec2",
+          "vertices": 1312,
+          "bytes": 108360,
+          "sha256": "a45f96ffc730ce084dfe250ae08cd4b71d65aeee99b10ea7cb8e69c092c02a86",
           "lod": 1
         }
       ]
@@ -952,6 +953,7 @@
       ]
     },
     "bull": {
+      "surfacePass": "fur",
       "label": "Bull",
       "species": "cattle",
       "variant": "bull",
@@ -1155,27 +1157,27 @@
       },
       "model": {
         "path": "art/livestock/models/bull-lod0.glb",
-        "triangles": 3336,
-        "vertices": 1728,
-        "bytes": 100896,
-        "sha256": "2214af9129db8a0eee60738eac465783fdf05547d98b281f30e92bbc5402408a",
+        "triangles": 3672,
+        "vertices": 2077,
+        "bytes": 151700,
+        "sha256": "65affd2def4b7bb9d717e4009a01e2a468741d12411871d24a0e01097fb83184",
         "lod": 0
       },
       "lods": [
         {
           "path": "art/livestock/models/bull-lod0.glb",
-          "triangles": 3336,
-          "vertices": 1728,
-          "bytes": 100896,
-          "sha256": "2214af9129db8a0eee60738eac465783fdf05547d98b281f30e92bbc5402408a",
+          "triangles": 3672,
+          "vertices": 2077,
+          "bytes": 151700,
+          "sha256": "65affd2def4b7bb9d717e4009a01e2a468741d12411871d24a0e01097fb83184",
           "lod": 0
         },
         {
           "path": "art/livestock/models/bull-lod1.glb",
-          "triangles": 1804,
-          "vertices": 962,
-          "bytes": 58024,
-          "sha256": "81c5367d17ae35b5f8c178d0fc8ae04b47225066ecc7343fc7dcc60ca14dad89",
+          "triangles": 1820,
+          "vertices": 1136,
+          "bytes": 99208,
+          "sha256": "c6a8cbd8ca391865485a3a91c2f433289f247753a0c56a774d51565dfc1afee8",
           "lod": 1
         }
       ]
