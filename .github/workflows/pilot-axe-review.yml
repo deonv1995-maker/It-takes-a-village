@@ -5,6 +5,7 @@ on:
     paths:
       - 'tools/build_pilot_axe_action.py'
       - 'tools/build_pilot_hammer_action.py'
+      - 'tools/build_pilot_shovel_action.py'
       - 'tools/test_pilot_tool_action.py'
       - 'tools/pilot_grip.py'
       - '.github/workflows/pilot-axe-review.yml'
@@ -26,13 +27,21 @@ jobs:
           - tool: hammer
             builder: tools/build_pilot_hammer_action.py
             output: art/character-pilot-actions/hammer
+          - tool: shovel-man
+            builder: tools/build_pilot_shovel_action.py
+            variant: man
+            output: art/character-pilot-actions/shovel/man
+          - tool: shovel-woman
+            builder: tools/build_pilot_shovel_action.py
+            variant: woman
+            output: art/character-pilot-actions/shovel/woman
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
       - run: pip install numpy==1.26.4 scipy==1.13.1
-      - run: python "${{ matrix.builder }}"
+      - run: python "${{ matrix.builder }}" ${{ matrix.variant }}
       - name: Verify exported animation
         run: python tools/test_pilot_tool_action.py "${{ matrix.output }}/manifest.json"
       - uses: actions/upload-artifact@v4
