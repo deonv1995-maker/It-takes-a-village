@@ -40,6 +40,10 @@ def main(out_dir=OUT, clip_name="chop"):
     out.mkdir(exist_ok=True)
     phases=[('ready',0),('windup',impact*.706),('impact',impact),
             ('recovery',impact+(duration-impact)*.574),('return',duration)]
+    if clip_name=='dig':
+        phases=[('ready',0),('windup',impact*.48),('impact',impact),
+                ('scoop',impact+(duration-impact)*.216),
+                ('lift',impact+(duration-impact)*.686),('return',duration)]
     fps=scene.render.fps/scene.render.fps_base
     for label,t in phases:
         f=1+t*fps
@@ -52,7 +56,9 @@ if __name__=='__main__':
     args=sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else []
     if args == ['hammer']:
         main(OUT/'hammer', 'build_strike')
+    elif len(args)==2 and args[0]=='shovel' and args[1] in ('man','woman'):
+        main(OUT/'shovel'/args[1], 'dig')
     elif not args:
         main()
     else:
-        raise SystemExit('Expected no arguments or -- hammer')
+        raise SystemExit('Expected no arguments, -- hammer or -- shovel man|woman')
