@@ -23,3 +23,5 @@ Keep these corrections incremental and preserve the approved painterly stylized 
 11D.4c: static face sculpt and fitted hair for village woman, farmer woman and blacksmith; connected first-person left/right open hand and forearm skin. Facial proportions remain stylized and clothing still uses modular garment geometry. Existing grip poses and animation source models are unchanged; rigged retopology and deformation checks remain pending.
 
 11D.4d: three representative NPC bodies use shaped garments and independent closed shirt, arm and boot regions. Reusable named LOD settings and region tests check component topology, atlas isolation and semantic anchor bounds. Static review only; additional NPC presets and deformation-ready animation work remain pending.
+
+Owner's reference images after 11D.4d revise the visual acceptance bar: see [character art direction](character-art-direction.md). Broad NPC rollout is paused in favor of a two-character quality pilot; the existing static and animated assets remain the stable fallback.
