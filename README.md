@@ -158,3 +158,7 @@ The village woman, farmer and blacksmith review presets use a shared parametric 
 ### Tailored silhouettes and continuous NPC joints — Alpha 11D.4d
 
 The three reviewed NPCs now share one named topology profile (`tailored-v1`), with shaped torsos, fused shirt and sleeves, separate continuous skin shells for each hand/forearm and separate closed boot shells. Dress pleats follow the garment silhouette and belts/cuffs retain independent materials. The region-aware anatomy stage preserves the single-GLB material contract, semantic anchors and LOD budgets. The currently animated source models are not modified; this is static inspection art and not a rig migration.
+
+### Character anatomy pilot — Alpha 11E.1 (review only)
+
+[Two-character pilot](art/character-pilot/README.md) uses CC0 anatomical source meshes and original wardrobe studies, with four static GLBs, two LODs per character and actual rendered angles. The existing character yard and animation pack are unchanged. Garment fit, hair, rigging, deformation and phone testing remain open; do not promote the pilot to the stable NPC catalogue yet.

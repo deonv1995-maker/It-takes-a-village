@@ -1,0 +1,4 @@
+{
+  "pilot-man": {"label":"Village labourer","gender":"male","hair":"short01","stature":1.78,"description":"Original wool tunic, belt, work trousers and leather footwear."},
+  "pilot-woman": {"label":"Village artisan","gender":"female","hair":"braid01","stature":1.65,"description":"Original layered wool dress, linen apron and leather belt."}
+}

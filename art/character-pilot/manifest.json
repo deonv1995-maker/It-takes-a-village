@@ -1,0 +1,318 @@
+{
+  "version": 1,
+  "unit": "metres",
+  "assets": {
+    "pilot-man": {
+      "label": "Village labourer",
+      "gender": "male",
+      "hair": "short01",
+      "stature": 1.78,
+      "description": "Original wool tunic, belt, work trousers and leather footwear.",
+      "kind": "character-pilot",
+      "bounds": {
+        "min": [
+          -0.371589,
+          0.0,
+          -0.161795
+        ],
+        "max": [
+          0.371589,
+          1.811121,
+          0.296125
+        ]
+      },
+      "height": 1.811121,
+      "width": 0.743178,
+      "depth": 0.45792,
+      "anchors": {
+        "head": [
+          0.0,
+          1.644071,
+          0.040984
+        ],
+        "neck": [
+          0.0,
+          1.545893,
+          0.008431
+        ],
+        "pelvis": [
+          0.0,
+          0.969915,
+          0.0
+        ],
+        "spine": [
+          0.0,
+          1.193651,
+          -0.031494
+        ],
+        "eyes": [
+          0.0,
+          1.683649,
+          0.12594
+        ],
+        "shoulder.L": [
+          0.191606,
+          1.439137,
+          0.014935
+        ],
+        "elbow.L": [
+          0.267696,
+          1.19169,
+          0.012704
+        ],
+        "wrist.L": [
+          0.339007,
+          0.975444,
+          0.152523
+        ],
+        "palm.L": [
+          0.349264,
+          0.930452,
+          0.16085
+        ],
+        "hip.L": [
+          0.111766,
+          0.964346,
+          -0.010773
+        ],
+        "knee.L": [
+          0.155308,
+          0.53048,
+          0.024438
+        ],
+        "ankle.L": [
+          0.199937,
+          0.087662,
+          0.012387
+        ],
+        "foot.L": [
+          0.202778,
+          0.022492,
+          0.142522
+        ],
+        "shoulder.R": [
+          -0.191606,
+          1.439137,
+          0.014935
+        ],
+        "elbow.R": [
+          -0.267696,
+          1.19169,
+          0.012704
+        ],
+        "wrist.R": [
+          -0.339007,
+          0.975444,
+          0.152523
+        ],
+        "palm.R": [
+          -0.349264,
+          0.930452,
+          0.16085
+        ],
+        "hip.R": [
+          -0.111766,
+          0.964346,
+          -0.010773
+        ],
+        "knee.R": [
+          -0.155308,
+          0.53048,
+          0.024438
+        ],
+        "ankle.R": [
+          -0.199937,
+          0.087662,
+          0.012387
+        ],
+        "foot.R": [
+          -0.202778,
+          0.022492,
+          0.142522
+        ]
+      },
+      "model": {
+        "path": "art/character-pilot/models/pilot-man-lod0.glb",
+        "triangles": 12766,
+        "vertices": 8422,
+        "bytes": 1035208,
+        "sha256": "b2ff6b7ee8a804168cf153c5fb4afdc2c250baac4dc67c20bf42227477b0397e",
+        "lod": 0
+      },
+      "lods": [
+        {
+          "path": "art/character-pilot/models/pilot-man-lod0.glb",
+          "triangles": 12766,
+          "vertices": 8422,
+          "bytes": 1035208,
+          "sha256": "b2ff6b7ee8a804168cf153c5fb4afdc2c250baac4dc67c20bf42227477b0397e",
+          "lod": 0
+        },
+        {
+          "path": "art/character-pilot/models/pilot-man-lod1.glb",
+          "triangles": 6104,
+          "vertices": 4390,
+          "bytes": 817828,
+          "sha256": "6303bf2fba849382a4b23d644c55c04805e2c11ced2d8d6d3d76373ba5e14637",
+          "lod": 1
+        }
+      ]
+    },
+    "pilot-woman": {
+      "label": "Village artisan",
+      "gender": "female",
+      "hair": "braid01",
+      "stature": 1.65,
+      "description": "Original layered wool dress, linen apron and leather belt.",
+      "kind": "character-pilot",
+      "bounds": {
+        "min": [
+          -0.31628,
+          0.0,
+          -0.218598
+        ],
+        "max": [
+          0.320575,
+          1.67271,
+          0.259452
+        ]
+      },
+      "height": 1.67271,
+      "width": 0.636855,
+      "depth": 0.47805,
+      "anchors": {
+        "head": [
+          0.0,
+          1.523405,
+          0.017703
+        ],
+        "neck": [
+          0.0,
+          1.408557,
+          -0.025355
+        ],
+        "pelvis": [
+          0.0,
+          0.868552,
+          0.0
+        ],
+        "spine": [
+          0.0,
+          1.102271,
+          -0.011645
+        ],
+        "eyes": [
+          0.0,
+          1.552537,
+          0.090428
+        ],
+        "shoulder.L": [
+          0.159728,
+          1.322743,
+          -0.002693
+        ],
+        "elbow.L": [
+          0.235794,
+          1.094317,
+          0.001286
+        ],
+        "wrist.L": [
+          0.288944,
+          0.904022,
+          0.095008
+        ],
+        "palm.L": [
+          0.296533,
+          0.866512,
+          0.098507
+        ],
+        "hip.L": [
+          0.098116,
+          0.857072,
+          -0.006364
+        ],
+        "knee.L": [
+          0.139162,
+          0.474539,
+          0.025052
+        ],
+        "ankle.L": [
+          0.170733,
+          0.083175,
+          0.006388
+        ],
+        "foot.L": [
+          0.177724,
+          0.023742,
+          0.118818
+        ],
+        "shoulder.R": [
+          -0.159728,
+          1.322743,
+          -0.002693
+        ],
+        "elbow.R": [
+          -0.235794,
+          1.094317,
+          0.001286
+        ],
+        "wrist.R": [
+          -0.288944,
+          0.904022,
+          0.095008
+        ],
+        "palm.R": [
+          -0.296533,
+          0.866512,
+          0.098507
+        ],
+        "hip.R": [
+          -0.098116,
+          0.857072,
+          -0.006364
+        ],
+        "knee.R": [
+          -0.139162,
+          0.474539,
+          0.025052
+        ],
+        "ankle.R": [
+          -0.170733,
+          0.083175,
+          0.006388
+        ],
+        "foot.R": [
+          -0.177724,
+          0.023742,
+          0.118818
+        ]
+      },
+      "model": {
+        "path": "art/character-pilot/models/pilot-woman-lod0.glb",
+        "triangles": 12860,
+        "vertices": 8752,
+        "bytes": 1086636,
+        "sha256": "fe50c8f66d4be2682c372508437387f7cdb19de19bb1a0d4201cfd6b8b67dbdb",
+        "lod": 0
+      },
+      "lods": [
+        {
+          "path": "art/character-pilot/models/pilot-woman-lod0.glb",
+          "triangles": 12860,
+          "vertices": 8752,
+          "bytes": 1086636,
+          "sha256": "fe50c8f66d4be2682c372508437387f7cdb19de19bb1a0d4201cfd6b8b67dbdb",
+          "lod": 0
+        },
+        {
+          "path": "art/character-pilot/models/pilot-woman-lod1.glb",
+          "triangles": 6238,
+          "vertices": 4716,
+          "bytes": 869312,
+          "sha256": "9617078affe2a4de1a152f5bc6f73f2c816c82846a11effae6bf89724589d359",
+          "lod": 1
+        }
+      ]
+    }
+  }
+}
