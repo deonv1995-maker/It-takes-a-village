@@ -62,3 +62,15 @@ for ri in range(len(rr)-1):
         underlying=np.array([np.interp(angle,ang,ring[:,axis]) for axis in range(3)])
         assert .025<np.linalg.norm(av[ri*25+j]-underlying)<.20
 print('Dress waist continuity and apron clearance verified')
+
+# The source crown is a separate connected hair surface. Its actual exported
+# triangle count must survive both LOD builds; the braid is still simplified.
+from build_character_pilot import obj,morph,proxy
+from hair_lod import split_crown
+p,_,_=obj('base.obj');p=morph(p,'caucasian-female-young');hp,_,hf=proxy('braid01',p)
+crown,strands=split_crown(hp,hf)
+assert len(crown)==600 and len(crown)+len(strands)==len(hf)
+for l in m['assets']['pilot-woman']['lods']:assert l['protected_hair_triangles']==len(crown)
+for key in m['assets']:
+    for suffix in ('-lod1','-crown-lod0','-crown-lod1'):assert (BASE/'previews'/f'{key}{suffix}.jpg').stat().st_size>1000
+print('Hair crown topology and honest per-LOD inspection renders verified')

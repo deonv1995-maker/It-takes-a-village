@@ -11,6 +11,7 @@ from PIL import Image
 from asset_geometry import Mesh,unit
 from gltf_asset import write_glb
 from garment_fit import clip_shell,extend_tunic,belt_mesh,extend_dress,fitted_apron
+from hair_lod import split_crown
 ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/'art/character-pilot';SRC=OUT/'source'
 def read(name):return gzip.decompress((SRC/(name+'.gz')).read_bytes()).decode()
 def obj(name):
@@ -120,7 +121,12 @@ def build(gender,hair,stature):
  def exposed(q):return q[1]>neck-(1.0 if gender=='female' else .75) or (abs(q[0])>cut-.40 and q[1]>J('pelvis')[1])
  piece('skin',p,tuv,body,'skin',(1,1,1),exposed)
  for nm,kind in [('low-poly','eye'),('eyebrow001','brow'),(hair,'hair')]:
-  pp,uv,ff=proxy(nm,p);piece(nm,pp,uv,ff,kind,(1,1,1))
+  pp,uv,ff=proxy(nm,p)
+  if gender=='female' and kind=='hair':
+   crown,rest=split_crown(pp,ff)
+   piece('protected hair crown',pp,uv,crown,kind,(1,1,1));pieces[-1]['preserve_topology']=True
+   piece(nm+' strands',pp,uv,rest,kind,(1,1,1))
+  else:piece(nm,pp,uv,ff,kind,(1,1,1))
  # Actual helper shell follows body proportions. Original clothing coloration,
  # folds and hem geometry are authored here rather than copied from another game.
  tights=groups['helper-tights'];pel=J('pelvis')[1];knee=J('l-knee')[1]
@@ -198,8 +204,8 @@ def main():
    d=Path(d);raw=d/'input.json';raw.write_text(json.dumps(pieces))
    for lod,target in enumerate((12200,5500)):
     dst=d/'mesh.json';subprocess.run(['blender','-b','-t','4','--python-exit-code','1','-P',str(Path(__file__).with_name('decimate_character_pilot.py')),'--',str(raw),str(dst),str(target)],check=True,stdout=subprocess.DEVNULL)
-    m=Mesh()
-    for r in json.loads(dst.read_text()):
+    m=Mesh();records=json.loads(dst.read_text())
+    for r in records:
      offset=len(m.p)
      for p,n,uv,c in zip(r['p'],r['n'],r['uv'],r['c']):m.vert(np.array(p),np.array(n),uv,c)
      for f in r['f']:m.tri(*(offset+i for i in f))
@@ -208,7 +214,9 @@ def main():
      bounds={'min':p.min(0).round(6).tolist(),'max':p.max(0).round(6).tolist()}
      anchors={k:[round(q[0],6),round(q[1]-dy,6),round(q[2],6)] for k,q in anchors.items()}
     model=write_glb(OUT/'models'/f'{key}-lod{lod}.glb',[m],[{'name':'Pilot atlas','alphaMode':'MASK','alphaCutoff':.5,'doubleSided':True,'pbrMetallicRoughness':{'baseColorTexture':{'index':0},'metallicFactor':0,'roughnessFactor':.94}}],[(key+'-atlas',atlas,'image/png')],[{'wrapS':33071,'wrapT':33071,'minFilter':9987,'magFilter':9729}],[{'source':0,'sampler':0}],'ITAV Alpha 11E pilot',key,ROOT)
-    model['lod']=lod;lods.append(model);print(key,lod,model['triangles'],model['bytes'],flush=True)
+    model['lod']=lod
+    if any(r.get('protected_triangles') for r in records):model['protected_hair_triangles']=sum(r.get('protected_triangles',0) for r in records)
+    lods.append(model);print(key,lod,model['triangles'],model['bytes'],flush=True)
   assert lods[0]['triangles']<=13000 and lods[1]['triangles']<lods[0]['triangles']*.72
   manifest['assets'][key]={**spec,'kind':'character-pilot','bounds':bounds,'height':bounds['max'][1],'width':bounds['max'][0]-bounds['min'][0],'depth':bounds['max'][2]-bounds['min'][2],'anchors':anchors,'model':lods[0],'lods':lods}
  (OUT/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')

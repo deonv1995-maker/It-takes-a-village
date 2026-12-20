@@ -173,11 +173,11 @@
         ],
         "max": [
           0.314247,
-          1.67271,
+          1.672899,
           0.229449
         ]
       },
-      "height": 1.67271,
+      "height": 1.672899,
       "width": 0.628494,
       "depth": 0.421771,
       "anchors": {
@@ -289,28 +289,31 @@
       },
       "model": {
         "path": "art/character-pilot/models/pilot-woman-lod0.glb",
-        "triangles": 12499,
-        "vertices": 8333,
-        "bytes": 1066032,
-        "sha256": "00c5e5d69fc4c78631088f5ec8c073314f57944367746034edf172af5f3b3ee0",
-        "lod": 0
+        "triangles": 12845,
+        "vertices": 8499,
+        "bytes": 1075416,
+        "sha256": "857bb2a4c1da8115144a05832a33421e906c0f91a9314175c28d02c7d405c0d6",
+        "lod": 0,
+        "protected_hair_triangles": 600
       },
       "lods": [
         {
           "path": "art/character-pilot/models/pilot-woman-lod0.glb",
-          "triangles": 12499,
-          "vertices": 8333,
-          "bytes": 1066032,
-          "sha256": "00c5e5d69fc4c78631088f5ec8c073314f57944367746034edf172af5f3b3ee0",
-          "lod": 0
+          "triangles": 12845,
+          "vertices": 8499,
+          "bytes": 1075416,
+          "sha256": "857bb2a4c1da8115144a05832a33421e906c0f91a9314175c28d02c7d405c0d6",
+          "lod": 0,
+          "protected_hair_triangles": 600
         },
         {
           "path": "art/character-pilot/models/pilot-woman-lod1.glb",
-          "triangles": 5922,
-          "vertices": 4324,
-          "bytes": 850172,
-          "sha256": "602b638076fad426e960a1dfe0e907e8c09e19272d070da20913cc3ec534c5b5",
-          "lod": 1
+          "triangles": 6407,
+          "vertices": 4583,
+          "bytes": 864480,
+          "sha256": "9e8fa19e65469b5c076f1b76e0169894e2ba16d2a8a74e1f1ccd15ea3d693373",
+          "lod": 1,
+          "protected_hair_triangles": 600
         }
       ]
     }

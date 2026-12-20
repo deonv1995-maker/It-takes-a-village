@@ -170,3 +170,7 @@ Corrected the collar ring and male tunic geometry reported in the mobile preview
 ### Alpha 11E.2 — female master review
 
 The female pilot has a continuous fitted wool dress, surface-fitted apron and belt; the approved male mesh and renders remain byte-identical. Both female LODs retain shared conventions. First-person arm/hand parity is documented explicitly in [character art direction](docs/character-art-direction.md). No runtime promotion or rig changes.
+
+### Alpha 11E.2a — hair LOD review fix
+
+Protected the female crown topology from decimation after reproducing LOD1 scalp holes in native GLB renders. Both LODs now have matching crown coverage at the reported angle. Added actual low-detail fallback and crown comparison views; stable models and the approved male remain unchanged.
