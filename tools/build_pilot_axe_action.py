@@ -24,15 +24,15 @@ KEYS = [
 ]
 IMPACT = 0.68
 
-def sample(t):
-    for a, b in zip(KEYS, KEYS[1:]):
+def sample(t, keys=KEYS):
+    for a, b in zip(keys, keys[1:]):
         if t <= b[0]:
             u = np.clip((t-a[0])/(b[0]-a[0]), 0, 1)
             u = u*u*(3-2*u)
             return tuple(np.asarray(a[i])*(1-u)+np.asarray(b[i])*u for i in (1,2))
     return np.zeros(3), np.zeros(3)
 
-def correct_grip(d, raw, hand):
+def correct_grip(d, raw, hand, tool_key="stone-axe"):
     """Refine the index finger against the actual exported shaft in bind space."""
     skin = d['skins'][0]
     primitive = d['meshes'][0]['primitives'][0]
@@ -44,7 +44,7 @@ def correct_grip(d, raw, hand):
     parents = {c:i for i,n in enumerate(d['nodes']) for c in n.get('children',[])}
     ids = [i for i,n in enumerate(d['nodes']) if n['name'].startswith('finger.2.')]
     base = Rotation.from_quat([d['nodes'][i]['rotation'] for i in ids])
-    equipment = json.loads((ROOT/'art/equipment/manifest.json').read_text())['assets']['stone-axe']
+    equipment = json.loads((ROOT/'art/equipment/manifest.json').read_text())['assets'][tool_key]
     profile = shaft_profile(equipment, hand['station'][0]+np.linspace(-.08,.08,17))
     tool = next(i for i,n in enumerate(d['nodes']) if n.get('mesh')==1)
     masks = [np.sum(w*np.isin(j,np.arange(3+(f-1)*3,6+(f-1)*3)),axis=1)>.65 for f in range(1,6)]
@@ -77,9 +77,10 @@ def correct_grip(d, raw, hand):
     corrected=dict(zip(ids,(base*Rotation.from_rotvec(opt.x.reshape(3,3))).as_quat()))
     return corrected, {'before':before,'after':after,'maxJointDeltaDegrees':float(np.degrees(np.linalg.norm(opt.x.reshape(3,3),axis=1)).max())}
 
-def build():
+def build(asset_key='man-axe', clip_name='chop', keys=KEYS, impact=IMPACT, out=OUT, version='11E.6a-candidate'):
     manifest = json.loads((SOURCE/'manifest.json').read_text())
-    asset = manifest['assets']['man-axe']['lods'][0]
+    definition = manifest['assets'][asset_key]
+    asset = definition['lods'][0]
     source = ROOT/asset['path']
     assert hashlib.sha256(source.read_bytes()).hexdigest() == asset['sha256']
     d, raw = read_glb(source)
@@ -92,10 +93,10 @@ def build():
         if ch['target']['node'] != root and ch['target']['path']=='rotation':
             q = accessor(d,raw,carry['samplers'][ch['sampler']]['output'])[0].tolist()
             d['nodes'][ch['target']['node']]['rotation'] = q
-    corrected, contact = correct_grip(d, raw, manifest['assets']['man-axe']['hands'][0])
+    corrected, contact = correct_grip(d, raw, definition['hands'][0], definition['tool'])
     # Deduplicate in the actual storage precision (glTF FLOAT), not float64.
-    times = np.unique(np.r_[np.linspace(0, KEYS[-1][0], 47), [k[0] for k in KEYS]].astype('<f4'))
-    angles, shifts = zip(*(sample(float(t)) for t in times))
+    times = np.unique(np.r_[np.linspace(0, keys[-1][0], 47), [k[0] for k in keys]].astype('<f4'))
+    angles, shifts = zip(*(sample(float(t), keys) for t in times))
     rotations = Rotation.from_matrix(R.T @ Rotation.from_euler('xyz', angles, degrees=True).as_matrix() @ R).as_quat().astype('<f4')
     translations = (np.asarray(shifts) @ R).astype('<f4')
     rotations[[0,-1]] = [0,0,0,1]
@@ -118,19 +119,19 @@ def build():
             count = d['accessors'][sampler['input']]['count']
             sampler['output'] = append(np.repeat(q[None,:],count,axis=0),'VEC4')
     ta = append(times,'SCALAR')
-    clip = {'name':'chop','extras':{'loop':False,'impactSeconds':IMPACT},'samplers':[],'channels':[]}
+    clip = {'name':clip_name,'extras':{'loop':False,'impactSeconds':impact},'samplers':[],'channels':[]}
     for path, values, kind in [('rotation',rotations,'VEC4'),('translation',translations,'VEC3')]:
         clip['channels'].append({'sampler':len(clip['samplers']),'target':{'node':root,'path':path}})
         clip['samplers'].append({'input':ta,'output':append(values,kind),'interpolation':'LINEAR'})
     d['animations'].append(clip)
     assert np.isfinite(rotations).all() and np.isfinite(translations).all()
     assert np.allclose(np.linalg.norm(rotations,axis=1),1)
-    assert np.all(np.diff(times)>0) and np.any(np.isclose(times,IMPACT))
+    assert np.all(np.diff(times)>0) and np.any(np.isclose(times,impact))
     assert np.allclose(translations[[0,-1]],0)
-    OUT.mkdir(parents=True,exist_ok=True)
-    target = OUT/'man-axe-lod0.glb'
+    out.mkdir(parents=True,exist_ok=True)
+    target = out/f'{asset_key}-lod0.glb'
     target.write_bytes(encode(d,raw))
-    (OUT/'manifest.json').write_text(json.dumps({'version':'11E.6a-candidate','status':'unreviewed','sourceSha256':asset['sha256'],'path':str(target.relative_to(ROOT)),'sha256':hashlib.sha256(target.read_bytes()).hexdigest(),'clips':{'chop':{'seconds':KEYS[-1][0],'impactSeconds':IMPACT,'loop':False}},'contact':contact,'limitations':['shared-root motion only','visual and runtime validation pending']},indent=2)+'\n')
+    (out/'manifest.json').write_text(json.dumps({'version':version,'status':'unreviewed','sourceSha256':asset['sha256'],'path':str(target.relative_to(ROOT)),'sha256':hashlib.sha256(target.read_bytes()).hexdigest(),'clips':{clip_name:{'seconds':keys[-1][0],'impactSeconds':impact,'loop':False}},'contact':contact,'limitations':['shared-root motion only','visual and runtime validation pending']},indent=2)+'\n')
 
 if __name__=='__main__':
     build()
