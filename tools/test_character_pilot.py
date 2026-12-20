@@ -40,3 +40,25 @@ for t in bf:
     a,b,c=[bv[i] for i in t];normal=np.cross(b-a,c-a);radial=(a+b+c)/3-center;radial[1]=0
     assert np.dot(normal,radial)>0,'Inward-facing belt'
 print('Continuous hem and outward winding verified')
+
+# Fitted apron must trace the same dress rings and sit outside the dress.
+from garment_fit import extend_dress,fitted_apron
+v=[];f=[]
+for y in (0.,1.):
+    for j in range(N):
+        a=2*math.pi*j/N;v.append(np.array([math.sin(a),y,math.cos(a)]))
+for j in range(N):
+    k=(j+1)%N;f.extend(((j,k,N+j),(k,N+k,N+j)))
+v,f=clip_shell(v,f,[(1,-1,-.25)]);before=len(f);base,center,rr,ang=extend_dress(v,f,.25,-5.)
+assert rr[0]==base and len(rr)==13 and all(v[i][1]<-4.9 for i in rr[-1])
+for t in f[before:]:
+    a,b,c=[v[i] for i in t];normal=np.cross(b-a,c-a);radial=(a+b+c)/3-center;radial[1]=0
+    assert np.dot(normal,radial)>0
+av,af=fitted_apron(v,rr,ang,center);assert len(av)==12*25 and min(q[1] for q in av)>min(v[i][1] for i in rr[-1])
+for ri in range(len(rr)-1):
+    t=ri/(len(rr)-1);half=.73+.20*t;ring=np.array([v[i] for i in rr[ri]])
+    for j in range(25):
+        angle=(2*j/24-1)*half
+        underlying=np.array([np.interp(angle,ang,ring[:,axis]) for axis in range(3)])
+        assert .025<np.linalg.norm(av[ri*25+j]-underlying)<.20
+print('Dress waist continuity and apron clearance verified')

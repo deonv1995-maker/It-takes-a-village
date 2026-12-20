@@ -57,3 +57,45 @@ def belt_mesh(verts,ids,center,waist):
     for j in range(n):
         k=(j+1)%n;f.extend(((j,k,n+j),(k,n+k,n+j)))
     return v,f
+
+
+def extend_dress(verts,faces,waist,hem):
+    """Continuous long dress with a gradual hip transition and weighted folds.
+
+    Returns the actual skirt rings for the apron and seam-fit accessories.
+    """
+    ids,center=waist_loop(verts,waist);base=list(ids);n=len(base)
+    rings=[base];angles=np.array([math.atan2(verts[i][0]-center[0],verts[i][2]-center[2]) for i in base]);deltas=np.array([verts[i]-center for i in base])
+    # Hip volume appears gradually, then the lower skirt flares to a walking hem.
+    for row in range(1,13):
+        t=row/12;new=[]
+        for i,ang in enumerate(angles):
+            delta=deltas[i];hip=.17*(1-math.exp(-t*8));flare=.48*t
+            folds=(.042*math.sin(9*ang+.8*t)+.024*math.sin(14*ang-.7*t)) * math.sin(math.pi*t/2)
+            q=center+delta*(1+hip+flare+folds)
+            q[1]=waist+(hem-waist)*t+.045*t*math.sin(5*ang)
+            new.append(len(verts));verts.append(q)
+        for j in range(n):
+            k=(j+1)%n;a,b=ids[j],ids[k];c,d=new[j],new[k];faces.extend(((a,c,b),(b,c,d)))
+        ids=new;rings.append(new)
+    return base,center,rings,angles
+
+
+def fitted_apron(verts,rings,angles,center):
+    """Sample the actual dress shell, not an independent approximate ellipse."""
+    out=[];faces=[];width=24
+    # Keep the apron just off the cloth surface. It ends above the dress hem.
+    for ri in range(len(rings)-1):
+        t=ri/(len(rings)-1);ring=np.array([verts[i] for i in rings[ri]])
+        half=.73+.20*t
+        for j in range(width+1):
+            ang=(2*j/width-1)*half
+            q=np.array([np.interp(ang,angles,ring[:,axis]) for axis in range(3)])
+            radial=q-center;radial[1]=0;radial/=max(np.linalg.norm(radial),1e-8)
+            # Offset increases away from the belt; mimic linen lying on wool.
+            q+=radial*(.035+.10*min(t*5,1)+.035*math.sin(j*math.pi/width)**2)
+            out.append(q)
+    for i in range(len(rings)-2):
+        for j in range(width):
+            a=i*(width+1)+j;b=a+1;c=a+width+1;d=c+1;faces.extend(((a,c,b),(b,c,d)))
+    return out,faces

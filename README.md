@@ -166,3 +166,7 @@ The three reviewed NPCs now share one named topology profile (`tailored-v1`), wi
 ### Alpha 11E.1a — character garment correction
 
 Corrected the collar ring and male tunic geometry reported in the mobile preview. The robe now extends from its fitted torso boundary with outward winding, without relying on cloth physics. Stable catalogue and rig assets remain unchanged.
+
+### Alpha 11E.2 — female master review
+
+The female pilot has a continuous fitted wool dress, surface-fitted apron and belt; the approved male mesh and renders remain byte-identical. Both female LODs retain shared conventions. First-person arm/hand parity is documented explicitly in [character art direction](docs/character-art-direction.md). No runtime promotion or rig changes.

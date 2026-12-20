@@ -3,14 +3,14 @@
 All source assets are pinned and stored compressed. Output is an isolated static
 review pack; the stable character yard and animation source assets are untouched.
 """
-import gzip,json,math,subprocess,tempfile,hashlib
+import gzip,json,math,subprocess,tempfile,hashlib,sys
 from collections import defaultdict
 from pathlib import Path
 import numpy as np
 from PIL import Image
 from asset_geometry import Mesh,unit
 from gltf_asset import write_glb
-from garment_fit import clip_shell,extend_tunic,belt_mesh
+from garment_fit import clip_shell,extend_tunic,belt_mesh,extend_dress,fitted_apron
 ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/'art/character-pilot';SRC=OUT/'source'
 def read(name):return gzip.decompress((SRC/(name+'.gz')).read_bytes()).decode()
 def obj(name):
@@ -117,7 +117,7 @@ def build(gender,hair,stature):
    tri.append(triids)
   if tri:pieces.append({'name':name,'p':verts,'uv':tex,'c':colors,'f':tri})
  neck=J('neck')[1];elbow=abs(elbows['l'][0]);wrist=abs(wrists['l'][0]);cut=elbow-.15 if gender=='male' else wrist-.22
- def exposed(q):return q[1]>neck-.75 or (abs(q[0])>cut-.40 and q[1]>J('pelvis')[1])
+ def exposed(q):return q[1]>neck-(1.0 if gender=='female' else .75) or (abs(q[0])>cut-.40 and q[1]>J('pelvis')[1])
  piece('skin',p,tuv,body,'skin',(1,1,1),exposed)
  for nm,kind in [('low-poly','eye'),('eyebrow001','brow'),(hair,'hair')]:
   pp,uv,ff=proxy(nm,p);piece(nm,pp,uv,ff,kind,(1,1,1))
@@ -139,7 +139,7 @@ def build(gender,hair,stature):
  def plain_piece(name,v,f,material,col,transform=pose):
   piece(name,np.asarray(v),np.zeros((1,2)),[tuple((i,0) for i in t) for t in f],material,col,transform=transform)
  upper_faces=[[i for i,u in f] for f in tights]
- torso,tf=clip_shell(shell,upper_faces,[(1,1,neck+.03),(0,1,cut+.20),(0,-1,cut+.20),(1,-1,-waist)])
+ torso,tf=clip_shell(shell,upper_faces,[(1,1,neck+(.03 if gender=='male' else -.10)),(0,1,cut+.20),(0,-1,cut+.20),(1,-1,-waist)])
  if gender=='male':
   boundary,center,lower=extend_tunic(torso,tf,waist,hem)
   def tunic_pose(q):
@@ -150,45 +150,36 @@ def build(gender,hair,stature):
   # Leave trousers under the hem; no competing shell through the tunic.
   pants,pf=clip_shell(shell,upper_faces,[(1,1,hem+.18),(1,-1,-(knee-.64))]);plain_piece('work trousers',pants,pf,'cloth',(.24,.24,.19))
  else:
-  plain_piece('woven bodice',torso,tf,'cloth',fabric)
+  dress_hem=ground+.68
+  boundary,center,skirt_rings,angles=extend_dress(torso,tf,waist,dress_hem)
+  def dress_pose(q):
+   # Sleeve vertices follow the same full pose as the anatomical arms.
+   # Only the central torso blends into the unposed skirt.
+   if q[1]>waist and abs(q[0])>2.0:return pose(q)
+   w=float(smooth((q[1]-waist)/.8));return normed(q)*(1-w)+pose(q)*w
+  def dress_color(q,n):
+   base=np.array((.30,.38,.28));shade=.93+.055*math.sin(q[1]*3.3+q[0]*4.1)+.022*math.cos(q[2]*7)
+   # Integrated dyed neckline and cuffs, rather than loose floating rings.
+   if q[1]>neck-.27 or (abs(q[0])>cut-.05 and q[1]>waist+.65):base*=.83
+   if q[1]<dress_hem+.23:base*=.88
+   return base*shade
+  plain_piece('continuous wool dress',torso,tf,'cloth',dress_color,dress_pose)
+  av,af=fitted_apron(torso,skirt_rings,angles,center)
+  def apron_color(q,n):
+   shade=.95+.045*math.sin(q[1]*2.2+q[0]*5)+.025*math.cos(q[2]*4)
+   if q[1]<dress_hem+1.45:shade*=.90
+   return np.array((.70,.60,.44))*shade
+  plain_piece('fitted linen apron',av,af,'cloth',apron_color,dress_pose)
+  bv,bf=belt_mesh(torso,boundary,center,waist);plain_piece('fitted leather belt',bv,bf,'leather',(.22,.13,.075),dress_pose)
  boot_shell=np.asarray([q+raw_normals[i]*(.105+.025*math.sin(q[1]*7)) for i,q in enumerate(p)])
  boot_v,boot_f=clip_shell(boot_shell,upper_faces,[(1,1,knee-.50)]);plain_piece('boots',boot_v,boot_f,'leather',(.26,.17,.10))
- # Original tunic hem / full skirt, with varied pleats and weighted hems.
- def rings(name,rows,color,kind,pleat=.05,sides=40,front_only=False):
-  pp=[];uv=[];ff=[]
-  for i,(y,rx,rz,cz) in enumerate(rows):
-   for j in range(sides+1):
-    a=(math.pi*(j/sides-.5) if front_only else math.tau*j/sides);sn=math.sin(a);cs=math.cos(a)
-    d=1+pleat*math.sin(7*a+i*.27)+pleat*.45*math.sin(13*a-i*.4)
-    pp.append((rx*sn*d,y+.035*math.sin(3*a)*(1-i/(len(rows)-1)),cz+rz*cs*d))
-    uv.append((j/sides,i/max(1,len(rows)-1)))
-  for i in range(len(rows)-1):
-   for j in range(sides):
-    a=i*(sides+1)+j;b=a+1;c=a+sides+1;d=c+1
-    ff.extend([((a,a),(b,b),(c,c)),((b,b),(d,d),(c,c))])
-  piece(name,np.asarray(pp),np.asarray(uv),ff,kind,color,transform=normed)
- # Get cross-sectional torso and hip dimensions from helper geometry.
- q=p[group_ids(tights)]
- def band(y):
-  r=q[(abs(q[:,1]-y)<.40)&(abs(q[:,0])<(3.3 if y<pel+.1 else 2.0))]
-  if len(r)<3:r=q[abs(q[:,1]-y)<.75]
-  x=max(abs(r[:,0]))+.10;z0=r[:,2].min();z1=r[:,2].max()
-  return x,(z1-z0)/2+.09,(z1+z0)/2
- waist=pel+.7;wx,wz,cz=band(waist)
- if gender=='female':
-  rows=[(ground+.65,wx*1.65,wz*1.70,cz),(ground+1.0,wx*1.63,wz*1.65,cz),(pel-3.2,wx*1.36,wz*1.4,cz),(pel-1.5,wx*1.18,wz*1.23,cz),(waist,wx*1.02,wz*1.02,cz)]
-  rings('long wool skirt',rows,(.22,.31,.24),'cloth',.09)
-  rows2=[(y,rx*1.04,rz+.19,cz+.07) for y,rx,rz,cz in rows[1:]]
-  rings('linen front apron',rows2,(.64,.50,.32),'cloth',.055,28,True)
- if gender=='female':
-  rings('belt',[(waist-.13,wx*1.10,wz*1.10,cz),(waist+.07,wx*1.09,wz*1.10,cz)],(.22,.13,.075),'leather',.005)
  # Solid buckle shape with bevel-like inset shading via small closed boxes.
  def box(name,x,y,z,sx,sy,sz,col):
   pp=np.array([(x+i*sx,y+j*sy,z+k*sz) for i in (-1,1) for j in (-1,1) for k in (-1,1)])
   faces=[(0,1,3,2),(4,6,7,5),(0,4,5,1),(2,3,7,6),(0,2,6,4),(1,5,7,3)];ff=[]
   for a,b,c,d in faces:ff.extend([((a,0),(b,0),(c,0)),((a,0),(c,0),(d,0))])
   piece(name,pp,np.array([[.5,.5]]),ff,'metal',col,transform=normed)
- buckle_z=max(v[2] for v in bv)+.04 if gender=='male' else cz+wz*1.10+.045
+ buckle_z=max(v[2] for v in bv)+.04
  box('buckle',0,waist-.025,buckle_z,.16,.10,.045,(.47,.34,.18))
  anchors={k:pose(J(n)).tolist() for k,n in {'head':'head','neck':'neck','pelvis':'pelvis','spine':'spine-2','eyes':'l-eye'}.items()}
  anchors['eyes']=(.5*(np.array(anchors['eyes'])+np.asarray(pose(J('r-eye'))))).tolist()
@@ -196,8 +187,10 @@ def build(gender,hair,stature):
   for tag,n in [('shoulder','shoulder'),('elbow','elbow'),('wrist','hand'),('palm','hand-2'),('hip','upper-leg'),('knee','knee'),('ankle','ankle'),('foot','foot-1')]:anchors[tag+'.'+key]=pose(J(side+'-'+n)).tolist()
  return pieces,file,anchors
 def main():
- cfg=json.loads((OUT/'recipes.json').read_text());manifest={'version':1,'unit':'metres','assets':{}}
+ cfg=json.loads((OUT/'recipes.json').read_text());requested=set(sys.argv[1:]);assert requested<=set(cfg),'Unknown character ID'
+ manifest=json.loads((OUT/'manifest.json').read_text()) if requested else {'version':1,'unit':'metres','assets':{}}
  for key,spec in cfg.items():
+  if requested and key not in requested:continue
   pieces,atlas,anchors=build(spec['gender'],spec['hair'],spec['stature'])
   print(key,[(p['name'],len(p['f'])) for p in pieces],flush=True)
   lods=[]

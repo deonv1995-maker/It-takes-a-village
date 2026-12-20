@@ -11,3 +11,7 @@ Build from repository root using `python tools/build_character_pilot.py` (NumPy,
 ## Alpha 11E.1a — neckline and tunic clearance
 
 The owner identified a raised collar ring and the apparent upturned lower robe in the live mobile preview. A separate collar surface and inward-wound garment rings caused the visible fitting/lighting artifacts; cloth simulation would not correct them. The upper shell is now clipped to clean neck and sleeve boundaries, the male tunic shares its clipped waist vertices with a downward extension, and the belt fits that cross section. Both LODs are regenerated; trousers and boots have controlled overlaps. No cloth simulation or gameplay/rig changes. Static render and winding regression checks gate the isolated pilot.
+
+## Alpha 11E.2 — female master review
+
+The male pilot approved after 11E.1a is retained byte-for-byte. The female dress now extends from the actual fitted torso boundary, rather than a disconnected skirt ring. The linen apron samples the dress surface; the belt is fitted to the waist, and neckline/cuff color is integrated into the garment surface. Both female LODs and the four view renders are regenerated. `python tools/build_character_pilot.py pilot-woman` and `blender -b -t 4 --python-exit-code 1 -P tools/render_character_pilot.py -- pilot-woman` allow isolation of an approved character from further work. See the first-person parity requirements in `docs/character-art-direction.md`. Still static review, not an approved rig or animation replacement.
