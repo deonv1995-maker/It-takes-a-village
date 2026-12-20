@@ -1,12 +1,12 @@
 {
   "version": 1,
   "models": {
-    "red-deer-stag": {"surfacePass":"fur","label":"Red deer — stag","species":"red-deer","variant":"stag","habitats":["woodland-edge","river-meadow"],"description":"Tall stag, branching antlers, tapering legs, warm russet coat and pale rump."},
+    "red-deer-stag": {"anatomyPass":{"voxel":[0.01,0.016],"triangles":[1850,950]},"surfacePass":"fur","label":"Red deer — stag","species":"red-deer","variant":"stag","habitats":["woodland-edge","river-meadow"],"description":"Tall stag, branching antlers, tapering legs, warm russet coat and pale rump."},
     "red-deer-doe": {"label":"Red deer — doe","species":"red-deer","variant":"doe","scale":0.9,"habitats":["woodland-edge","river-meadow"],"description":"Antlerless deer with a slender neck, rounded haunches and softer tawny coat."},
     "brown-hare": {"label":"Brown hare","species":"brown-hare","variant":"adult","habitats":["meadow","woodland-floor"],"description":"Long, swept ears, folded powerful hind legs and mottled brown fur."},
-    "european-rabbit": {"surfacePass":"fur","label":"European rabbit","species":"european-rabbit","variant":"adult","scale":0.70,"habitats":["meadow","woodland-edge"],"description":"Compact grey-brown rabbit with rounded shorter ears, folded hind legs and a soft pale tail."},
+    "european-rabbit": {"anatomyPass":{"voxel":[0.0045,0.007],"triangles":[1850,850],"smooth":6},"surfacePass":"fur","label":"European rabbit","species":"european-rabbit","variant":"adult","scale":0.70,"habitats":["meadow","woodland-edge"],"description":"Compact grey-brown rabbit with rounded shorter ears, folded hind legs and a soft pale tail."},
     "red-fox": {"label":"Red fox","species":"red-fox","variant":"adult","habitats":["woodland-edge","scrub"],"description":"Pointed muzzle, dark stocking feet, cream underside and a broad white-tipped tail."},
-    "grey-wolf": {"label":"Grey wolf","species":"grey-wolf","variant":"adult","habitats":["deep-woodland","upland"],"description":"Broad chest, long muzzle, upright ears and a tapered grey tail."},
+    "grey-wolf": {"surfacePass":"fur","anatomyPass":{"voxel":[0.006,0.009],"triangles":[2400,1100]},"label":"Grey wolf","species":"grey-wolf","variant":"adult","habitats":["deep-woodland","upland"],"description":"Broad chest, long muzzle, upright ears and a tapered grey tail."},
     "wild-boar": {"label":"Wild boar","species":"wild-boar","variant":"adult","habitats":["deep-woodland","woodland-floor"],"description":"Heavy shoulders, dark bristled back, cloven hooves, broad snout and curved tusks."},
     "badger": {"label":"Badger","species":"badger","variant":"adult","habitats":["woodland-floor","scrub"],"description":"Low stocky silhouette, dark digging feet, pale head and characteristic dark facial stripes."}
   },

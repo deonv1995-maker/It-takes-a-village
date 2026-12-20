@@ -5,6 +5,7 @@ from PIL import Image
 from pathlib import Path
 from gltf_asset import write_glb
 from surface_atlas import make_atlas
+from anatomy import fuse_body
 ROOT=Path(__file__).resolve().parents[1]
 def make_fur_texture(path):
     path.parent.mkdir(parents=True,exist_ok=True)
@@ -22,7 +23,9 @@ def build_models(out,recipes,builders,texture,kind,generator,material,triangle_b
         lods=[];bounds=None;anchors=None
         new_texture=atlas if spec.get('surfacePass') else texture
         for lod in range(2):
-            a=builders[key](lod);assert bool(a.surface)==bool(spec.get('surfacePass'));m=a.mesh;scale=spec.get("scale",1);p=np.array(m.p)*scale;ground=p[:,1].min() if grounded else 0;p[:,1]-=ground
+            a=builders[key](lod);assert bool(a.surface)==bool(spec.get('surfacePass'))
+            topology=fuse_body(a,spec['anatomyPass'],lod) if spec.get('anatomyPass') else None
+            m=a.mesh;scale=spec.get("scale",1);p=np.array(m.p)*scale;ground=p[:,1].min() if grounded else 0;p[:,1]-=ground
             m.p=p.tolist();pmin,pmax=p.min(axis=0),p.max(axis=0)
             assert np.isfinite(p).all() and np.isfinite(m.n).all()
             assert np.all(np.linalg.norm(m.n,axis=1)>.98)
@@ -32,7 +35,9 @@ def build_models(out,recipes,builders,texture,kind,generator,material,triangle_b
                 bounds={'min':pmin.round(6).tolist(),'max':pmax.round(6).tolist()}
                 anchors={k:[round(v*scale-(ground if i==1 else 0),6) for i,v in enumerate(q)] for k,q in a.anchors.items()}
             model=write_glb(out/'models'/f'{key}-lod{lod}.glb',[m],[{'name':material,'pbrMetallicRoughness':{'baseColorTexture':{'index':0},'metallicFactor':0,'roughnessFactor':.89}}],[('character-surface-atlas-v1' if spec.get('surfacePass') else texture_name,new_texture,'image/jpeg')],[{'wrapS':10497,'wrapT':10497,'minFilter':9987,'magFilter':9729}],[{'source':0,'sampler':0}],generator,key,ROOT)
-            model['lod']=lod;lods.append(model)
+            model['lod']=lod
+            if topology:model['anatomy']=topology
+            lods.append(model)
             print(key,lod,model['triangles'],model['bytes'])
         assert lods[0]['triangles']<=triangle_budget and lods[1]['triangles']<lods[0]['triangles']*.72
         assert all(all(bounds['min'][i]-.05<=a[i]<=bounds['max'][i]+.05 for i in range(3)) for a in anchors.values())

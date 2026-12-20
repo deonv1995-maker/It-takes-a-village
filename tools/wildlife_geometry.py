@@ -32,9 +32,9 @@ BADGER=palette((.20,.21,.20),(.41,.42,.39),(.15,.14,.13))
 
 class Animal:
     def __init__(self,lod,surface=None):
-        self.mesh=Mesh();self.lod=lod;self.anchors={};self.surfaces={};self.surface=surface
+        self.mesh=Mesh();self.lod=lod;self.anchors={};self.surfaces=[];self.surface=surface;self.anatomy_colour=None
     def anchor(self,key,p):self.anchors[key]=list(p)
-    def loft(self,profile,colour,sides=14,surface=None):
+    def loft(self,profile,colour,sides=14,surface=None,join=True):
         """Profile rows: x,y,z, lateral radius, orthogonal radius.
         Normals are area-weighted, with a continuous shading field; not solid
         primitives stuck together as toys. Ends are capped at the authored rings.
@@ -103,12 +103,13 @@ class Animal:
                 self.mesh.tri(*(start+i for i in ids))
         else:
             for a,b,c in faces:self.mesh.tri(start+a,start+b,start+c)
-    def ellipsoid(self,c,r,colour,sides=12,surface=None):
+        self.surfaces.append({'start':start,'end':len(self.mesh.p),'material':material,'join':join})
+    def ellipsoid(self,c,r,colour,sides=12,surface=None,join=True):
         x,y,z=c;rx,ry,rz=r
         profile=[]
         for angle in [-math.pi/2+.025,-math.pi/3,-math.pi/6,0,math.pi/6,math.pi/3,math.pi/2-.025]:
             profile.append((x,y,z+rz*math.sin(angle),rx*math.cos(angle),ry*math.cos(angle)))
-        self.loft(profile,colour,sides,surface)
+        self.loft(profile,colour,sides,surface,join)
     def limb(self,key,profile,colour,foot='paw'):
         self.loft(profile,colour,12 if self.surface else 10)
         for i,n in enumerate(['root','upper','joint','lower','ankle','contact']):
@@ -133,12 +134,17 @@ class Animal:
     def ear(self,key,profile,outer,inside=(.58,.34,.27)):
         def paint(p,n,f):
             return blend(outer,inside,max(0,n[2])*.8) if f<.92 else blend(outer,DARK,.25)
-        self.loft(profile,paint,12 if self.surface else 10);self.anchor(key+'.base',profile[0][:3]);self.anchor(key+'.tip',profile[-1][:3])
+        self.loft(profile,paint,12 if self.surface else 10,join=False);self.anchor(key+'.base',profile[0][:3]);self.anchor(key+'.tip',profile[-1][:3])
     def antler(self,rows):
         self.loft([(*p,r,r) for p,r in rows],palette((.67,.58,.42),HORN,(.40,.31,.22)),8,'horn' if self.surface else None)
 
 def deer(lod,stag,surface=None):
     a=Animal(lod,surface);coat=DEER if stag else DOE
+    def body_colour(p,n,f):
+        c=coat(p,n,f)
+        c=blend(c,CREAM,max(0,min(1,(p[2]-.57)/.38))*(.25+.4*max(0,-n[1])))
+        return blend(c,(.18,.12,.08),max(0,min(1,(.25-p[1])/.25))*.72)
+    a.anatomy_colour=body_colour
     # A long back, warmer flanks, tucked belly and rounded rump.
     a.loft([(0,.85,-.68,.025,.055),(0,.88,-.56,.205,.245),(0,.91,-.36,.245,.29),(0,.91,-.10,.221,.27),(0,.94,.19,.226,.285),(0,.97,.37,.21,.29),(0,.98,.52,.14,.215),(0,.99,.58,.037,.09)],coat,18)
     # Neck arcs forward, narrows into the skull. Stag has a fuller throat.
@@ -156,11 +162,11 @@ def deer(lod,stag,surface=None):
             a.antler([((s*.052,1.51,.59),.033),((s*.070,1.63,.58),.029),((s*.13,1.75,.51),.023),((s*.19,1.86,.42),.018),((s*.235,1.99,.37),.012),((s*.26,2.08,.40),.003)])
             for b in [[((s*.087,1.67,.55),.022),((s*.12,1.73,.70),.015),((s*.14,1.84,.76),.003)],[((s*.15,1.79,.48),.018),((s*.24,1.87,.57),.012),((s*.28,1.96,.58),.003)],[((s*.21,1.93,.39),.014),((s*.33,2.00,.33),.009),((s*.35,2.08,.34),.003)]]:
                 a.antler(b)
-    a.loft([(0,.98,-.59,.072,.050),(0,.91,-.72,.078,.045),(0,.82,-.78,.052,.032),(0,.76,-.80,.007,.008)],palette((.33,.19,.09),(.50,.34,.16),(.85,.76,.52)),12)
+    a.loft([(0,.98,-.59,.072,.050),(0,.91,-.72,.078,.045),(0,.82,-.78,.052,.032),(0,.76,-.80,.007,.008)],palette((.33,.19,.09),(.50,.34,.16),(.85,.76,.52)),12,join=False)
     a.anchor('tail',(0,.98,-.59));return a
 
-def canid(lod,wolf):
-    a=Animal(lod)
+def canid(lod,wolf,surface=None):
+    a=Animal(lod,surface)
     if wolf:
         coat=WOLF;S=1.0;chest=.60;top=.83;body=.61;tailbase=.66;headY=.86;headZ=.67
     else:
@@ -171,6 +177,12 @@ def canid(lod,wolf):
         c=coat(p,n,f)
         if wolf:return blend(c,(.10,.105,.097),max(0,n[1])*.40)
         return blend(c,(.91,.83,.67),max(0,-n[1])*.68)
+    def body_colour(p,n,f):
+        c=mark(p,n,f)
+        c=blend(c,(.10,.10,.085) if wolf else (.052,.039,.027),max(0,min(1,(.52*S-p[1])/(.32*S)))*.84)
+        c=blend(c,CREAM,max(0,min(1,(p[2]-.55*S)/(.48*S)))*max(0,-n[1])*.6)
+        return blend(c,(.10,.10,.08) if wolf else (.88,.82,.66),max(0,min(1,(-p[2]/S-1.15)/.4)))
+    a.anatomy_colour=body_colour
     loft([(0,.63,-.69,.035,.05),(0,.66,-.55,.18,.19),(0,.68,-.32,.19,.172),(0,.67,-.08,.17,.15),(0,.68,.18,.21,.22),(0,.70,.40,.22,.24),(0,.71,.52,.13,.17),(0,.72,.58,.036,.06)],mark,18)
     loft([(0,.69,.28,.09,.10),(0,.73,.40,.17,.19),(0,.79,.45,.17,.19),(0,.85,.57,.14,.15),(0,.87,.64,.095,.105)],mark,16)
     a.anchor('spine',q((0,.7,0)));a.anchor('neck',q((0,.79,.45)));a.anchor('head',q((0,.86,.65)))
@@ -213,6 +225,7 @@ def boar(lod):
 
 def hare(lod,rabbit=False,surface=None):
     a=Animal(lod,surface);coat=palette((.25,.24,.19),(.41,.37,.29),(.76,.70,.57)) if rabbit else HARE
+    a.anatomy_colour=coat
     a.loft([(0,.22,-.30,.025,.044),(0,.25,-.23,.15,.17),(0,.27,-.10,.158,.20),(0,.25,.055,.123,.147),(0,.27,.17,.094,.118),(0,.29,.21,.035,.052)],coat,18)
     a.loft([(0,.28,.12,.08,.085),(0,.36,.18,.085,.093),(0,.40,.24,.078,.081)],coat,12)
     a.loft([(0,.39,.16,.037,.047),(0,.41,.23,.087,.084),(0,.40,.30,.082,.069),(0,.365,.37,.044,.041),(0,.35,.405,.030,.027)],coat,16)
@@ -221,7 +234,7 @@ def hare(lod,rabbit=False,surface=None):
     for s,k in [(-1,'L'),(1,'R')]:
         ear=[(s*.039,.45,.23,.026,.017),(s*.059,.51,.21,.039,.022),(s*.074,.57,.18,.041,.020),(s*.078,.61,.16,.026,.014),(s*.081,.62,.157,.005,.005)] if rabbit else [(s*.039,.45,.23,.026,.017),(s*.059,.53,.197,.036,.022),(s*.077,.65,.145,.032,.017),(s*.092,.74,.113,.020,.009),(s*.097,.774,.108,.004,.003)]
         a.ear('ear.'+k,ear,(.33,.29,.22) if rabbit else (.40,.29,.17),(.65,.43,.36))
-        a.ellipsoid((s*.10,.18,-.16),(.092,.15,.15),coat,12)
+        a.ellipsoid((s*.073,.18,-.16),(.105,.128,.140),coat,12) if surface else a.ellipsoid((s*.10,.18,-.16),(.092,.15,.15),coat,12)
         for n,rows in [('front',[(s*.071,.29,.145,.035,.045),(s*.080,.16,.17,.027,.027),(s*.080,.070,.185,.021,.026),(s*.080,.035,.24,.026,.029)]),('hind',[(s*.105,.29,-.16,.081,.10),(s*.13,.15,-.085,.052,.057),(s*.13,.075,-.16,.036,.039),(s*.13,.035,-.09,.039,.041)])]:
             if surface:
                 # Keep the thigh and the shoulder rooted inside the torso.
@@ -249,4 +262,4 @@ def badger(lod):
             a.limb(name+'.'+k,[(s*.075,.285,zz,.04,.04),(s*.113,.215,zz,.070,.074),(s*.13,.14,zz+.015,.06,.064),(s*.14,.065,zz+.035,.047,.049)],solid((.09,.088,.08)),'paw')
     a.loft([(0,.30,-.39,.071,.063),(0,.24,-.51,.057,.061),(0,.21,-.63,.013,.014)],BADGER,12);a.anchor('tail',(0,.29,-.39));return a
 
-BUILDERS={'red-deer-stag':lambda l,surface=None:deer(l,True,surface),'red-deer-doe':lambda l:deer(l,False),'red-fox':lambda l:canid(l,False),'grey-wolf':lambda l:canid(l,True),'wild-boar':boar,'brown-hare':hare,'european-rabbit':lambda l,surface=None:hare(l,True,surface),'badger':badger}
+BUILDERS={'red-deer-stag':lambda l,surface=None:deer(l,True,surface),'red-deer-doe':lambda l:deer(l,False),'red-fox':lambda l:canid(l,False),'grey-wolf':lambda l,surface=None:canid(l,True,surface),'wild-boar':boar,'brown-hare':hare,'european-rabbit':lambda l,surface=None:hare(l,True,surface),'badger':badger}

@@ -287,6 +287,17 @@
       ]
     },
     "pig-sow": {
+      "surfacePass": "skin",
+      "anatomyPass": {
+        "voxel": [
+          0.009,
+          0.014
+        ],
+        "triangles": [
+          2100,
+          1050
+        ]
+      },
       "label": "Farm sow",
       "species": "pig",
       "variant": "sow",
@@ -294,18 +305,18 @@
       "housing": "pigsty",
       "description": "Rounded domestic pig with muted pink skin, floppy ears, broad rooting snout and curled tail.",
       "kind": "livestock",
-      "width": 0.5997,
+      "width": 0.5994,
       "depth": 1.9345,
       "height": 0.8166,
       "bounds": {
         "min": [
-          -0.29986,
+          -0.299672,
           0.0,
           -0.739761
         ],
         "max": [
-          0.29986,
-          0.816584,
+          0.299721,
+          0.816563,
           0.967257
         ]
       },
@@ -480,28 +491,46 @@
       },
       "model": {
         "path": "art/livestock/models/pig-sow-lod0.glb",
-        "triangles": 2956,
-        "vertices": 1530,
-        "bytes": 89912,
-        "sha256": "b896a3768ff347c615079c4586e7750205b775d855ea5eb76ec7546ce0f10fa3",
-        "lod": 0
+        "triangles": 3952,
+        "vertices": 2129,
+        "bytes": 155672,
+        "sha256": "873f7ac606362f368958ecc762a8b538a604ddf81ebb58497ad1b97bf3ed380e",
+        "lod": 0,
+        "anatomy": {
+          "bodyVertices": 1052,
+          "bodyTriangles": 2100,
+          "sourceVolumes": 7,
+          "method": "voxel-union-decimate"
+        }
       },
       "lods": [
         {
           "path": "art/livestock/models/pig-sow-lod0.glb",
-          "triangles": 2956,
-          "vertices": 1530,
-          "bytes": 89912,
-          "sha256": "b896a3768ff347c615079c4586e7750205b775d855ea5eb76ec7546ce0f10fa3",
-          "lod": 0
+          "triangles": 3952,
+          "vertices": 2129,
+          "bytes": 155672,
+          "sha256": "873f7ac606362f368958ecc762a8b538a604ddf81ebb58497ad1b97bf3ed380e",
+          "lod": 0,
+          "anatomy": {
+            "bodyVertices": 1052,
+            "bodyTriangles": 2100,
+            "sourceVolumes": 7,
+            "method": "voxel-union-decimate"
+          }
         },
         {
           "path": "art/livestock/models/pig-sow-lod1.glb",
-          "triangles": 1636,
-          "vertices": 870,
-          "bytes": 52944,
-          "sha256": "92f1b6a146fdae1fefc24242aee9fe6962c1d6e1d61cbd9b7353c5c601535260",
-          "lod": 1
+          "triangles": 2148,
+          "vertices": 1227,
+          "bytes": 105188,
+          "sha256": "1c17588c31a71fde68009853261d5ab486c7609edd53a22478789a9beb535b81",
+          "lod": 1,
+          "anatomy": {
+            "bodyVertices": 527,
+            "bodyTriangles": 1050,
+            "sourceVolumes": 7,
+            "method": "voxel-union-decimate"
+          }
         }
       ]
     },
@@ -953,6 +982,16 @@
       ]
     },
     "bull": {
+      "anatomyPass": {
+        "voxel": [
+          0.012,
+          0.019
+        ],
+        "triangles": [
+          2350,
+          1100
+        ]
+      },
       "surfacePass": "fur",
       "label": "Bull",
       "species": "cattle",
@@ -1157,28 +1196,46 @@
       },
       "model": {
         "path": "art/livestock/models/bull-lod0.glb",
-        "triangles": 3672,
-        "vertices": 2077,
-        "bytes": 151700,
-        "sha256": "65affd2def4b7bb9d717e4009a01e2a468741d12411871d24a0e01097fb83184",
-        "lod": 0
+        "triangles": 4394,
+        "vertices": 2362,
+        "bytes": 168576,
+        "sha256": "b6277321affa26a92d8b3299db3f08bacbf7d54bc8439fc07cafa86db245c82a",
+        "lod": 0,
+        "anatomy": {
+          "bodyVertices": 1177,
+          "bodyTriangles": 2350,
+          "sourceVolumes": 8,
+          "method": "voxel-union-decimate"
+        }
       },
       "lods": [
         {
           "path": "art/livestock/models/bull-lod0.glb",
-          "triangles": 3672,
-          "vertices": 2077,
-          "bytes": 151700,
-          "sha256": "65affd2def4b7bb9d717e4009a01e2a468741d12411871d24a0e01097fb83184",
-          "lod": 0
+          "triangles": 4394,
+          "vertices": 2362,
+          "bytes": 168576,
+          "sha256": "b6277321affa26a92d8b3299db3f08bacbf7d54bc8439fc07cafa86db245c82a",
+          "lod": 0,
+          "anatomy": {
+            "bodyVertices": 1177,
+            "bodyTriangles": 2350,
+            "sourceVolumes": 8,
+            "method": "voxel-union-decimate"
+          }
         },
         {
           "path": "art/livestock/models/bull-lod1.glb",
-          "triangles": 1820,
-          "vertices": 1136,
-          "bytes": 99208,
-          "sha256": "c6a8cbd8ca391865485a3a91c2f433289f247753a0c56a774d51565dfc1afee8",
-          "lod": 1
+          "triangles": 2274,
+          "vertices": 1302,
+          "bytes": 109240,
+          "sha256": "198202dfa8dfbccaac73e867201933534da875d774e740e9b89d4e0a8ff74420",
+          "lod": 1,
+          "anatomy": {
+            "bodyVertices": 552,
+            "bodyTriangles": 1100,
+            "sourceVolumes": 8,
+            "method": "voxel-union-decimate"
+          }
         }
       ]
     },

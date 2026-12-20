@@ -146,3 +146,7 @@ The altar and council seating now have approximately 1.3 m of clear space behind
 ### Character surface refinement — Alpha 11D.4a
 
 First review subset: red deer stag, European rabbit, bull, rooster, village woman and blacksmith. Both LODs share a compact eight-surface atlas with cylindrical profile UVs and matched seam normals, finer coat/feather detail, skin and hair separation, woven cloth and leather, smoother major profiles and subtle garment folds. Existing animated source models and clips are intentionally unchanged while the new appearance is reviewed. The remaining presets adopt the surface system in a later pass.
+
+### Continuous animal anatomy — Alpha 11D.4b
+
+Stag, European rabbit, grey wolf, bull and sow use the opt-in anatomy stage. Authored anatomical volumes are voxel-unioned, softened and decimated in Blender, with continuous model-space surface mapping and coat markings. The exported body is one closed connected triangle mesh, and small features retain the original geometry and anchors. Blender must be on PATH to rebuild the selected variants. Static review assets only: animated sources, rigs and loops are unchanged.

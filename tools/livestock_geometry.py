@@ -86,13 +86,16 @@ def poultry(lod,rooster,surface=None):
         loft(a,rows,tail,10)
     anchors(a,(0,.31,0),(0,.39,.164),(0,nh,.266),(0,.33,-.166));return a
 
-def pig(lod,boar):
-    a=Animal(lod)
+def pig(lod,boar,surface=None):
+    a=Animal(lod,surface)
     coat=palette((.42,.19,.15),(.79,.43,.36),(.88,.58,.49)) if not boar else palette((.19,.135,.104),(.48,.30,.20),(.63,.44,.32))
     def skin(p,n,f):
         # Distinct domestic pigmentation; patch pattern follows continuous coordinates.
         patch=math.sin(p[2]*7+p[0]*11)+.46*math.cos(p[1]*9-p[0]*7)
         return blend(coat(p,n,f),(.17,.12,.09),max(0,min(1,(patch-.72)*1.9))*(.83 if boar else .25))
+    def body_colour(p,n,f):
+        return blend(skin(p,n,f),(.60,.32,.25),max(0,min(1,(p[2]-.80)/.20)))
+    a.anatomy_colour=body_colour
     loft(a,[(0,.46,-.69,.052,.079),(0,.48,-.56,.243,.294),(0,.51,-.30,.30,.337),(0,.52,.03,.319,.352),(0,.54,.32,.285,.318),(0,.56,.49,.20,.237),(0,.55,.60,.075,.109)],skin,20)
     loft(a,[(0,.55,.38,.105,.12),(0,.55,.54,.208 if boar else .186,.219),(0,.51,.71,.169,.163),(0,.455,.85,.115,.107),(0,.433,.975,.105,.075)],coat,18)
     # Pale flattened rooting disc; dark inset nostrils.
@@ -109,7 +112,7 @@ def pig(lod,boar):
     for i in range(15):
         t=math.tau*i/14
         rows.append((.002+.069*math.sin(t),.652-.069*math.cos(t),-.75-.002*i,.021-.012*i/14,.020-.011*i/14))
-    loft(a,rows,coat,8)
+    a.loft(rows,coat,8,join=False)
     anchors(a,(0,.54,0),(0,.55,.49),(0,.55,.62),(0,.555,-.62));return a
 
 def cattle(lod,bull,surface=None):
@@ -121,6 +124,12 @@ def cattle(lod,bull,surface=None):
         patch=math.sin(5.1*z+2*x+1.5*y)+.48*math.cos(8.7*x-2.8*z+1.6*y)+.27*math.sin(11*z+5*x)
         threshold=1.15 if bull else .39
         return blend(base(p,n,f),(.85,.81,.67),max(0,min(1,(patch-threshold)*3.6)))
+    def body_colour(p,n,f):
+        c=coat(p,n,f)
+        white=max(0,min(1,(.12-abs(p[0]))*10))*max(0,min(1,(p[2]-.95)/.45))
+        c=blend(c,(.86,.81,.67),white*(.35 if bull else .91))
+        return blend(c,(.83,.79,.65),max(0,min(1,(.25-p[1])/.25))*(.35 if bull else .76))
+    a.anatomy_colour=body_colour
     depth=.40 if bull else .36
     loft(a,[(0,.99,-1.04,.044,.073),(0,.99,-.91,.30,.37),(0,1.02,-.58,.38,.42),(0,1.035,-.20,.375,.435),(0,1.12 if bull else 1.08,.23,.38 if bull else .34,depth+.05),(0,1.22 if bull else 1.14,.53,.39 if bull else .30,.43 if bull else .34),(0,1.13,.74,.24,.29),(0,1.11,.82,.07,.13)],coat,20)
     loft(a,[(0,1.10,.46,.069,.075),(0,1.14,.66,.25 if bull else .175,.24),(0,1.15,.76,.28 if bull else .215,.30),(0,1.21,.96,.225 if bull else .165,.217),(0,1.22,1.10,.13,.15)],base,18)
@@ -148,7 +157,7 @@ def cattle(lod,bull,surface=None):
             for z in [-.62,-.43]:
                 loft(a,[(x,.487,z,.030,.030),(x,.42,z,.025,.024),(x,.382,z,.014,.017)],udder,8)
     tail=[(0,1.10,-.88,.044,.041),(0,.91,-1.06,.031,.033),(0,.64,-1.075,.023,.023),(0,.37,-1.08,.018,.02),(0,.28,-1.105,.036,.035),(0,.17,-1.11,.013,.019)]
-    loft(a,tail,base,10)
+    a.loft(tail,base,10,join=False)
     anchors(a,(0,1.05,0),(0,1.15,.76),(0,1.3,1.13),(0,1.1,-.88));return a
 
 def sheep(lod,ram):
@@ -249,7 +258,7 @@ def equine(lod,donkey):
 
 BUILDERS={
  'hen':lambda l:poultry(l,False),'rooster':lambda l,surface=None:poultry(l,True,surface),
- 'pig-sow':lambda l:pig(l,False),'pig-boar':lambda l:pig(l,True),
+ 'pig-sow':lambda l,surface=None:pig(l,False,surface),'pig-boar':lambda l:pig(l,True),
  'cow':lambda l:cattle(l,False),'bull':lambda l,surface=None:cattle(l,True,surface),
  'ewe':lambda l:sheep(l,False),'ram':lambda l:sheep(l,True),
  'goat':goat,'horse':lambda l:equine(l,False),'donkey':lambda l:equine(l,True)

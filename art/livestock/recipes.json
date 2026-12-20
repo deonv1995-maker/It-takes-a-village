@@ -3,10 +3,10 @@
   "models": {
     "hen": {"label":"Brown hen","species":"chicken","variant":"hen","scale":0.88,"housing":"chicken-coop","description":"Warm brown feathered hen, low comb, compact folded wings and three forward toes."},
     "rooster": {"surfacePass":"feather","label":"Rooster","species":"chicken","variant":"rooster","housing":"chicken-coop","description":"Rust-red hackles, tall serrated comb, paired wattles and sweeping dark green tail feathers."},
-    "pig-sow": {"label":"Farm sow","species":"pig","variant":"sow","scale":0.94,"housing":"pigsty","description":"Rounded domestic pig with muted pink skin, floppy ears, broad rooting snout and curled tail."},
+    "pig-sow": {"surfacePass":"skin","anatomyPass":{"voxel":[0.009,0.014],"triangles":[2100,1050]},"label":"Farm sow","species":"pig","variant":"sow","scale":0.94,"housing":"pigsty","description":"Rounded domestic pig with muted pink skin, floppy ears, broad rooting snout and curled tail."},
     "pig-boar": {"label":"Farm boar","species":"pig","variant":"boar","scale":1.04,"housing":"pigsty","description":"Heavy male domestic pig with darker markings, broad shoulders and a curled tail."},
     "cow": {"label":"Dairy cow","species":"cattle","variant":"cow","housing":"cowshed","description":"Chestnut-and-cream markings, broad muzzle, short horns and a small udder."},
-    "bull": {"surfacePass":"fur","label":"Bull","species":"cattle","variant":"bull","scale":1.04,"housing":"cowshed","description":"Dark brown bull with heavier forequarters, more prominent horns and a deep dewlap."},
+    "bull": {"anatomyPass":{"voxel":[0.012,0.019],"triangles":[2350,1100]},"surfacePass":"fur","label":"Bull","species":"cattle","variant":"bull","scale":1.04,"housing":"cowshed","description":"Dark brown bull with heavier forequarters, more prominent horns and a deep dewlap."},
     "ewe": {"label":"Wool sheep","species":"sheep","variant":"ewe","housing":"sheepfold","description":"Cream fleece, rounded locks, slender dark legs and a soft drooping tail."},
     "ram": {"label":"Ram","species":"sheep","variant":"ram","scale":1.07,"housing":"sheepfold","description":"Wool-coated male with a broad head and paired curling horns."},
     "goat": {"label":"Farm goat","species":"goat","variant":"adult","housing":"sheepfold","description":"Lean tan goat with a dark dorsal stripe, beard, swept horns and an upright tail."},
