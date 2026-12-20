@@ -138,3 +138,7 @@ Expanded the animation studies to 10 model sets with 24 clips and both LODs. Add
 ### Architecture access — Alpha 11D.3
 
 The manor has a 16-tread timber stair, real cutout, upper landing and guardrails. The shared benchmark resolves reachable elevated floor zones from the current foot height instead of automatically snapping to the highest surface. Tavern and market staff areas, the trading post and kitchen side entrances, and the council and chapel benches were corrected. The village location selector includes the manor entrance and staircase; the architecture gallery includes a cutaway. See docs/asset-review-backlog.md for remaining work.
+
+### Civic clearance follow-up — Alpha 11D.3.1
+
+The altar and council seating now have approximately 1.3 m of clear space behind them, accessible from either side. Town test shortcuts and regression checks cover both rear aisles.

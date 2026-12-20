@@ -165,14 +165,17 @@ def build_civic(key,r):
    p.add(gable(3.1,.90,'plaster',.07),(0,2.97,5.73))
    p.box('masonry',(0,.12,4.67),(3.28,.24,1.58));zones.append(dict(x=0,z=4.67,width=3.28,depth=1.58,height=.24))
    p.box('masonry',(0,.064,5.67),(3.34,.13,.46));p.box('masonry',(0,.12,5.48),(3.32,.18,.44))
-   # Council table across far end, tiered speaker platform and public benches.
-   p.box('planks',(0,.33,-2.98),(5.10,.26,1.53));zones.append(dict(x=0,z=-2.98,width=5.10,depth=1.53,height=.46))
-   coll.append(table(p,0,-3.10,3.91,.86,.46))
-   for x in [-1.37,0,1.37]:coll.append(seat(p,x,-3.70,.84,.34,.46,True))
+   # Council dais includes a full circulation aisle behind the councillors.
+   # Furniture, collision and work anchors use the same dimensions.
+   table_z=-1.55;chair_z=table_z-.8;lectern_z=-.50
+   dais_back=-d/2+.15;dais_front=-.77;dais_z=(dais_back+dais_front)/2;dais_depth=dais_front-dais_back
+   p.box('planks',(0,.33,dais_z),(6.80,.26,dais_depth));zones.append(dict(x=0,z=dais_z,width=6.80,depth=dais_depth,height=.46))
+   coll.append(table(p,0,table_z,3.91,.86,.46))
+   for x in [-1.37,0,1.37]:coll.append(seat(p,x,chair_z,.84,.34,.46,True))
    for x in [-2.57,2.57]:
-    for z in [-.37,1.03,2.38]:coll.append(seat(p,x,z,2.24,.40,fy,True,math.pi))
-   p.box('planks',(0,1.07,-.99),(.69,.16,.49));p.beam((0,fy,-.99),(0,.99,-.99),.16,.25);coll.append(collider(0,-.99,.69,.49))
-   stations=[anchor('council-table',0,-3.10),anchor('speaker-lectern',0,-.99),anchor('public-seating',2.57,1.03)]
+    for z in [.35,1.60,2.85]:coll.append(seat(p,x,z,2.24,.40,fy,True,math.pi))
+   p.box('planks',(0,1.07,lectern_z),(.69,.16,.49));p.beam((0,fy,lectern_z),(0,.99,lectern_z),.16,.25);coll.append(collider(0,lectern_z,.69,.49))
+   stations=[anchor('council-table',0,table_z),anchor('speaker-lectern',0,lectern_z),anchor('public-seating',2.57,1.60)]
   elif k=='chapel':
    coll+=arch_portal(p,d/2,fy,r['wallHeight'])
    # Open belfry above the ridge with square shingled spire.
@@ -190,11 +193,14 @@ def build_civic(key,r):
    p.beam((-.79,top-.18,z),(.79,top-.18,z),.13,.14)
    lathe(p,'iron',(0,lower+.22,z),[(0,.46),(.06,.47),(.18,.34),(.57,.21),(.62,.11),(.74,.09)],14,(.79,.61,.34),False)
    h=top+1.87
+   # Move the altar forward, opening a continuous vestry-side passage.
+   altar_z=-2.10;altar_width=1.78;altar_depth=.87
    for x in [-1.57,1.57]:
-    for zz in [-.95,.22,1.39,2.56]:coll.append(seat(p,x,zz,1.86,.42,fy,True,math.pi))
-   p.box('masonry',(0,.32,-3.03),(2.68,.25,1.38));zones.append(dict(x=0,z=-3.03,width=2.68,depth=1.38,height=.445))
-   p.box('masonry',(0,.88,-3.0),(1.55,.88,.68));p.box('masonry',(0,1.37,-3.0),(1.78,.16,.87));coll.append(collider(0,-3.0,1.78,.87))
-   for x in [-.56,.56]:p.box('linen',(x,1.53,-3.0),(.08,.18,.08),(.98,.94,.74))
-   stations=[anchor('altar',0,-3.0),anchor('pews',1.57,.48),anchor('bell-tower',0,z)]
+    for zz in [-.55,.60,1.75,2.90]:coll.append(seat(p,x,zz,1.86,.42,fy,True,math.pi))
+   platform_back=-d/2+.15;platform_front=-.96;platform_z=(platform_back+platform_front)/2;platform_depth=platform_front-platform_back
+   p.box('masonry',(0,.32,platform_z),(4.80,.25,platform_depth));zones.append(dict(x=0,z=platform_z,width=4.80,depth=platform_depth,height=.445))
+   p.box('masonry',(0,.88,altar_z),(1.55,.88,.68));p.box('masonry',(0,1.37,altar_z),(altar_width,.16,altar_depth));coll.append(collider(0,altar_z,altar_width,altar_depth))
+   for x in [-.56,.56]:p.box('linen',(x,1.53,altar_z),(.08,.18,.08),(.98,.94,.74))
+   stations=[anchor('altar',0,altar_z),anchor('pews',1.57,.60),anchor('bell-tower',0,z)]
   parts+=['civic-furnishings']
  return p,dict(width=w,depth=d,floorHeight=0 if k=='market' else fy,floorZones=zones,colliders=coll,components=parts,height=h,stories=1,civic=True,stations=stations)
