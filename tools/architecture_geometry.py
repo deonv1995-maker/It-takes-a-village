@@ -174,12 +174,33 @@ def bench():
  return p
 
 def well():
- p=Part();r=.77;n=11
+ p=Part();n=12
+ # Custom wedge stones have real mortar seams and never intersect adjacent stones.
+ MATERIALS['well-water']=1.0
+ def wedge(a,b,ri,ro,y0,y1,tint):
+  def point(r,q,y):return (r*math.cos(q),y,r*math.sin(q))
+  v=[point(r,q,y) for y in (y0,y1) for r,q in ((ri,a),(ro,a),(ro,b),(ri,b))]
+  for ids,shade in [((4,5,6,7),1),((0,3,2,1),.72),((0,1,5,4),.88),((1,2,6,5),1),((2,3,7,6),.88),((3,0,4,7),.62)]:
+   p.face('masonry',[v[i] for i in ids],tint=tuple(c*shade for c in tint))
+ # Continuous dark mortar backing occupies the middle of the stone thickness.
+ # The backing never shares coplanar surfaces with the dressed stones.
+ for j in range(n):
+  a=j*math.tau/n;b=(j+1)*math.tau/n
+  wedge(a+.0002,b-.0002,.665,.865,.015,.76,(.55,.56,.53))
  for row in range(3):
   for j in range(n):
-   a=(j+.5*(row%2))*math.tau/n;p.box('masonry',(r*math.cos(a),.15+row*.255,r*math.sin(a)),(.28,.245,.46),(.90+.04*(j%3),.92,.88),yaw=-a)
+   a=(j+.5*(row%2))*math.tau/n;b=a+math.tau/n
+   wedge(a+.012,b-.012,.625,.905,.025+row*.25,.258+row*.25,(.84+.04*(j%3),.89,.83))
  for j in range(n):
-  a=j*math.tau/n;p.box('masonry',(r*math.cos(a),.81,r*math.sin(a)),(.35,.12,.49),(.98,.96,.91),yaw=-a)
+  a=j*math.tau/n;b=a+math.tau/n
+  wedge(a+.009,b-.009,.59,.94,.77,.89,(.99,.96,.91))
+ # Solid recessed basin and water surface: no view through to terrain.
+ # Water is an opaque textured art surface, avoiding reflections/render passes.
+ for j in range(n):
+  a=j*math.tau/n;b=(j+1)*math.tau/n
+  def pt(r,q,y):return (r*math.cos(q),y,r*math.sin(q))
+  p.face('masonry',[(0,.036,0),pt(.69,b,.036),pt(.69,a,.036)],tint=(.38,.44,.40))
+  p.face('well-water',[(0,.16,0),pt(.64,b,.16),pt(.64,a,.16)],tint=(.92,1,.99),normal=(0,1,0))
  for x in [-.72,.72]:p.beam((x,0,0),(x,2.58,0),.18,.19)
  p.beam((-.90,1.80,0),(.90,1.80,0),.13,.13)
  p.beam((-.14,1.8,0),(.14,1.8,0),.22,.22)

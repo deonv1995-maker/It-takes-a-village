@@ -82,9 +82,19 @@ def shovel():
 
 def hoe():
     p=Part();a,b=handle(p,1.04,.022,.01);x=b-.04
-    blade(p,[(x-.055,-.022),(x+.05,-.018),(x+.12,.14),(x+.105,.195),(x-.115,.195),(x-.105,.14)],.036)
+    # The eye/socket turns into a transverse plate. The cutting edge runs
+    # across the handle axis, so this reads as a draw hoe instead of an axe.
     shaft(p,[(x-.065,0,0),(x+.03,0,0)],[.034,.034],'iron',METAL)
-    return p,(a+.18,0,0),(x,0,.195),[1,0,0]
+    shaft(p,[(x+.008,0,0),(x+.017,0,.063),(x+.008,0,.11)],[.025,.023,.021],'iron',METAL)
+    head=Part()
+    blade(head,[(-.04,.085),(.04,.085),(.108,.154),(.114,.211),(-.114,.211),(-.108,.154)],.026)
+    # Rotate the local plate through 90 degrees about Z, preserving the handle.
+    for name,mesh in head.meshes.items():
+        target=p.meshes[name];offset=len(target.p)
+        for pos,n,uv,color in zip(mesh.p,mesh.n,mesh.uv,mesh.c):
+            target.vert(vec(x-pos[1],pos[0],pos[2]),vec(-n[1],n[0],n[2]),uv,color)
+        target.i.extend(i+offset for i in mesh.i)
+    return p,(a+.18,0,0),(x,0,.211),[1,0,0]
 
 def curved_blade(p,outer,inner,th=.025):
     """A curved strip; thickness tapers toward the tip and inner cutting edge."""

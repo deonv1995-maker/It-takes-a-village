@@ -1,19 +1,16 @@
-"""Validate published gallery asset links and rendered animation loops."""
+"""Validate the motion inspector and every model and frame sheet it references."""
 from pathlib import Path
-import json,sys
+import json,sys,hashlib,re
 from PIL import Image
 from build_animation import OUT
 dist=Path(sys.argv[1]);m=json.loads((OUT/'manifest.json').read_text());page=(dist/'animation-gallery/index.html').read_text()
 assert 'href="animation-gallery/"' in (dist/'index.html').read_text()
+assert json.loads(re.search(r'id="motion">(.*?)</script>',page,re.S)[1])==m
 for k,v in m['assets'].items():
- assert f'data-key="{k}"' in page
  for lod in v['lods']:
   name=Path(lod['path']).name
-  assert (dist/'animation-models'/name).is_file() and f'href="../animation-models/{name}"' in page
+  assert hashlib.sha256((dist/'animation-models'/name).read_bytes()).hexdigest()==lod['sha256']
  for c in v['clips']:
-  assert f'value="{c}"' in page
-  for suffix in ('','-still'):
-   img=Image.open(dist/'animation-previews'/f'{k}-{c}{suffix}.webp')
-   assert img.size==(360,300)
-   assert img.n_frames==(1 if suffix else 16)
-print('PASS four selectable models, twelve animated WebP loops, twelve stills and eight downloadable GLBs')
+  img=Image.open(dist/'animation-previews'/f'{k}-{c}-sheet.webp')
+  assert img.size==(360*6,300*(m['previewFrames']//6))
+print('PASS',len(m['assets']),'models,',sum(len(v['clips']) for v in m['assets'].values()),'frame sheets and all GLB links')

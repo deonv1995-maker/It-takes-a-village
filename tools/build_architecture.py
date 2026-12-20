@@ -21,8 +21,16 @@ def make_textures():
    out[:k]=out[:k]*(1-f)+b[k+n:k+n+k]*f;out[-k:]=out[-k:]*(1-f[::-1])+b[:k]*f[::-1];a=np.swapaxes(out,0,axis)
   Image.fromarray(np.clip(a,0,255).astype('uint8')).save(OUT/'textures'/f'{name}.jpg',quality=91,optimize=True,subsampling=0)
 
+def well_water_texture():
+ n=256;y,x=np.mgrid[0:n,0:n];x=x/n*math.tau;y=y/n*math.tau
+ v=(np.sin(5*y+1.4*np.sin(2*x))+np.sin(4*x-7*y)*.38)
+ glint=np.maximum(v-.75,0)*17
+ rgb=np.stack([34+3*v+glint,67+5*v+glint,64+4*v+glint],axis=-1)
+ Image.fromarray(rgb.clip(0,255).astype('uint8')).save(OUT/'textures/well-water.jpg',quality=92,subsampling=0)
 def export(p,key):
- names=sorted(p.meshes);materials=[{'name':n,'pbrMetallicRoughness':{'baseColorTexture':{'index':i},'metallicFactor':0,'roughnessFactor':.93},'doubleSided':True} for i,n in enumerate(names)]
+ if 'well-water' in p.meshes:well_water_texture()
+
+ names=sorted(p.meshes);materials=[{'name':n,'pbrMetallicRoughness':{'baseColorTexture':{'index':i},'metallicFactor':0,'roughnessFactor':.34 if n=='well-water' else .93},'doubleSided':True} for i,n in enumerate(names)]
  return write_glb(OUT/'models'/f'{key}.glb',[p.meshes[n] for n in names],materials,[('architecture-'+n,OUT/'textures'/f'{n}.jpg','image/jpeg') for n in names],[{'wrapS':10497,'wrapT':10497,'minFilter':9987,'magFilter':9729}],[{'source':i,'sampler':0} for i in range(len(names))],'ITAV Architecture Pack 01',key,ROOT)
 def step(p,x,z,wide=1.35):
  p.box('masonry',(x,.065,z+.23),(wide,.13,.48))
@@ -145,7 +153,7 @@ def main():
  make_prop_textures(OUT/'textures')
  for key,r in production['buildings'].items():
   part,m=build_production(key,r);manifest['buildings'][key]={'label':r['label'],'description':r['description'],**m,'model':export(part,key)}
- manifest['production']=list(production['buildings']);manifest['productionScene']=production['scene'];manifest['productionWater']=production['water'];manifest['materials'].extend(EXTRA)
+ manifest['production']=list(production['buildings']);manifest['productionScene']=production['scene'];manifest['productionWater']=production['water'];manifest['materials'].extend(EXTRA);manifest['materials'].append('well-water')
  from civic_geometry import build_civic
  civic=json.loads((OUT/'civic_recipes.json').read_text())
  for key,r in civic['buildings'].items():

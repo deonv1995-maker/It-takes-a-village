@@ -273,9 +273,9 @@
       }
     },
     "hoe": {
-      "width": 1.2,
-      "depth": 0.39,
-      "height": 0.068,
+      "width": 1.04362,
+      "depth": 0.422,
+      "height": 0.228,
       "floorHeight": 0,
       "colliders": [],
       "surfaces": {},
@@ -286,15 +286,15 @@
           -0.034
         ],
         "max": [
-          0.6,
-          0.068,
-          0.195
+          0.5203,
+          0.228,
+          0.211
         ]
       },
       "grip": {
         "position": [
           -0.34,
-          0.034,
+          0.114,
           0
         ],
         "handleAxis": [
@@ -309,8 +309,8 @@
         ],
         "workingPoint": [
           0.48000000000000004,
-          0.034,
-          0.195
+          0.114,
+          0.211
         ]
       },
       "kind": "handheld",
@@ -319,10 +319,10 @@
       "description": "Broad forged working blade and long timber handle.",
       "model": {
         "path": "art/equipment/models/hoe.glb",
-        "triangles": 136,
-        "vertices": 252,
-        "bytes": 107232,
-        "sha256": "f44bea0072dee67636186b9baec87a8cd041bc14d6f1e9842cd4bd32808b606b"
+        "triangles": 180,
+        "vertices": 332,
+        "bytes": 111028,
+        "sha256": "f18e97963822b632e1099216d1b72a65fb38ca99d86a70943c32a92098a72c0f"
       }
     },
     "sickle": {
@@ -1408,10 +1408,10 @@
       "asset": "shovel",
       "parent": "farm-tools",
       "surface": "top",
-      "localX": -0.70942,
+      "localX": -0.66957,
       "localZ": 0.406085,
       "x": -6.793915,
-      "z": 6.40942,
+      "z": 6.36957,
       "yaw": 1.57079632679,
       "elevation": 0.96,
       "grounding": false
@@ -1421,10 +1421,10 @@
       "asset": "hoe",
       "parent": "farm-tools",
       "surface": "top",
-      "localX": 0.54239,
-      "localZ": 0.325585,
-      "x": -6.874415,
-      "z": 5.15761,
+      "localX": 0.58224,
+      "localZ": 0.317585,
+      "x": -6.882415,
+      "z": 5.11776,
       "yaw": 1.57079632679,
       "elevation": 0.96,
       "grounding": false

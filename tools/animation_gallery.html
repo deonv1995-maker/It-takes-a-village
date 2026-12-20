@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Motion studies · It Takes a Village</title>
+<style>
+:root{color-scheme:dark;background:#11221c;color:#f9f5ea;font:16px system-ui,sans-serif;--muted:#bccebf;--line:#446052;--gold:#ecd098}
+*{box-sizing:border-box}body{margin:0}header,main{max-width:960px;margin:auto;padding:18px}header,nav,.controls,.downloads,.time{display:flex;align-items:center;gap:10px}header,.time{justify-content:space-between}header{border-bottom:1px solid var(--line);font-size:.9rem}header a{color:var(--muted)}a{color:var(--gold);text-underline-offset:4px}h1{margin:0 0 18px;font:normal clamp(1.8rem,5vw,2.5rem) Georgia,serif}
+.player{background:#1b3128;border-radius:16px;border:1px solid var(--line);overflow:hidden;display:grid;grid-template-columns:1.15fr 1fr;align-items:center}
+.stage{position:relative;aspect-ratio:6/5;background:#526651;overflow:hidden}canvas{width:100%;height:auto;display:block}
+#status{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:1rem;background:#14271dde}#status:empty{display:none}
+.panel{padding:20px;display:grid;gap:14px;min-width:0}select,button{font:inherit;min-height:44px;color:inherit;background:#243f33;border:1px solid #617c6b;border-radius:9px;padding:9px 12px;cursor:pointer}select{min-width:0;max-width:100%}label{display:grid;gap:6px}label span,.time,p,small{font-size:.9rem;color:var(--muted)}p{margin:0;line-height:1.45}
+nav{gap:6px;flex-wrap:wrap}nav button{padding:8px 11px;font-size:.94rem;flex:1}button[aria-pressed=true]{background:#476552;border-color:#a9c5ab}
+input{width:100%;height:38px;margin:0;accent-color:var(--gold);cursor:pointer}.time{font-variant-numeric:tabular-nums}
+#play{flex:1;background:var(--gold);color:#18271e;border-color:var(--gold);font-weight:650}button:disabled{opacity:.6;cursor:default}
+.downloads{flex-wrap:wrap;padding-top:10px;border-top:1px solid var(--line);gap:16px}.downloads a{font-size:.9rem;line-height:2.4}
+:focus-visible{outline:3px solid #ffda91;outline-offset:3px}
+@media(max-width:720px){header,main{padding:12px 16px}.player{display:flex;flex-direction:column}.stage{width:min(100%,420px)}.panel{width:100%;gap:9px;padding:14px}h1{margin-bottom:12px}.downloads{padding-top:4px}header{font-size:.86rem}}
+</style></head>
+<body>
+<header><a href="../">Asset Studio</a><span>It Takes a Village · 11D.2</span></header>
+<main><h1>Motion studies</h1>
+<section class="player">
+<div class="stage"><canvas width="360" height="300" role="img" aria-label="Rendered movement"></canvas><div id="status" role="status">Loading preview…</div></div>
+<div class="panel">
+<label><span>Model</span><select id="model"></select></label>
+<nav id="clips" aria-label="Choose motion"></nav>
+<div><div class="time"><output id="frame"></output><span id="duration"></span></div>
+<input id="scrub" type="range" min="0" value="0" step="1" aria-label="Frame"></div>
+<div class="controls"><button id="play" type="button" disabled>Play</button>
+<select id="rate" aria-label="Playback speed"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option></select></div>
+<p id="info"></p>
+<div class="downloads"><a id="near" download>Near GLB</a><a id="far" download>Distant GLB</a></div>
+</div></section>
+</main>
+<script type="application/json" id="motion">__MOTION_DATA__</script>
+<script>
+const data=JSON.parse(document.querySelector('#motion').textContent)
+const el=id=>document.getElementById(id)
+const canvas=document.querySelector('canvas'), ctx=canvas.getContext('2d')
+const model=el('model'), scrub=el('scrub'), play=el('play'), speed=el('rate')
+const frames=data.previewFrames
+const labels={chop:'Chop',strike:'Strike',raise:'Raise',carry:'Carry',walk:'Walk',wave:'Wave',trot:'Trot',alert:'Look around',idle:'Idle',work:'Reach',graze:'Lower head',peck:'Peck'}
+const groups={'hands':'First-person tools','characters':'Villagers','wildlife':'Wildlife','livestock':'Farm animals'}
+for(const [category,title] of Object.entries(groups)){
+ const group=document.createElement('optgroup')
+ group.label=title
+ for(const [key,item] of Object.entries(data.assets)){
+  if((item.group||item.pack)===category)group.append(new Option(item.label,key))
+ }
+ model.append(group)
+}
+let image=null, loaded=false, running=false, request=0, previous=0, phase=0, duration=1
+scrub.max=frames-1
+function draw(){
+ const index=Math.floor(phase)%frames
+ scrub.value=index
+ el('frame').textContent='Frame '+(index+1)+' / '+frames
+ if(loaded)ctx.drawImage(image,(index%6)*canvas.width,Math.floor(index/6)*canvas.height,canvas.width,canvas.height,0,0,canvas.width,canvas.height)
+}
+function pause(){
+ running=false
+ cancelAnimationFrame(request)
+ play.textContent='Play'
+}
+function tick(now){
+ if(!running)return
+ phase=(phase+(now-previous)*Number(speed.value)*frames/(1000*duration))%frames
+ previous=now
+ draw()
+ request=requestAnimationFrame(tick)
+}
+function choose(clip){
+ pause()
+ loaded=false
+ play.disabled=scrub.disabled=true
+ phase=0
+ duration=data.clips[clip].seconds
+ el('duration').textContent=duration+' s loop'
+ for(const button of el('clips').children)button.setAttribute('aria-pressed',String(button.value===clip))
+ el('status').textContent='Loading preview…'
+ const next=new Image()
+ image=next
+ next.onload=()=>{
+  if(next!==image)return
+  loaded=true
+  play.disabled=scrub.disabled=false
+  el('status').textContent=''
+  draw()
+ }
+ next.onerror=()=>{if(next===image)el('status').textContent='Preview unavailable. Select the motion to retry.'}
+ canvas.setAttribute('aria-label',data.assets[model.value].label+' · '+labels[clip])
+ next.src='../animation-previews/'+model.value+'-'+clip+'-sheet.webp'
+ draw()
+}
+function selectModel(){
+ const item=data.assets[model.value]
+ el('clips').replaceChildren()
+ for(const clip of item.clips){
+  const button=document.createElement('button')
+  button.textContent=labels[clip]
+  button.value=clip
+  button.onclick=()=>choose(clip)
+  el('clips').append(button)
+ }
+ for(const [i,id] of ['near','far'].entries())el(id).href='../animation-models/'+item.lods[i].path.split('/').pop()
+ const context=item.tool?(item.side==='left'?'Left hand':'Right hand')+' · '+(item.tool==='unlit-torch'?'Unlit torch':'Tool grip'):'In-place motion'
+ el('info').textContent=context+' · '+item.lods[0].jointCount+' joints · Blender render'
+ choose(item.clips[0])
+}
+model.onchange=selectModel
+scrub.oninput=()=>{pause();phase=Number(scrub.value);draw()}
+play.onclick=()=>{
+ if(running){pause();return}
+ if(!loaded)return
+ previous=performance.now()
+ running=true
+ play.textContent='Pause'
+ request=requestAnimationFrame(tick)
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()})
+selectModel()
+</script>
+</body></html>

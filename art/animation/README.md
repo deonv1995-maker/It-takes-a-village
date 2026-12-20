@@ -22,3 +22,7 @@ python tools/build_forest_benchmark.py dist
 ```
 
 Native imports check mesh triangle counts, joint counts and animation tracks at both LODs. The GLB tests check rest-pose cancellation, normalized weights, joint index limits, source mesh attributes and checksums, clip timing and looping endpoints. Rendered samples permit artistic review (not a GPU or phone performance measurement). Wider character and animal coverage, species-specific gait, full-body IK and first-person rigging remain pending.
+
+## Alpha 11D.2
+
+The 10 model sets include three first-person rigs (axe, hammer, unlit torch), a woodcutter, horse, fox and the four original models. Each set has near and distant skinned GLBs. Equipment is parented to a shared grip joint using canonical equipment anchors. The mobile motion inspector draws 24 Blender-rendered frames per clip from a single WebP sheet and supports playback, speed and frame selection. The rig supports paw landmarks as well as hooves. Tail surfaces are isolated from leg weights. All clips remain in-place art studies. Runtime animation, foot IK, gameplay actions and independently animated fingers remain future work.

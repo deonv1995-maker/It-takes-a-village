@@ -130,3 +130,7 @@ Nine original infrastructure models complete the initial building catalogue: res
 ### Animation Foundation — Alpha 11D.1
 
 [Reusable rigging and motion study](art/animation/README.md): eight derived skinned GLBs covering both LODs of a villager, deer, cow and hen. Three anchor-driven rig families and twelve looping clip studies. Static assets and all existing walkable benchmarks remain unchanged. Separate animation gallery shows native model renders and offers both GLB downloads. Automated bind/weight/animation contracts and native GLB imports validate the foundation. Initial motions remain approximate and in-place; broader coverage, IK, first-person rigging, runtime animation and real mobile GPU tests remain pending.
+
+### Animation and asset review — Alpha 11D.2
+
+Expanded the animation studies to 10 model sets with 24 clips and both LODs. Added canonical grip attachment and mobile frame inspection. Updated the well's masonry and recessed basin and the hoe's transverse cutting blade. See [review backlog](docs/asset-review-backlog.md) for the remaining architecture, character/animal surface and equipment work.

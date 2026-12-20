@@ -1,5 +1,7 @@
 {
-  "version": 1,
+  "version": 2,
+  "previewFrames": 24,
+  "fps": 24,
   "unit": "metres",
   "axes": {
     "up": "+Y",
@@ -25,9 +27,358 @@
     "peck": {
       "seconds": 1.6,
       "loop": true
+    },
+    "chop": {
+      "seconds": 1.45,
+      "loop": true
+    },
+    "strike": {
+      "seconds": 1.05,
+      "loop": true
+    },
+    "carry": {
+      "seconds": 1.2,
+      "loop": true
+    },
+    "raise": {
+      "seconds": 2.0,
+      "loop": true
+    },
+    "wave": {
+      "seconds": 2.0,
+      "loop": true
+    },
+    "alert": {
+      "seconds": 2.4,
+      "loop": true
+    },
+    "trot": {
+      "seconds": 0.78,
+      "loop": true
     }
   },
   "assets": {
+    "axe-hand": {
+      "pack": "characters",
+      "group": "hands",
+      "source": "right-grip",
+      "rig": "first-person",
+      "tool": "stone-axe",
+      "clips": [
+        "chop",
+        "carry"
+      ],
+      "label": "Bound stone axe",
+      "height": 0.1432,
+      "bounds": {
+        "min": [
+          -0.061,
+          -0.096997,
+          -0.4906
+        ],
+        "max": [
+          0.07699,
+          0.046187,
+          0.055845
+        ]
+      },
+      "lods": [
+        {
+          "path": "art/animation/models/axe-hand-lod0.glb",
+          "source": "art/characters/models/right-grip-lod0.glb",
+          "sha256": "75ddff91d365109d3a45a76419aa80be34b7238a38e7bfebb21b3b2908e96fde",
+          "bytes": 278864,
+          "jointCount": 3,
+          "triangles": 1848
+        },
+        {
+          "path": "art/animation/models/axe-hand-lod1.glb",
+          "source": "art/characters/models/right-grip-lod1.glb",
+          "sha256": "404e33dfc8012c6d77493bdcde105563019d2e027d8b45c2e4d6f8aa937df92a",
+          "bytes": 240872,
+          "jointCount": 3,
+          "triangles": 898
+        }
+      ],
+      "toolTriangles": 276,
+      "grip": {
+        "position": [
+          -0.13999999999999999,
+          0.047,
+          -0.014
+        ],
+        "handleAxis": [
+          1,
+          0,
+          0
+        ],
+        "palmNormal": [
+          0,
+          1,
+          0
+        ],
+        "workingPoint": [
+          0.22999999999999995,
+          0.047,
+          0.184
+        ]
+      },
+      "side": "right"
+    },
+    "hammer-hand": {
+      "pack": "characters",
+      "group": "hands",
+      "source": "right-grip",
+      "rig": "first-person",
+      "tool": "hammer",
+      "clips": [
+        "strike",
+        "carry"
+      ],
+      "label": "Iron building hammer",
+      "height": 0.1432,
+      "bounds": {
+        "min": [
+          -0.061,
+          -0.096997,
+          -0.4906
+        ],
+        "max": [
+          0.07699,
+          0.046187,
+          0.055845
+        ]
+      },
+      "lods": [
+        {
+          "path": "art/animation/models/hammer-hand-lod0.glb",
+          "source": "art/characters/models/right-grip-lod0.glb",
+          "sha256": "a63b485097606638a423942521e9f49b48aed37073eca907c0b929cb42d7acaa",
+          "bytes": 193696,
+          "jointCount": 3,
+          "triangles": 1848
+        },
+        {
+          "path": "art/animation/models/hammer-hand-lod1.glb",
+          "source": "art/characters/models/right-grip-lod1.glb",
+          "sha256": "52aeb3c6658605c4098a5fa4a14ff190e165e2650a062d04e12200483d7a3850",
+          "bytes": 155704,
+          "jointCount": 3,
+          "triangles": 898
+        }
+      ],
+      "toolTriangles": 168,
+      "grip": {
+        "position": [
+          -0.10999999999999999,
+          0.046,
+          -0.008
+        ],
+        "handleAxis": [
+          1,
+          0,
+          0
+        ],
+        "palmNormal": [
+          0,
+          1,
+          0
+        ],
+        "workingPoint": [
+          0.18,
+          0.046,
+          0.124
+        ]
+      },
+      "side": "right"
+    },
+    "torch-hand": {
+      "pack": "characters",
+      "group": "hands",
+      "source": "left-grip",
+      "rig": "first-person",
+      "tool": "unlit-torch",
+      "clips": [
+        "raise",
+        "carry"
+      ],
+      "label": "Wrapped torch",
+      "height": 0.1432,
+      "bounds": {
+        "min": [
+          -0.07699,
+          -0.096997,
+          -0.4906
+        ],
+        "max": [
+          0.061,
+          0.046187,
+          0.055845
+        ]
+      },
+      "lods": [
+        {
+          "path": "art/animation/models/torch-hand-lod0.glb",
+          "source": "art/characters/models/left-grip-lod0.glb",
+          "sha256": "dbeb104776922e7e6e3c4cc2f7ba16cea95d5b4db3686dfabdceb12ac3995e0c",
+          "bytes": 206524,
+          "jointCount": 3,
+          "triangles": 1848
+        },
+        {
+          "path": "art/animation/models/torch-hand-lod1.glb",
+          "source": "art/characters/models/left-grip-lod1.glb",
+          "sha256": "e7cbd1816eed49de9941518f9b5958e5e95e37178cfe08b278a5e00740c4df29",
+          "bytes": 168532,
+          "jointCount": 3,
+          "triangles": 898
+        }
+      ],
+      "toolTriangles": 232,
+      "grip": {
+        "position": [
+          -0.16499999999999998,
+          0.073,
+          -0.008
+        ],
+        "handleAxis": [
+          1,
+          0,
+          0
+        ],
+        "palmNormal": [
+          0,
+          1,
+          0
+        ],
+        "workingPoint": [
+          0.33999999999999997,
+          0.073,
+          0
+        ]
+      },
+      "side": "left"
+    },
+    "woodcutter": {
+      "pack": "characters",
+      "rig": "humanoid",
+      "clips": [
+        "walk",
+        "wave"
+      ],
+      "label": "Woodcutter",
+      "height": 1.8169,
+      "bounds": {
+        "min": [
+          -0.434332,
+          0.0,
+          -0.15946
+        ],
+        "max": [
+          0.434332,
+          1.816859,
+          0.175251
+        ]
+      },
+      "lods": [
+        {
+          "path": "art/animation/models/woodcutter-lod0.glb",
+          "source": "art/characters/models/woodcutter-lod0.glb",
+          "sha256": "569247a2224df7d33761dcf3a5ee51ba2b2710e00b1a85df1ba1ce713f678227",
+          "bytes": 317512,
+          "jointCount": 17,
+          "triangles": 7280
+        },
+        {
+          "path": "art/animation/models/woodcutter-lod1.glb",
+          "source": "art/characters/models/woodcutter-lod1.glb",
+          "sha256": "7f9db8fc14fc7b9898f217798c3132de26962dcd76c7561bda30bc17f2e3af56",
+          "bytes": 171908,
+          "jointCount": 17,
+          "triangles": 3640
+        }
+      ]
+    },
+    "horse": {
+      "pack": "livestock",
+      "rig": "quadruped",
+      "clips": [
+        "walk",
+        "alert"
+      ],
+      "label": "Bay horse",
+      "height": 2.0431,
+      "bounds": {
+        "min": [
+          -0.346321,
+          0.0,
+          -1.265045
+        ],
+        "max": [
+          0.346321,
+          2.043062,
+          1.441982
+        ]
+      },
+      "lods": [
+        {
+          "path": "art/animation/models/horse-lod0.glb",
+          "source": "art/livestock/models/horse-lod0.glb",
+          "sha256": "b2bee99ba105ef49e43fef2499893770be136e1a7bb0d427c31a371581ed00e2",
+          "bytes": 161372,
+          "jointCount": 17,
+          "triangles": 3464
+        },
+        {
+          "path": "art/animation/models/horse-lod1.glb",
+          "source": "art/livestock/models/horse-lod1.glb",
+          "sha256": "7845c190214e4331928a2729ab38d3d5c5bb1267fc8e7cf01e48114a6a7f763d",
+          "bytes": 95288,
+          "jointCount": 17,
+          "triangles": 1812
+        }
+      ]
+    },
+    "red-fox": {
+      "pack": "wildlife",
+      "rig": "quadruped",
+      "clips": [
+        "trot",
+        "alert"
+      ],
+      "label": "Red fox",
+      "height": 0.8175,
+      "bounds": {
+        "min": [
+          -0.184163,
+          0.0,
+          -1.144081
+        ],
+        "max": [
+          0.184163,
+          0.817519,
+          0.730313
+        ]
+      },
+      "lods": [
+        {
+          "path": "art/animation/models/red-fox-lod0.glb",
+          "source": "art/wildlife/models/red-fox-lod0.glb",
+          "sha256": "7662cb92350d4c52e97dbd1bd58010cb1c698e544c056e4d4575cbab252ba479",
+          "bytes": 181412,
+          "jointCount": 17,
+          "triangles": 3948
+        },
+        {
+          "path": "art/animation/models/red-fox-lod1.glb",
+          "source": "art/wildlife/models/red-fox-lod1.glb",
+          "sha256": "f5267b3081c5a03c483235ac86560be308b23e638fc69a8a970e618acbdadbfb",
+          "bytes": 116636,
+          "jointCount": 17,
+          "triangles": 2328
+        }
+      ]
+    },
     "villager-man": {
       "pack": "characters",
       "rig": "humanoid",
@@ -54,7 +405,7 @@
         {
           "path": "art/animation/models/villager-man-lod0.glb",
           "source": "art/characters/models/villager-man-lod0.glb",
-          "sha256": "1cc44ab13cb0a32bbd9f9509da664347e49a2fb6f88e7f392fbbc40034658902",
+          "sha256": "48a3adf612b6554415b1df8d6bcd901698f3136ef808c83988cf3a310128ded4",
           "bytes": 302920,
           "jointCount": 17,
           "triangles": 6892
@@ -62,7 +413,7 @@
         {
           "path": "art/animation/models/villager-man-lod1.glb",
           "source": "art/characters/models/villager-man-lod1.glb",
-          "sha256": "946f33d6ac3157fa97d0c04088cd2ce7c41f70886011c1bade13fbb29b2a34d6",
+          "sha256": "81fafe021a93722dc5ebb8d246b556cbed408c8eaed233658874c3d86b03488b",
           "bytes": 165476,
           "jointCount": 17,
           "triangles": 3456
@@ -95,7 +446,7 @@
         {
           "path": "art/animation/models/red-deer-doe-lod0.glb",
           "source": "art/wildlife/models/red-deer-doe-lod0.glb",
-          "sha256": "2006116c336e6481c2ca9fc8985c809e5dbd9ca38bc7017b22d8461beec38963",
+          "sha256": "8eae758399b6398faa18e757ca22180eca68c38ac02dbedc69d4a927d2a43cb9",
           "bytes": 151900,
           "jointCount": 17,
           "triangles": 3180
@@ -103,7 +454,7 @@
         {
           "path": "art/animation/models/red-deer-doe-lod1.glb",
           "source": "art/wildlife/models/red-deer-doe-lod1.glb",
-          "sha256": "ac307789792d62f7c7d2d79e3bd3b058d39dbea0e7d7b99e0178875cb24cc764",
+          "sha256": "4e71485d84bd2486b16d550c72ccc06cd2f2f06c200b46cce6f3a93bb2e57c80",
           "bytes": 94132,
           "jointCount": 17,
           "triangles": 1736
@@ -136,7 +487,7 @@
         {
           "path": "art/animation/models/cow-lod0.glb",
           "source": "art/livestock/models/cow-lod0.glb",
-          "sha256": "4b0b5241def7723f0a7b67709050dd3ae0cc17ad8933b09163f234359a3dc005",
+          "sha256": "f495aed31436003481fdd9315ade82cb688115e44551ff732ab11b5d201a0073",
           "bytes": 174136,
           "jointCount": 17,
           "triangles": 3704
@@ -144,7 +495,7 @@
         {
           "path": "art/animation/models/cow-lod1.glb",
           "source": "art/livestock/models/cow-lod1.glb",
-          "sha256": "4a1572789a1d79a26bf22a8e8bf299ba52947945e1bd1f6ff4897868af33ad87",
+          "sha256": "f3ecd1743fec4c126d8d2731aeb90be6ca85bf6e555a627d4b160fd7814d3bba",
           "bytes": 106052,
           "jointCount": 17,
           "triangles": 2002

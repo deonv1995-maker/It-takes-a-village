@@ -13,7 +13,8 @@
     "iron",
     "ceramic",
     "linen",
-    "leather"
+    "leather",
+    "well-water"
   ],
   "modules": {
     "wall-solid": {
@@ -180,10 +181,10 @@
       "label": "Roofed village well",
       "model": {
         "path": "art/architecture/models/well.glb",
-        "triangles": 1004,
-        "vertices": 1904,
-        "bytes": 407772,
-        "sha256": "0f63b84f49f4fbf762f9a294fe776b4a4391ab41fad10312acd87c5b519cdc10"
+        "triangles": 1220,
+        "vertices": 2360,
+        "bytes": 436224,
+        "sha256": "eeaf8c1acec27dd55f5886e6f13170b2e82119e7a73339ba05b880b481cd6054"
       }
     }
   },

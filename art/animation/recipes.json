@@ -1,18 +1,151 @@
 {
-  "version": 1,
+  "version": 2,
   "fps": 24,
   "samplesPerCycle": 24,
   "assets": {
-    "villager-man": {"pack": "characters", "rig": "humanoid", "clips": ["idle", "walk", "work"]},
-    "red-deer-doe": {"pack": "wildlife", "rig": "quadruped", "clips": ["idle", "walk", "graze"]},
-    "cow": {"pack": "livestock", "rig": "quadruped", "clips": ["idle", "walk", "graze"]},
-    "hen": {"pack": "livestock", "rig": "poultry", "clips": ["idle", "walk", "peck"]}
+    "axe-hand": {
+      "pack": "characters",
+      "group": "hands",
+      "source": "right-grip",
+      "rig": "first-person",
+      "tool": "stone-axe",
+      "clips": [
+        "chop",
+        "carry"
+      ]
+    },
+    "hammer-hand": {
+      "pack": "characters",
+      "group": "hands",
+      "source": "right-grip",
+      "rig": "first-person",
+      "tool": "hammer",
+      "clips": [
+        "strike",
+        "carry"
+      ]
+    },
+    "torch-hand": {
+      "pack": "characters",
+      "group": "hands",
+      "source": "left-grip",
+      "rig": "first-person",
+      "tool": "unlit-torch",
+      "clips": [
+        "raise",
+        "carry"
+      ]
+    },
+    "woodcutter": {
+      "pack": "characters",
+      "rig": "humanoid",
+      "clips": [
+        "walk",
+        "wave"
+      ]
+    },
+    "horse": {
+      "pack": "livestock",
+      "rig": "quadruped",
+      "clips": [
+        "walk",
+        "alert"
+      ]
+    },
+    "red-fox": {
+      "pack": "wildlife",
+      "rig": "quadruped",
+      "clips": [
+        "trot",
+        "alert"
+      ]
+    },
+    "villager-man": {
+      "pack": "characters",
+      "rig": "humanoid",
+      "clips": [
+        "idle",
+        "walk",
+        "work"
+      ]
+    },
+    "red-deer-doe": {
+      "pack": "wildlife",
+      "rig": "quadruped",
+      "clips": [
+        "idle",
+        "walk",
+        "graze"
+      ]
+    },
+    "cow": {
+      "pack": "livestock",
+      "rig": "quadruped",
+      "clips": [
+        "idle",
+        "walk",
+        "graze"
+      ]
+    },
+    "hen": {
+      "pack": "livestock",
+      "rig": "poultry",
+      "clips": [
+        "idle",
+        "walk",
+        "peck"
+      ]
+    }
   },
   "clips": {
-    "idle": {"seconds": 2.4, "loop": true},
-    "walk": {"seconds": 1.2, "loop": true},
-    "work": {"seconds": 1.6, "loop": true},
-    "graze": {"seconds": 2.4, "loop": true},
-    "peck": {"seconds": 1.6, "loop": true}
-  }
+    "idle": {
+      "seconds": 2.4,
+      "loop": true
+    },
+    "walk": {
+      "seconds": 1.2,
+      "loop": true
+    },
+    "work": {
+      "seconds": 1.6,
+      "loop": true
+    },
+    "graze": {
+      "seconds": 2.4,
+      "loop": true
+    },
+    "peck": {
+      "seconds": 1.6,
+      "loop": true
+    },
+    "chop": {
+      "seconds": 1.45,
+      "loop": true
+    },
+    "strike": {
+      "seconds": 1.05,
+      "loop": true
+    },
+    "carry": {
+      "seconds": 1.2,
+      "loop": true
+    },
+    "raise": {
+      "seconds": 2.0,
+      "loop": true
+    },
+    "wave": {
+      "seconds": 2.0,
+      "loop": true
+    },
+    "alert": {
+      "seconds": 2.4,
+      "loop": true
+    },
+    "trot": {
+      "seconds": 0.78,
+      "loop": true
+    }
+  },
+  "previewFrames": 24
 }
