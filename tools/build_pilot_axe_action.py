@@ -32,17 +32,18 @@ def sample(t, keys=KEYS):
             return tuple(np.asarray(a[i])*(1-u)+np.asarray(b[i])*u for i in (1,2))
     return np.zeros(3), np.zeros(3)
 
-def correct_grip(d, raw, hand, tool_key="stone-axe"):
+def correct_grip(d, raw, hand, tool_key="stone-axe", skin_index=0):
     """Refine the index finger against the actual exported shaft in bind space."""
-    skin = d['skins'][0]
-    primitive = d['meshes'][0]['primitives'][0]
+    skin = d['skins'][skin_index]
+    mesh_node = next(n for n in d['nodes'] if n.get('skin')==skin_index)
+    primitive = d['meshes'][mesh_node['mesh']]['primitives'][0]
     pos = accessor(d, raw, primitive['attributes']['POSITION'])
     vertices = np.column_stack([pos, np.ones(len(pos))])
     j = accessor(d, raw, primitive['attributes']['JOINTS_0'])
     w = accessor(d, raw, primitive['attributes']['WEIGHTS_0'])
     inverse = accessor(d, raw, skin['inverseBindMatrices']).reshape(-1,4,4).transpose(0,2,1)
     parents = {c:i for i,n in enumerate(d['nodes']) for c in n.get('children',[])}
-    ids = [i for i,n in enumerate(d['nodes']) if n['name'].startswith('finger.2.')]
+    ids = [i for i in skin['joints'] if d['nodes'][i]['name'].split('/')[-1].startswith('finger.2.')]
     base = Rotation.from_quat([d['nodes'][i]['rotation'] for i in ids])
     equipment = json.loads((ROOT/'art/equipment/manifest.json').read_text())['assets'][tool_key]
     profile = shaft_profile(equipment, hand['station'][0]+np.linspace(-.08,.08,17))
@@ -93,7 +94,13 @@ def build(asset_key='man-axe', clip_name='chop', keys=KEYS, impact=IMPACT, out=O
         if ch['target']['node'] != root and ch['target']['path']=='rotation':
             q = accessor(d,raw,carry['samplers'][ch['sampler']]['output'])[0].tolist()
             d['nodes'][ch['target']['node']]['rotation'] = q
-    corrected, contact = correct_grip(d, raw, definition['hands'][0], definition['tool'])
+    assert len(d['skins'])==len(definition['hands'])
+    corrected, contacts = {}, []
+    for index,hand in enumerate(definition['hands']):
+        changes, report = correct_grip(d, raw, hand, definition['tool'], index)
+        corrected.update(changes)
+        contacts.append(report)
+    contact = contacts[0] if len(contacts)==1 else {'hands':contacts}
     # Deduplicate in the actual storage precision (glTF FLOAT), not float64.
     times = np.unique(np.r_[np.linspace(0, keys[-1][0], 47), [k[0] for k in keys]].astype('<f4'))
     angles, shifts = zip(*(sample(float(t), keys) for t in times))
