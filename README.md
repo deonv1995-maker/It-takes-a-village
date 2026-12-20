@@ -150,3 +150,7 @@ First review subset: red deer stag, European rabbit, bull, rooster, village woma
 ### Continuous animal anatomy — Alpha 11D.4b
 
 Stag, European rabbit, grey wolf, bull and sow use the opt-in anatomy stage. Authored anatomical volumes are voxel-unioned, softened and decimated in Blender, with continuous model-space surface mapping and coat markings. The exported body is one closed connected triangle mesh, and small features retain the original geometry and anchors. Blender must be on PATH to rebuild the selected variants. Static review assets only: animated sources, rigs and loops are unchanged.
+
+### Sculpted human faces and open hands — Alpha 11D.4c
+
+The village woman, farmer and blacksmith review presets use a shared parametric head surface with continuous eye-socket, cheek, nasal and jaw relief, fitted hairstyles, and local skin colour. The open left/right first-person hand and forearm skins use the existing closed-shell anatomy remesh stage, including fingers and thumb; cuffs and nails retain their own surfaces. The release preserves the existing 13k NPC / 5k arm triangle limits and lower LODs. Grip poses and the source NPCs used by the existing animation pack are intentionally unchanged pending a separate deformation-aware migration.

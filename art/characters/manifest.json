@@ -219,10 +219,11 @@
         0.2
       ],
       "description": "Resident wardrobe \u2014 dress, long sleeves, braid hairstyle.",
+      "facePass": true,
       "kind": "character",
       "width": 0.679,
       "depth": 0.3143,
-      "height": 1.6299,
+      "height": 1.6111,
       "bounds": {
         "min": [
           -0.339504,
@@ -231,7 +232,7 @@
         ],
         "max": [
           0.339504,
-          1.629932,
+          1.611099,
           0.157154
         ]
       },
@@ -346,27 +347,27 @@
       },
       "model": {
         "path": "art/characters/models/villager-woman-lod0.glb",
-        "triangles": 9906,
-        "vertices": 5534,
-        "bytes": 341220,
-        "sha256": "016caf2b37f0708dfec82a09b392097142779ca3eb0daa4be38e7d4e97307335",
+        "triangles": 10562,
+        "vertices": 5781,
+        "bytes": 356024,
+        "sha256": "3f110f4ae9e5a1c688c9bc2fbe8278d1e462e266e507229e44439306fc23c0be",
         "lod": 0
       },
       "lods": [
         {
           "path": "art/characters/models/villager-woman-lod0.glb",
-          "triangles": 9906,
-          "vertices": 5534,
-          "bytes": 341220,
-          "sha256": "016caf2b37f0708dfec82a09b392097142779ca3eb0daa4be38e7d4e97307335",
+          "triangles": 10562,
+          "vertices": 5781,
+          "bytes": 356024,
+          "sha256": "3f110f4ae9e5a1c688c9bc2fbe8278d1e462e266e507229e44439306fc23c0be",
           "lod": 0
         },
         {
           "path": "art/characters/models/villager-woman-lod1.glb",
-          "triangles": 4536,
-          "vertices": 2813,
-          "bytes": 189276,
-          "sha256": "db5277fddd6fc4357fc74513ebf7915e3f5886753372b7a453da0b0317cf0c7e",
+          "triangles": 4446,
+          "vertices": 2651,
+          "bytes": 181608,
+          "sha256": "a050634ffc4d61d95b57230007b04871d089d3a691b12bd1ae7648fa8f5fccf7",
           "lod": 1
         }
       ]
@@ -400,10 +401,12 @@
         0.052
       ],
       "description": "Farmer wardrobe \u2014 apron dress, rolled sleeves, bun hairstyle.",
+      "surfacePass": "cloth",
+      "facePass": true,
       "kind": "character",
       "width": 0.7163,
       "depth": 0.338,
-      "height": 1.6687,
+      "height": 1.6502,
       "bounds": {
         "min": [
           -0.358145,
@@ -412,8 +415,8 @@
         ],
         "max": [
           0.358145,
-          1.668745,
-          0.168983
+          1.650155,
+          0.16898
         ]
       },
       "colliders": [],
@@ -527,27 +530,27 @@
       },
       "model": {
         "path": "art/characters/models/farmer-woman-lod0.glb",
-        "triangles": 7468,
-        "vertices": 3862,
-        "bytes": 218780,
-        "sha256": "3c276ff627f15e670911cbf0acc2dcc213dff030a6212423dcd965a2124ab2f0",
+        "triangles": 9942,
+        "vertices": 5445,
+        "bytes": 337516,
+        "sha256": "8231a18b66b33504050f7f9d3902180c2229666eddb0761954966b4fefc8ec95",
         "lod": 0
       },
       "lods": [
         {
           "path": "art/characters/models/farmer-woman-lod0.glb",
-          "triangles": 7468,
-          "vertices": 3862,
-          "bytes": 218780,
-          "sha256": "3c276ff627f15e670911cbf0acc2dcc213dff030a6212423dcd965a2124ab2f0",
+          "triangles": 9942,
+          "vertices": 5445,
+          "bytes": 337516,
+          "sha256": "8231a18b66b33504050f7f9d3902180c2229666eddb0761954966b4fefc8ec95",
           "lod": 0
         },
         {
           "path": "art/characters/models/farmer-woman-lod1.glb",
-          "triangles": 3748,
-          "vertices": 2002,
-          "bytes": 114620,
-          "sha256": "41a245503011daba206fce192b6e623cc3012f0bf5b706b73b541c178424cb50",
+          "triangles": 4264,
+          "vertices": 2549,
+          "bytes": 176024,
+          "sha256": "4eae3e1105b67055c25909d5dc89673d4b57b04d95dca1cd73aea7c3304b1389",
           "lod": 1
         }
       ]
@@ -763,6 +766,7 @@
         0.052
       ],
       "description": "Blacksmith wardrobe \u2014 apron, rolled sleeves, bald hairstyle.",
+      "facePass": true,
       "kind": "character",
       "width": 0.8587,
       "depth": 0.358,
@@ -890,27 +894,27 @@
       },
       "model": {
         "path": "art/characters/models/blacksmith-lod0.glb",
-        "triangles": 7698,
-        "vertices": 4313,
-        "bytes": 274244,
-        "sha256": "d47b8716fd44d4ff99d8303e1af844f8f4c8342cedcedd658a239e2448d54b31",
+        "triangles": 8940,
+        "vertices": 4924,
+        "bytes": 308580,
+        "sha256": "05adcb96aa710287fa8dcaedea2180ef6322afed104d9686af9cdac08e2eda65",
         "lod": 0
       },
       "lods": [
         {
           "path": "art/characters/models/blacksmith-lod0.glb",
-          "triangles": 7698,
-          "vertices": 4313,
-          "bytes": 274244,
-          "sha256": "d47b8716fd44d4ff99d8303e1af844f8f4c8342cedcedd658a239e2448d54b31",
+          "triangles": 8940,
+          "vertices": 4924,
+          "bytes": 308580,
+          "sha256": "05adcb96aa710287fa8dcaedea2180ef6322afed104d9686af9cdac08e2eda65",
           "lod": 0
         },
         {
           "path": "art/characters/models/blacksmith-lod1.glb",
-          "triangles": 3636,
-          "vertices": 2262,
-          "bytes": 159652,
-          "sha256": "c5a81d18eb33169faf5fc20e039451a87f15dbd09d221022782ec00556c44dbb",
+          "triangles": 3862,
+          "vertices": 2339,
+          "bytes": 164368,
+          "sha256": "36a0d14876e4a5da9d5603425cbde69f09d6bdad29c50f9919290206cb3821a2",
           "lod": 1
         }
       ]
@@ -2189,18 +2193,30 @@
       "side": "left",
       "pose": "open",
       "description": "Separate cuff, tapered forearm, articulated-shaped fingers and thumb; static pose.",
+      "surfacePass": "skin",
+      "anatomyPass": {
+        "voxel": [
+          0.0018,
+          0.003
+        ],
+        "triangles": [
+          1900,
+          800
+        ],
+        "smooth": 3
+      },
       "kind": "first-person-arm",
-      "width": 0.1967,
+      "width": 0.1956,
       "depth": 0.9812,
       "height": 0.108,
       "bounds": {
         "min": [
-          -0.098363,
+          -0.097778,
           -0.096997,
           -0.4906
         ],
         "max": [
-          0.061,
+          0.060962,
           0.010997,
           0.124997
         ]
@@ -2256,28 +2272,46 @@
       },
       "model": {
         "path": "art/characters/models/left-open-lod0.glb",
-        "triangles": 1736,
-        "vertices": 894,
-        "bytes": 53836,
-        "sha256": "cd040b64d181f65f842b7f3150866754f4e82d011cb33203b957d3aba12be6fb",
-        "lod": 0
+        "triangles": 2668,
+        "vertices": 1382,
+        "bytes": 115148,
+        "sha256": "8b6683ef3ac48f96eb6bf0cc007abdc36e663555fc8a476f22bc8442719c99e5",
+        "lod": 0,
+        "anatomy": {
+          "bodyVertices": 952,
+          "bodyTriangles": 1900,
+          "sourceVolumes": 8,
+          "method": "voxel-union-decimate"
+        }
       },
       "lods": [
         {
           "path": "art/characters/models/left-open-lod0.glb",
-          "triangles": 1736,
-          "vertices": 894,
-          "bytes": 53836,
-          "sha256": "cd040b64d181f65f842b7f3150866754f4e82d011cb33203b957d3aba12be6fb",
-          "lod": 0
+          "triangles": 2668,
+          "vertices": 1382,
+          "bytes": 115148,
+          "sha256": "8b6683ef3ac48f96eb6bf0cc007abdc36e663555fc8a476f22bc8442719c99e5",
+          "lod": 0,
+          "anatomy": {
+            "bodyVertices": 952,
+            "bodyTriangles": 1900,
+            "sourceVolumes": 8,
+            "method": "voxel-union-decimate"
+          }
         },
         {
           "path": "art/characters/models/left-open-lod1.glb",
-          "triangles": 842,
-          "vertices": 447,
-          "bytes": 28812,
-          "sha256": "4b0cb2fb327c2f299ffb78c3ebced9bb884a676aa213ffb60b2de040ce69b164",
-          "lod": 1
+          "triangles": 1172,
+          "vertices": 634,
+          "bytes": 73260,
+          "sha256": "6b03a548ec6c9939afa4f3a30d9c896421ed21252641e783b460e1e08c784996",
+          "lod": 1,
+          "anatomy": {
+            "bodyVertices": 402,
+            "bodyTriangles": 800,
+            "sourceVolumes": 8,
+            "method": "voxel-union-decimate"
+          }
         }
       ],
       "gripFrame": {
@@ -2417,18 +2451,30 @@
       "side": "right",
       "pose": "open",
       "description": "Separate cuff, tapered forearm, articulated-shaped fingers and thumb; static pose.",
+      "surfacePass": "skin",
+      "anatomyPass": {
+        "voxel": [
+          0.0018,
+          0.003
+        ],
+        "triangles": [
+          1900,
+          800
+        ],
+        "smooth": 3
+      },
       "kind": "first-person-arm",
-      "width": 0.1967,
+      "width": 0.1954,
       "depth": 0.9812,
       "height": 0.108,
       "bounds": {
         "min": [
-          -0.061,
+          -0.062138,
           -0.096997,
           -0.4906
         ],
         "max": [
-          0.098363,
+          0.09772,
           0.010997,
           0.124997
         ]
@@ -2484,28 +2530,46 @@
       },
       "model": {
         "path": "art/characters/models/right-open-lod0.glb",
-        "triangles": 1736,
-        "vertices": 894,
-        "bytes": 53836,
-        "sha256": "84517859a1eeb068769b0a235348dffddcb915d38cd2906336124c122ac4ad77",
-        "lod": 0
+        "triangles": 2668,
+        "vertices": 1382,
+        "bytes": 115148,
+        "sha256": "04ee99e63296679b480d9d228a001b2f7e62104c9b77a13056d5de61c6cad226",
+        "lod": 0,
+        "anatomy": {
+          "bodyVertices": 952,
+          "bodyTriangles": 1900,
+          "sourceVolumes": 8,
+          "method": "voxel-union-decimate"
+        }
       },
       "lods": [
         {
           "path": "art/characters/models/right-open-lod0.glb",
-          "triangles": 1736,
-          "vertices": 894,
-          "bytes": 53836,
-          "sha256": "84517859a1eeb068769b0a235348dffddcb915d38cd2906336124c122ac4ad77",
-          "lod": 0
+          "triangles": 2668,
+          "vertices": 1382,
+          "bytes": 115148,
+          "sha256": "04ee99e63296679b480d9d228a001b2f7e62104c9b77a13056d5de61c6cad226",
+          "lod": 0,
+          "anatomy": {
+            "bodyVertices": 952,
+            "bodyTriangles": 1900,
+            "sourceVolumes": 8,
+            "method": "voxel-union-decimate"
+          }
         },
         {
           "path": "art/characters/models/right-open-lod1.glb",
-          "triangles": 842,
-          "vertices": 447,
-          "bytes": 28816,
-          "sha256": "a39d877a0db5c666ee1e5653b2fe8dbf175daa80ee089064ae28c9c5b1d2e010",
-          "lod": 1
+          "triangles": 1172,
+          "vertices": 632,
+          "bytes": 73176,
+          "sha256": "7ce239a9942fc561a2948a522db8a0b31ae1f1958690235c695ef62c27971574",
+          "lod": 1,
+          "anatomy": {
+            "bodyVertices": 400,
+            "bodyTriangles": 800,
+            "sourceVolumes": 8,
+            "method": "voxel-union-decimate"
+          }
         }
       ],
       "gripFrame": {
@@ -2758,14 +2822,14 @@
       "x": 2.6,
       "z": 18,
       "yaw": 1.5707963267948966,
-      "pitch": -0.32308
+      "pitch": -0.32695
     },
     "farmer-woman": {
       "label": "Farmer \u2014 farmer woman",
       "x": -2.6,
       "z": 10,
       "yaw": -1.5707963267948966,
-      "pitch": -0.31507
+      "pitch": -0.31889
     },
     "woodcutter": {
       "label": "Woodcutter \u2014 woodcutter",

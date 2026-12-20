@@ -60,7 +60,8 @@
         0.28,
         0.2
       ],
-      "description": "Resident wardrobe \u2014 dress, long sleeves, braid hairstyle."
+      "description": "Resident wardrobe \u2014 dress, long sleeves, braid hairstyle.",
+      "facePass": true
     },
     "farmer-woman": {
       "label": "Farmer",
@@ -90,7 +91,9 @@
         0.105,
         0.052
       ],
-      "description": "Farmer wardrobe \u2014 apron dress, rolled sleeves, bun hairstyle."
+      "description": "Farmer wardrobe \u2014 apron dress, rolled sleeves, bun hairstyle.",
+      "surfacePass": "cloth",
+      "facePass": true
     },
     "woodcutter": {
       "label": "Woodcutter",
@@ -151,7 +154,8 @@
         0.105,
         0.052
       ],
-      "description": "Blacksmith wardrobe \u2014 apron, rolled sleeves, bald hairstyle."
+      "description": "Blacksmith wardrobe \u2014 apron, rolled sleeves, bald hairstyle.",
+      "facePass": true
     },
     "fisher": {
       "label": "Fisher",
@@ -369,7 +373,19 @@
       "label": "Left hand \u2014 open",
       "side": "left",
       "pose": "open",
-      "description": "Separate cuff, tapered forearm, articulated-shaped fingers and thumb; static pose."
+      "description": "Separate cuff, tapered forearm, articulated-shaped fingers and thumb; static pose.",
+      "surfacePass": "skin",
+      "anatomyPass": {
+        "voxel": [
+          0.0018,
+          0.003
+        ],
+        "triangles": [
+          1900,
+          800
+        ],
+        "smooth": 3
+      }
     },
     "left-grip": {
       "label": "Left hand \u2014 grip",
@@ -381,7 +397,19 @@
       "label": "Right hand \u2014 open",
       "side": "right",
       "pose": "open",
-      "description": "Separate cuff, tapered forearm, articulated-shaped fingers and thumb; static pose."
+      "description": "Separate cuff, tapered forearm, articulated-shaped fingers and thumb; static pose.",
+      "surfacePass": "skin",
+      "anatomyPass": {
+        "voxel": [
+          0.0018,
+          0.003
+        ],
+        "triangles": [
+          1900,
+          800
+        ],
+        "smooth": 3
+      }
     },
     "right-grip": {
       "label": "Right hand \u2014 grip",

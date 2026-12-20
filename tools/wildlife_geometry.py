@@ -34,13 +34,13 @@ class Animal:
     def __init__(self,lod,surface=None):
         self.mesh=Mesh();self.lod=lod;self.anchors={};self.surfaces=[];self.surface=surface;self.anatomy_colour=None
     def anchor(self,key,p):self.anchors[key]=list(p)
-    def loft(self,profile,colour,sides=14,surface=None,join=True):
+    def loft(self,profile,colour,sides=14,surface=None,join=True,deform=None):
         """Profile rows: x,y,z, lateral radius, orthogonal radius.
         Normals are area-weighted, with a continuous shading field; not solid
         primitives stuck together as toys. Ends are capped at the authored rings.
         """
         material=surface or getattr(colour,'surface',None) or self.surface
-        if self.surface and not self.lod and len(profile)>=5 and (sides>=16 or (material=='feather' and sides>=10)):
+        if deform is None and self.surface and not self.lod and len(profile)>=5 and (sides>=16 or (material=='feather' and sides>=10)):
             # Interpolated profile rings smooth major silhouettes without altering authored joint anchors.
             source=np.asarray(profile,dtype=float);out=[]
             for k in range(len(source)-1):
@@ -65,6 +65,7 @@ class Animal:
                     # Low-amplitude asymmetric drape flutes, tapered at garment ends.
                     radial+=.045*math.sin(a*6+.7*f)*math.sin(math.pi*f)+.018*math.sin(a*11-2*f)*math.sin(math.pi*f)
                 position=p+u*(row[3]*math.cos(a)*radial)+v*(row[4]*math.sin(a)*radial)
+                if deform is not None:position=vec(*deform(position,a,f))
                 # Subtle anisotropic colour granularity, deterministic and continuous.
                 fleck=1+.025*math.sin(position[0]*61+position[2]*29+position[1]*11)+.018*math.cos(position[1]*74-position[2]*23)
                 if self.surface and material in ('fur','hair','feather'):

@@ -19,3 +19,5 @@ Keep these corrections incremental and preserve the approved painterly stylized 
 11D.3.1 follow-up: the chapel altar and council table/seats were moved forward; enlarged raised platforms maintain an approximately 1.3 m physical rear aisle. Both approach routes, rear-aisle width and actual floor heights are covered by town traversal regression checks. Review shortcuts lead behind each furniture group.
 
 11D.4b: the stag, rabbit, grey wolf, bull and sow use a single closed remeshed body across torso, neck, head and limbs (tail where suitable). Small features remain separate; the static detail and LOD budgets are checked. The remaining animals and villagers, and migration to deformation-ready animation topology, remain pending. Blender is now required for these opt-in anatomy builds.
+
+11D.4c: static face sculpt and fitted hair for village woman, farmer woman and blacksmith; connected first-person left/right open hand and forearm skin. Facial proportions remain stylized and clothing still uses modular garment geometry. Existing grip poses and animation source models are unchanged; rigged retopology and deformation checks remain pending.
