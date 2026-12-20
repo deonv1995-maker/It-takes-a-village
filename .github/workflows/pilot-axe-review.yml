@@ -1,0 +1,50 @@
+name: Pilot axe review
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'tools/build_pilot_axe_action.py'
+      - '.github/workflows/pilot-axe-review.yml'
+      - 'art/character-pilot-grips/**'
+permissions:
+  contents: read
+jobs:
+  candidate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install numpy==1.26.4 scipy==1.13.1
+      - run: python tools/build_pilot_axe_action.py
+      - name: Verify exported animation
+        run: |
+          PYTHONPATH=tools python - <<'PY'
+          import json, hashlib
+          import numpy as np
+          from build_animation import ROOT, read_glb, accessor
+          p = ROOT/'art/character-pilot-actions'
+          m = json.loads((p/'manifest.json').read_text())
+          f = ROOT/m['path']
+          assert hashlib.sha256(f.read_bytes()).hexdigest() == m['sha256']
+          d,b = read_glb(f)
+          clip = next(a for a in d['animations'] if a['name']=='chop')
+          assert clip['extras']['loop'] is False
+          for ch in clip['channels']:
+              s = clip['samplers'][ch['sampler']]
+              t = accessor(d,b,s['input']).ravel()
+              v = accessor(d,b,s['output'])
+              assert np.all(np.diff(t)>0)
+              assert np.any(np.isclose(t,m['clips']['chop']['impactSeconds']))
+              assert np.isfinite(v).all()
+              assert np.allclose(v[0],v[-1])
+              assert d['nodes'][ch['target']['node']]['name']=='viewmodel/carry'
+          assert len(d['skins'])==1
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: axe-action-unreviewed
+          path: art/character-pilot-actions/
+          if-no-files-found: error
