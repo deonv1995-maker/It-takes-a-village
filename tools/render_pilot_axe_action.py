@@ -14,9 +14,9 @@ from animal_preview import setup, studio, ROOT
 
 OUT = ROOT/'art/character-pilot-actions'
 
-def main():
-    manifest = json.loads((OUT/'manifest.json').read_text())
-    clip = manifest['clips']['chop']
+def main(out_dir=OUT, clip_name="chop"):
+    manifest = json.loads((out_dir/'manifest.json').read_text())
+    clip = manifest['clips'][clip_name]
     impact, duration = clip['impactSeconds'], clip['seconds']
     setup()
     bpy.ops.import_scene.gltf(filepath=str(ROOT/manifest['path']))
@@ -26,7 +26,7 @@ def main():
         if obj.animation_data:
             obj.animation_data.action=None
             for track in obj.animation_data.nla_tracks:
-                track.mute = track.name != 'chop'
+                track.mute = track.name != clip_name
                 chop_tracks += int(not track.mute)
     assert chop_tracks, 'Blender did not import the chop animation'
     scene,cam=studio(Vector((.18,.63,-.2)),1,(0,-2,.4),(640,480))
@@ -36,7 +36,7 @@ def main():
     cam.location=(0,0,0)
     cam.rotation_euler=Vector((0,1,0)).to_track_quat('-Z','Y').to_euler()
     scene.cycles.samples=8
-    out=OUT/'previews'
+    out=out_dir/'previews'
     out.mkdir(exist_ok=True)
     phases=[('ready',0),('windup',impact*.706),('impact',impact),
             ('recovery',impact+(duration-impact)*.574),('return',duration)]
@@ -49,4 +49,10 @@ def main():
         print('RENDER',label,flush=True)
 
 if __name__=='__main__':
-    main()
+    args=sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else []
+    if args == ['hammer']:
+        main(OUT/'hammer', 'build_strike')
+    elif not args:
+        main()
+    else:
+        raise SystemExit('Expected no arguments or -- hammer')
