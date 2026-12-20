@@ -48,6 +48,9 @@ def main():
                 for ch in clip['channels']:
                     s=clip['samplers'][ch['sampler']];t=accessor(d,b,s['input']).ravel();q=accessor(d,b,s['output'])
                     assert (np.diff(t)>0).all() and np.isclose(t[-1],m['clips'][clip['name']]['seconds'])
-                    assert np.allclose(np.linalg.norm(q,axis=1),1) and np.array_equal(q[0],q[-1])
+                    assert np.array_equal(q[0],q[-1])
+                    if ch['target']['path']=='rotation':assert np.allclose(np.linalg.norm(q,axis=1),1)
+                    elif ch['target']['path']=='translation':assert q.shape[1]==3 and np.isfinite(q).all()
+                    else:assert ch['target']['path']=='weights' and np.all(q==(1 if clip['name']=='walk' else 0))
             print('PASS',k,'LOD',i,'source geometry, bind matrices, weights, rigid hair/fingers, loop parity')
 if __name__=='__main__':main()

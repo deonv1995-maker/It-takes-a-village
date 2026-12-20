@@ -33,3 +33,7 @@ First-person requirements are part of the character art standard, not a separate
 ### Alpha 11E.3 — revised order: rig before population expansion
 
 After the owner accepted the female hair correction, prioritize a shared humanoid rig and motion review before expanding character variation. The 17-joint idle/walk pilot derives from the approved static assets at both LODs, isolated from stable NPC assets. Use the existing animation contract rather than a competing skeleton/controller. The next gates are deformation and garment clearance, then first-person anatomy/rig and grip parity, then expanded movements and population variants. Fingers are rigid in this first stage; cloth physics, foot planting, and physical phone profiling are not claimed.
+
+### Alpha 11E.3a — walk deformation review
+
+Use the shared humanoid joints but solve ankle paths from anatomy and stance/swing phases for the pilot; the existing stable animation pack is unchanged. Cloth-boundary weights and apron-underlayer binding are separate from the controller. A bounded walk-only apron clearance target leaves the original neutral geometry unchanged. Preserve the shared clip names and inspect both LODs from front/side; runtime terrain IK and movement-speed matching, detailed hand articulation, first-person parity and larger actions remain separate gates.

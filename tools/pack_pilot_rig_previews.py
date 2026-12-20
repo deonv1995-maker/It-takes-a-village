@@ -6,7 +6,7 @@ m=json.loads((OUT/'manifest.json').read_text())
 (OUT/'previews').mkdir(exist_ok=True)
 for key,item in m['assets'].items():
     for lod in (0,1):
-        for clip in item['clips']:
+        for clip in item['clips']+['walk-side']:
             name=f'{key}-lod{lod}-{clip}'
             count=m['previewFrames'];assert count%6==0
             out=Image.new('RGB',(360*6,300*(count//6)))

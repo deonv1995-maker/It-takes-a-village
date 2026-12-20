@@ -177,3 +177,6 @@ Protected the female crown topology from decimation after reproducing LOD1 scalp
 
 ### Alpha 11E.3 — character motion review
 Independent skinned male/female pilot GLBs at both LODs reuse the existing humanoid contract and idle/walk clips. See [character motion pilot](art/character-pilot-rig/README.md) for build/test commands and known clearance, foot planting and first-person limitations. Approved static masters and stable gameplay assets remain unchanged.
+
+### Alpha 11E.3a — gait and garment refinement
+The isolated character motion pilot now solves stance/swing ankle targets and uses garment-specific binding and a walk-only apron clearance shape. Ground-contact regression checks and side-angle native renders cover both LODs; static character masters and stable animation models remain unchanged.

@@ -1,7 +1,11 @@
 {
-  "version": "11E.3",
+  "version": "11E.3a",
   "fps": 24,
   "previewFrames": 12,
+  "walkViews": [
+    "three-quarter",
+    "side"
+  ],
   "unit": "metres",
   "clips": {
     "idle": {
@@ -40,16 +44,16 @@
         {
           "path": "art/character-pilot-rig/models/pilot-man-lod0.glb",
           "source": "art/character-pilot/models/pilot-man-lod0.glb",
-          "sha256": "4bc0443563530466cf3c055d3dfb7c995bf15f331f419aec2cfeee5833200d97",
-          "bytes": 1226848,
+          "sha256": "a8dcf9398683e84743236fb3ccd3adb1a661c35149b77539fc955cdea6c90158",
+          "bytes": 1227368,
           "jointCount": 17,
           "triangles": 12479
         },
         {
           "path": "art/character-pilot-rig/models/pilot-man-lod1.glb",
           "source": "art/character-pilot/models/pilot-man-lod1.glb",
-          "sha256": "f38ce7e2aeaa7e5e65c8ff0a13f9749cb1be2b448b446d46701231f9c7beecbf",
-          "bytes": 918964,
+          "sha256": "6b04c44d4096d6fe2c472a0cb173d64d53865a6aa1df7d2e7af42ae54c2d5b70",
+          "bytes": 919484,
           "jointCount": 17,
           "triangles": 5913
         }
@@ -81,16 +85,16 @@
         {
           "path": "art/character-pilot-rig/models/pilot-woman-lod0.glb",
           "source": "art/character-pilot/models/pilot-woman-lod0.glb",
-          "sha256": "136750629250f3b5f692fac81ec9f545092b0878cdf641177a5f5f54f65aac53",
-          "bytes": 1291776,
+          "sha256": "faa7e2720d76007a089e63293799ee1fe79bb74dc952aef25a1f0971ca87eb3c",
+          "bytes": 1395208,
           "jointCount": 17,
           "triangles": 12845
         },
         {
           "path": "art/character-pilot-rig/models/pilot-woman-lod1.glb",
           "source": "art/character-pilot/models/pilot-woman-lod1.glb",
-          "sha256": "a6c086e3f6e9550a394decc4c569d8a28709f4a99301400b25412cc97ebfab76",
-          "bytes": 986836,
+          "sha256": "11c97cfa1360d65f2a3347d80ad0927c44323bf4e173f8034fbb94e4c4c36dda",
+          "bytes": 1043292,
           "jointCount": 17,
           "triangles": 6407
         }
