@@ -183,3 +183,6 @@ The isolated character motion pilot now solves stance/swing ankle targets and us
 
 ### Alpha 11E.4 — first-person hand review
 Four anatomical left/right male/female arms share the approved character skin and wardrobe source. Independent 18-joint finger rigs and canonical axe/torch attachment examples are available in the [first-person hand pilot](art/character-pilot-hands/README.md). Existing stable world-character and equipment packs remain unchanged.
+
+### Alpha 11E.5 — equipment contact and two-hand carry
+The [contact-aware grip pilot](art/character-pilot-grips/README.md) measures the existing timber handle geometry to solve individual finger poses. Three single-hand examples and both male/female two-hand shovel assemblies retain their original assets; the two-hand assembly shares one equipment mesh and a common carry root. This is an isolated asset review, not a gameplay integration or complete collision/IK system.

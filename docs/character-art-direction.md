@@ -41,3 +41,7 @@ Use the shared humanoid joints but solve ankle paths from anatomy and stance/swi
 ### Alpha 11E.4 — anatomical first-person foundation
 
 Extract first-person hands and sleeves directly from the accepted body/wardrobe authoring pipeline rather than creating a second visual style. The viewmodel retains the existing canonical equipment grip socket and adds individual anatomical finger joints, independent of the 17-joint world-character rig. Use separate camera-space assets with no gameplay ownership. The isolated 4-hand/2-equipment review pack verifies embedded atlas parity and attachment contracts; detailed contact, two-handed tools, animation actions, hand combinations and mobile runtime acceptance remain outstanding.
+
+### Alpha 11E.5 — shaft-relative contact studies
+
+Keep equipment source geometry and approved arm geometry immutable. Solve finger contact using measured canonical shaft sections and deformed skin vertices, not one universal curl. Two-handed review assemblies use a single equipment mesh, separate hand rigs and a shared carry transform; future runtime tool actions must preserve shaft-relative attachment and handle transitions independently of gameplay ownership. The sampled contact tolerances are an art-review gate, not physical collision guarantees. Runtime reach, tool actions, elbow IK, mobile profiling and owner visual approval remain pending.
