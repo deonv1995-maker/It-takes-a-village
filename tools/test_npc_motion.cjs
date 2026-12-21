@@ -1,5 +1,5 @@
 const fs=require('fs'),path=require('path'),vm=require('vm'),assert=require('assert/strict');
-const skin=require('./npc_skinning.js'),locomotion=require('./npc_locomotion.js'),expression=require('./npc_expression.js'),behavior=require('./npc_behavior.js'),items=require('./npc_items.js'),economy=require('./npc_economy.js');
+const skin=require('./npc_skinning.js'),locomotion=require('./npc_locomotion.js'),expression=require('./npc_expression.js'),behavior=require('./npc_behavior.js'),items=require('./npc_items.js'),economy=require('./npc_economy.js'),contact=require('./npc_contact.js');
 const root=path.resolve(process.argv[2]),dir=path.join(root,'npc-motion'),html=fs.readFileSync(path.join(dir,'index.html'),'utf8');
 const ids=['forest-data','vegetation-data','ground-data','scene-data'];
 const data=Object.fromEntries(ids.map(id=>[id,html.match(new RegExp('<script id="'+id+'" type="application/json">([\\s\\S]*?)</script>'))[1]]));
@@ -21,6 +21,20 @@ const drill=locomotion.initialize([{key:'woodcutter',x:0,z:0,yaw:0,phase:0}],mod
 for(let i=0;i<720;i++){const before=a.yaw;locomotion.advance(drill,1/60,()=>false,true);assert.equal(a.x,0);assert.equal(a.z,0);turned+=Math.abs(Math.atan2(Math.sin(a.yaw-before),Math.cos(a.yaw-before)));maxBlend=Math.max(maxBlend,a.turnBlend);}
 assert(turned>Math.PI*2&&maxBlend>.8&&a.walkTime>oldTime+a.walkDuration&&a.drillIndex>=4,'turn steps and repeated turn test');
 console.log('44-actor forward-only steering, angular cap and turn drill passed');
+// An occupied goal must not cause repeated orbiting. It resumes after vacancy;
+// an unassigned blocker can yield without modifying a reserved job.
+const queue=locomotion.initialize([{key:'woodcutter',x:0,z:0,yaw:0,phase:0},{key:'blacksmith',x:0,z:1.8,yaw:0,phase:0}],models);
+const goal={x:0,z:1.8,yaw:0};let traveled=0,sawQueue=false;
+for(let frame=0;frame<120;frame++){const z=queue[0].z,x=queue[0].x;locomotion.advance(queue,.05,()=>false,false,a=>a===queue[0]?goal:goal);traveled+=Math.hypot(queue[0].z-z,queue[0].x-x);sawQueue||=queue[0].waitingForSpace;}
+assert(sawQueue&&traveled<.02,'blocked goal waits instead of circling');
+queue[1].x=3;
+for(let frame=0;frame<180;frame++)locomotion.advance(queue,.05,()=>false,false,a=>a===queue[0]?goal:{x:3,z:1.8,yaw:0});
+assert(queue[0].arrived,'worker resumes when destination clears');
+const yielding=locomotion.initialize([{key:'woodcutter',x:0,z:0,yaw:0,phase:0},{key:'blacksmith',x:0,z:1.8,yaw:0,phase:0}],models);
+for(let frame=0;frame<240;frame++)locomotion.advance(yielding,.05,()=>false,false,a=>a===yielding[0]?goal:null);
+assert(yielding[0].arrived&&Math.hypot(yielding[1].x,yielding[1].z-1.8)>.72,'idle blocker yields');
+console.log('Occupied goal queue, resume and idle blocker yield passed');
+
 const first=expression.style('woodcutter',0),second=expression.style('woodcutter',11);
 assert.deepEqual(first,expression.style('woodcutter',0));assert.notDeepEqual(first,second);
 const e0=expression.sample(first,1,.3,1),e1=expression.sample(first,2.3,1.3,1);
@@ -99,6 +113,25 @@ for(const [key,a] of Object.entries(models)){
  for(let lod=0;lod<2;lod++){
   const g=skin.glb(loadFile(path.resolve(dir,a.lods[lod].url))),rig=skin.rigOf(g),p=g.j.meshes[0].primitives[0],attr=p.attributes;assert.equal(g.accessor(p.indices).length/3,a.lods[lod].triangles);
   const rest=skin.pose(rig,null,0);
+  // Contact starts at the exact physical prop transform, never a snap to the palm.
+  for(const sid of act.roles[key]||[]){
+   const st=act.stations.find(s=>s.id===sid),item={kind:st.itemKind,key:st.item,source:st.source,delivery:st.delivery,held:true},info=scene.props[item.key],surface=st.source;
+   const actor={x:surface.goalX,z:surface.goalZ,yaw:surface.goalYaw,activity:{action:'pickup',contactTime:contact.timing.contact,weight:1,clock:0}};
+   const initial=skin.pose(rig,'idle',0,null,behavior.overlay(actor.activity,0)),contactPose={...initial,matrices:new Float32Array(initial.matrices)};
+   const m=contact.contact(skin,items,contactPose,rig,a.anchors,item,info,actor,()=>0),table=contact.surfaceMatrix(skin,surface,actor,()=>0);
+   assert(approximately(m,table,1e-5),'pickup starts on table '+key+sid);
+   const bb=info.bounds,mid=(bb.min[0]+bb.max[0])*.5,depth=(bb.min[2]+bb.max[2])*.5,spread=Math.min((bb.max[0]-bb.min[0])*.38,Math.max(Math.abs(a.anchors['palm.R'][0]),.16)*.8);
+   for(const side of item.kind==='tool'||info.carry==='one-hand'?['R']:['L','R']){
+    const j=rig.joints.indexOf(rig.byName['hand.'+side]),palm=items.point(contactPose.matrices.subarray(j*16,j*16+16),a.anchors['palm.'+side]);
+    const target=items.point(m,item.kind==='tool'?info.grip.position:info.carry==='one-hand'?[mid,bb.min[1]-.018,depth]:[mid+(side==='L'?1:-1)*spread,bb.min[1]-.015,depth]);
+    assert(Math.hypot(...palm.map((v,k)=>v-target[k]))<.055,'hand reaches authored item '+key+sid);
+   }
+   for(const name of ['pelvis','thigh.L','shin.L','foot.L','thigh.R','shin.R','foot.R']){const j=rig.joints.indexOf(rig.byName[name]);assert(approximately(initial.matrices.subarray(j*16,j*16+16),contactPose.matrices.subarray(j*16,j*16+16)));}
+   for(const phase of [contact.timing.contact+.001,contact.timing.pickupEnd]){actor.activity.contactTime=phase;const pose=skin.pose(rig,'idle',0,null,behavior.overlay(actor.activity,0)),result=contact.contact(skin,items,pose,rig,a.anchors,item,info,actor,()=>0);assert(result.every(Number.isFinite));if(phase<1)assert(approximately(result,table,.001),'no pickup snap');}
+   const dest=item.kind==='tool'?item.source:item.delivery;Object.assign(actor,{x:dest.goalX,z:dest.goalZ,yaw:dest.goalYaw,activity:{action:'place',contactTime:contact.timing.release,weight:1,clock:0}});
+   const place=contact.contact(skin,items,skin.pose(rig,'idle',0,null,behavior.overlay(actor.activity,0)),rig,a.anchors,item,info,actor,()=>0);
+   assert(approximately(place,contact.surfaceMatrix(skin,dest,actor,()=>0),1e-5),'placement reaches surface without snapping');
+  }
   const hammer=[...ledger.items.values()].find(i=>i.kind==='tool'), pose=skin.pose(rig,'walk',.3);
   const held=items.heldMatrix(skin,pose,rig,a.anchors,hammer,scene.props[hammer.key]);
   const jh=rig.joints.indexOf(rig.byName['hand.R']),palm=items.point(pose.matrices.subarray(jh*16,jh*16+16),a.anchors['palm.R']);
@@ -134,7 +167,7 @@ const nodes={};function node(id){if(!nodes[id])nodes[id]={id,style:{},hidden:fal
 for(const [k,v] of Object.entries(data))node(k).textContent=v;
 const context={document:{getElementById:node,querySelector:node,createElement:node},window:{addEventListener:()=>{}},console,performance:{now:()=>1000},devicePixelRatio:1,requestAnimationFrame:f=>{raf=f},fetch:async u=>{calls.download++;return {ok:true,arrayBuffer:async()=>loadFile(path.resolve(dir,u))}},Blob,createImageBitmap:async()=>({width:256,height:256,close(){}}),TextDecoder,URL,setTimeout};
 vm.createContext(context);
-for(const n of ['npc_skinning.js','npc_locomotion.js','npc_expression.js','npc_items.js','npc_economy.js','npc_behavior.js','npc_motion_pass.js'])vm.runInContext(fs.readFileSync(path.join(dir,n),'utf8'),context);
+for(const n of ['npc_skinning.js','npc_locomotion.js','npc_expression.js','npc_items.js','npc_economy.js','npc_contact.js','npc_behavior.js','npc_motion_pass.js'])vm.runInContext(fs.readFileSync(path.join(dir,n),'utf8'),context);
 vm.runInContext(source,context);
 (async()=>{
  for(let i=0;i<200&&!raf;i++)await new Promise(r=>setTimeout(r,10));assert(raf,'benchmark did not start');
