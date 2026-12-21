@@ -15,7 +15,7 @@ function selectTarget(a,blocked){
 function initialize(actors,assets){
  actors.forEach((a,i)=>{
   a.rng=(0xd5c53d1+Math.imul(i+1,0x9e3779b1))>>>0;
-  a.walkSpeed=assets[a.key].walkSpeed;a.idleDelay=.1+next(a)*2.5;
+  a.walkSpeed=assets[a.key].walkSpeed;a.preferredSpeed=a.walkSpeed*(.90+.20*next(a));a.idleDelay=.1+next(a)*2.5;
   a.walkTime=a.phase*assets[a.key].walkDuration;a.idleTime=a.phase*2.4;
   a.blend=0;a.speed=0;a.stuck=0;a.tx=a.x;a.tz=a.z;a.radius=.30;
  });
@@ -36,7 +36,7 @@ function advance(actors,dt,blocked){
     const targetYaw=Math.atan2(dx,dz),err=wrap(targetYaw-a.yaw);
     a.yaw=wrap(a.yaw+clamp(err,-2.6*dt,2.6*dt));
     if(Math.abs(err)>.75)a.speed=Math.max(0,a.speed-3*dt);
-    else a.speed=Math.min(a.walkSpeed,a.speed+2*dt,d/Math.max(dt,.001));
+    else a.speed=Math.min(a.preferredSpeed,a.speed+2*dt,Math.sqrt(2*1.6*Math.max(0,d-.07)),d/Math.max(dt,.001));
     const step=a.speed*dt;
     if(step>0){
      const directions=[0,.65,-.65,1.15,-1.15];
