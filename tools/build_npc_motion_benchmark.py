@@ -62,8 +62,12 @@ def build(dist):
         a=equipment[key];model=a['model'];src=ROOT/model['path'];q=dist/'equipment-models'/src.name;q.parent.mkdir(exist_ok=True)
         if not q.exists():shutil.copy2(src,q)
         assert hashlib.sha256(q.read_bytes()).hexdigest()==model['sha256']
-        d,b=read_glb(src);im=d['images'][0];view=d['bufferViews'][im['bufferView']];off=view.get('byteOffset',0)
-        props[key]={'url':'../equipment-models/'+src.name,'triangles':model['triangles'],'bounds':a['bounds'],'grip':a.get('grip'),'atlas':hashlib.sha256(b[off:off+view['byteLength']]).hexdigest()}
+        d,b=read_glb(src)
+        atlases=[]
+        for im in d['images']:
+            view=d['bufferViews'][im['bufferView']];off=view.get('byteOffset',0)
+            atlases.append(hashlib.sha256(b[off:off+view['byteLength']]).hexdigest())
+        props[key]={'url':'../equipment-models/'+src.name,'triangles':model['triangles'],'bounds':a['bounds'],'grip':a.get('grip'),'atlases':atlases,'carry': 'one-hand' if key=='berries' else 'two-hand'}
     # A pair of shared delivery benches, each with individually assigned
     # resource positions. Each station's finite item shuttles between
     # its source surface and its dedicated delivery surface.
@@ -83,7 +87,7 @@ def build(dist):
                 station['delivery']={'x':dx+math.sin(dyaw)*.38,'z':dz+zdelta,'y':.96,'yaw':dyaw,'goalX':dx+math.sin(dyaw)*1.18,'goalZ':dz+zdelta,'goalYaw':dyaw+math.pi}
     scene['activities']=cfg;scene['props']=props
     page=re.sub(r'(<script id="scene-data" type="application/json">).*?(</script>)',lambda m:m[1]+json.dumps(scene,separators=(',',':'))+m[2],base,count=1,flags=re.S)
-    for a,b in [('It Takes a Village — Woodland Test','It Takes a Village — Animated NPC Yard'),('Woodland Testing Ground','Animated NPC Yard'),('Forest benchmark · Alpha 03','NPC motion benchmark · Alpha 11E.14'),('Walkable woodland test','Animated villager motion test'),('Preparing the woodland','Preparing the NPC yard'),('../previews/oak-lod0.jpg','../character-ages/previews/lineup.jpg'),('Actual oak model used in this test','Actual character lineup'),('Loading reusable environment assets. The first load may take a moment.','Loading the actual rigged characters and environment. The first load may take a moment.'),('>Tree Studio</a>','>Asset Studio</a>')]:
+    for a,b in [('It Takes a Village — Woodland Test','It Takes a Village — Animated NPC Yard'),('Woodland Testing Ground','Animated NPC Yard'),('Forest benchmark · Alpha 03','NPC motion benchmark · Alpha 11E.14a'),('Walkable woodland test','Animated villager motion test'),('Preparing the woodland','Preparing the NPC yard'),('../previews/oak-lod0.jpg','../character-ages/previews/lineup.jpg'),('Actual oak model used in this test','Actual character lineup'),('Loading reusable environment assets. The first load may take a moment.','Loading the actual rigged characters and environment. The first load may take a moment.'),('>Tree Studio</a>','>Asset Studio</a>')]:
         page=page.replace(a,b)
     page=replace_once(page,'</style>','''#setting{max-width:260px;max-height:55dvh;overflow:auto}#setting summary{cursor:pointer;font-size:14px;padding:8px 0;color:#e4e8d7}#setting .row{display:flex;gap:6px}#setting .row select{min-width:0;flex:1}#setting label{font-size:13px;margin:4px 0}#setting select{min-height:42px}#setting .sub{font-size:12px;color:#c6d6c0;margin:5px 0}#hud{max-width:46vw}@media(orientation:landscape) and (max-height:650px){#hud{left:auto;right:12px;top:76px;font-size:11px;line-height:1.24;max-height:27dvh;overflow:auto}#setting{max-height:65dvh}}#controls{align-items:end}@media(max-height:650px){#setting{max-height:51dvh;padding:8px}#hud{font-size:12px}}@media(max-width:430px){#setting{width:205px}#move{width:106px;height:106px;margin:0 0 8px}}#overlay .loader{flex-shrink:0}</style>''')
     # Keep original woodland controls accessible but collapsed by default.
@@ -121,9 +125,9 @@ if(now-hudTick>350){hud.innerHTML=""")
     for name in ('npc_skinning.js','npc_locomotion.js','npc_expression.js','npc_items.js','npc_behavior.js','npc_motion_pass.js'):shutil.copy2(ROOT/'tools'/name,out/name)
     (out/'index.html').write_text(page)
     if (dist/'index.html').exists():
-        home=dist/'index.html';s=home.read_text().replace('Animated NPC Yard 11E.8</a>','Animated NPC Yard 11E.14</a>').replace('Animated NPC Yard 11E.8a</a>','Animated NPC Yard 11E.14</a>').replace('Animated NPC Yard 11E.9</a>','Animated NPC Yard 11E.14</a>').replace('Animated NPC Yard 11E.10</a>','Animated NPC Yard 11E.14</a>').replace('Animated NPC Yard 11E.11</a>','Animated NPC Yard 11E.14</a>').replace('Animated NPC Yard 11E.12</a>','Animated NPC Yard 11E.14</a>').replace('Animated NPC Yard 11E.13</a>','Animated NPC Yard 11E.14</a>')
+        home=dist/'index.html';s=home.read_text().replace('Animated NPC Yard 11E.14</a>','Animated NPC Yard 11E.14a</a>').replace('Animated NPC Yard 11E.8</a>','Animated NPC Yard 11E.14a</a>').replace('Animated NPC Yard 11E.8a</a>','Animated NPC Yard 11E.14a</a>').replace('Animated NPC Yard 11E.9</a>','Animated NPC Yard 11E.14a</a>').replace('Animated NPC Yard 11E.10</a>','Animated NPC Yard 11E.14a</a>').replace('Animated NPC Yard 11E.11</a>','Animated NPC Yard 11E.14a</a>').replace('Animated NPC Yard 11E.12</a>','Animated NPC Yard 11E.14a</a>').replace('Animated NPC Yard 11E.13</a>','Animated NPC Yard 11E.14a</a>')
         if 'href="npc-motion/"' not in s:
-            s=replace_once(s,'<nav class="studio-nav" aria-label="Asset studios">','<nav class="studio-nav" aria-label="Asset studios"><a href="npc-motion/">Animated NPC Yard 11E.14</a>')
+            s=replace_once(s,'<nav class="studio-nav" aria-label="Asset studios">','<nav class="studio-nav" aria-label="Asset studios"><a href="npc-motion/">Animated NPC Yard 11E.14a</a>')
         home.write_text(s)
     return assets
 if __name__=='__main__':print('NPC motion assets',len(build(Path(sys.argv[1]))))
