@@ -1,5 +1,5 @@
 const fs=require('fs'),path=require('path'),vm=require('vm'),assert=require('assert/strict');
-const skin=require('./npc_skinning.js'),locomotion=require('./npc_locomotion.js'),expression=require('./npc_expression.js'),behavior=require('./npc_behavior.js'),items=require('./npc_items.js'),economy=require('./npc_economy.js'),contact=require('./npc_contact.js');
+const skin=require('./npc_skinning.js'),locomotion=require('./npc_locomotion.js'),expression=require('./npc_expression.js'),behavior=require('./npc_behavior.js'),items=require('./npc_items.js'),economy=require('./npc_economy.js'),contact=require('./npc_contact.js'),grip=require('./npc_grip.js');
 const root=path.resolve(process.argv[2]),dir=path.join(root,'npc-motion'),html=fs.readFileSync(path.join(dir,'index.html'),'utf8');
 const ids=['forest-data','vegetation-data','ground-data','scene-data'];
 const data=Object.fromEntries(ids.map(id=>[id,html.match(new RegExp('<script id="'+id+'" type="application/json">([\\s\\S]*?)</script>'))[1]]));
@@ -34,6 +34,11 @@ const yielding=locomotion.initialize([{key:'woodcutter',x:0,z:0,yaw:0,phase:0},{
 for(let frame=0;frame<240;frame++)locomotion.advance(yielding,.05,()=>false,false,a=>a===yielding[0]?goal:null);
 assert(yielding[0].arrived&&Math.hypot(yielding[1].x,yielding[1].z-1.8)>.72,'idle blocker yields');
 console.log('Occupied goal queue, resume and idle blocker yield passed');
+const obstacle=(x,z)=>Math.hypot(x,z-2)<1.0,detour=locomotion.initialize([{key:'woodcutter',x:0,z:0,yaw:0,phase:0}],models),destination={x:0,z:4,yaw:0};
+assert(locomotion.findBypass(detour[0],obstacle,0,4).length>0,'static rock bypass');
+for(let frame=0;frame<360&&!detour[0].arrived;frame++){locomotion.advance(detour,.05,obstacle,false,()=>destination);assert(!obstacle(detour[0].x,detour[0].z));}
+assert(detour[0].arrived,'recover from rock route');
+
 
 const first=expression.style('woodcutter',0),second=expression.style('woodcutter',11);
 assert.deepEqual(first,expression.style('woodcutter',0));assert.notDeepEqual(first,second);
@@ -113,6 +118,12 @@ for(const [key,a] of Object.entries(models)){
  for(let lod=0;lod<2;lod++){
   const g=skin.glb(loadFile(path.resolve(dir,a.lods[lod].url))),rig=skin.rigOf(g),p=g.j.meshes[0].primitives[0],attr=p.attributes;assert.equal(g.accessor(p.indices).length/3,a.lods[lod].triangles);
   const rest=skin.pose(rig,null,0);
+  const flex=grip.morph(g.accessor(attr.POSITION),g.accessor(attr.NORMAL),g.accessor(attr.TEXCOORD_0),a.anchors);
+  for(const side of [-1,1])assert(flex.sideMask.filter(v=>v===side).length>12,'digit morph both hands '+key+' '+lod);
+  assert(flex.delta.every(Number.isFinite)&&flex.normalDelta.every(Number.isFinite));
+  assert(Math.max(...flex.delta.map(Math.abs))>.025,'substantial finger curl');
+  for(let j=0;j<flex.sideMask.length;j++)if(!flex.sideMask[j])assert.equal(flex.delta[j*3]+flex.delta[j*3+1]+flex.delta[j*3+2],0);
+
   // Contact starts at the exact physical prop transform, never a snap to the palm.
   for(const sid of act.roles[key]||[]){
    const st=act.stations.find(s=>s.id===sid),item={kind:st.itemKind,key:st.item,source:st.source,delivery:st.delivery,held:true},info=scene.props[item.key],surface=st.source;
@@ -122,8 +133,8 @@ for(const [key,a] of Object.entries(models)){
    assert(approximately(m,table,1e-5),'pickup starts on table '+key+sid);
    const bb=info.bounds,mid=(bb.min[0]+bb.max[0])*.5,depth=(bb.min[2]+bb.max[2])*.5,spread=Math.min((bb.max[0]-bb.min[0])*.38,Math.max(Math.abs(a.anchors['palm.R'][0]),.16)*.8);
    for(const side of item.kind==='tool'||info.carry==='one-hand'?['R']:['L','R']){
-    const j=rig.joints.indexOf(rig.byName['hand.'+side]),palm=items.point(contactPose.matrices.subarray(j*16,j*16+16),a.anchors['palm.'+side]);
-    const target=items.point(m,item.kind==='tool'?info.grip.position:info.carry==='one-hand'?[mid,bb.min[1]-.018,depth]:[mid+(side==='L'?1:-1)*spread,bb.min[1]-.015,depth]);
+    const j=rig.joints.indexOf(rig.byName['hand.'+side]),palm=items.point(contactPose.matrices.subarray(j*16,j*16+16),grip.anchor(a.anchors,side,info,item.kind==='tool'));
+    const target=items.point(m,contact.gripTarget(info,a.anchors,side,item.kind==='tool'));
     assert(Math.hypot(...palm.map((v,k)=>v-target[k]))<.055,'hand reaches authored item '+key+sid);
    }
    for(const name of ['pelvis','thigh.L','shin.L','foot.L','thigh.R','shin.R','foot.R']){const j=rig.joints.indexOf(rig.byName[name]);assert(approximately(initial.matrices.subarray(j*16,j*16+16),contactPose.matrices.subarray(j*16,j*16+16)));}
@@ -134,11 +145,11 @@ for(const [key,a] of Object.entries(models)){
   }
   const hammer=[...ledger.items.values()].find(i=>i.kind==='tool'), pose=skin.pose(rig,'walk',.3);
   const held=items.heldMatrix(skin,pose,rig,a.anchors,hammer,scene.props[hammer.key]);
-  const jh=rig.joints.indexOf(rig.byName['hand.R']),palm=items.point(pose.matrices.subarray(jh*16,jh*16+16),a.anchors['palm.R']);
+  const jh=rig.joints.indexOf(rig.byName['hand.R']),palm=items.point(pose.matrices.subarray(jh*16,jh*16+16),grip.anchor(a.anchors,'R',scene.props[hammer.key],true));
   assert(approximately(items.point(held,scene.props[hammer.key].grip.position),palm),'hammer remains in right palm');
   assert(items.heldMatrix(skin,pose,rig,a.anchors,sample,scene.props[sample.key]).every(Number.isFinite));
   const berries=scene.props.berries,bb=berries.bounds,heldBerries=items.heldMatrix(skin,pose,rig,a.anchors,{kind:'resource'},berries);
-  assert(approximately(items.point(heldBerries,[(bb.min[0]+bb.max[0])/2,bb.min[1],(bb.min[2]+bb.max[2])/2]),[palm[0],palm[1]+.018,palm[2]]),'small bundle rests in right palm');
+  assert(approximately(items.point(heldBerries,[(bb.min[0]+bb.max[0])/2,bb.min[1],(bb.min[2]+bb.max[2])/2]),(()=>{const p=items.point(pose.matrices.subarray(jh*16,jh*16+16),grip.anchor(a.anchors,'R',berries));return [p[0],p[1]+.028,p[2]+.015]})()),'small bundle rests in right palm');
   for(let j=0;j<17;j++)assert(approximately(rest.matrices.subarray(j*16,j*16+16),[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1]),'bind identity '+key);
   const expressive=skin.pose(rig,'walk',.35,null,e0),plain=skin.pose(rig,'walk',.35);
   for(const name of ['pelvis','thigh.L','shin.L','foot.L','thigh.R','shin.R','foot.R']){
@@ -167,7 +178,7 @@ const nodes={};function node(id){if(!nodes[id])nodes[id]={id,style:{},hidden:fal
 for(const [k,v] of Object.entries(data))node(k).textContent=v;
 const context={document:{getElementById:node,querySelector:node,createElement:node},window:{addEventListener:()=>{}},console,performance:{now:()=>1000},devicePixelRatio:1,requestAnimationFrame:f=>{raf=f},fetch:async u=>{calls.download++;return {ok:true,arrayBuffer:async()=>loadFile(path.resolve(dir,u))}},Blob,createImageBitmap:async()=>({width:256,height:256,close(){}}),TextDecoder,URL,setTimeout};
 vm.createContext(context);
-for(const n of ['npc_skinning.js','npc_locomotion.js','npc_expression.js','npc_items.js','npc_economy.js','npc_contact.js','npc_behavior.js','npc_motion_pass.js'])vm.runInContext(fs.readFileSync(path.join(dir,n),'utf8'),context);
+for(const n of ['npc_skinning.js','npc_locomotion.js','npc_expression.js','npc_grip.js','npc_items.js','npc_economy.js','npc_contact.js','npc_behavior.js','npc_motion_pass.js'])vm.runInContext(fs.readFileSync(path.join(dir,n),'utf8'),context);
 vm.runInContext(source,context);
 (async()=>{
  for(let i=0;i<200&&!raf;i++)await new Promise(r=>setTimeout(r,10));assert(raf,'benchmark did not start');
