@@ -20,6 +20,7 @@ function initialize(actors,assets){
   a.walkTime=a.phase*a.walkDuration;a.idleTime=a.phase*2.4;
   a.blend=0;a.turnBlend=0;a.turnRate=0;a.turnIntent=0;a.speed=0;a.stuck=0;a.tx=a.x;a.tz=a.z;a.radius=.30;
   a.detourTime=0;a.detourYaw=a.yaw;a.avoidSide=next(a)<.5?-1:1;
+  a.progressDistance=Infinity;a.noProgress=0;a.queueTime=0;a.yieldGoal=null;a.waitingForSpace=false;
   a.drillDelay=.35;a.drillYaw=a.yaw;a.drillIndex=0;
  });
  return actors;
@@ -66,9 +67,25 @@ function advance(actors,dt,blocked,drill=false,goalFor=null){
  dt=clamp(dt,0,.055);
  for(const a of actors){
   a.idleTime+=dt;let traveled=0,yawDelta=0;
-  const external=!!goalFor,goal=external?goalFor(a):null;
+  const external=!!goalFor,requested=external?goalFor(a):null;
+  // Idle bystanders may step aside, but never interrupt another assigned job.
+  if(requested)a.yieldGoal=null;
+  if(external&&!requested&&!a.yieldGoal){
+   const requester=actors.find(b=>b!==a&&goalFor(b)&&Math.hypot(goalFor(b).x-a.x,goalFor(b).z-a.z)<.72&&Math.hypot(b.x-a.x,b.z-a.z)<3.2);
+   if(requester){
+    const base=Math.atan2(a.x-requester.x,a.z-requester.z);
+    for(const angle of [0,1.1,-1.1,2.2,-2.2,Math.PI]){
+     const heading=base+angle,x=a.x+Math.sin(heading)*1.25,z=a.z+Math.cos(heading)*1.25;
+     if(freeAt(a,actors,blocked,x,z,.1)&&freeAt(a,actors,blocked,(x+a.x)/2,(z+a.z)/2)&&!actors.some(b=>{const g=goalFor(b);return g&&Math.hypot(g.x-x,g.z-z)<.9;})){
+      a.yieldGoal={x,z,yaw:heading};break;
+     }
+    }
+   }
+  }
+  const goal=requested||a.yieldGoal;
+  a.waitingForSpace=false;
   a.arrived=false;a.goalBlocked=false;
-  if(goal){if(a.tx!==goal.x||a.tz!==goal.z){a.tx=goal.x;a.tz=goal.z;a.detourTime=0;a.stuck=0;}a.idleDelay=0;}
+  if(goal){if(a.tx!==goal.x||a.tz!==goal.z){a.tx=goal.x;a.tz=goal.z;a.detourTime=0;a.stuck=0;a.progressDistance=Infinity;a.noProgress=0;a.queueTime=0;}a.idleDelay=0;}
   if(drill){
    // On a deadline, alternate quarter and half turns without translation.
    a.speed=0;
@@ -88,10 +105,20 @@ function advance(actors,dt,blocked,drill=false,goalFor=null){
    if(a.idleDelay===0)selectTarget(a,blocked);
   }else{
    const dx=a.tx-a.x,dz=a.tz-a.z,d=Math.hypot(dx,dz);
-   if(d<.15&&external){
+   const occupied=!!requested&&d<3.0&&actors.some(b=>b!==a&&Math.hypot(b.x-goal.x,b.z-goal.z)<a.radius+b.radius+.12);
+   if(external&&goal){
+    if(d<a.progressDistance-.12){a.progressDistance=d;a.noProgress=0;}
+    else a.noProgress+=dt;
+    if(a.noProgress>4.0&&!occupied){a.queueTime=1.4;a.noProgress=0;a.progressDistance=d;a.goalBlocked=true;}
+   }
+   if(occupied||a.queueTime>0){
+    a.waitingForSpace=true;a.speed=0;a.detourTime=0;a.turnRate=approach(a.turnRate,0,9*dt);a.turnIntent=approach(a.turnIntent,0,dt*4);
+    if(occupied){a.queueTime=0;if(a.noProgress>3){a.goalBlocked=true;a.noProgress=0;}}
+    else a.queueTime=Math.max(0,a.queueTime-dt);
+   }else if(d<.08&&external){
     a.speed=0;yawDelta=steer(a,goal.yaw??a.yaw,dt);
-    a.arrived=Math.abs(wrap((goal.yaw??a.yaw)-a.yaw))<.08;
-   }else if(d<.12){a.idleDelay=.65+next(a)*2.4;a.speed=0;}
+    a.arrived=Math.abs(wrap((goal.yaw??a.yaw)-a.yaw))<.08;if(!requested&&a.arrived){a.yieldGoal=null;a.arrived=false;}
+   }else if(d<.12&&!external){a.idleDelay=.65+next(a)*2.4;a.speed=0;}
    else{
     const goal=Math.atan2(dx,dz),heading=chooseHeading(a,actors,blocked,goal,d,dt);
     if(heading===null){a.speed=0;a.stuck+=dt;a.turnRate=approach(a.turnRate,0,9*dt);a.turnIntent=approach(a.turnIntent,0,dt*4);}
@@ -99,7 +126,7 @@ function advance(actors,dt,blocked,drill=false,goalFor=null){
      yawDelta=steer(a,heading,dt);
      const err=Math.abs(wrap(heading-a.yaw));
      const align=clamp((1.0-err)/.75,0,1);
-     const target=Math.min(a.preferredSpeed*align,Math.sqrt(2*1.6*Math.max(0,d-.07)),d/Math.max(dt,.001));
+     const target=Math.min(a.preferredSpeed*align,Math.sqrt(2*1.6*Math.max(0,d-(external?.035:.07))),d/Math.max(dt,.001));
      a.speed=approach(a.speed,target,(target>a.speed?2:3.5)*dt);
      if(err>1.1)a.speed=0;
      const step=a.speed*dt;
