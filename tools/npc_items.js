@@ -13,7 +13,7 @@ function create(config){
  function destination(i){return i[i.place==='source'?'delivery':'source'];}
  return {items,get,reserve,pickup,put,release,surface,destination};
 }
-const ID=[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1],translation=(x,y,z)=>[1,0,0,0,0,1,0,0,0,0,1,0,x,y,z,1];
+const ID=[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1],translation=(x,y,z)=>new Float32Array([1,0,0,0,0,1,0,0,0,0,1,0,x,y,z,1]);
 function point(m,p){return [m[0]*p[0]+m[4]*p[1]+m[8]*p[2]+m[12],m[1]*p[0]+m[5]*p[1]+m[9]*p[2]+m[13],m[2]*p[0]+m[6]*p[1]+m[10]*p[2]+m[14]];}
 function heldMatrix(skin,pose,rig,anchors,item,info){
  const hand=side=>pose.matrices.subarray(rig.joints.indexOf(rig.byName['hand.'+side])*16,rig.joints.indexOf(rig.byName['hand.'+side])*16+16);
