@@ -41,6 +41,22 @@ def run():
             q=arr['POSITION'];idx=accessor(d,b,p['indices']).reshape(-1,3);oi=accessor(od,ob,op['indices']).reshape(-1,3)
             assert np.array_equal(idx,oi) and len(idx)==l['triangles']
             assert np.allclose(q,shape(oarr['POSITION']),atol=1e-6) and np.isclose(q[:,1].min(),0,atol=1e-6)
+            if r['age']=='child':
+                # Non-inverted alone does not prevent local facial dents.
+                # Bound deformation anisotropy in the frontal cheek/mouth
+                # area and prohibit depth-dependent vertical pinching.
+                oldp=oarr['POSITION'];u,v=oarr['TEXCOORD_0'].T
+                x,y,z=(oldp/master['height']).T
+                eye=np.array(master['anchors']['eyes'])/master['height']
+                head=np.array(master['anchors']['head'])/master['height']
+                mask=(u<.5)&(v<.5)&(y>eye[1]-.055)&(y<eye[1]+.03)&(z>head[2]+.035)
+                face=oldp[mask];assert len(face)>200
+                eps=.00003
+                jac=np.stack([(shape(face+np.eye(3)[k]*eps)-shape(face-np.eye(3)[k]*eps))/(2*eps) for k in range(3)],axis=2)
+                singular=np.linalg.svd(jac,compute_uv=False)
+                assert np.max(singular[:,0]/singular[:,-1])<1.65
+                assert np.max(np.abs(jac[:,1,2]))<.03
+
             assert abs(float(q[:,1].max())-h)<.025
             assert np.array_equal(arr['TEXCOORD_0'],oarr['TEXCOORD_0'])
             assert np.allclose(np.linalg.norm(arr['NORMAL'],axis=1),1,atol=1e-4)
