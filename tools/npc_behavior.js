@@ -17,7 +17,7 @@ function create(actors,config,existingEconomy=null){
  function setGoal(t,s,type){t.goal={x:s.goalX??s.x,z:s.goalZ??s.z,yaw:s.goalYaw??s.yaw};t.state=type;t.elapsed=0;t.retry=0;}
  function claim(t,ids,type){for(const id of ids){if(reserved.has(id))continue;const s=slots.get(id);if(!s)continue;const item=items.get(id);
  if(s.production&&!economy.reserve(id,t.id))continue;
- if(item&&!items.reserve(id,t.id)){economy.cancel(id,t.id);continue;}reserved.set(id,t.id);t.slot=id;setGoal(t,item?items.surface(item):s,type);return true;}return false;}
+ if(item&&!items.reserve(id,t.id)){economy.cancel(id,t.id);continue;}reserved.set(id,t.id);t.slot=id;t.oneHand=!!item&&(item.kind==='tool'||s.carry==='one-hand');setGoal(t,item?items.surface(item):s,type);return true;}return false;}
  function beginRest(t){const ids=config.rest.map(s=>s.id);const off=t.id%ids.length;return claim(t,ids.slice(off).concat(ids.slice(0,off)),'to-rest');}
  function finish(t,worked){if(worked){t.completed++;const item=items.get(t.slot);if(item&&item.kind==='resource'){item.displayStock=true;item.place='source';item.enabled=economy.remaining(t.slot)>0;}}
  else t.rested++;release(t);t.state='waiting';t.elapsed=0;t.delay=.5+(t.id%4)*.2;if(worked)beginRest(t);}
@@ -82,13 +82,13 @@ function overlay(t,time){
   put('forearm.L',-(8+talk*13)*Math.max(0,Math.sin(p+t.id)),0,0);put('hand.R',2*Math.sin(p*.7),4*Math.sin(p),0);
  }else if(['carry','pickup','place'].includes(t.action)){
   const phase=t.contactTime||0,reach=t.action==='pickup'?1-Contact.smooth((phase-T.contact)/(T.pickupEnd-T.contact)):t.action==='place'?Contact.smooth(phase/T.release)*(1-Contact.smooth((phase-T.release)/(T.placeEnd-T.release))):0;
-  put('spine',3+33*reach,0,0);put('head',8*reach,0,0);for(const side of ['L','R']){const sign=side==='L'?1:-1;put('upperArm.'+side,-13,0,-sign*4);put('forearm.'+side,-56,sign*3,0);put('hand.'+side,-7,0,0);}
+  put('spine',3+33*reach,0,0);put('head',8*reach,0,0);for(const side of ['L','R']){if(t.oneHand&&side==='L'){put('upperArm.L',-3,0,-2);put('forearm.L',-8,0,0);continue;}const sign=side==='L'?1:-1;put('upperArm.'+side,-13,0,-sign*4);put('forearm.'+side,-56,sign*3,0);put('hand.'+side,-7,0,0);}
  }else if(t.action==='hammer'){
   const ramp=Contact.smooth(t.contactTime/.38)*Contact.smooth((T.hammerEnd-T.pickupEnd-t.contactTime)/.38),swing=.5+.5*Math.sin(t.clock*2*Math.PI/1.05);
   const blend=(a,b)=>a+(b-a)*ramp;
   put('spine',blend(3,4+4*swing),ramp,0);put('head',7*ramp,0,0);
   put('upperArm.R',blend(-13,-18-38*swing),0,blend(4,5));put('forearm.R',blend(-56,-18-38*swing),blend(-3,-5),0);put('hand.R',blend(-7,-8+13*swing),-4*ramp,0);
-  put('upperArm.L',-13*(1-ramp),0,-4*(1-ramp));put('forearm.L',blend(-56,-25),3*(1-ramp),0);put('hand.L',-7*(1-ramp),0,0);
+  put('upperArm.L',-3*(1-ramp),0,-2*(1-ramp));put('forearm.L',blend(-8,-25),0,0);put('hand.L',0,0,0);
  }else{
   const reach=t.action==='pickup'||t.action==='place'?25:18;
   put('spine',9+2*Math.sin(p),0,0);put('head',9,0,0);
