@@ -53,5 +53,38 @@ function anchor(anchors,side,info,tool=false){
  if(!anchors['finger.'+side+'.2.1'])return anchors['palm.'+side];
  const f=frame(anchors,side);return tool?add(f.center,mul(f.normal,info.gripRadius??.018)):f.center;
 }
-const api={frame,morph,anchor};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.NpcGrip=api;
+// The continuous female garment includes two long sleeves. Below the elbow
+// these are disconnected from the skirt; identify them by actual mesh
+// connectivity rather than guessing from the proximity of wrist and hip.
+function repairSleeves(positions,uv,indices,joints,weights,rig,height){
+ const n=positions.length/3,cut=-rig.inverse[rig.joints.indexOf(rig.byName['forearm.L'])*16+13]+height*.015;
+ const parent=new Int32Array(n).fill(-1),seen=new Map();
+ const valid=i=>parent[i]>=0;
+ function find(i){while(parent[i]!==i){parent[i]=parent[parent[i]];i=parent[i];}return i;}
+ function join(a,b){const x=find(a),y=find(b);if(x!==y)parent[y]=x;}
+ for(let i=0;i<n;i++)if(uv[i*2]>.5&&uv[i*2]<.75&&uv[i*2+1]>.25&&uv[i*2+1]<.5&&positions[i*3+1]<cut){
+  parent[i]=i;const key=Array.from(positions.subarray(i*3,i*3+3),v=>v.toFixed(5)).join(',');
+  if(seen.has(key))join(i,seen.get(key));else seen.set(key,i);
+ }
+ for(let i=0;i<indices.length;i+=3)for(let a=0;a<3;a++)for(let b=a+1;b<3;b++)if(valid(indices[i+a])&&valid(indices[i+b]))join(indices[i+a],indices[i+b]);
+ const groups=new Map();
+ for(let i=0;i<n;i++)if(valid(i)){const r=find(i);if(!groups.has(r))groups.set(r,[]);groups.get(r).push(i);}
+ const outJ=new joints.constructor(joints),outW=new Float32Array(weights);let repaired=0,sleeves=0;
+ for(const side of ['L','R']){
+  const upper=rig.joints.indexOf(rig.byName['upperArm.'+side]),fore=rig.joints.indexOf(rig.byName['forearm.'+side]),hand=rig.joints.indexOf(rig.byName['hand.'+side]),sign=side==='L'?1:-1,ey=-rig.inverse[fore*16+13],wy=-rig.inverse[hand*16+13];
+  for(const ids of groups.values()){
+   // Excludes the skirt and apron islands, which span the centre line.
+   if(ids.length<8||!ids.every(i=>positions[i*3]*sign>height*.035)||Math.min(...ids.map(i=>positions[i*3+1]))<wy-height*.09||Math.min(...ids.map(i=>positions[i*3+1]))>wy+height*.045)continue;
+   sleeves++;
+   for(const i of ids){
+    const y=positions[i*3+1],t=smooth(ey-height*.055,ey+height*.055,y),o=i*4;
+    // The cuff travels with the forearm, not the independently oriented
+    // hand, and never acquires pelvis or opposite-side influence.
+    outJ.set([fore,upper,fore,fore],o);outW.set([1-t,t,0,0],o);repaired++;
+   }
+  }
+ }
+ return {joints:outJ,weights:outW,repaired,sleeves};
+}
+const api={frame,morph,anchor,repairSleeves};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.NpcGrip=api;
 })(typeof globalThis!=='undefined'?globalThis:this);
