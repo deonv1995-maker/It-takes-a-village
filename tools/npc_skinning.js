@@ -43,16 +43,22 @@ function rigOf(g){
    assert(s.interpolation==='LINEAR'&&['translation','rotation','weights'].includes(path)&&stride===(path==='rotation'?4:path==='translation'?3:1),'Unsupported clip sampler');duration=Math.max(duration,times.at(-1));return {times,values,stride,path,node:ch.target.node};});
   clips[c.name]={duration,channels};
  }
- assert(clips.idle&&clips.walk,'Missing idle/walk');return {nodes,parent,joints:skin.joints,inverse,clips};
+ assert(clips.idle&&clips.walk,'Missing idle/walk');return {nodes,parent,joints:skin.joints,inverse,clips,byName:Object.fromEntries(j.nodes.map((n,i)=>[n.name,i]))};
 }
 function localPose(rig,clip,time){
  const t=rig.nodes.map(n=>n.t),q=rig.nodes.map(n=>n.q);let morph=0;
  if(clip){const c=rig.clips[clip];assert(c,'Unknown clip');const at=((time%c.duration)+c.duration)%c.duration;for(const s of c.channels){let v=sample(s,at);if(s.path==='rotation')q[s.node]=v;else if(s.path==='translation')t[s.node]=v;else morph=v[0];}}
  return {t,q,morph};
 }
-function pose(rig,clip,time,blend=null){
+function qmul(a,b){const [x,y,z,w]=a,[i,j,k,l]=b;return [w*i+x*l+y*k-z*j,w*j-x*k+y*l+z*i,w*k+x*j-y*i+z*l,w*l-x*i-y*j-z*k];}
+function eulerDegrees(v){
+ const [x,y,z]=v.map(d=>d*Math.PI/360),sx=Math.sin(x),cx=Math.cos(x),sy=Math.sin(y),cy=Math.cos(y),sz=Math.sin(z),cz=Math.cos(z);
+ return [sx*cy*cz-cx*sy*sz,cx*sy*cz+sx*cy*sz,cx*cy*sz-sx*sy*cz,cx*cy*cz+sx*sy*sz];
+}
+function pose(rig,clip,time,blend=null,overlay=null){
  const a=localPose(rig,clip,time),{t,q}=a,global=new Array(t.length);let morph=a.morph;
  if(blend&&blend.weight>0){const b=localPose(rig,blend.clip,blend.time),w=Math.min(1,blend.weight);for(let i=0;i<t.length;i++){t[i]=t[i].map((v,k)=>v+(b.t[i][k]-v)*w);q[i]=slerp(q[i],b.q[i],w);}morph+=(b.morph-morph)*w;}
+ if(overlay)for(const [name,degrees] of Object.entries(overlay)){const i=rig.byName[name];if(i!==undefined)q[i]=qmul(q[i],eulerDegrees(degrees));}
  function world(i){if(global[i])return global[i];let local=transform(t[i],q[i]),parent=rig.parent[i];return global[i]=parent<0?local:mul(world(parent),local);}
  const matrices=new Float32Array(rig.joints.length*16);rig.joints.forEach((j,i)=>matrices.set(mul(world(j),rig.inverse.subarray(i*16,i*16+16)),i*16));return {matrices,morph};
 }
