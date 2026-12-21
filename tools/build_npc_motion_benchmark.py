@@ -15,14 +15,19 @@ def build(dist):
     # Use the same built terrain, environment and input code as the existing
     # studio, not a duplicate walk/controller implementation.
     assets={}
+    relaxed=json.loads((ROOT/'art/npc-relaxed/manifest.json').read_text())['assets']
     for pack,route in PACKS:
         m=json.loads((ROOT/pack/'manifest.json').read_text())
         for k,v in m['assets'].items():
             lods=[]
-            for l in v['lods']:
+            for l in relaxed[k]['lods']:
                 p=ROOT/l['path'];expected=l['sha256'];assert hashlib.sha256(p.read_bytes()).hexdigest()==expected
                 hosted=dist/route/'models'/p.name;hosted.parent.mkdir(parents=True,exist_ok=True)
-                if not hosted.exists():shutil.copy2(p,hosted)
+                if hosted.exists():
+                    previous=hashlib.sha256(hosted.read_bytes()).hexdigest()
+                    assert previous in (l['sourceSha256'],expected),('unexpected hosted model',hosted,previous)
+                    if previous!=expected:shutil.copy2(p,hosted)
+                else:shutil.copy2(p,hosted)
                 assert hashlib.sha256(hosted.read_bytes()).hexdigest()==expected
                 d,b=read_glb(p);im=d['images'][0];view=d['bufferViews'][im['bufferView']];off=view.get('byteOffset',0)
                 atlas=hashlib.sha256(b[off:off+view['byteLength']]).hexdigest()
@@ -43,7 +48,7 @@ def build(dist):
       'spawnZ':14,'spawnX':0,'grade':{'x':0,'z':0,'width':38,'depth':42,'height':0,'blend':4},
       'gallery':'../character-ages/','npc':assets}
     page=re.sub(r'(<script id="scene-data" type="application/json">).*?(</script>)',lambda m:m[1]+json.dumps(scene,separators=(',',':'))+m[2],base,count=1,flags=re.S)
-    for a,b in [('It Takes a Village — Woodland Test','It Takes a Village — Animated NPC Yard'),('Woodland Testing Ground','Animated NPC Yard'),('Forest benchmark · Alpha 03','NPC motion benchmark · Alpha 11E.9'),('Walkable woodland test','Animated villager motion test'),('Preparing the woodland','Preparing the NPC yard'),('../previews/oak-lod0.jpg','../character-ages/previews/lineup.jpg'),('Actual oak model used in this test','Actual character lineup'),('Loading reusable environment assets. The first load may take a moment.','Loading the actual rigged characters and environment. The first load may take a moment.'),('>Tree Studio</a>','>Asset Studio</a>')]:
+    for a,b in [('It Takes a Village — Woodland Test','It Takes a Village — Animated NPC Yard'),('Woodland Testing Ground','Animated NPC Yard'),('Forest benchmark · Alpha 03','NPC motion benchmark · Alpha 11E.10'),('Walkable woodland test','Animated villager motion test'),('Preparing the woodland','Preparing the NPC yard'),('../previews/oak-lod0.jpg','../character-ages/previews/lineup.jpg'),('Actual oak model used in this test','Actual character lineup'),('Loading reusable environment assets. The first load may take a moment.','Loading the actual rigged characters and environment. The first load may take a moment.'),('>Tree Studio</a>','>Asset Studio</a>')]:
         page=page.replace(a,b)
     page=replace_once(page,'</style>','''#setting{max-width:260px;max-height:55dvh;overflow:auto}#setting summary{cursor:pointer;font-size:14px;padding:8px 0;color:#e4e8d7}#setting .row{display:flex;gap:6px}#setting .row select{min-width:0;flex:1}#setting label{font-size:13px;margin:4px 0}#setting select{min-height:42px}#setting .sub{font-size:12px;color:#c6d6c0;margin:5px 0}#hud{max-width:46vw}@media(orientation:landscape) and (max-height:650px){#hud{left:auto;right:12px;top:76px;font-size:11px;line-height:1.24;max-height:27dvh;overflow:auto}#setting{max-height:65dvh}}#controls{align-items:end}@media(max-height:650px){#setting{max-height:51dvh;padding:8px}#hud{font-size:12px}}@media(max-width:430px){#setting{width:205px}#move{width:106px;height:106px;margin:0 0 8px}}#overlay .loader{flex-shrink:0}</style>''')
     # Keep original woodland controls accessible but collapsed by default.
@@ -78,9 +83,9 @@ if(now-hudTick>350){hud.innerHTML=""")
     for name in ('npc_skinning.js','npc_locomotion.js','npc_motion_pass.js'):shutil.copy2(ROOT/'tools'/name,out/name)
     (out/'index.html').write_text(page)
     if (dist/'index.html').exists():
-        home=dist/'index.html';s=home.read_text().replace('Animated NPC Yard 11E.8</a>','Animated NPC Yard 11E.9</a>').replace('Animated NPC Yard 11E.8a</a>','Animated NPC Yard 11E.9</a>')
+        home=dist/'index.html';s=home.read_text().replace('Animated NPC Yard 11E.8</a>','Animated NPC Yard 11E.10</a>').replace('Animated NPC Yard 11E.8a</a>','Animated NPC Yard 11E.10</a>').replace('Animated NPC Yard 11E.9</a>','Animated NPC Yard 11E.10</a>')
         if 'href="npc-motion/"' not in s:
-            s=replace_once(s,'<nav class="studio-nav" aria-label="Asset studios">','<nav class="studio-nav" aria-label="Asset studios"><a href="npc-motion/">Animated NPC Yard 11E.9</a>')
+            s=replace_once(s,'<nav class="studio-nav" aria-label="Asset studios">','<nav class="studio-nav" aria-label="Asset studios"><a href="npc-motion/">Animated NPC Yard 11E.10</a>')
         home.write_text(s)
     return assets
 if __name__=='__main__':print('NPC motion assets',len(build(Path(sys.argv[1]))))
