@@ -1,0 +1,7 @@
+# Alpha 11E.15c — Berry carry stability and sleeve binding
+
+The small-resource transform was returned as a plain Array while the oriented-hand solver reads the matrix with Float32Array.subarray. Pickup and placement interpolations happened to produce typed matrices, masking the defect until the berry carrier transitioned into continuous carrying. NpcItems now uses the same typed translation matrix for all props. No hand contact timing, gait, item ownership or production changes.
+
+The female master garment has long sleeves connected to the upper torso but disconnected from the skirt below the elbow. The original proximity-based bindings assigned some wrist-adjacent fabric to the pelvis and neighboring fabric to the hand, stretching very short sleeve edges during reaching. NpcGrip now finds the below-elbow connected cloth islands in bind space, distinguishes sleeves from skirt and apron, and assigns a forearm-to-upper-arm blend without pelvis or hand weights on the sleeves. This is a yard-specific load-time correction of both existing LODs; the master GLBs, skin, skirt and finger morphs are not rewritten. It adds no animation-time work or draw calls.
+
+Tests exercise every character and LOD through berry pickup, carry and placement phases, verify two sleeve islands and normalized arm-only corrected weights, and simulate a real herbalist production transfer while submitting actual character/prop draw calls to mock WebGL. Existing crowd, economy and activity tests remain unchanged. Device-specific visual verification and FPS remain outstanding.
