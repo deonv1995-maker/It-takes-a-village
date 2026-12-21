@@ -1,0 +1,62 @@
+{
+  "version": "11F.5",
+  "source": {
+    "name": "Mint Bay Horse",
+    "license": "CC0-1.0",
+    "url": "https://mint.gg/free-3d-models/bay-horse",
+    "sha256": "47cc6fa8c44b2949723bb55b2fadb984a2b3848167ce32f85b349cfd496c2335",
+    "triangles": 19526
+  },
+  "assets": {
+    "master-horse": {
+      "label": "Bay horse \u00b7 CC0 candidate",
+      "species": "horse",
+      "kind": "livestock",
+      "description": "Imported CC0 candidate, normalized and reduced for static mobile review. Not yet rigged.",
+      "bounds": {
+        "min": [
+          -0.32581180334091187,
+          4.2858409869950265e-06,
+          -1.1159121990203857
+        ],
+        "max": [
+          0.32546213269233704,
+          2.0799999237060547,
+          1.115963339805603
+        ]
+      },
+      "width": 0.6512739360332489,
+      "depth": 2.2318755388259888,
+      "height": 2.0799956378650677,
+      "colliders": [],
+      "floorHeight": 0,
+      "anchors": {},
+      "model": {
+        "path": "art/equine-master/models/master-horse-lod0.glb",
+        "triangles": 12000,
+        "vertices": 9461,
+        "bytes": 707656,
+        "sha256": "5d04d79c2eb50e0b27958f15000b6da5573ee33edb36ac77fe4feaff482ed168",
+        "lod": 0
+      },
+      "lods": [
+        {
+          "path": "art/equine-master/models/master-horse-lod0.glb",
+          "triangles": 12000,
+          "vertices": 9461,
+          "bytes": 707656,
+          "sha256": "5d04d79c2eb50e0b27958f15000b6da5573ee33edb36ac77fe4feaff482ed168",
+          "lod": 0
+        },
+        {
+          "path": "art/equine-master/models/master-horse-lod1.glb",
+          "triangles": 4000,
+          "vertices": 4401,
+          "bytes": 437012,
+          "sha256": "9ca5f693f812f786799eb0477a6924b12cb7b8d3ca0b9bb05ee19c991d5424db",
+          "lod": 1
+        }
+      ]
+    }
+  }
+}
