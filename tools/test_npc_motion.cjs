@@ -1,5 +1,5 @@
 const fs=require('fs'),path=require('path'),vm=require('vm'),assert=require('assert/strict');
-const skin=require('./npc_skinning.js'),locomotion=require('./npc_locomotion.js'),expression=require('./npc_expression.js'),behavior=require('./npc_behavior.js'),items=require('./npc_items.js');
+const skin=require('./npc_skinning.js'),locomotion=require('./npc_locomotion.js'),expression=require('./npc_expression.js'),behavior=require('./npc_behavior.js'),items=require('./npc_items.js'),economy=require('./npc_economy.js');
 const root=path.resolve(process.argv[2]),dir=path.join(root,'npc-motion'),html=fs.readFileSync(path.join(dir,'index.html'),'utf8');
 const ids=['forest-data','vegetation-data','ground-data','scene-data'];
 const data=Object.fromEntries(ids.map(id=>[id,html.match(new RegExp('<script id="'+id+'" type="application/json">([\\s\\S]*?)</script>'))[1]]));
@@ -39,6 +39,14 @@ for(let i=0;i<44;i++){
 console.log('Expression variation, duration and continuity passed');
 // Test purposeful activities using actual configured goals and asset collision extents.
 const act=scene.activities;assert.equal(act.stations.length,6);
+// Unit-level economy: output-space reservation, cancellation, duplicate prevention,
+// withdrawal and source depletion; no dependency on actor or renderer.
+const ec=economy.create({...act,storage:{...act.storage,capacity:2},stations:act.stations.map(st=>({...st,production:{...st.production,supply:1}}))});
+assert(ec.reserve('timber',0));assert(!ec.reserve('timber',1));assert(!ec.reserve('metal',1),'reserved output capacity');assert.equal(ec.snapshot().used,0);
+assert(!ec.commit('timber',1));assert(ec.cancel('timber',0));assert.equal(ec.snapshot().promised,0);assert.equal(ec.remaining('timber'),1);
+assert(ec.reserve('metal',1));assert(ec.commit('metal',1));assert(!ec.commit('metal',1));assert.equal(ec.snapshot().stock.fittings,2);assert.equal(ec.status('metal'),'empty');assert.equal(ec.status('timber'),'full');
+assert(!ec.withdraw('fittings',3));assert(ec.withdraw('fittings',1));assert(ec.reserve('timber',0));assert(ec.commit('timber',0));assert.equal(ec.snapshot().used,2);assert.equal(ec.remaining('timber'),0);assert.equal(ec.snapshot().produced.fittings,2);
+console.log('Storage reservations, cancel, commit, capacity, depletion and withdrawal passed');
 const block=(x,z)=>scene.layout.some(t=>{
  const cs=Math.cos(t.yaw),sn=Math.sin(t.yaw),dx=x-t.x,dz=z-t.z,u=dx*cs-dz*sn,v=dx*sn+dz*cs;
  return (scene.assets[t.asset].colliders||[]).some(b=>Math.abs(u-b.x)<b.halfX+.30&&Math.abs(v-b.z)<b.halfZ+.30);
@@ -55,6 +63,11 @@ for(const n of [11,44]){
   const reserved=new Set();
   for(const item of tasks.items.items.values()){assert.equal(item.owner,tasks.reserved.get(item.id)??null);assert(!item.held||item.owner!==null);}
   assert.equal(tasks.items.items.size,6);
+  const inventory=tasks.economy.snapshot();assert(inventory.used>=0&&inventory.used+inventory.promised<=inventory.capacity);
+  for(const st of act.stations){const recipe=st.production;assert(inventory.supply[st.id]>=0);
+   assert.equal(inventory.produced[recipe.output],(recipe.supply-inventory.supply[st.id])*recipe.quantity,'conservation '+st.id);
+   const owner=tasks.economy.owner(st.id);if(owner!==undefined)assert.equal(tasks.reserved.get(st.id),owner);
+  }
   for(const a of crowd){const state=a.activity;if(state.slot){assert(!reserved.has(state.slot));reserved.add(state.slot);assert.equal(tasks.reserved.get(state.slot),state.id);}
    if(state.state==='working'){visited.add(state.slot);assert(state.roles.includes(state.slot));assert(Math.hypot(a.x-state.goal.x,a.z-state.goal.z)<.16);}
    if(state.state==='resting')sawRest=true;
@@ -63,7 +76,9 @@ for(const n of [11,44]){
   }
  }
  assert(visited.size>=5&&sawRest&&tasks.stats().completed>=5&&tasks.stats().transfers>0,'activity completion '+n+' '+JSON.stringify(tasks.stats())+' '+[...visited]);
- console.log(n+' actor activity routines passed',tasks.stats(),[...visited]);
+ const stock=tasks.economy.snapshot();assert(Object.values(stock.stock).every(q=>q>0),"all six jobs produce in crowd "+n);assert(stock.used>0&&stock.completed>=tasks.stats().completed);
+ assert.equal(stock.used,Object.values(stock.stock).reduce((n,x)=>n+x,0));
+ console.log(n+' actor activity routines passed',tasks.stats(),stock,[...visited]);
 }
 const pair=locomotion.initialize(act.rest.slice(0,2).map((r,i)=>({key:i?'elder-woman':'elder-man',x:r.x,z:r.z,yaw:r.yaw,phase:0})),models);
 const chat=behavior.create(pair,act);let conversed=false;
@@ -119,7 +134,7 @@ const nodes={};function node(id){if(!nodes[id])nodes[id]={id,style:{},hidden:fal
 for(const [k,v] of Object.entries(data))node(k).textContent=v;
 const context={document:{getElementById:node,querySelector:node,createElement:node},window:{addEventListener:()=>{}},console,performance:{now:()=>1000},devicePixelRatio:1,requestAnimationFrame:f=>{raf=f},fetch:async u=>{calls.download++;return {ok:true,arrayBuffer:async()=>loadFile(path.resolve(dir,u))}},Blob,createImageBitmap:async()=>({width:256,height:256,close(){}}),TextDecoder,URL,setTimeout};
 vm.createContext(context);
-for(const n of ['npc_skinning.js','npc_locomotion.js','npc_expression.js','npc_items.js','npc_behavior.js','npc_motion_pass.js'])vm.runInContext(fs.readFileSync(path.join(dir,n),'utf8'),context);
+for(const n of ['npc_skinning.js','npc_locomotion.js','npc_expression.js','npc_items.js','npc_economy.js','npc_behavior.js','npc_motion_pass.js'])vm.runInContext(fs.readFileSync(path.join(dir,n),'utf8'),context);
 vm.runInContext(source,context);
 (async()=>{
  for(let i=0;i<200&&!raf;i++)await new Promise(r=>setTimeout(r,10));assert(raf,'benchmark did not start');
@@ -132,7 +147,12 @@ vm.runInContext(source,context);
  assert(vm.runInContext('routines.reserved.size>0',context));
  const live=vm.runInContext("(()=>{const visited=new Set();for(let i=0;i<4800;i++){routines.update(.05);NpcLocomotion.advance(npcActors,.05,(x,z)=>blocked(x,z,surfaceHeight(x,z)),false,routines.goal);for(const a of npcActors)if(a.activity.state==='working')visited.add(a.activity.slot);}return {completed:routines.stats().completed,transfers:routines.stats().transfers,visited:visited.size}})()",context);
  assert(live.completed>=5&&live.transfers>0&&live.visited>=4,'built scene routine completion '+JSON.stringify(live));console.log('Built scene daily activities passed',live);
+ const storage=vm.runInContext('routines.economy.snapshot().used',context);assert(storage>0);
  node('npc-clip').onchange({target:{value:'wander'}});
+ assert.equal(vm.runInContext('routines.economy.snapshot().used',context),storage,'mode switch preserves delivered resources');
+ assert.equal(vm.runInContext('routines.economy.snapshot().promised',context),0,'mode switch refunds unfinished work');
+ assert(node('stock-summary').textContent.includes(String(storage)));
+ node('stock-reset').onclick();assert.equal(vm.runInContext('routines.economy.snapshot().used',context),0);assert.equal(vm.runInContext('routines.economy.remaining("metal")',context),act.stations.find(s=>s.id==='metal').production.supply);
  assert(vm.runInContext('npcNatural&&npcActors.every(a=>a.expression)',context));
  node('npc-natural').onchange({target:{checked:false}});assert.equal(vm.runInContext('npcNatural',context),false);
  node('npc-natural').onchange({target:{checked:true}});assert.equal(vm.runInContext('npcNatural',context),true);
