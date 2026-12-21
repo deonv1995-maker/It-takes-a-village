@@ -57,21 +57,21 @@ def cap_geometry(spec,lod):
     # Original close-fitting wool work cap with a rolled brim. Its silhouette
     # follows the skull envelope instead of recolouring hair polygons.
     h=spec['height'];head=np.asarray(spec['anchors']['head']);unit=h/1.84
-    y0=head[1]+.067*unit;cz=head[2]-.002*unit
-    rows=[(-.006,.94),(.001,.98),(.012,1.00),(.018,.96),(.042,.91),(.066,.72),(.089,.44),(.104,.04)]
+    y0=head[1]+.067*unit;cz=head[2]+.006*unit
+    rows=[(-.006,1.01),(.001,1.04),(.014,1.06),(.022,1.02),(.047,.98),(.074,.82),(.101,.53),(.120,.04)]
     seg=24 if lod==0 else 16
     p=[];uv=[];col=[];faces=[]
     for i,(dy,scale) in enumerate(rows):
         for k in range(seg):
             t=2*np.pi*k/seg
-            p.append([.098*unit*scale*np.cos(t),y0+dy*unit,cz+.110*unit*scale*np.sin(t)])
+            p.append([.098*unit*scale*np.cos(t),y0+dy*unit,cz+.118*unit*scale*np.sin(t)])
             uv.append([.505+.24*(.5+.45*np.cos(t)),.255+.24*(.05+.9*i/(len(rows)-1))])
             col.append([.19,.16,.12])
     for i in range(len(rows)-1):
         for k in range(seg):
             a=i*seg+k;b=i*seg+(k+1)%seg;c=b+seg;d=a+seg
             faces.extend([(a,d,b),(b,d,c)])
-    p.append([0,y0+.105*unit,cz]);uv.append([.625,.48]);col.append([.19,.16,.12])
+    p.append([0,y0+.121*unit,cz]);uv.append([.625,.48]);col.append([.19,.16,.12])
     for k in range(seg):faces.append(((len(rows)-1)*seg+k,len(p)-1,(len(rows)-1)*seg+(k+1)%seg))
     p=np.asarray(p);idx=np.asarray(faces);n=np.zeros_like(p)
     for f in idx:n[f]+=np.cross(p[f[1]]-p[f[0]],p[f[2]]-p[f[0]])
