@@ -1,4 +1,4 @@
-// Alpha 11F.11 — isolated equine gait evaluator, metres, glTF +Y up/+Z forward.
+// Alpha 11F.11a — isolated equine gait evaluator, metres, glTF +Y up/+Z forward.
 // The approved static mesh and gameplay remain untouched. No DOM dependencies.
 (function(root){
 'use strict';
@@ -13,7 +13,7 @@ const gaits={
 };
 for(const g of Object.values(gaits)){g.stride=g.cycle*g.speed;g.half=g.stride*g.duty/2;}
 const {cycle,speed,duty,stride}=gaits.walk;
-const rearDuration=2.8, actions={rear:rearDuration,graze:5.4,drink:4.8,stand:5};
+const drinkTarget={y:.15,z:1.20,width:.58,depth:.52},rearDuration=2.8, actions={rear:rearDuration,graze:5.4,drink:4.8,stand:5};
 const gaitOf=mode=>typeof mode==='object'?mode:gaits[mode];
 const mix=(a,b,w)=>a+(b-a)*w;
 // Interpolate cadence, stride and cyclic footfall offsets instead of returning
@@ -45,11 +45,13 @@ function foot(phase,mode='walk'){
  return {z,y:g.lift*Math.sin(Math.PI*u)**1.5,roll,stance:false};
 }
 const len=(a,b)=>Math.hypot(b[1]-a[1],b[2]-a[2]);
-function ik(hip,target,a,b){
+function ik(hip,target,a,b,front=false){
  const dy=target[1]-hip[1],dz=target[2]-hip[2],raw=Math.hypot(dy,dz),d=clamp(raw,Math.abs(a-b)+.0001,a+b-.0001),uy=dy/raw,uz=dz/raw;
  const x=(a*a-b*b+d*d)/(2*d),h=Math.sqrt(Math.max(0,a*a-x*x));
- // The carpus/hock flexes toward the rear (-Z).
- return [[hip[0],hip[1]+uy*x-uz*h,hip[2]+uz*x+uy*h],[hip[0],hip[1]+uy*d,hip[2]+uz*d],raw-d];
+ // +Z is forward: carpus projects forward as the hoof folds back;
+ // the hind hock projects rearward. Distinct bending planes.
+ const side=front?-1:1;
+ return [[hip[0],hip[1]+uy*x-uz*h*side,hip[2]+uz*x+uy*h*side],[hip[0],hip[1]+uy*d,hip[2]+uz*d],raw-d];
 }
 function segment(a,b,c,d){
  const theta=Math.atan2(d[2]-c[2],d[1]-c[1])-Math.atan2(b[2]-a[2],b[1]-a[1]),co=Math.cos(theta),si=Math.sin(theta);
@@ -74,15 +76,21 @@ function pose(t,mode='walk',blend=mode==='stand'?0:1){
  const crouch=mode==='rear'?(smooth(0,.11,rear)*(1-smooth(.11,.22,rear))+.55*smooth(.70,.82,rear)*(1-smooth(.82,.94,rear)))*w:0;
  const feeding=mode==='graze'||mode==='drink';
  const feedPhase=feeding?((t%actions[mode])+actions[mode])%actions[mode]/actions[mode]:0;
- const lower=feeding?smooth(0,.26,feedPhase)*(1-smooth(.78,1,feedPhase))*w:0;
+ const lower=feeding?smooth(.04,.32,feedPhase)*(1-smooth(.78,1,feedPhase))*w:0;
  const pitch=g?g.pitch*Math.sin(TAU*phase)*w:-.65*rise;
 
- let bob=g?(-.022+g.bob*Math.cos(TAU*phase*(g.duty<.40?1:2)))*w:-.085*crouch-.025*lower;
+ let bob=g?(-.022+g.bob*Math.cos(TAU*phase*(g.duty<.40?1:2)))*w:-.085*crouch;
  const pivot=g?[1.05,-.15]:[.98,-.65],shift=-.10*rise;
  // Compute contacts and body offsets before both IK links. Limit root height
  // by all active targets so neither pair teleports or stretches to reach.
  const goals=legs.map((leg,i)=>{
-   const f=g?foot(phase+g.offset[i],mode):{y:0,z:0,roll:0,stance:true};
+   let f=g?foot(phase+g.offset[i],mode):{y:0,z:0,roll:0,stance:true};
+   if(feeding&&leg.front){
+    // A short preparatory step, then hold the front feet staggered.
+    const enter=leg.side<0?smooth(0,.105,feedPhase):smooth(.105,.21,feedPhase),exit=leg.side<0?smooth(.90,1,feedPhase):smooth(.80,.90,feedPhase),step=enter*(1-exit);
+    const lift=.055*Math.sin(Math.PI*enter)+.055*Math.sin(Math.PI*exit);
+    f={z:(leg.side<0?.13:-.065)*step,y:lift,roll:0,stance:lift<.001};
+   }
    const roll=hoofTarget(leg,f,w),a=leg.hip,b=leg.joint,c=leg.ankle;
    const body=rotation(...pivot,pitch,0,shift),hip=point(a,body);
    // The shoulder and pelvis each advance slightly with their own limb phase.
@@ -100,41 +108,57 @@ function pose(t,mode='walk',blend=mode==='stand'?0:1){
   if(mode==='rear'&&leg.front){
    // Separate action: fold the forelimbs as the trunk rises while the
    // hind hooves remain in their original support positions.
-   const upper=pitch-.52*rise,lower=pitch+1.20*rise;
+   const upper=pitch-.75*rise,lower=pitch+1.15*rise;
    J=sum(H,vector(a,b,upper));K=sum(J,vector(b,c,lower));
    const fk=1-smooth(0,.24,rise);
-   const [j,k]=ik(H,roll.ankle,len(a,b),len(b,c));
+   const [j,k]=ik(H,roll.ankle,len(a,b),len(b,c),leg.front);
    J=J.map((x,i)=>x*(1-fk)+j[i]*fk);K=K.map((x,i)=>x*(1-fk)+k[i]*fk);
    hm=rotation(c[1],c[2],.6*rise,K[1]-c[1],K[2]-c[2]);clipping=0;
   }else{
-   [J,K,clipping]=ik(H,roll.ankle,len(a,b),len(b,c));
+   [J,K,clipping]=ik(H,roll.ankle,len(a,b),len(b,c),leg.front);
    if(w<1){J=J.map((v,i)=>v*w+b[i]*(1-w));K=K.map((v,i)=>v*w+c[i]*(1-w));}
    hm={...roll.matrix,dy:roll.matrix.dy+K[1]-roll.ankle[1],dz:roll.matrix.dz+K[2]-roll.ankle[2]};
   }
   out.push(segment(a,b,H,J),segment(b,c,J,K),hm);
-  feet.push({name:leg.name,stance:f.stance&&!(leg.front&&rise>.03),offset:K[2]-c[2],lift:K[1]-c[1],contact:roll.contact,clipping:Math.abs(clipping)});
+  feet.push({name:leg.name,hip:H,joint:J,ankle:K,stance:f.stance&&!(leg.front&&rise>.03),offset:K[2]-c[2],lift:K[1]-c[1],contact:roll.contact,clipping:Math.abs(clipping)});
  }
  const angle=.025*Math.sin(t*1.7)+(g?(g.speed>1?.035:.055)*Math.sin(TAU*phase):.12*rise)*w;
  const neck=[0,1.32,.43],n=point(neck,body);
- let head=rotation(neck[1],neck[2],angle+pitch,n[1]-neck[1],n[2]-neck[2]), neckMatrix=body;
+ let head=rotation(neck[1],neck[2],angle+pitch,n[1]-neck[1],n[2]-neck[2]), neckMatrix=body, feedFrames=null;
  if(feeding){
-  const a=lower*((mode==='drink'?1.38:1.55)+(mode==='drink'?.025:.045)*Math.sin(t*(mode==='drink'?6:3.7)));
-  const pivot=[.88,.36],p=point([0,...pivot],body);
-  neckMatrix=rotation(...pivot,a+pitch,p[1]-pivot[0],p[2]-pivot[1]);
-  const poll=[0,1.84,.74],headPivot=point(poll,neckMatrix);
-  head=rotation(poll[1],poll[2],a+pitch-.58*lower,headPivot[1]-poll[1],headPivot[2]-poll[2]);
+  // Distributed cervical flex: integrate a continuous arc from the lower
+  // neck to the poll, with independent skull orientation.
+  const baseY=1.02,baseZ=.30,dy=.82,dz=.44,restAngle=Math.atan2(dz,dy),length=Math.hypot(dy,dz);
+  const breathe=(mode==='graze'?.014:.009)*Math.sin(t*(mode==='graze'?3.1:5.4));
+  const start=mode==='graze'?1.66:1.53,end=mode==='graze'?2.80:2.59;
+  const turn=u=>mix(restAngle,mix(start,end,u)+breathe,lower);
+  const p=point([0,baseY,baseZ],body);let cy=p[1],cz=p[2];
+  feedFrames=[];
+  for(let i=0;i<=24;i++){
+   const u=i/24;
+   if(i){const a=turn((i-.5)/24);cy+=length/24*Math.cos(a);cz+=length/24*Math.sin(a);}
+   const ry=baseY+dy*u,rz=baseZ+dz*u;
+   feedFrames.push(rotation(ry,rz,turn(u)-restAngle,cy-ry,cz-rz));
+  }
+  const poll=[0,baseY+dy,baseZ+dz];
+  const a=lower*(mode==='graze'?.72:.62)+breathe*lower;
+  head=rotation(poll[1],poll[2],a,cy-poll[1],cz-poll[2]);
  }
  out.push(head,neckMatrix);
- return {transforms:out,feet,bob,tail:.05*Math.sin(t*2.4)+.02*Math.sin(t*5.3)};
+ return {transforms:out,feedFrames,feedSweep:feeding?lower*(mode==='graze'?.032:.005)*Math.sin(t*1.9):0,chew:mode==='graze'?lower*.006*(.5+.5*Math.sin(t*10)):0,feet,bob,tail:.05*Math.sin(t*2.4)+.02*Math.sin(t*5.3)};
 }
 // Rest-space weights authored around the actual horse landmarks. All four legs
 // are independent; distal vertices never mix with the opposite limb.
 function bind(positions){
- const n=positions.length/3,indices=new Uint8Array(n*3),weights=new Float32Array(n*3),tail=new Float32Array(n),neckWeights=new Float32Array(n);
+ const n=positions.length/3,indices=new Uint8Array(n*3),weights=new Float32Array(n*3),tail=new Float32Array(n),neckWeights=new Float32Array(n),neckU=new Float32Array(n),headWeights=new Float32Array(n),jawWeights=new Float32Array(n);
  for(let i=0;i<n;i++){
   const x=positions[i*3],y=positions[i*3+1],z=positions[i*3+2],ix=i*3;
   const head=smooth(.40,.69,z)*smooth(1.27,1.63,y);
-  neckWeights[i]=smooth(.01,.75,.72*(y-.97)+.69*(z-.22));
+  const u=((y-1.02)*.82+(z-.30)*.44)/(.82*.82+.44*.44);
+  neckU[i]=clamp(u);
+  neckWeights[i]=smooth(-.08,.72,u)*smooth(-.43,.52,z);
+  headWeights[i]=smooth(.49,.94,u+.25*smooth(.75,1.04,z));
+  jawWeights[i]=smooth(.79,.98,z)*(1-smooth(1.56,1.64,y));
   if(head>.001){indices[ix]=0;indices[ix+1]=13;weights[ix]=1-head;weights[ix+1]=head;continue}
   tail[i]=(1-smooth(-1.06,-.88,z))*(1-smooth(.08,.155,Math.abs(x)))*(1-smooth(.95,1.36,y));
   const fore=z>0,legId=(x>0?2:0)+(fore?1:0),leg=legs[legId],base=1+3*legId;
@@ -148,17 +172,24 @@ function bind(positions){
   if(hoof>0){indices[ix+1]=base+1;indices[ix+2]=base+2;weights[ix+1]=influence*(1-hoof);weights[ix+2]=influence*hoof}
   else{indices[ix+1]=base;indices[ix+2]=base+1;weights[ix+1]=influence*(1-lower);weights[ix+2]=influence*lower}
  }
- return {indices,weights,tail,neckWeights};
+ return {indices,weights,tail,neckWeights,neckU,headWeights,jawWeights};
 }
 function deform(src,norm,bind,pose,out,on){
- const {indices,weights,tail,neckWeights}=bind,tr=pose.transforms;for(let i=0;i<src.length;i+=3){
+ const {indices,weights,tail,neckWeights,neckU,headWeights,jawWeights}=bind,tr=pose.transforms;for(let i=0;i<src.length;i+=3){
   const x=src[i],y=src[i+1],z=src[i+2],nx=norm[i],ny=norm[i+1],nz=norm[i+2];let py=0,pz=0,sy=0,sz=0;
   for(let k=0;k<3;k++){const index=indices[i+k],m=tr[index],weight=weights[i+k];if(!weight)continue;
-   // Only torso-influenced neck vertices are additionally flexed in feeding.
-   let w=weight;if(index===0&&tr[14]!==tr[0]){const q=tr[14],v=weight*neckWeights[i/3];w-=v;py+=v*(y*q.co-z*q.si+q.dy);pz+=v*(y*q.si+z*q.co+q.dz);sy+=v*(ny*q.co-nz*q.si);sz+=v*(ny*q.si+nz*q.co);}
+   let w=weight;
+   if(pose.feedFrames&&(index===0||index===13)){
+    const n=i/3,u=neckU[n]*24,lo=Math.min(23,Math.floor(u)),hi=lo+1,f=u-lo;
+    const mask=neckWeights[n],head=headWeights[n];
+    for(let part=0;part<4;part++){const q=part===0?pose.feedFrames[lo]:part===1?pose.feedFrames[hi]:part===2?tr[13]:tr[0],v=weight*(part===0?mask*(1-head)*(1-f):part===1?mask*(1-head)*f:part===2?mask*head:1-mask);
+      py+=v*(y*q.co-z*q.si+q.dy);pz+=v*(y*q.si+z*q.co+q.dz);sy+=v*(ny*q.co-nz*q.si);sz+=v*(ny*q.si+nz*q.co);}
+    continue;
+   }
    py+=w*(y*m.co-z*m.si+m.dy);pz+=w*(y*m.si+z*m.co+m.dz);sy+=w*(ny*m.co-nz*m.si);sz+=w*(ny*m.si+nz*m.co);}
-  out[i]=x+tail[i/3]*pose.tail;out[i+1]=py;out[i+2]=pz;const l=Math.hypot(nx,sy,sz)||1;on[i]=nx/l;on[i+1]=sy/l;on[i+2]=sz/l;
+  const v=i/3;out[i]=x+tail[v]*pose.tail+(pose.feedSweep||0)*neckWeights[v]*neckU[v];
+  const chew=(pose.chew||0)*jawWeights[v];out[i+1]=py-chew*tr[13].co;out[i+2]=pz-chew*tr[13].si;const l=Math.hypot(nx,sy,sz)||1;on[i]=nx/l;on[i+1]=sy/l;on[i+2]=sz/l;
  }
 }
-const api={gaits,actions,mixGait,rearDuration,cycle,speed,duty,stride,legs,foot,pose,bind,deform};if(typeof module!=='undefined')module.exports=api;else root.HorseMotion=api;
+const api={gaits,actions,drinkTarget,mixGait,rearDuration,cycle,speed,duty,stride,legs,foot,pose,bind,deform};if(typeof module!=='undefined')module.exports=api;else root.HorseMotion=api;
 })(globalThis);
