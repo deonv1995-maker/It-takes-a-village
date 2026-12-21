@@ -1,5 +1,5 @@
 const fs=require('fs'),path=require('path'),vm=require('vm'),assert=require('assert/strict');
-const skin=require('./npc_skinning.js'),locomotion=require('./npc_locomotion.js');
+const skin=require('./npc_skinning.js'),locomotion=require('./npc_locomotion.js'),expression=require('./npc_expression.js');
 const root=path.resolve(process.argv[2]),dir=path.join(root,'npc-motion'),html=fs.readFileSync(path.join(dir,'index.html'),'utf8');
 const ids=['forest-data','vegetation-data','ground-data','scene-data'];
 const data=Object.fromEntries(ids.map(id=>[id,html.match(new RegExp('<script id="'+id+'" type="application/json">([\\s\\S]*?)</script>'))[1]]));
@@ -13,6 +13,22 @@ for(let frame=0;frame<900;frame++){
 }
 assert(actors.filter((a,i)=>Math.hypot(a.x-start[i][0],a.z-start[i][1])>.25).length>=38);
 console.log('44-actor deterministic steering passed');
+const first=expression.style('woodcutter',0),second=expression.style('woodcutter',11);
+assert.deepEqual(first,expression.style('woodcutter',0));assert.notDeepEqual(first,second);
+const e0=expression.sample(first,1,.3,1),e1=expression.sample(first,2.3,1.3,1);
+assert.notDeepEqual(e0,e1,'successive strides do not repeat exactly');
+assert.notDeepEqual(e0,expression.sample(second,1,.3,1),'same NPC model has individual movement');
+for(let i=0;i<44;i++){
+ const style=expression.style(actors[i].key,i);let previous=null,events=0;
+ for(let j=0;j<1200;j++){
+  const t=j/60,rot=expression.sample(style,t,t/.98,1,1);
+  const flat=Object.values(rot).flat();assert(flat.every(Number.isFinite)&&Math.max(...flat.map(Math.abs))<20);
+  if(previous)assert(Math.max(...flat.map((v,k)=>Math.abs(v-previous[k])))<3,'no framewise jumps');
+  previous=flat;if(expression.gesture(style,t).amp>.5)events++;
+ }
+ assert(events>0,'individual intermittent gestures');
+}
+console.log('Expression variation, duration and continuity passed');
 const loadFile=p=>{const b=fs.readFileSync(p);return b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength)};
 const EPS=1e-5,approximately=(a,b,e=EPS)=>a.length===b.length&&Array.from(a).every((v,i)=>Math.abs(v-b[i])<e);
 for(const [key,a] of Object.entries(models)){
@@ -21,6 +37,13 @@ for(const [key,a] of Object.entries(models)){
   const g=skin.glb(loadFile(path.resolve(dir,a.lods[lod].url))),rig=skin.rigOf(g),p=g.j.meshes[0].primitives[0],attr=p.attributes;assert.equal(g.accessor(p.indices).length/3,a.lods[lod].triangles);
   const rest=skin.pose(rig,null,0);
   for(let j=0;j<17;j++)assert(approximately(rest.matrices.subarray(j*16,j*16+16),[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1]),'bind identity '+key);
+  const expressive=skin.pose(rig,'walk',.35,null,e0),plain=skin.pose(rig,'walk',.35);
+  for(const name of ['pelvis','thigh.L','shin.L','foot.L','thigh.R','shin.R','foot.R']){
+   const ji=rig.joints.indexOf(rig.byName[name]);assert(ji>=0);
+   assert(approximately(expressive.matrices.subarray(ji*16,ji*16+16),plain.matrices.subarray(ji*16,ji*16+16)),'expression must not disturb leg IK');
+  }
+  const spine=rig.joints.indexOf(rig.byName.spine);assert(expressive.matrices[spine*16+6]>plain.matrices[spine*16+6]+.025,'forward pitch');
+  for(const name of ['hand.L','hand.R']){const ji=rig.joints.indexOf(rig.byName[name]);assert(!approximately(expressive.matrices.subarray(ji*16,ji*16+16),plain.matrices.subarray(ji*16,ji*16+16)));}
   const a0=skin.pose(rig,'walk',0),a1=skin.pose(rig,'walk',rig.clips.walk.duration*.29),end=skin.pose(rig,'walk',rig.clips.walk.duration);
   assert(approximately(a0.matrices,end.matrices),'loop seam');
   const mixed=skin.pose(rig,'walk',.3,{clip:'idle',time:.41,weight:1});assert(approximately(mixed.matrices,skin.pose(rig,'idle',.41).matrices));assert(!approximately(a0.matrices,a1.matrices),'walk moves');
@@ -31,7 +54,7 @@ for(const [key,a] of Object.entries(models)){
   let moved=0;for(let k=0;k<p0.length/3;k+=19){const pos=Array.from(p0.subarray(k*3,k*3+3)),joints=j.subarray(k*4,k*4+4),weights=w.subarray(k*4,k*4+4),d=delta?Array.from(delta.subarray(k*3,k*3+3)):[0,0,0];
    assert(approximately(pos,skin.skinPoint(pos,joints,weights,rest.matrices),2e-5));const q=skin.skinPoint(pos,joints,weights,a1.matrices,d,a1.morph);assert(q.every(Number.isFinite)&&Math.hypot(...q)<4);if(!approximately(pos,q,1e-3))moved++;
   }assert(moved>20);
-  if(lastRig){assert.deepEqual(rig.nodes,lastRig.nodes);assert(approximately(skin.pose(lastRig,'walk',.31).matrices,skin.pose(rig,'walk',.31).matrices));}lastRig=rig;
+  if(lastRig){assert.deepEqual(rig.nodes,lastRig.nodes);assert(approximately(skin.pose(lastRig,'walk',.31).matrices,skin.pose(rig,'walk',.31).matrices));assert(approximately(skin.pose(lastRig,'walk',.31,null,e0).matrices,skin.pose(rig,'walk',.31,null,e0).matrices));}lastRig=rig;
  }
  console.log('GLB and skin evaluation passed',key);
 }
@@ -41,12 +64,15 @@ const nodes={};function node(id){if(!nodes[id])nodes[id]={id,style:{},hidden:fal
 for(const [k,v] of Object.entries(data))node(k).textContent=v;
 const context={document:{getElementById:node,querySelector:node,createElement:node},window:{addEventListener:()=>{}},console,performance:{now:()=>1000},devicePixelRatio:1,requestAnimationFrame:f=>{raf=f},fetch:async u=>{calls.download++;return {ok:true,arrayBuffer:async()=>loadFile(path.resolve(dir,u))}},Blob,createImageBitmap:async()=>({width:256,height:256,close(){}}),TextDecoder,URL,setTimeout};
 vm.createContext(context);
-for(const n of ['npc_skinning.js','npc_locomotion.js','npc_motion_pass.js'])vm.runInContext(fs.readFileSync(path.join(dir,n),'utf8'),context);
+for(const n of ['npc_skinning.js','npc_locomotion.js','npc_expression.js','npc_motion_pass.js'])vm.runInContext(fs.readFileSync(path.join(dir,n),'utf8'),context);
 vm.runInContext(source,context);
 (async()=>{
  for(let i=0;i<200&&!raf;i++)await new Promise(r=>setTimeout(r,10));assert(raf,'benchmark did not start');
  raf(1400);assert(calls.skinMatrices>0&&calls.integerAttributes===Object.keys(models).length*2&&calls.instanced>0);assert(node('hud').innerHTML.includes('villagers submitted'));
  assert.equal(vm.runInContext('npc.models.size',context),22);assert.equal(vm.runInContext('npcActors.length',context),11);
+ assert(vm.runInContext('npcNatural&&npcActors.every(a=>a.expression)',context));
+ node('npc-natural').onchange({target:{checked:false}});assert.equal(vm.runInContext('npcNatural',context),false);
+ node('npc-natural').onchange({target:{checked:true}});assert.equal(vm.runInContext('npcNatural',context),true);
  assert(vm.runInContext("new Set(npcActors.map(a=>a.hair)).size>=7",context));
  assert(vm.runInContext("npcActors.every(a=>npc.hairPalette[a.hair])",context));
  node('npc-hair').onchange({target:{value:'auburn'}});assert.equal(vm.runInContext('npcHair',context),'auburn');
