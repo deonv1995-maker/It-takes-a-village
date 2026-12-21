@@ -19,9 +19,9 @@ def main():
             s,cam=studio(Vector((0,0,h*.50)),h*1.13,(1.1,-3.2,.15),(480,640));s.frame_set(1)
             render(s,cam,out/f'{key}-lod{lod}.jpg')
             if lod==0:
-                center=Vector((0,-a['anchors']['head'][2],a['anchors']['head'][1]-.02))
+                center=Vector((0,-a['anchors']['head'][2],a['anchors']['head'][1]+.005))
                 for name,view in [('face',(0.28,-3.2,.12)),('back',(1.7,3.0,.1))]:
-                    frame(s,cam,center,.38,view,(480,480))
+                    frame(s,cam,center,.42,view,(480,480))
                     render(s,cam,out/f'{key}-{name}.jpg')
                 # Reuse the same gait and verify a sampled posed render.
                 frame(s,cam,Vector((0,0,h*.50)),h*1.13,(1.1,-3.2,.15),(480,640))
