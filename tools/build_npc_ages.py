@@ -36,17 +36,13 @@ class Shape:
         face_z=z+(z-head[2])*(self.p['nose']-1)*nose
         taper=1+(self.p['jaw']-1)*jaw
         Y=self.y(y);X=x*self.width(y)*taper;Z=face_z*self.depth(y)+self.p['lean']*smooth(.56,.94,y)**2
-        # Child: rounder cheeks and substantially shorter, softer lower facial
-        # features. Preserve the eye socket/eye relationship through the same
-        # continuous warp on all surface meshes and anchors.
+        # Child: preserve the original continuous facial surface and move
+        # eye/lip/nose landmarks with a broad skull curve. Avoid independently
+        # depressing the nose, pulling the mouth up, or inflating local cheeks;
+        # those competing gradients caused a pinched/dented close-up.
         if self.age=='child':
-            frontal=smooth(head[2]+.013,head[2]+.054,z)
-            cheek=bell(np.abs(x),.024,.023)*bell(y,eye[1]-.020,.033)
-            X+=X*.075*cheek;Z+=.006*frontal*cheek
-            Y+=.008*frontal*bell(y,eye[1]-.040,.030)
-            eyezone=bell(np.abs(x),.021,.016)*bell(y,eye[1],.013)*frontal
-            X+=np.sign(x)*(np.abs(x)-.021)*.11*eyezone*smooth(.005,.014,np.abs(x))
-            Y+=(y-eye[1])*.15*eyezone
+            cheek=bell(y,eye[1]-.019,.046)*(1-smooth(.043,.078,np.abs(x)))
+            X+=X*.018*cheek
         elif self.age=='elder':
             frontal=smooth(head[2]+.02,head[2]+.06,z)
             jowl=bell(np.abs(x),.030,.020)*bell(y,eye[1]-.044,.022)
@@ -171,7 +167,7 @@ def main():
                 record=derive(static,spec,'humanoid',['idle','walk'],clipcfg,target,rig_factory=rig,pose_fn=lambda rig,clip,t:gait(rig,clip,t,profile))
                 gd,gb=read_glb(target);gp=gd['meshes'][0]['primitives'][0];c=accessor(gd,gb,gp['attributes']['COLOR_0'])
                 recolored=age_colors(c,uv,pos,master,role,r['age']).astype('<f4');gb=replace_views(gd,gb,{gp['attributes']['COLOR_0']:recolored})
-                gd['asset']['generator']='ITAV Alpha 11E.7c age pilot';target.write_bytes(encode(gd,gb))
+                gd['asset']['generator']='ITAV Alpha '+(recipe['version'].replace('-candidate','') if r['age']=='child' else '11E.7c')+' age pilot';target.write_bytes(encode(gd,gb))
                 record.update(source=l['path'],sourceSha256=l['sha256'],sha256=sha(target),bytes=target.stat().st_size)
                 lods.append(record)
         out['assets'][key]={'label':r['label'],'age':r['age'],'gender':master['gender'] if r['age']!='child' else 'neutral','master':r['master'],'height':stature,'anchors':spec['anchors'],'bounds':{'min':bounds[0][0],'max':bounds[0][1]},'lods':lods,'profile':r['age']}
