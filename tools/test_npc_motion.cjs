@@ -1,5 +1,5 @@
 const fs=require('fs'),path=require('path'),vm=require('vm'),assert=require('assert/strict');
-const skin=require('./npc_skinning.js'),locomotion=require('./npc_locomotion.js'),expression=require('./npc_expression.js');
+const skin=require('./npc_skinning.js'),locomotion=require('./npc_locomotion.js'),expression=require('./npc_expression.js'),behavior=require('./npc_behavior.js');
 const root=path.resolve(process.argv[2]),dir=path.join(root,'npc-motion'),html=fs.readFileSync(path.join(dir,'index.html'),'utf8');
 const ids=['forest-data','vegetation-data','ground-data','scene-data'];
 const data=Object.fromEntries(ids.map(id=>[id,html.match(new RegExp('<script id="'+id+'" type="application/json">([\\s\\S]*?)</script>'))[1]]));
@@ -37,6 +37,33 @@ for(let i=0;i<44;i++){
  assert(events>0,'individual intermittent gestures');
 }
 console.log('Expression variation, duration and continuity passed');
+// Test purposeful activities using actual configured goals and asset collision extents.
+const act=scene.activities;assert.equal(act.stations.length,6);
+const block=(x,z)=>scene.layout.some(t=>{
+ const cs=Math.cos(t.yaw),sn=Math.sin(t.yaw),dx=x-t.x,dz=z-t.z,u=dx*cs-dz*sn,v=dx*sn+dz*cs;
+ return (scene.assets[t.asset].colliders||[]).some(b=>Math.abs(u-b.x)<b.halfX+.30&&Math.abs(v-b.z)<b.halfZ+.30);
+});
+for(const st of act.stations){assert(!block(st.goalX,st.goalZ),'unblocked station goal '+st.id);}
+for(const n of [11,44]){
+ const crowd=locomotion.initialize(Array.from({length:n},(_,i)=>({key:Object.keys(models)[i%11],x:(i%6-2.5)*2.05,z:6-Math.floor(i/6)*2.7,yaw:0,phase:(i%4)*.25})),models);
+ const tasks=behavior.create(crowd,act),visited=new Set();let sawRest=false;
+ for(let frame=0;frame<3200;frame++){
+  tasks.update(.05);locomotion.advance(crowd,.05,block,false,tasks.goal);
+  const reserved=new Set();
+  for(const a of crowd){const state=a.activity;if(state.slot){assert(!reserved.has(state.slot));reserved.add(state.slot);assert.equal(tasks.reserved.get(state.slot),state.id);}
+   if(state.state==='working'){visited.add(state.slot);assert(state.roles.includes(state.slot));assert(Math.hypot(a.x-state.goal.x,a.z-state.goal.z)<.16);}
+   if(state.state==='resting')sawRest=true;
+   if(a.key==='village-child'||a.key.startsWith('elder'))assert(state.completed===0&&state.state!=='working');
+   const ov=behavior.overlay(state,frame*.05);if(ov)assert(Object.values(ov).flat().every(Number.isFinite));
+  }
+ }
+ assert(visited.size>=5&&sawRest&&tasks.stats().completed>=5,'activity completion '+n+' '+JSON.stringify(tasks.stats())+' '+[...visited]);
+ console.log(n+' actor activity routines passed',tasks.stats(),[...visited]);
+}
+const pair=locomotion.initialize(act.rest.slice(0,2).map((r,i)=>({key:i?'elder-woman':'elder-man',x:r.x,z:r.z,yaw:r.yaw,phase:0})),models);
+const chat=behavior.create(pair,act);let conversed=false;
+for(let frame=0;frame<100;frame++){chat.update(.05);locomotion.advance(pair,.05,block,false,chat.goal);if(chat.stats().chatting===2)conversed=true;}
+assert(conversed,'paired resting villagers exchange nonverbal gestures');
 const loadFile=p=>{const b=fs.readFileSync(p);return b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength)};
 const EPS=1e-5,approximately=(a,b,e=EPS)=>a.length===b.length&&Array.from(a).every((v,i)=>Math.abs(v-b[i])<e);
 for(const [key,a] of Object.entries(models)){
@@ -72,12 +99,18 @@ const nodes={};function node(id){if(!nodes[id])nodes[id]={id,style:{},hidden:fal
 for(const [k,v] of Object.entries(data))node(k).textContent=v;
 const context={document:{getElementById:node,querySelector:node,createElement:node},window:{addEventListener:()=>{}},console,performance:{now:()=>1000},devicePixelRatio:1,requestAnimationFrame:f=>{raf=f},fetch:async u=>{calls.download++;return {ok:true,arrayBuffer:async()=>loadFile(path.resolve(dir,u))}},Blob,createImageBitmap:async()=>({width:256,height:256,close(){}}),TextDecoder,URL,setTimeout};
 vm.createContext(context);
-for(const n of ['npc_skinning.js','npc_locomotion.js','npc_expression.js','npc_motion_pass.js'])vm.runInContext(fs.readFileSync(path.join(dir,n),'utf8'),context);
+for(const n of ['npc_skinning.js','npc_locomotion.js','npc_expression.js','npc_behavior.js','npc_motion_pass.js'])vm.runInContext(fs.readFileSync(path.join(dir,n),'utf8'),context);
 vm.runInContext(source,context);
 (async()=>{
  for(let i=0;i<200&&!raf;i++)await new Promise(r=>setTimeout(r,10));assert(raf,'benchmark did not start');
  raf(1400);assert(calls.skinMatrices>0&&calls.integerAttributes===Object.keys(models).length*2&&calls.instanced>0);assert(node('hud').innerHTML.includes('villagers submitted'));
  assert.equal(vm.runInContext('npc.models.size',context),22);assert.equal(vm.runInContext('npcActors.length',context),11);
+ assert.equal(vm.runInContext('npcClip',context),'routine');assert(node('hud').innerHTML.includes('working'));
+ for(let k=0;k<30;k++)raf(1410+k*12);
+ assert(vm.runInContext('routines.reserved.size>0',context));
+ const live=vm.runInContext("(()=>{const visited=new Set();for(let i=0;i<2200;i++){routines.update(.05);NpcLocomotion.advance(npcActors,.05,(x,z)=>blocked(x,z,surfaceHeight(x,z)),false,routines.goal);for(const a of npcActors)if(a.activity.state==='working')visited.add(a.activity.slot);}return {completed:routines.stats().completed,visited:visited.size}})()",context);
+ assert(live.completed>=5&&live.visited>=4,'built scene routine completion '+JSON.stringify(live));console.log('Built scene daily activities passed',live);
+ node('npc-clip').onchange({target:{value:'wander'}});
  assert(vm.runInContext('npcNatural&&npcActors.every(a=>a.expression)',context));
  node('npc-natural').onchange({target:{checked:false}});assert.equal(vm.runInContext('npcNatural',context),false);
  node('npc-natural').onchange({target:{checked:true}});assert.equal(vm.runInContext('npcNatural',context),true);
