@@ -45,9 +45,14 @@ function rigOf(g){
  }
  assert(clips.idle&&clips.walk,'Missing idle/walk');return {nodes,parent,joints:skin.joints,inverse,clips};
 }
-function pose(rig,clip,time){
- const t=rig.nodes.map(n=>n.t),q=rig.nodes.map(n=>n.q),global=new Array(t.length);let morph=0;
+function localPose(rig,clip,time){
+ const t=rig.nodes.map(n=>n.t),q=rig.nodes.map(n=>n.q);let morph=0;
  if(clip){const c=rig.clips[clip];assert(c,'Unknown clip');const at=((time%c.duration)+c.duration)%c.duration;for(const s of c.channels){let v=sample(s,at);if(s.path==='rotation')q[s.node]=v;else if(s.path==='translation')t[s.node]=v;else morph=v[0];}}
+ return {t,q,morph};
+}
+function pose(rig,clip,time,blend=null){
+ const a=localPose(rig,clip,time),{t,q}=a,global=new Array(t.length);let morph=a.morph;
+ if(blend&&blend.weight>0){const b=localPose(rig,blend.clip,blend.time),w=Math.min(1,blend.weight);for(let i=0;i<t.length;i++){t[i]=t[i].map((v,k)=>v+(b.t[i][k]-v)*w);q[i]=slerp(q[i],b.q[i],w);}morph+=(b.morph-morph)*w;}
  function world(i){if(global[i])return global[i];let local=transform(t[i],q[i]),parent=rig.parent[i];return global[i]=parent<0?local:mul(world(parent),local);}
  const matrices=new Float32Array(rig.joints.length*16);rig.joints.forEach((j,i)=>matrices.set(mul(world(j),rig.inverse.subarray(i*16,i*16+16)),i*16));return {matrices,morph};
 }
