@@ -1,20 +1,25 @@
 // Role goals, exclusive reservations and finite object transfers. Movement is
-// delegated to NpcLocomotion; physics/game inventory remain independent.
+// delegated to NpcLocomotion; production inventory is delegated to NpcEconomy.
 (function(root){
 'use strict';
 const clamp=(v,lo,hi)=>Math.max(lo,Math.min(hi,v));
-function create(actors,config){
+function create(actors,config,existingEconomy=null){
  const Items=typeof NpcItems!=='undefined'?NpcItems:require('./npc_items.js'),items=Items.create(config);
+ const Economy=typeof NpcEconomy!=='undefined'?NpcEconomy:require('./npc_economy.js'),economy=existingEconomy||Economy.create(config);
+ for(const item of items.items.values())if(item.kind==='resource')item.enabled=economy.remaining(item.id)>0;
  const slots=new Map([...config.stations,...config.rest].map(s=>[s.id,s])),reserved=new Map();
  const states=new Map(actors.map((a,i)=>{
   const t={id:i,roles:config.roles[a.key]||[],state:'waiting',delay:.2+(i%7)*.22,elapsed:0,slot:null,goal:null,retry:0,action:null,weight:0,clock:0,social:false,completed:0,rested:0};
   a.activity=t;return [a,t];
  }));
- function release(t){if(t.slot&&reserved.get(t.slot)===t.id){items.release(t.slot,t.id);reserved.delete(t.slot);}t.slot=null;t.goal=null;}
+ function release(t){if(t.slot&&reserved.get(t.slot)===t.id){economy.cancel(t.slot,t.id);items.release(t.slot,t.id);reserved.delete(t.slot);}t.slot=null;t.goal=null;}
  function setGoal(t,s,type){t.goal={x:s.goalX??s.x,z:s.goalZ??s.z,yaw:s.goalYaw??s.yaw};t.state=type;t.elapsed=0;t.retry=0;}
- function claim(t,ids,type){for(const id of ids){if(reserved.has(id))continue;const s=slots.get(id);if(!s)continue;const item=items.get(id);if(item&&!items.reserve(id,t.id))continue;reserved.set(id,t.id);t.slot=id;setGoal(t,item?items.surface(item):s,type);return true;}return false;}
+ function claim(t,ids,type){for(const id of ids){if(reserved.has(id))continue;const s=slots.get(id);if(!s)continue;const item=items.get(id);
+ if(s.production&&!economy.reserve(id,t.id))continue;
+ if(item&&!items.reserve(id,t.id)){economy.cancel(id,t.id);continue;}reserved.set(id,t.id);t.slot=id;setGoal(t,item?items.surface(item):s,type);return true;}return false;}
  function beginRest(t){const ids=config.rest.map(s=>s.id);const off=t.id%ids.length;return claim(t,ids.slice(off).concat(ids.slice(0,off)),'to-rest');}
- function finish(t,worked){if(worked)t.completed++;else t.rested++;release(t);t.state='waiting';t.elapsed=0;t.delay=.5+(t.id%4)*.2;if(worked)beginRest(t);}
+ function finish(t,worked){if(worked){t.completed++;const item=items.get(t.slot);if(item&&item.kind==='resource'){item.place='source';item.enabled=economy.remaining(t.slot)>0;}}
+ else t.rested++;release(t);t.state='waiting';t.elapsed=0;t.delay=.5+(t.id%4)*.2;if(worked)beginRest(t);}
  function update(dt){
   dt=clamp(dt,0,.055);
   for(const [a,t] of states){
@@ -33,11 +38,11 @@ function create(actors,config){
     if(item){
      if(!item.held&&t.elapsed>=.9&&t.elapsed<4.3){items.pickup(item.id,t.id);t.action=item.kind==='tool'?'hammer':'carry';}
      if(item.kind==='resource'&&item.held&&t.elapsed>=1.35){setGoal(t,items.destination(item),'to-delivery');t.action='carry';}
-     else if(item.kind==='tool'&&t.elapsed>=4.5){t.action='place';if(t.elapsed>=5.35){items.put(item.id,t.id,false);finish(t,true);}}
-    }else if(t.elapsed>=4.8)finish(t,true);
+     else if(item.kind==='tool'&&t.elapsed>=4.5){t.action='place';if(t.elapsed>=5.35){items.put(item.id,t.id,false);if(!economy.commit(t.slot,t.id))throw Error('Missing production reservation');finish(t,true);}}
+    }else if(t.elapsed>=4.8){if(!economy.commit(t.slot,t.id))throw Error('Missing production reservation');finish(t,true);}
    }else if(t.state==='placing'){
     t.clock+=dt;
-    if(t.elapsed>=.72&&item?.held)items.put(item.id,t.id,true);
+    if(t.elapsed>=.72&&item?.held){if(!economy.commit(t.slot,t.id))throw Error('Missing delivery reservation');items.put(item.id,t.id,true);}
     if(t.elapsed>=1.12)finish(t,true);
    }else if(t.state==='resting'){
     t.clock+=dt;if(t.elapsed>=3.2+(t.id%5)*.5)finish(t,false);
@@ -54,7 +59,8 @@ function create(actors,config){
  function stats(){const counts={working:0,resting:0,traveling:0,waiting:0,chatting:0,completed:0,carrying:0,transfers:0};
   for(const t of states.values()){if(t.state.startsWith('to-'))counts.traveling++;else if(t.state==='placing')counts.working++;else counts[t.state]++;counts.completed+=t.completed;if(t.social)counts.chatting++;}
   for(const i of items.items.values()){if(i.held)counts.carrying++;counts.transfers+=i.transfers;}return counts;}
- return {update,goal,stats,states,reserved,items};
+ function dispose(){for(const t of states.values())release(t);}
+ return {update,goal,stats,states,reserved,items,economy,dispose};
 }
 function overlay(t,time){
  if(!t||!t.action||t.weight<.001)return null;
