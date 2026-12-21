@@ -10,6 +10,8 @@ on:
       - 'tools/npc_items.js'
       - 'tools/npc_economy.js'
       - 'tools/npc_contact.js'
+      - 'tools/npc_grip.js'
+      - 'art/npc-behavior/grip-landmarks.json'
       - 'tools/npc_locomotion.js'
       - 'tools/npc_motion_pass.js'
       - 'tools/build_npc_motion_benchmark.py'
