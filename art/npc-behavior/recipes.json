@@ -1,5 +1,5 @@
 {
-  "version": "11E.15",
+  "version": "11E.15a",
   "stations": [
     {
       "id": "timber",
@@ -10,7 +10,7 @@
       "x": -8,
       "z": 5,
       "yaw": 1.57079632679,
-      "offset": 1.18,
+      "offset": 1.06,
       "propHeight": 0.96,
       "production": {
         "output": "logs",
@@ -28,7 +28,7 @@
       "x": 8,
       "z": 5,
       "yaw": -1.57079632679,
-      "offset": 0.81,
+      "offset": 0.65,
       "production": {
         "output": "fittings",
         "quantity": 2,
@@ -44,7 +44,7 @@
       "x": -8,
       "z": -1,
       "yaw": 1.57079632679,
-      "offset": 1.18,
+      "offset": 1.06,
       "propHeight": 0.96,
       "production": {
         "output": "fish",
@@ -61,7 +61,7 @@
       "x": 8,
       "z": -1,
       "yaw": -1.57079632679,
-      "offset": 1.18,
+      "offset": 1.06,
       "propHeight": 0.96,
       "production": {
         "output": "wheat",
@@ -78,7 +78,7 @@
       "x": -8,
       "z": -7,
       "yaw": 1.57079632679,
-      "offset": 1.18,
+      "offset": 1.06,
       "propHeight": 0.96,
       "production": {
         "output": "berries",
@@ -95,7 +95,7 @@
       "x": 8,
       "z": -7,
       "yaw": -1.57079632679,
-      "offset": 1.18,
+      "offset": 1.06,
       "propHeight": 0.96,
       "production": {
         "output": "flax",
