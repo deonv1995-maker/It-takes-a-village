@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "unit": "metres",
   "axes": {
     "up": "+Y",
@@ -17,7 +17,9 @@
         "triangles": [
           1850,
           950
-        ]
+        ],
+        "smooth": 3,
+        "coatDetail": true
       },
       "surfacePass": "fur",
       "label": "Red deer \u2014 stag",
@@ -217,8 +219,8 @@
         "path": "art/wildlife/models/red-deer-stag-lod0.glb",
         "triangles": 4306,
         "vertices": 2354,
-        "bytes": 167700,
-        "sha256": "3a69040ff947c6ce798717c293fbbf2b3da87ef771dca19a6c0f2e7f860b26c5",
+        "bytes": 167708,
+        "sha256": "da074cb6a6226c7c42a93ef6efe9668cf575ecc9e8a300e1298df4ed58eb5e50",
         "lod": 0,
         "anatomy": {
           "bodyVertices": 927,
@@ -232,8 +234,8 @@
           "path": "art/wildlife/models/red-deer-stag-lod0.glb",
           "triangles": 4306,
           "vertices": 2354,
-          "bytes": 167700,
-          "sha256": "3a69040ff947c6ce798717c293fbbf2b3da87ef771dca19a6c0f2e7f860b26c5",
+          "bytes": 167708,
+          "sha256": "da074cb6a6226c7c42a93ef6efe9668cf575ecc9e8a300e1298df4ed58eb5e50",
           "lod": 0,
           "anatomy": {
             "bodyVertices": 927,
@@ -246,8 +248,8 @@
           "path": "art/wildlife/models/red-deer-stag-lod1.glb",
           "triangles": 2382,
           "vertices": 1392,
-          "bytes": 113852,
-          "sha256": "fff7580d8d84ff34c431a54821b9fd5378f07938aab700c91d637a7fdf2624ff",
+          "bytes": 113864,
+          "sha256": "534fbff201aa6ab08269a85ceb0b7f53307a7101701c9db1b41218b62d1c25f0",
           "lod": 1,
           "anatomy": {
             "bodyVertices": 477,
@@ -268,19 +270,32 @@
         "river-meadow"
       ],
       "description": "Antlerless deer with a slender neck, rounded haunches and softer tawny coat.",
+      "surfacePass": "fur",
+      "anatomyPass": {
+        "voxel": [
+          0.008,
+          0.014
+        ],
+        "triangles": [
+          2320,
+          1100
+        ],
+        "smooth": 3,
+        "coatDetail": true
+      },
       "kind": "wildlife",
-      "width": 0.5235,
+      "width": 0.5228,
       "depth": 1.7712,
-      "height": 1.4789,
+      "height": 1.479,
       "bounds": {
         "min": [
-          -0.261728,
+          -0.260202,
           0.0,
           -0.727412
         ],
         "max": [
-          0.261728,
-          1.478922,
+          0.261401,
+          1.479014,
           0.885593
         ]
       },
@@ -455,28 +470,46 @@
       },
       "model": {
         "path": "art/wildlife/models/red-deer-doe-lod0.glb",
-        "triangles": 3180,
-        "vertices": 1640,
-        "bytes": 96096,
-        "sha256": "851247a8436bd023e7bff3e5dc3dcd9c202be997f4d83f210a3871e89d14a68f",
-        "lod": 0
+        "triangles": 4328,
+        "vertices": 2319,
+        "bytes": 166300,
+        "sha256": "f522bc14ea93126367346f227f895a26ed7f8cd533c0950f1cbc892a8a858258",
+        "lod": 0,
+        "anatomy": {
+          "bodyVertices": 1162,
+          "bodyTriangles": 2320,
+          "sourceVolumes": 7,
+          "method": "voxel-union-decimate"
+        }
       },
       "lods": [
         {
           "path": "art/wildlife/models/red-deer-doe-lod0.glb",
-          "triangles": 3180,
-          "vertices": 1640,
-          "bytes": 96096,
-          "sha256": "851247a8436bd023e7bff3e5dc3dcd9c202be997f4d83f210a3871e89d14a68f",
-          "lod": 0
+          "triangles": 4328,
+          "vertices": 2319,
+          "bytes": 166300,
+          "sha256": "f522bc14ea93126367346f227f895a26ed7f8cd533c0950f1cbc892a8a858258",
+          "lod": 0,
+          "anatomy": {
+            "bodyVertices": 1162,
+            "bodyTriangles": 2320,
+            "sourceVolumes": 7,
+            "method": "voxel-union-decimate"
+          }
         },
         {
           "path": "art/wildlife/models/red-deer-doe-lod1.glb",
-          "triangles": 1736,
-          "vertices": 918,
-          "bytes": 55688,
-          "sha256": "5a23bdda78955b630af02f055c9f1bb0917b95ec4403f3a8cd777644112d410f",
-          "lod": 1
+          "triangles": 2262,
+          "vertices": 1286,
+          "bytes": 108480,
+          "sha256": "662a1af6d6b65b60d1066f531d62a9bee14a4cee9c6f47700bc0363ed55ed6b5",
+          "lod": 1,
+          "anatomy": {
+            "bodyVertices": 551,
+            "bodyTriangles": 1098,
+            "sourceVolumes": 7,
+            "method": "voxel-union-decimate"
+          }
         }
       ]
     },
@@ -489,19 +522,32 @@
         "woodland-floor"
       ],
       "description": "Long, swept ears, folded powerful hind legs and mottled brown fur.",
+      "surfacePass": "fur",
+      "anatomyPass": {
+        "voxel": [
+          0.0045,
+          0.007
+        ],
+        "triangles": [
+          2300,
+          1000
+        ],
+        "smooth": 5,
+        "coatDetail": true
+      },
       "kind": "wildlife",
-      "width": 0.384,
+      "width": 0.3557,
       "depth": 0.844,
-      "height": 0.7736,
+      "height": 0.7732,
       "bounds": {
         "min": [
-          -0.192,
+          -0.177159,
           0.0,
-          -0.372979
+          -0.372978
         ],
         "max": [
-          0.192,
-          0.773573,
+          0.177825,
+          0.77324,
           0.421996
         ]
       },
@@ -510,134 +556,152 @@
       "anchors": {
         "nose": [
           0,
-          0.348856,
+          0.348529,
           0.408
         ],
         "spine": [
           0,
-          0.268856,
+          0.268529,
           0
         ],
         "neck": [
           0,
-          0.348856,
+          0.348529,
           0.18
         ],
         "head": [
           0,
-          0.408856,
+          0.408529,
           0.23
         ],
         "ear.L.base": [
           -0.039,
-          0.448856,
+          0.448529,
           0.23
         ],
         "ear.L.tip": [
           -0.097,
-          0.772856,
+          0.772529,
           0.108
         ],
         "front.L.root": [
-          -0.071,
-          0.288856,
+          -0.04402,
+          0.288529,
           0.145
         ],
         "front.L.joint": [
           -0.08,
-          0.158856,
+          0.158529,
           0.17
         ],
         "front.L.contact": [
           -0.08,
-          0.033856,
+          0.033529,
           0.24
         ],
         "hind.L.root": [
-          -0.105,
-          0.288856,
+          -0.0651,
+          0.288529,
           -0.16
         ],
         "hind.L.joint": [
-          -0.13,
-          0.148856,
+          -0.117,
+          0.148529,
           -0.085
         ],
         "hind.L.contact": [
           -0.13,
-          0.033856,
+          0.033529,
           -0.09
         ],
         "ear.R.base": [
           0.039,
-          0.448856,
+          0.448529,
           0.23
         ],
         "ear.R.tip": [
           0.097,
-          0.772856,
+          0.772529,
           0.108
         ],
         "front.R.root": [
-          0.071,
-          0.288856,
+          0.04402,
+          0.288529,
           0.145
         ],
         "front.R.joint": [
           0.08,
-          0.158856,
+          0.158529,
           0.17
         ],
         "front.R.contact": [
           0.08,
-          0.033856,
+          0.033529,
           0.24
         ],
         "hind.R.root": [
-          0.105,
-          0.288856,
+          0.0651,
+          0.288529,
           -0.16
         ],
         "hind.R.joint": [
-          0.13,
-          0.148856,
+          0.117,
+          0.148529,
           -0.085
         ],
         "hind.R.contact": [
           0.13,
-          0.033856,
+          0.033529,
           -0.09
         ],
         "tail": [
           0,
-          0.258856,
+          0.258529,
           -0.275
         ]
       },
       "model": {
         "path": "art/wildlife/models/brown-hare-lod0.glb",
-        "triangles": 2836,
-        "vertices": 1464,
-        "bytes": 86284,
-        "sha256": "c9689704bd6873f5680ee9d2d96acb6c7d0fd3a8722d038a0cd7158e1bb7c1f4",
-        "lod": 0
+        "triangles": 3400,
+        "vertices": 1779,
+        "bytes": 136968,
+        "sha256": "fa8eae6f2190b651e8c9dffa2565126763e9e97b056c5d69ac98dc590b6f4e30",
+        "lod": 0,
+        "anatomy": {
+          "bodyVertices": 1152,
+          "bodyTriangles": 2300,
+          "sourceVolumes": 14,
+          "method": "voxel-union-decimate"
+        }
       },
       "lods": [
         {
           "path": "art/wildlife/models/brown-hare-lod0.glb",
-          "triangles": 2836,
-          "vertices": 1464,
-          "bytes": 86284,
-          "sha256": "c9689704bd6873f5680ee9d2d96acb6c7d0fd3a8722d038a0cd7158e1bb7c1f4",
-          "lod": 0
+          "triangles": 3400,
+          "vertices": 1779,
+          "bytes": 136968,
+          "sha256": "fa8eae6f2190b651e8c9dffa2565126763e9e97b056c5d69ac98dc590b6f4e30",
+          "lod": 0,
+          "anatomy": {
+            "bodyVertices": 1152,
+            "bodyTriangles": 2300,
+            "sourceVolumes": 14,
+            "method": "voxel-union-decimate"
+          }
         },
         {
           "path": "art/wildlife/models/brown-hare-lod1.glb",
-          "triangles": 1456,
-          "vertices": 774,
-          "bytes": 47664,
-          "sha256": "90343e287150e1b236e6145f33757580b6e4dacf99b40c86434c784a481c472c",
-          "lod": 1
+          "triangles": 1614,
+          "vertices": 886,
+          "bytes": 86984,
+          "sha256": "cca1ce20ab4792027655bb6e5d91993f65fc351244ead464a7932a131098e289",
+          "lod": 1,
+          "anatomy": {
+            "bodyVertices": 501,
+            "bodyTriangles": 998,
+            "sourceVolumes": 14,
+            "method": "voxel-union-decimate"
+          }
         }
       ]
     },
@@ -648,10 +712,11 @@
           0.007
         ],
         "triangles": [
-          1850,
-          850
+          2450,
+          1050
         ],
-        "smooth": 6
+        "smooth": 5,
+        "coatDetail": true
       },
       "surfacePass": "fur",
       "label": "European rabbit",
@@ -664,18 +729,18 @@
       ],
       "description": "Compact grey-brown rabbit with rounded shorter ears, folded hind legs and a soft pale tail.",
       "kind": "wildlife",
-      "width": 0.2487,
+      "width": 0.249,
       "depth": 0.5908,
       "height": 0.4343,
       "bounds": {
         "min": [
-          -0.124241,
+          -0.124011,
           0.0,
-          -0.261035
+          -0.261085
         ],
         "max": [
-          0.124375,
-          0.434283,
+          0.124478,
+          0.434304,
           0.295397
         ]
       },
@@ -684,120 +749,120 @@
       "anchors": {
         "nose": [
           0.0,
-          0.243949,
+          0.24397,
           0.2856
         ],
         "spine": [
           0.0,
-          0.187949,
+          0.18797,
           0.0
         ],
         "neck": [
           0.0,
-          0.243949,
+          0.24397,
           0.126
         ],
         "head": [
           0.0,
-          0.285949,
+          0.28597,
           0.161
         ],
         "ear.L.base": [
           -0.0273,
-          0.313949,
+          0.31397,
           0.161
         ],
         "ear.L.tip": [
           -0.0567,
-          0.432949,
+          0.43297,
           0.1099
         ],
         "front.L.root": [
           -0.030814,
-          0.201949,
+          0.20197,
           0.1015
         ],
         "front.L.joint": [
           -0.056,
-          0.110949,
+          0.11097,
           0.119
         ],
         "front.L.contact": [
           -0.056,
-          0.023449,
+          0.02347,
           0.168
         ],
         "hind.L.root": [
           -0.04557,
-          0.201949,
+          0.20197,
           -0.112
         ],
         "hind.L.joint": [
           -0.0819,
-          0.103949,
+          0.10397,
           -0.0595
         ],
         "hind.L.contact": [
           -0.091,
-          0.023449,
+          0.02347,
           -0.063
         ],
         "ear.R.base": [
           0.0273,
-          0.313949,
+          0.31397,
           0.161
         ],
         "ear.R.tip": [
           0.0567,
-          0.432949,
+          0.43297,
           0.1099
         ],
         "front.R.root": [
           0.030814,
-          0.201949,
+          0.20197,
           0.1015
         ],
         "front.R.joint": [
           0.056,
-          0.110949,
+          0.11097,
           0.119
         ],
         "front.R.contact": [
           0.056,
-          0.023449,
+          0.02347,
           0.168
         ],
         "hind.R.root": [
           0.04557,
-          0.201949,
+          0.20197,
           -0.112
         ],
         "hind.R.joint": [
           0.0819,
-          0.103949,
+          0.10397,
           -0.0595
         ],
         "hind.R.contact": [
           0.091,
-          0.023449,
+          0.02347,
           -0.063
         ],
         "tail": [
           0.0,
-          0.180949,
+          0.18097,
           -0.1925
         ]
       },
       "model": {
         "path": "art/wildlife/models/european-rabbit-lod0.glb",
-        "triangles": 2950,
-        "vertices": 1554,
-        "bytes": 124364,
-        "sha256": "fed260e184dd861af2940cc87e6a0d6cf547cf2b768ea60d9a1a252feb9b4c62",
+        "triangles": 3550,
+        "vertices": 1854,
+        "bytes": 141176,
+        "sha256": "c9c6d68b27c86c3bc6c084c6f641cd6c7be19e623d7eb92d7cfbd18fca5ae41c",
         "lod": 0,
         "anatomy": {
-          "bodyVertices": 927,
-          "bodyTriangles": 1850,
+          "bodyVertices": 1227,
+          "bodyTriangles": 2450,
           "sourceVolumes": 14,
           "method": "voxel-union-decimate"
         }
@@ -805,28 +870,28 @@
       "lods": [
         {
           "path": "art/wildlife/models/european-rabbit-lod0.glb",
-          "triangles": 2950,
-          "vertices": 1554,
-          "bytes": 124364,
-          "sha256": "fed260e184dd861af2940cc87e6a0d6cf547cf2b768ea60d9a1a252feb9b4c62",
+          "triangles": 3550,
+          "vertices": 1854,
+          "bytes": 141176,
+          "sha256": "c9c6d68b27c86c3bc6c084c6f641cd6c7be19e623d7eb92d7cfbd18fca5ae41c",
           "lod": 0,
           "anatomy": {
-            "bodyVertices": 927,
-            "bodyTriangles": 1850,
+            "bodyVertices": 1227,
+            "bodyTriangles": 2450,
             "sourceVolumes": 14,
             "method": "voxel-union-decimate"
           }
         },
         {
           "path": "art/wildlife/models/european-rabbit-lod1.glb",
-          "triangles": 1466,
-          "vertices": 812,
-          "bytes": 82828,
-          "sha256": "889ac8dbb98c4c2bfee836ab289e4c82696ab5afb9f500435191ad6043676cad",
+          "triangles": 1666,
+          "vertices": 912,
+          "bytes": 88444,
+          "sha256": "8b2d5e1db665b54014898cb5c7a0e48508d6d79f69d6b20adddeab9ee55071e3",
           "lod": 1,
           "anatomy": {
-            "bodyVertices": 427,
-            "bodyTriangles": 850,
+            "bodyVertices": 527,
+            "bodyTriangles": 1050,
             "sourceVolumes": 14,
             "method": "voxel-union-decimate"
           }
@@ -842,19 +907,32 @@
         "scrub"
       ],
       "description": "Pointed muzzle, dark stocking feet, cream underside and a broad white-tipped tail.",
+      "surfacePass": "fur",
+      "anatomyPass": {
+        "voxel": [
+          0.0045,
+          0.007
+        ],
+        "triangles": [
+          2850,
+          1250
+        ],
+        "smooth": 3,
+        "coatDetail": true
+      },
       "kind": "wildlife",
-      "width": 0.3683,
-      "depth": 2.2882,
-      "height": 0.8175,
+      "width": 0.3677,
+      "depth": 2.2851,
+      "height": 0.8173,
       "bounds": {
         "min": [
-          -0.184163,
+          -0.183325,
           0.0,
-          -1.144081
+          -1.142544
         ],
         "max": [
-          0.184163,
-          0.817519,
+          0.18384,
+          0.817349,
           0.730313
         ]
       },
@@ -863,174 +941,192 @@
       "anchors": {
         "spine": [
           0.0,
-          0.476,
+          0.475799,
           0.0
         ],
         "neck": [
           0.0,
-          0.5372,
+          0.536999,
           0.306
         ],
         "head": [
           0.0,
-          0.5848,
+          0.584599,
           0.442
         ],
         "nose": [
           0.0,
-          0.5508,
+          0.550599,
           0.70856
         ],
         "ear.L.base": [
           -0.051,
-          0.6392,
+          0.638999,
           0.3944
         ],
         "ear.L.tip": [
           -0.1088,
-          0.816,
+          0.815799,
           0.3604
         ],
         "front.L.root": [
           -0.051,
-          0.4964,
+          0.496199,
           0.2448
         ],
         "front.L.upper": [
           -0.0884,
-          0.4216,
+          0.421399,
           0.272
         ],
         "front.L.joint": [
           -0.1156,
-          0.34,
+          0.339799,
           0.2924
         ],
         "front.L.lower": [
           -0.1156,
-          0.1156,
+          0.115399,
           0.2992
         ],
         "front.L.contact": [
           -0.1156,
-          0.02448,
+          0.024279,
           0.3162
         ],
         "hind.L.root": [
           -0.05168,
-          0.476,
+          0.475799,
           -0.2924
         ],
         "hind.L.upper": [
           -0.0884,
-          0.4012,
+          0.400999,
           -0.2856
         ],
         "hind.L.joint": [
           -0.1224,
-          0.3332,
+          0.332999,
           -0.2244
         ],
         "hind.L.lower": [
           -0.1224,
-          0.0952,
+          0.094999,
           -0.3264
         ],
         "hind.L.contact": [
           -0.1224,
-          0.02448,
+          0.024279,
           -0.2856
         ],
         "ear.R.base": [
           0.051,
-          0.6392,
+          0.638999,
           0.3944
         ],
         "ear.R.tip": [
           0.1088,
-          0.816,
+          0.815799,
           0.3604
         ],
         "front.R.root": [
           0.051,
-          0.4964,
+          0.496199,
           0.2448
         ],
         "front.R.upper": [
           0.0884,
-          0.4216,
+          0.421399,
           0.272
         ],
         "front.R.joint": [
           0.1156,
-          0.34,
+          0.339799,
           0.2924
         ],
         "front.R.lower": [
           0.1156,
-          0.1156,
+          0.115399,
           0.2992
         ],
         "front.R.contact": [
           0.1156,
-          0.02448,
+          0.024279,
           0.3162
         ],
         "hind.R.root": [
           0.05168,
-          0.476,
+          0.475799,
           -0.2924
         ],
         "hind.R.upper": [
           0.0884,
-          0.4012,
+          0.400999,
           -0.2856
         ],
         "hind.R.joint": [
           0.1224,
-          0.3332,
+          0.332999,
           -0.2244
         ],
         "hind.R.lower": [
           0.1224,
-          0.0952,
+          0.094999,
           -0.3264
         ],
         "hind.R.contact": [
           0.1224,
-          0.02448,
+          0.024279,
           -0.2856
         ],
         "tail": [
           0.0,
-          0.4556,
+          0.455399,
           -0.3944
         ]
       },
       "model": {
         "path": "art/wildlife/models/red-fox-lod0.glb",
-        "triangles": 3948,
-        "vertices": 2040,
-        "bytes": 118300,
-        "sha256": "2e39ebeacc9a886ffe2c182188819f0e8ca962b377855b6c75c08ac942d0fc8e",
-        "lod": 0
+        "triangles": 3900,
+        "vertices": 2027,
+        "bytes": 150880,
+        "sha256": "0d240a09e05b4a047e1e0ef3a1b22bc613e9d2db8dd14d2fac59bdd8385b6537",
+        "lod": 0,
+        "anatomy": {
+          "bodyVertices": 1426,
+          "bodyTriangles": 2848,
+          "sourceVolumes": 24,
+          "method": "voxel-union-decimate"
+        }
       },
       "lods": [
         {
           "path": "art/wildlife/models/red-fox-lod0.glb",
-          "triangles": 3948,
-          "vertices": 2040,
-          "bytes": 118300,
-          "sha256": "2e39ebeacc9a886ffe2c182188819f0e8ca962b377855b6c75c08ac942d0fc8e",
-          "lod": 0
+          "triangles": 3900,
+          "vertices": 2027,
+          "bytes": 150880,
+          "sha256": "0d240a09e05b4a047e1e0ef3a1b22bc613e9d2db8dd14d2fac59bdd8385b6537",
+          "lod": 0,
+          "anatomy": {
+            "bodyVertices": 1426,
+            "bodyTriangles": 2848,
+            "sourceVolumes": 24,
+            "method": "voxel-union-decimate"
+          }
         },
         {
           "path": "art/wildlife/models/red-fox-lod1.glb",
-          "triangles": 2328,
-          "vertices": 1230,
-          "bytes": 72964,
-          "sha256": "7717d3d0fdf66692a4eb08e5e631ff56667e19c1b91a377b8a387cefe534c553",
-          "lod": 1
+          "triangles": 1842,
+          "vertices": 998,
+          "bytes": 93280,
+          "sha256": "384317877602be2eda268f499a5fd61bdaa082679d7b3ed524e8dc8400c27edc",
+          "lod": 1,
+          "anatomy": {
+            "bodyVertices": 627,
+            "bodyTriangles": 1250,
+            "sourceVolumes": 24,
+            "method": "voxel-union-decimate"
+          }
         }
       ]
     },
@@ -1042,9 +1138,11 @@
           0.009
         ],
         "triangles": [
-          2400,
-          1100
-        ]
+          2850,
+          1250
+        ],
+        "smooth": 3,
+        "coatDetail": true
       },
       "label": "Grey wolf",
       "species": "grey-wolf",
@@ -1060,7 +1158,7 @@
       "height": 1.122,
       "bounds": {
         "min": [
-          -0.270507,
+          -0.270145,
           0.0,
           -1.559973
         ],
@@ -1221,14 +1319,14 @@
       },
       "model": {
         "path": "art/wildlife/models/grey-wolf-lod0.glb",
-        "triangles": 3452,
-        "vertices": 1803,
-        "bytes": 138324,
-        "sha256": "8bf1b2b8947b6607c751130366369ebb1be4c7f8794ed944d5ce829ce7faa40f",
+        "triangles": 3902,
+        "vertices": 2028,
+        "bytes": 150936,
+        "sha256": "6dc63f58e656264f0eeb27614568c08dc85e9f39ceb5583cf0ca3dcd292676db",
         "lod": 0,
         "anatomy": {
-          "bodyVertices": 1202,
-          "bodyTriangles": 2400,
+          "bodyVertices": 1427,
+          "bodyTriangles": 2850,
           "sourceVolumes": 24,
           "method": "voxel-union-decimate"
         }
@@ -1236,28 +1334,28 @@
       "lods": [
         {
           "path": "art/wildlife/models/grey-wolf-lod0.glb",
-          "triangles": 3452,
-          "vertices": 1803,
-          "bytes": 138324,
-          "sha256": "8bf1b2b8947b6607c751130366369ebb1be4c7f8794ed944d5ce829ce7faa40f",
+          "triangles": 3902,
+          "vertices": 2028,
+          "bytes": 150936,
+          "sha256": "6dc63f58e656264f0eeb27614568c08dc85e9f39ceb5583cf0ca3dcd292676db",
           "lod": 0,
           "anatomy": {
-            "bodyVertices": 1202,
-            "bodyTriangles": 2400,
+            "bodyVertices": 1427,
+            "bodyTriangles": 2850,
             "sourceVolumes": 24,
             "method": "voxel-union-decimate"
           }
         },
         {
           "path": "art/wildlife/models/grey-wolf-lod1.glb",
-          "triangles": 1692,
-          "vertices": 923,
-          "bytes": 89068,
-          "sha256": "42cca2276f4692b9600cdf0c8f8ebf4f9794759bf5ee98e04a60601deb47d8d2",
+          "triangles": 1842,
+          "vertices": 998,
+          "bytes": 93276,
+          "sha256": "2adb167fe8a74988b3a2a6e85409131383397e65dac8f20bebbe5c4336abef44",
           "lod": 1,
           "anatomy": {
-            "bodyVertices": 552,
-            "bodyTriangles": 1100,
+            "bodyVertices": 627,
+            "bodyTriangles": 1250,
             "sourceVolumes": 24,
             "method": "voxel-union-decimate"
           }
@@ -1273,19 +1371,32 @@
         "woodland-floor"
       ],
       "description": "Heavy shoulders, dark bristled back, cloven hooves, broad snout and curved tusks.",
+      "surfacePass": "fur",
+      "anatomyPass": {
+        "voxel": [
+          0.007,
+          0.011
+        ],
+        "triangles": [
+          1950,
+          1150
+        ],
+        "smooth": 3,
+        "coatDetail": true
+      },
       "kind": "wildlife",
-      "width": 0.58,
+      "width": 0.5835,
       "depth": 2.24,
       "height": 1.0328,
       "bounds": {
         "min": [
-          -0.29,
+          -0.291721,
           0.0,
           -0.910994
         ],
         "max": [
-          0.29,
-          1.032835,
+          0.291736,
+          1.032804,
           1.119986
         ]
       },
@@ -1460,28 +1571,46 @@
       },
       "model": {
         "path": "art/wildlife/models/wild-boar-lod0.glb",
-        "triangles": 3232,
-        "vertices": 1674,
-        "bytes": 97900,
-        "sha256": "53e5fd4ab59906d559d46d444689397c700d84fafac9039db684a304ce76a023",
-        "lod": 0
+        "triangles": 4378,
+        "vertices": 2381,
+        "bytes": 169324,
+        "sha256": "77606bdd4d261544b3886c072d42f70dcd2c4366c7001142c46b271dc04ad167",
+        "lod": 0,
+        "anatomy": {
+          "bodyVertices": 977,
+          "bodyTriangles": 1950,
+          "sourceVolumes": 6,
+          "method": "voxel-union-decimate"
+        }
       },
       "lods": [
         {
           "path": "art/wildlife/models/wild-boar-lod0.glb",
-          "triangles": 3232,
-          "vertices": 1674,
-          "bytes": 97900,
-          "sha256": "53e5fd4ab59906d559d46d444689397c700d84fafac9039db684a304ce76a023",
-          "lod": 0
+          "triangles": 4378,
+          "vertices": 2381,
+          "bytes": 169324,
+          "sha256": "77606bdd4d261544b3886c072d42f70dcd2c4366c7001142c46b271dc04ad167",
+          "lod": 0,
+          "anatomy": {
+            "bodyVertices": 977,
+            "bodyTriangles": 1950,
+            "sourceVolumes": 6,
+            "method": "voxel-union-decimate"
+          }
         },
         {
           "path": "art/wildlife/models/wild-boar-lod1.glb",
-          "triangles": 1806,
-          "vertices": 961,
-          "bytes": 57996,
-          "sha256": "d095045e2ce32b51107bf4b4305c23873bec8cccd1f9c2908da9d3fb4bc5ac20",
-          "lod": 1
+          "triangles": 2566,
+          "vertices": 1475,
+          "bytes": 118616,
+          "sha256": "4b4bafc72ec6e8005a63b373ae6a532f118d615e7db0f836781a2a9a0457fdf6",
+          "lod": 1,
+          "anatomy": {
+            "bodyVertices": 577,
+            "bodyTriangles": 1150,
+            "sourceVolumes": 6,
+            "method": "voxel-union-decimate"
+          }
         }
       ]
     },
@@ -1494,19 +1623,32 @@
         "scrub"
       ],
       "description": "Low stocky silhouette, dark digging feet, pale head and characteristic dark facial stripes.",
+      "surfacePass": "fur",
+      "anatomyPass": {
+        "voxel": [
+          0.0045,
+          0.007
+        ],
+        "triangles": [
+          2450,
+          1000
+        ],
+        "smooth": 3,
+        "coatDetail": true
+      },
       "kind": "wildlife",
-      "width": 0.4003,
+      "width": 0.3993,
       "depth": 1.346,
-      "height": 0.4841,
+      "height": 0.4818,
       "bounds": {
         "min": [
-          -0.20016,
+          -0.199631,
           0.0,
-          -0.633395
+          -0.632489
         ],
         "max": [
-          0.20016,
-          0.484066,
+          0.199401,
+          0.481809,
           0.672993
         ]
       },
@@ -1515,194 +1657,212 @@
       "anchors": {
         "nose": [
           0,
-          0.232287,
+          0.232064,
           0.65
         ],
         "spine": [
           0,
-          0.288287,
+          0.288064,
           0
         ],
         "neck": [
           0,
-          0.268287,
+          0.268064,
           0.26
         ],
         "head": [
           0,
-          0.288287,
+          0.288064,
           0.35
         ],
         "ear.L.base": [
           -0.096,
-          0.348287,
+          0.348064,
           0.34
         ],
         "ear.L.tip": [
           -0.121,
-          0.446287,
+          0.446064,
           0.33
         ],
         "front.L.root": [
           -0.075,
-          0.283287,
+          0.283064,
           0.22
         ],
         "front.L.upper": [
           -0.113,
-          0.213287,
+          0.213064,
           0.22
         ],
         "front.L.joint": [
           -0.113,
-          0.213287,
+          0.213064,
           0.22
         ],
         "front.L.lower": [
           -0.13,
-          0.138287,
+          0.138064,
           0.235
         ],
         "front.L.ankle": [
           -0.13,
-          0.138287,
+          0.138064,
           0.235
         ],
         "front.L.contact": [
           -0.14,
-          0.063287,
+          0.063064,
           0.255
         ],
         "hind.L.root": [
           -0.075,
-          0.283287,
+          0.283064,
           -0.3
         ],
         "hind.L.upper": [
           -0.113,
-          0.213287,
+          0.213064,
           -0.3
         ],
         "hind.L.joint": [
           -0.113,
-          0.213287,
+          0.213064,
           -0.3
         ],
         "hind.L.lower": [
           -0.13,
-          0.138287,
+          0.138064,
           -0.285
         ],
         "hind.L.ankle": [
           -0.13,
-          0.138287,
+          0.138064,
           -0.285
         ],
         "hind.L.contact": [
           -0.14,
-          0.063287,
+          0.063064,
           -0.265
         ],
         "ear.R.base": [
           0.096,
-          0.348287,
+          0.348064,
           0.34
         ],
         "ear.R.tip": [
           0.121,
-          0.446287,
+          0.446064,
           0.33
         ],
         "front.R.root": [
           0.075,
-          0.283287,
+          0.283064,
           0.22
         ],
         "front.R.upper": [
           0.113,
-          0.213287,
+          0.213064,
           0.22
         ],
         "front.R.joint": [
           0.113,
-          0.213287,
+          0.213064,
           0.22
         ],
         "front.R.lower": [
           0.13,
-          0.138287,
+          0.138064,
           0.235
         ],
         "front.R.ankle": [
           0.13,
-          0.138287,
+          0.138064,
           0.235
         ],
         "front.R.contact": [
           0.14,
-          0.063287,
+          0.063064,
           0.255
         ],
         "hind.R.root": [
           0.075,
-          0.283287,
+          0.283064,
           -0.3
         ],
         "hind.R.upper": [
           0.113,
-          0.213287,
+          0.213064,
           -0.3
         ],
         "hind.R.joint": [
           0.113,
-          0.213287,
+          0.213064,
           -0.3
         ],
         "hind.R.lower": [
           0.13,
-          0.138287,
+          0.138064,
           -0.285
         ],
         "hind.R.ankle": [
           0.13,
-          0.138287,
+          0.138064,
           -0.285
         ],
         "hind.R.contact": [
           0.14,
-          0.063287,
+          0.063064,
           -0.265
         ],
         "tail": [
           0,
-          0.288287,
+          0.288064,
           -0.39
         ]
       },
       "model": {
         "path": "art/wildlife/models/badger-lod0.glb",
-        "triangles": 3324,
-        "vertices": 1726,
-        "bytes": 100736,
-        "sha256": "b110e8fdf75423d2604d6a43d712ca61c9faeb37738c721f1dd910a0c84a0980",
-        "lod": 0
+        "triangles": 3502,
+        "vertices": 1828,
+        "bytes": 139732,
+        "sha256": "a9bdfa3bb72f55e8bc71fab77dcb09df930d2875769bca50e6e1e36041b626b1",
+        "lod": 0,
+        "anatomy": {
+          "bodyVertices": 1227,
+          "bodyTriangles": 2450,
+          "sourceVolumes": 23,
+          "method": "voxel-union-decimate"
+        }
       },
       "lods": [
         {
           "path": "art/wildlife/models/badger-lod0.glb",
-          "triangles": 3324,
-          "vertices": 1726,
-          "bytes": 100736,
-          "sha256": "b110e8fdf75423d2604d6a43d712ca61c9faeb37738c721f1dd910a0c84a0980",
-          "lod": 0
+          "triangles": 3502,
+          "vertices": 1828,
+          "bytes": 139732,
+          "sha256": "a9bdfa3bb72f55e8bc71fab77dcb09df930d2875769bca50e6e1e36041b626b1",
+          "lod": 0,
+          "anatomy": {
+            "bodyVertices": 1227,
+            "bodyTriangles": 2450,
+            "sourceVolumes": 23,
+            "method": "voxel-union-decimate"
+          }
         },
         {
           "path": "art/wildlife/models/badger-lod1.glb",
-          "triangles": 2018,
-          "vertices": 1073,
-          "bytes": 64196,
-          "sha256": "a22338a512fd871f2eb906926f57c7796af627dc087e03c2f122388c80b1ea91",
-          "lod": 1
+          "triangles": 1592,
+          "vertices": 873,
+          "bytes": 86272,
+          "sha256": "ff47a3343a0dfcc07983b92f84f6e182ebfd395cd48292993aa3aa102f0f4fe9",
+          "lod": 1,
+          "anatomy": {
+            "bodyVertices": 502,
+            "bodyTriangles": 1000,
+            "sourceVolumes": 23,
+            "method": "voxel-union-decimate"
+          }
         }
       ]
     }
@@ -1840,14 +2000,14 @@
       "x": 4.05,
       "z": 13,
       "yaw": 1.5707963267948966,
-      "pitch": -0.54306
+      "pitch": -0.54313
     },
     "fox": {
       "label": "Fox",
       "x": -2.75,
       "z": 3,
       "yaw": -1.5707963267948966,
-      "pitch": -0.37383
+      "pitch": -0.37386
     },
     "wolf": {
       "label": "Wolf",
@@ -1868,7 +2028,7 @@
       "x": 3.85,
       "z": -7,
       "yaw": 1.5707963267948966,
-      "pitch": -0.5928
+      "pitch": -0.59318
     }
   },
   "grade": {

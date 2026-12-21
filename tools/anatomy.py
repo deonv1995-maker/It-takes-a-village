@@ -2,7 +2,7 @@
 Only authored fur volumes marked joinable are fused. Eyes, horns, ears,
 hooves and other small detail retain their independent canonical geometry.
 """
-import json,subprocess,tempfile
+import json,subprocess,tempfile,math
 from pathlib import Path
 import numpy as np
 from asset_geometry import Mesh,unit
@@ -32,6 +32,12 @@ def _remesh(old,joined,surface,colour_fn,settings,lod):
         def mirrored(x):return abs((x%2)-1)
         tex=uv(surface,mirrored((q[2]+.30*q[0])*2.2),mirrored(q[1]*2.2))
         colour=colour_fn(point,n,0)
+        if settings.get('coatDetail'):
+            # Model-space grizzling follows the coat rather than repeating
+            # across separate limb UVs; restrained contrast preserves markings.
+            x,y,z=point
+            noise=1+.040*math.sin(78*x+29*y+46*z)+.025*math.cos(44*y-63*z+15*x)+.018*math.sin(112*z+33*x)
+            colour=tuple(c*noise for c in colour)
         result.vert(point,n,tex,tuple(float(np.clip(c,0,1)) for c in colour))
     for face in fused['faces']:result.tri(*face)
     count=len(result.p);triangles=len(result.i)//3

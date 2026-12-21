@@ -4,7 +4,7 @@ from PIL import Image
 import numpy as np
 from build_animation import ROOT,read_glb,accessor
 from surface_atlas import ATLAS,N,TILES
-expected={'wildlife':{'red-deer-stag','european-rabbit','grey-wolf'},'livestock':{'bull','rooster','pig-sow'},'characters':{'villager-woman','blacksmith','farmer-woman'},'hands':{'left-open','right-open'}}
+expected={'wildlife':set(json.loads((ROOT/'art/wildlife/recipes.json').read_text())['models']),'livestock':{'bull','rooster','pig-sow'},'characters':{'villager-woman','blacksmith','farmer-woman'},'hands':{'left-open','right-open'}}
 for pack,keys in expected.items():
     data=json.loads((ROOT/'art'/('characters' if pack=='hands' else pack)/'manifest.json').read_text())['hands' if pack=='hands' else 'assets']
     assert {k for k,v in data.items() if v.get('surfacePass')}==keys
