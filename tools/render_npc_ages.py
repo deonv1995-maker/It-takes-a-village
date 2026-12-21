@@ -16,6 +16,12 @@ def main():
             setup();o=load(a,lod);select(o,None)
             center=Vector((0,0,h*.50));s,cam=studio(center,h*1.13,(1.1,-3.2,.15),(480,640));s.frame_set(1)
             render(s,cam,out/f'{key}-lod{lod}.jpg')
+            if key=='village-child':
+                face_center=Vector((0,-a['anchors']['head'][2],a['anchors']['head'][1]+.005))
+                face_span=max(.37,(h-a['anchors']['neck'][1])*1.65)
+                for tag,view in [('face-detail',(.28,-3.2,.12)),('threequarter',(2.2,-2.,.1))]:
+                    frame(s,cam,face_center,face_span,view,(640,640))
+                    render(s,cam,out/f'{key}-lod{lod}-{tag}.jpg')
             if lod==0:
                 frame(s,cam,center,h*1.13,(3.2,-.08,0),(480,640));render(s,cam,out/f'{key}-profile.jpg')
                 head=Vector((0,-a['anchors']['head'][2],a['anchors']['head'][1]+.005));span=max(.37,(h-a['anchors']['neck'][1])*1.65)
