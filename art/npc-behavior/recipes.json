@@ -1,0 +1,25 @@
+{
+  "version": "11E.13",
+  "stations": [
+    {"id":"timber","label":"Sort timber","action":"sort","asset":"workbench","prop":"cut-log","x":-8,"z":5,"yaw":1.57079632679,"offset":1.18,"propHeight":0.96},
+    {"id":"metal","label":"Inspect metalwork","action":"inspect","asset":"anvil","x":8,"z":5,"yaw":-1.57079632679,"offset":0.81},
+    {"id":"catch","label":"Sort catch","action":"sort","asset":"workbench","prop":"river-fish","x":-8,"z":-1,"yaw":1.57079632679,"offset":1.18,"propHeight":0.96},
+    {"id":"crops","label":"Sort crops","action":"sort","asset":"workbench","prop":"wheat-sheaf","x":8,"z":-1,"yaw":-1.57079632679,"offset":1.18,"propHeight":0.96},
+    {"id":"herbs","label":"Sort herbs","action":"sort","asset":"workbench","prop":"berries","x":-8,"z":-7,"yaw":1.57079632679,"offset":1.18,"propHeight":0.96},
+    {"id":"cloth","label":"Prepare linen","action":"sort","asset":"workbench","prop":"flax-bundle","x":8,"z":-7,"yaw":-1.57079632679,"offset":1.18,"propHeight":0.96}
+  ],
+  "roles": {
+    "woodcutter":["timber"],"blacksmith":["metal"],"fisher":["catch"],
+    "farmer-woman":["crops"],"herbalist":["herbs"],"seamstress":["cloth"],
+    "young-man":["timber","catch","metal"],"young-woman":["crops","herbs","cloth"],
+    "elder-man":[],"elder-woman":[],"village-child":[]
+  },
+  "rest": [
+    {"id":"rest-a","pair":"north","x":-6,"z":9.5,"yaw":1.57079632679},
+    {"id":"rest-b","pair":"north","x":-4.5,"z":9.5,"yaw":-1.57079632679},
+    {"id":"rest-c","pair":"centre","x":-1.2,"z":10.2,"yaw":1.57079632679},
+    {"id":"rest-d","pair":"centre","x":0.3,"z":10.2,"yaw":-1.57079632679},
+    {"id":"rest-e","pair":"south","x":3.6,"z":9.5,"yaw":1.57079632679},
+    {"id":"rest-f","pair":"south","x":5.1,"z":9.5,"yaw":-1.57079632679}
+  ]
+}
