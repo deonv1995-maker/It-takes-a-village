@@ -1,8 +1,8 @@
 {
-  "version": "11E.13",
+  "version": "11E.14",
   "stations": [
     {"id":"timber","label":"Sort timber","action":"sort","asset":"workbench","prop":"cut-log","x":-8,"z":5,"yaw":1.57079632679,"offset":1.18,"propHeight":0.96},
-    {"id":"metal","label":"Inspect metalwork","action":"inspect","asset":"anvil","x":8,"z":5,"yaw":-1.57079632679,"offset":0.81},
+    {"id":"metal","label":"Inspect metalwork","action":"hammer","asset":"anvil","prop":"hammer","propHeight":0.89,"x":8,"z":5,"yaw":-1.57079632679,"offset":0.81},
     {"id":"catch","label":"Sort catch","action":"sort","asset":"workbench","prop":"river-fish","x":-8,"z":-1,"yaw":1.57079632679,"offset":1.18,"propHeight":0.96},
     {"id":"crops","label":"Sort crops","action":"sort","asset":"workbench","prop":"wheat-sheaf","x":8,"z":-1,"yaw":-1.57079632679,"offset":1.18,"propHeight":0.96},
     {"id":"herbs","label":"Sort herbs","action":"sort","asset":"workbench","prop":"berries","x":-8,"z":-7,"yaw":1.57079632679,"offset":1.18,"propHeight":0.96},
