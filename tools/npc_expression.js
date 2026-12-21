@@ -24,14 +24,15 @@ function gesture(s,time){
 }
 // Degrees about the local +X,+Y,+Z axes. The lean is added to the relaxed
 // rest gait's -2.3° spine pitch; the resulting net pitch is modestly forward.
-function sample(s,time,phase,weight,speedRatio=1){
+function sample(s,time,phase,weight,speedRatio=1,turnIntent=0){
  const w=clamp(weight,0,1),pace=clamp(speedRatio,0,1.20),p=TAU*phase;
+ const turn=clamp(turnIntent,-1,1);
  const t=time*s.tempo+s.offset,g=gesture(s,time),a={};
  const drift=Math.sin(t*.82)+.38*Math.sin(t*1.43+1.7);
  const lean=w*(s.lean*(.70+.30*pace)+1.25*Math.cos(2*p-.45))+(1-w)*.45*Math.sin(t*.57);
- a.spine=[lean, .85*drift, w*.95*Math.sin(p+.55)+.45*Math.sin(t*.88)];
+ a.spine=[lean, .85*drift, w*.95*Math.sin(p+.55)+.45*Math.sin(t*.88)-turn*1.65];
  a.neck=[-lean*.52,.55*Math.sin(t*.64+.7),-.28*Math.sin(p+.55)*w];
- a.head=[-lean*.32+.6*Math.sin(t*.71),1.9*Math.sin(t*.47+1.2)+.7*Math.sin(t*1.12),.45*Math.sin(t*.68)];
+ a.head=[-lean*.32+.6*Math.sin(t*.71),1.9*Math.sin(t*.47+1.2)+.7*Math.sin(t*1.12)+turn*7.5,.45*Math.sin(t*.68)];
  for(const side of ['L','R']){
   const sign=side==='L'?1:-1,shift=side==='L'?0:Math.PI,ph=p+shift;
   const lag=side==='L'?s.leftLag:s.rightLag,gain=side==='L'?s.leftGain:s.rightGain;
