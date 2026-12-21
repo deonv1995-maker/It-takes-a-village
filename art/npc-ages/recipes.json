@@ -1,0 +1,207 @@
+{
+  "version": "11E.7c-candidate",
+  "assets": {
+    "young-man": {
+      "label": "Young adult man",
+      "role": "villager-man",
+      "master": "pilot-man",
+      "age": "young-adult",
+      "stature": 1.73
+    },
+    "young-woman": {
+      "label": "Young adult woman",
+      "role": "villager-woman",
+      "master": "pilot-woman",
+      "age": "young-adult",
+      "stature": 1.62
+    },
+    "elder-man": {
+      "label": "Elder man",
+      "role": "elder-man",
+      "master": "pilot-man",
+      "age": "elder"
+    },
+    "elder-woman": {
+      "label": "Elder woman",
+      "role": "elder-woman",
+      "master": "pilot-woman",
+      "age": "elder"
+    },
+    "village-child": {
+      "label": "Village child",
+      "role": "village-child",
+      "master": "pilot-man",
+      "age": "child"
+    }
+  },
+  "profiles": {
+    "young-adult": {
+      "sourceY": [
+        0,
+        0.05,
+        0.29,
+        0.53,
+        0.66,
+        0.79,
+        0.85,
+        0.91,
+        0.95,
+        1
+      ],
+      "targetY": [
+        0,
+        0.05,
+        0.285,
+        0.525,
+        0.655,
+        0.785,
+        0.844,
+        0.908,
+        0.95,
+        1
+      ],
+      "width": [
+        1,
+        1,
+        0.98,
+        0.97,
+        0.96,
+        0.96,
+        0.98,
+        1.025,
+        1.025,
+        1.025
+      ],
+      "depth": [
+        1,
+        1,
+        0.99,
+        0.98,
+        0.97,
+        0.98,
+        0.99,
+        1.02,
+        1.02,
+        1.02
+      ],
+      "lean": 0,
+      "jaw": 0.97,
+      "nose": 0.98,
+      "step": 0.95,
+      "lift": 0.95,
+      "armSwing": 0.9
+    },
+    "elder": {
+      "sourceY": [
+        0,
+        0.05,
+        0.29,
+        0.53,
+        0.66,
+        0.79,
+        0.85,
+        0.91,
+        0.95,
+        1
+      ],
+      "targetY": [
+        0,
+        0.05,
+        0.29,
+        0.535,
+        0.66,
+        0.78,
+        0.84,
+        0.908,
+        0.95,
+        1
+      ],
+      "width": [
+        1,
+        1,
+        0.94,
+        0.92,
+        0.93,
+        0.93,
+        0.92,
+        0.98,
+        0.99,
+        0.99
+      ],
+      "depth": [
+        1,
+        1,
+        0.95,
+        0.95,
+        1.0,
+        1.0,
+        0.95,
+        0.99,
+        0.99,
+        0.99
+      ],
+      "lean": 0.055,
+      "jaw": 0.94,
+      "nose": 1.035,
+      "step": 0.64,
+      "lift": 0.7,
+      "armSwing": 0.55
+    },
+    "child": {
+      "sourceY": [
+        0,
+        0.05,
+        0.29,
+        0.53,
+        0.66,
+        0.79,
+        0.85,
+        0.91,
+        0.95,
+        1
+      ],
+      "targetY": [
+        0,
+        0.048,
+        0.25,
+        0.465,
+        0.61,
+        0.745,
+        0.79,
+        0.87,
+        0.925,
+        1
+      ],
+      "width": [
+        1.04,
+        1.04,
+        0.89,
+        0.9,
+        0.88,
+        0.86,
+        1.07,
+        1.33,
+        1.33,
+        1.32
+      ],
+      "depth": [
+        1.04,
+        1.04,
+        0.9,
+        0.94,
+        0.86,
+        0.84,
+        1.06,
+        1.24,
+        1.27,
+        1.27
+      ],
+      "lean": 0,
+      "jaw": 1.1,
+      "nose": 0.75,
+      "step": 0.77,
+      "lift": 0.9,
+      "armSwing": 0.98
+    }
+  }
+}
