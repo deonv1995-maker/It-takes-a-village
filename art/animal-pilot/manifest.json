@@ -1,0 +1,239 @@
+{
+  "version": "11F.2",
+  "assets": {
+    "chestnut-horse": {
+      "label": "Chestnut horse \u00b7 anatomy pilot",
+      "species": "horse",
+      "kind": "livestock",
+      "description": "Original chestnut horse with fitted muscle volumes, long equine face, sculpted hooves and mane. Static quality review.",
+      "bounds": {
+        "min": [
+          -0.35769122838974,
+          0.0,
+          -1.226994302702583
+        ],
+        "max": [
+          0.3596999943256378,
+          2.0337372687050888,
+          1.3537986278533936
+        ]
+      },
+      "width": 0.7193999886512756,
+      "depth": 2.707597255706787,
+      "height": 2.0337372687050888,
+      "colliders": [],
+      "floorHeight": 0,
+      "anchors": {
+        "front.L.root": [
+          -0.19,
+          1.1490322595432114,
+          0.46499999999999997
+        ],
+        "front.L.upper": [
+          -0.205,
+          0.9590322595432115,
+          0.46499999999999997
+        ],
+        "front.L.joint": [
+          -0.206,
+          0.5990322595432115,
+          0.475
+        ],
+        "front.L.lower": [
+          -0.206,
+          0.4490322595432115,
+          0.495
+        ],
+        "front.L.ankle": [
+          -0.206,
+          0.18403225954321153,
+          0.515
+        ],
+        "front.L.contact": [
+          -0.205,
+          0.029032259543211522,
+          0.57
+        ],
+        "hind.L.root": [
+          -0.2,
+          1.1590322595432114,
+          -0.725
+        ],
+        "hind.L.upper": [
+          -0.215,
+          0.9290322595432116,
+          -0.625
+        ],
+        "hind.L.joint": [
+          -0.235,
+          0.5790322595432116,
+          -0.8250000000000001
+        ],
+        "hind.L.lower": [
+          -0.235,
+          0.46903225954321154,
+          -0.855
+        ],
+        "hind.L.ankle": [
+          -0.235,
+          0.16903225954321152,
+          -0.8150000000000001
+        ],
+        "hind.L.contact": [
+          -0.235,
+          0.029032259543211522,
+          -0.765
+        ],
+        "ear.L.base": [
+          -0.064,
+          1.8640322595432115,
+          0.835
+        ],
+        "ear.L.tip": [
+          -0.111,
+          2.0320322595432114,
+          0.794
+        ],
+        "front.R.root": [
+          0.19,
+          1.1490322595432114,
+          0.525
+        ],
+        "front.R.upper": [
+          0.205,
+          0.9590322595432115,
+          0.525
+        ],
+        "front.R.joint": [
+          0.206,
+          0.5990322595432115,
+          0.535
+        ],
+        "front.R.lower": [
+          0.206,
+          0.4490322595432115,
+          0.555
+        ],
+        "front.R.ankle": [
+          0.206,
+          0.18403225954321153,
+          0.5750000000000001
+        ],
+        "front.R.contact": [
+          0.205,
+          0.029032259543211522,
+          0.63
+        ],
+        "hind.R.root": [
+          0.2,
+          1.1590322595432114,
+          -0.6649999999999999
+        ],
+        "hind.R.upper": [
+          0.215,
+          0.9290322595432116,
+          -0.565
+        ],
+        "hind.R.joint": [
+          0.235,
+          0.5790322595432116,
+          -0.765
+        ],
+        "hind.R.lower": [
+          0.235,
+          0.46903225954321154,
+          -0.7949999999999999
+        ],
+        "hind.R.ankle": [
+          0.235,
+          0.16903225954321152,
+          -0.755
+        ],
+        "hind.R.contact": [
+          0.235,
+          0.029032259543211522,
+          -0.705
+        ],
+        "ear.R.base": [
+          0.064,
+          1.8640322595432115,
+          0.835
+        ],
+        "ear.R.tip": [
+          0.111,
+          2.0320322595432114,
+          0.794
+        ],
+        "spine": [
+          0,
+          1.1590322595432114,
+          0
+        ],
+        "neck": [
+          0,
+          1.4690322595432115,
+          0.58
+        ],
+        "head": [
+          0,
+          1.8090322595432116,
+          0.85
+        ],
+        "nose": [
+          0,
+          1.3540322595432115,
+          1.31
+        ],
+        "tail": [
+          0,
+          1.3190322595432116,
+          -0.94
+        ]
+      },
+      "model": {
+        "path": "art/animal-pilot/models/chestnut-horse-lod0.glb",
+        "triangles": 10552,
+        "vertices": 5516,
+        "bytes": 346884,
+        "sha256": "e5f4150f5eaa457ef36877baece6c761a8eb6a6b53bc1983dfe77bb4ad7fcea5",
+        "lod": 0,
+        "anatomy": {
+          "bodyVertices": 3252,
+          "bodyTriangles": 6500,
+          "sourceVolumes": 12,
+          "method": "voxel-union-decimate"
+        }
+      },
+      "lods": [
+        {
+          "path": "art/animal-pilot/models/chestnut-horse-lod0.glb",
+          "triangles": 10552,
+          "vertices": 5516,
+          "bytes": 346884,
+          "sha256": "e5f4150f5eaa457ef36877baece6c761a8eb6a6b53bc1983dfe77bb4ad7fcea5",
+          "lod": 0,
+          "anatomy": {
+            "bodyVertices": 3252,
+            "bodyTriangles": 6500,
+            "sourceVolumes": 12,
+            "method": "voxel-union-decimate"
+          }
+        },
+        {
+          "path": "art/animal-pilot/models/chestnut-horse-lod1.glb",
+          "triangles": 4324,
+          "vertices": 2344,
+          "bytes": 169952,
+          "sha256": "c4b82df9586fbc88d8c9ffabed57ca2352bfa9aeed400ca109fd9bcc7b5e8690",
+          "lod": 1,
+          "anatomy": {
+            "bodyVertices": 1350,
+            "bodyTriangles": 2700,
+            "sourceVolumes": 12,
+            "method": "voxel-union-decimate"
+          }
+        }
+      ]
+    }
+  }
+}
