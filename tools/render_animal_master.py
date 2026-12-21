@@ -16,4 +16,9 @@ for key,a in assets.items():
     s,cam=studio(center,span,(2.1,-1.6,.76),(640,480))
     s.cycles.samples=8;s.cycles.use_denoising=False
     render(s,key,OUT)
+    if key=='red-deer-doe':
+        # Matched close-profile camera also used by the archived 11F.7 preview.
+        setup();import_model(a,0)
+        s,cam=studio(Vector((0,-.43,1.16)),.85,(3,-.05,.1),(700,700))
+        render(s,key+'-face',OUT)
     print('RENDERED',key,flush=True)

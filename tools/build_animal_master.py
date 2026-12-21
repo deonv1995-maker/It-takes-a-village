@@ -21,6 +21,21 @@ def source_info(source):
     bv=doc['bufferViews'][img['bufferView']]
     tex=raw[28+n+bv.get('byteOffset',0):28+n+bv.get('byteOffset',0)+bv['byteLength']]
     return doc,tex,img['mimeType'],hashlib.sha256(raw).hexdigest(),doc['accessors'][p['indices']]['count']//3
+def smooth_ramp(value, start, end):
+    t=max(0.,min(1.,(value-start)/(end-start)))
+    return t*t*(3.-2.*t)
+
+def refine_doe_head(v):
+    """Local anatomical correction in normalized Blender coordinates (metres).
+    Longer tapered cervid rostrum; no displacement at the eye or neck.
+    Keep both LODs, coat UVs, ears and standing height consistent.
+    """
+    x,y,z=v.co
+    muzzle=smooth_ramp(-y,.55,.685)*smooth_ramp(z,1.10,1.18)*(1-smooth_ramp(z,1.31,1.37))
+    v.co.y=y-.088*muzzle
+    v.co.z=z-.027*muzzle
+    v.co.x=x*(1-.12*muzzle)
+
 def build(key,config,prior):
     slug=config['slug'];source=OUT/'source'/f'{slug}.glb'
     doc,rawtex,mime,sha,triangles=source_info(source)
@@ -48,6 +63,7 @@ def build(key,config,prior):
             v.co.x=(v.co.x-(hi[0]+lo[0])/2)*scale*config['forward']
             v.co.y=(v.co.y-(hi[1]+lo[1])/2)*scale*config['forward']
             v.co.z=(v.co.z-lo[2])*scale
+            if config.get('refinement')=='cervid-muzzle-v1':refine_doe_head(v)
         obj.data.update();obj.data.calc_loop_triangles();num=len(obj.data.loop_triangles)
         modifier=obj.modifiers.new('Independent mobile LOD','DECIMATE');modifier.ratio=min(1,target/num)
         bpy.ops.object.modifier_apply(modifier=modifier.name)
@@ -85,7 +101,7 @@ if __name__=='__main__':
     for key,c in config.items():
         if args and key not in args:continue
         assets[key]=build(key,c,orig[key])
-        oldfile.write_text(json.dumps({'version':'11F.7','assets':assets},indent=2)+'\n')
+        oldfile.write_text(json.dumps({'version':'11F.8','assets':assets},indent=2)+'\n')
     # The approved horse is retained as exactly the previous release, not decimated again.
     horse=json.loads((ROOT/'art/equine-master/manifest.json').read_text())['assets']['master-horse']; horse['label']=orig['horse']['label'];horse['source']=json.loads((ROOT/'art/equine-master/manifest.json').read_text())['source'];assets['horse']=horse
-    oldfile.write_text(json.dumps({'version':'11F.7','assets':assets},indent=2)+'\n')
+    oldfile.write_text(json.dumps({'version':'11F.8','assets':assets},indent=2)+'\n')

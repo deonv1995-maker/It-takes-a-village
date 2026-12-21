@@ -70,7 +70,10 @@
     "slug": "red-deer-hind",
     "near": 11000,
     "far": 3700,
-    "forward": 1
+    "forward": 1,
+    "refinement": "cervid-muzzle-v1",
+    "introduced": "11F.8",
+    "note": "Refined deer muzzle: longer tapered face and lowered nose; original eyes, ears, coat and body retained."
   },
   "brown-hare": {
     "slug": "european-brown-hare",

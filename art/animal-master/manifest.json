@@ -1,5 +1,5 @@
 {
-  "version": "11F.7",
+  "version": "11F.8",
   "assets": {
     "hen": {
       "label": "Brown hen",
@@ -690,10 +690,8 @@
         "woodland-edge",
         "river-meadow"
       ],
-      "description": "Textured CC0 static candidate. ",
+      "description": "Textured CC0 static candidate. Refined deer muzzle: longer tapered face and lowered nose; original eyes, ears, coat and body retained.",
       "kind": "wildlife",
-      "width": 0.4343152642250061,
-      "depth": 1.3794194459915161,
       "height": 1.4789999723434448,
       "bounds": {
         "min": [
@@ -704,35 +702,37 @@
         "max": [
           0.21709230542182922,
           1.4789999723434448,
-          0.6897097229957581
+          0.7777097225189209
         ]
       },
+      "width": 0.4343152642250061,
+      "depth": 1.467419445514679,
       "colliders": [],
       "floorHeight": 0,
       "anchors": {},
       "model": {
         "path": "art/animal-master/models/red-deer-doe-lod0.glb",
-        "triangles": 11000,
+        "triangles": 10999,
         "vertices": 7581,
-        "bytes": 558856,
-        "sha256": "3b728dfe99b3a6828c06828f7a6e7df90eef3cf494582268d215acfbe44a1e6f",
+        "bytes": 558852,
+        "sha256": "8cd919dfba20e9e272af7f292693c8c04b343bbc2953445bc5936cfce0a97e29",
         "lod": 0
       },
       "lods": [
         {
           "path": "art/animal-master/models/red-deer-doe-lod0.glb",
-          "triangles": 11000,
+          "triangles": 10999,
           "vertices": 7581,
-          "bytes": 558856,
-          "sha256": "3b728dfe99b3a6828c06828f7a6e7df90eef3cf494582268d215acfbe44a1e6f",
+          "bytes": 558852,
+          "sha256": "8cd919dfba20e9e272af7f292693c8c04b343bbc2953445bc5936cfce0a97e29",
           "lod": 0
         },
         {
           "path": "art/animal-master/models/red-deer-doe-lod1.glb",
-          "triangles": 3699,
-          "vertices": 3217,
-          "bytes": 323056,
-          "sha256": "4903d3347ad55f508c386dad02606f110838abbc16306cae47df1d6941e264a6",
+          "triangles": 3700,
+          "vertices": 3219,
+          "bytes": 323148,
+          "sha256": "a5b6ac2c4e94673e292aa0c9ef2f1e128c3a2bdae7b577cc4ec3f26a3a804082",
           "lod": 1
         }
       ],
@@ -743,7 +743,7 @@
         "filename": "red-deer-hind.glb",
         "sha256": "960285673ad0a247879ff9206e1a2089144ef0100e0fa6f5adf043cc01def88f",
         "triangles": 19096,
-        "note": ""
+        "note": "Refined deer muzzle: longer tapered face and lowered nose; original eyes, ears, coat and body retained."
       }
     },
     "brown-hare": {
