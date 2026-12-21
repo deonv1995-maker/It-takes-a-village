@@ -100,8 +100,11 @@ function createNpcPass(gl,assets,decodeTexture,props={}){
    for(const p of m.parts){gl.uniform1f(u.uCut,p.cut);gl.bindTexture(gl.TEXTURE_2D,p.texture);gl.bindVertexArray(p.vao);gl.drawElements(gl.TRIANGLES,p.count,p.type,0);}
    stats.props++;stats.draws+=m.parts.length;stats.triangles+=m.triangles;
   }
-  if(itemLedger)for(const item of itemLedger.items.values())if(!item.held&&item.enabled!==false){
-   const s=itemLedger.surface(item);if(Math.hypot(s.x-eye[0],s.z-eye[2])<45)drawProp(item,NpcItems.identity,[s.x,s.y+ground(s.x,s.z),s.z],s.yaw);
+  if(itemLedger)for(const item of itemLedger.items.values()){
+   const drawSurface=s=>{if(Math.hypot(s.x-eye[0],s.z-eye[2])<45)drawProp(item,NpcItems.identity,[s.x,s.y+ground(s.x,s.z),s.z],s.yaw);};
+   if(!item.held&&item.enabled!==false)drawSurface(itemLedger.surface(item));
+   // Retain a representative delivered batch when the next source batch is staged.
+   if(item.displayStock&&item.place==='source')drawSurface(item.delivery);
   }
   for(const a of actors){
    const dx=a.x-eye[0],dz=a.z-eye[2],dist=Math.hypot(dx,dz),facing=(dx*Math.sin(yaw)-dz*Math.cos(yaw))/Math.max(.01,dist);
@@ -129,11 +132,13 @@ function createNpcPass(gl,assets,decodeTexture,props={}){
     const id=a.key+':'+lod+':'+a.phase;
     pose=natural?null:poses.get(id);if(!pose){pose=NpcSkin.pose(m.rig,clip,time+a.phase*m.rig.clips[clip].duration,null,overlay);if(!natural)poses.set(id,pose);stats.poses++;}
    }
+   const carried=itemLedger&&activities&&a.activity?.slot?itemLedger.get(a.activity.slot):null;
+   const contactMatrix=carried&&carried.owner===a.activity.id?NpcContact.contact(NpcSkin,NpcItems,pose,m.rig,assets[a.key].anchors,carried,props[carried.key],a,ground):null;
    gl.uniform1f(u.uActor,1);gl.uniformMatrix4fv(u['uJoints[0]'],false,pose.matrices);gl.uniform1f(u.uMorph,pose.morph);
    gl.uniform3fv(u.uOffset,[a.x,ground(a.x,a.z),a.z]);gl.uniform1f(u.uYaw,a.yaw);gl.uniform1f(u.uCut,m.cut);gl.uniform3fv(u.uHair,hairPalette[hairOverride]||hairPalette[a.hair]);
    gl.bindTexture(gl.TEXTURE_2D,m.texture);gl.bindVertexArray(m.vao);gl.drawElements(gl.TRIANGLES,m.count,m.type,0);
    stats.actors++;stats[lod?'far':'near']++;stats.triangles+=m.triangles;stats.draws++;
-   if(itemLedger&&activities&&a.activity?.slot){const item=itemLedger.get(a.activity.slot);if(item?.held&&item.owner===a.activity.id)drawProp(item,NpcItems.heldMatrix(NpcSkin,pose,m.rig,assets[a.key].anchors,item,props[item.key]),[a.x,ground(a.x,a.z),a.z],a.yaw);}
+   if(contactMatrix)drawProp(carried,contactMatrix,[a.x,ground(a.x,a.z),a.z],a.yaw);
   }
   gl.bindVertexArray(null);gl.useProgram(previousProgram);return stats;
  }
