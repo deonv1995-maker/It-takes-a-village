@@ -150,6 +150,20 @@ for(const [key,a] of Object.entries(models)){
   assert(items.heldMatrix(skin,pose,rig,a.anchors,sample,scene.props[sample.key]).every(Number.isFinite));
   const berries=scene.props.berries,bb=berries.bounds,heldBerries=items.heldMatrix(skin,pose,rig,a.anchors,{kind:'resource'},berries);
   assert(approximately(items.point(heldBerries,[(bb.min[0]+bb.max[0])/2,bb.min[1],(bb.min[2]+bb.max[2])/2]),(()=>{const p=items.point(pose.matrices.subarray(jh*16,jh*16+16),grip.anchor(a.anchors,'R',berries));return [p[0],p[1]+.028,p[2]+.015]})()),'small bundle rests in right palm');
+  // Render-phase regression: carry used to throw only for this one-handed
+  // resource (the pickup and placement lerps already returned typed matrices).
+  for(const phase of [0,.05,.5,1.2,2.8])for(const action of ['pickup','carry','place']){
+   const st=act.stations.find(s=>s.item==='berries'),surface=action==='place'?st.delivery:st.source,actor={x:surface.goalX,z:surface.goalZ,yaw:surface.goalYaw,activity:{action,contactTime:phase,weight:1,clock:phase}},contactPose=skin.pose(rig,'walk',phase,null,behavior.overlay(actor.activity,phase));
+   const matrix=contact.contact(skin,items,contactPose,rig,a.anchors,{kind:'resource',held:true,source:st.source,delivery:st.delivery},berries,actor,()=>0);
+   assert(matrix instanceof Float32Array&&matrix.every(Number.isFinite)&&contactPose.matrices.every(Number.isFinite),'berry '+key+' '+action+' '+phase);
+  }
+  if(a.gender==='female'){
+   const positions=g.accessor(attr.POSITION),uv=g.accessor(attr.TEXCOORD_0),originalJ=g.accessor(attr.JOINTS_0),originalW=g.accessor(attr.WEIGHTS_0),indices=g.accessor(p.indices),fix=grip.repairSleeves(positions,uv,indices,originalJ,originalW,rig,a.height);
+   assert.equal(fix.sleeves,2,'both sleeves isolated '+key+' '+lod);assert(fix.repaired>=65);
+   const arm=new Set(['forearm.L','forearm.R','upperArm.L','upperArm.R'].map(n=>rig.joints.indexOf(rig.byName[n])));let changed=0;
+   for(let i=0;i<positions.length/3;i++){const o=i*4;if(approximately(fix.weights.subarray(o,o+4),originalW.subarray(o,o+4))&&approximately(fix.joints.subarray(o,o+4),originalJ.subarray(o,o+4)))continue;changed++;assert(uv[i*2]>.5&&uv[i*2]<.75&&uv[i*2+1]>.25&&uv[i*2+1]<.5);assert(Math.abs(fix.weights.subarray(o,o+4).reduce((a,b)=>a+b,0)-1)<EPS);for(let k=0;k<4;k++)if(fix.weights[o+k]>0)assert(arm.has(fix.joints[o+k]));}
+   assert(changed>30,'wrist skin weights corrected');
+  }
   for(let j=0;j<17;j++)assert(approximately(rest.matrices.subarray(j*16,j*16+16),[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1]),'bind identity '+key);
   const expressive=skin.pose(rig,'walk',.35,null,e0),plain=skin.pose(rig,'walk',.35);
   for(const name of ['pelvis','thigh.L','shin.L','foot.L','thigh.R','shin.R','foot.R']){
@@ -173,7 +187,7 @@ for(const [key,a] of Object.entries(models)){
  console.log('GLB and skin evaluation passed',key);
 }
 const source=html.split('<script>').at(-1).split('</script>')[0],calls={draw:0,instanced:0,download:0,skinMatrices:0,integerAttributes:0};let attrs=0,raf;
-const gl=new Proxy({}, {get(_,k){if(k==='getShaderParameter'||k==='getProgramParameter')return ()=>true;if(k==='getAttribLocation')return ()=>attrs++;if(k==='uniformMatrix4fv')return (_,trans,data)=>{if(data?.length===272)calls.skinMatrices++};if(k==='vertexAttribIPointer')return ()=>calls.integerAttributes++;if(k==='drawElements')return ()=>calls.draw++;if(k==='drawElementsInstanced')return ()=>calls.instanced++;if(k==='createShader'||k==='createProgram'||k==='createVertexArray'||k==='createBuffer'||k==='createTexture'||k==='getUniformLocation')return ()=>({});if(typeof k==='string'&&k.match(/^[A-Z_0-9]+$/))return 1;return ()=>{}}});
+const gl=new Proxy({}, {get(_,k){if(k==='getShaderParameter'||k==='getProgramParameter')return ()=>true;if(k==='getAttribLocation')return ()=>attrs++;if(k==='uniformMatrix4fv')return (_,trans,data)=>{assert(data?.every(Number.isFinite),'nonfinite render transform');if(data?.length===272)calls.skinMatrices++};if(k==='vertexAttribIPointer')return ()=>calls.integerAttributes++;if(k==='drawElements')return ()=>calls.draw++;if(k==='drawElementsInstanced')return ()=>calls.instanced++;if(k==='createShader'||k==='createProgram'||k==='createVertexArray'||k==='createBuffer'||k==='createTexture'||k==='getUniformLocation')return ()=>({});if(typeof k==='string'&&k.match(/^[A-Z_0-9]+$/))return 1;return ()=>{}}});
 const nodes={};function node(id){if(!nodes[id])nodes[id]={id,style:{},hidden:false,clientWidth:400,clientHeight:780,textContent:'',classList:{toggle:()=>{}},innerHTML:'',getContext:()=>gl,addEventListener:(k,f)=>{nodes[id]['on'+k]=f},append:()=>{},setPointerCapture:()=>{},getBoundingClientRect:()=>({left:0,top:0,width:125,height:125})};return nodes[id]}
 for(const [k,v] of Object.entries(data))node(k).textContent=v;
 const context={document:{getElementById:node,querySelector:node,createElement:node},window:{addEventListener:()=>{}},console,performance:{now:()=>1000},devicePixelRatio:1,requestAnimationFrame:f=>{raf=f},fetch:async u=>{calls.download++;return {ok:true,arrayBuffer:async()=>loadFile(path.resolve(dir,u))}},Blob,createImageBitmap:async()=>({width:256,height:256,close(){}}),TextDecoder,URL,setTimeout};
@@ -191,6 +205,10 @@ vm.runInContext(source,context);
  assert(vm.runInContext('routines.reserved.size>0',context));
  const live=vm.runInContext("(()=>{const visited=new Set();for(let i=0;i<4800;i++){routines.update(.05);NpcLocomotion.advance(npcActors,.05,(x,z)=>blocked(x,z,surfaceHeight(x,z)),false,routines.goal);for(const a of npcActors)if(a.activity.state==='working')visited.add(a.activity.slot);}return {completed:routines.stats().completed,transfers:routines.stats().transfers,visited:visited.size}})()",context);
  assert(live.completed>=5&&live.transfers>0&&live.visited>=4,'built scene routine completion '+JSON.stringify(live));console.log('Built scene daily activities passed',live);
+ // Force a herbalist through live pickup, carry and delivery while rendering
+ // each frame, independently of camera position and normal yard schedules.
+ const berryLive=vm.runInContext(`(()=>{const a=npc.layout(1,'herbalist')[0],st=SCENE.activities.stations.find(s=>s.item==='berries');Object.assign(a,{x:st.source.goalX,z:st.source.goalZ,yaw:st.source.goalYaw});NpcLocomotion.initialize([a],SCENE.npc);const jobs=NpcBehavior.create([a],SCENE.activities);const seen=new Set();const vp=new Float32Array(16);for(let i=0;i<2200;i++){jobs.update(.05);NpcLocomotion.advance([a],.05,(x,z)=>blocked(x,z,surfaceHeight(x,z)),false,jobs.goal);if(a.activity.slot===st.id)seen.add(a.activity.action);npc.draw({actors:[a],eye:[a.x,1.6,a.z],vp,time:i*.05,clip:'wander',lodMode:i%2?'near':'far',ground:surfaceHeight,yaw:0,previousProgram:null,natural:true,activities:true,itemLedger:jobs.items});if(jobs.items.get(st.id).transfers>0)return {actions:[...seen],transfers:jobs.items.get(st.id).transfers};}return {actions:[...seen],transfers:0};})()`,context);
+ assert(berryLive.transfers>0&&['pickup','carry','place'].every(a=>berryLive.actions.includes(a)),'rendered berry cycle '+JSON.stringify(berryLive));console.log('Rendered berry lifecycle passed',berryLive);
  const storage=vm.runInContext('routines.economy.snapshot().used',context);assert(storage>0);
  node('npc-clip').onchange({target:{value:'wander'}});
  assert.equal(vm.runInContext('routines.economy.snapshot().used',context),storage,'mode switch preserves delivered resources');
