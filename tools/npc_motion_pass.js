@@ -70,7 +70,7 @@ function createNpcPass(gl,assets,decodeTexture){
  function layout(count,selected){const arr=[];if(selected){return [{key:selected,x:0,z:5,yaw:0,phase:0,hair:hairFor(selected,0),expression:NpcExpression.style(selected,0)}];}
    for(let i=0;i<count;i++){const row=Math.floor(i/6),col=i%6;arr.push({key:keys[i%keys.length],x:(col-2.5)*2.05,z:6-row*2.7,yaw:((i%3)-1)*.24,phase:(i%4)*.25,hair:hairFor(keys[i%keys.length],i),expression:NpcExpression.style(keys[i%keys.length],i)});}return arr;
  }
- function draw({actors,eye,vp,time,clip,lodMode,ground,yaw,previousProgram,hairOverride='auto',natural=true}){
+ function draw({actors,eye,vp,time,clip,lodMode,ground,yaw,previousProgram,hairOverride='auto',natural=true,activities=false}){
   const stats={actors:0,near:0,far:0,triangles:0,draws:0,poses:0};const poses=new Map();
   gl.useProgram(program);gl.activeTexture(gl.TEXTURE0);gl.uniform1i(u.uTex,0);gl.uniformMatrix4fv(u.uVP,false,vp);gl.uniform3fv(u.uEye,eye);
   for(const a of actors){
@@ -85,6 +85,7 @@ function createNpcPass(gl,assets,decodeTexture){
     const walkClock=clip==='wander'?a.walkTime:time+a.phase*m.rig.clips.walk.duration;
     overlay=NpcExpression.sample(a.expression,time,walkClock/m.rig.clips.walk.duration,walkWeight,clip==='wander'?a.speed/Math.max(.01,a.walkSpeed):1,clip==='wander'?a.turnIntent:0);
    }
+   if(activities)overlay=NpcBehavior.merge(overlay,NpcBehavior.overlay(a.activity,time));
    if(clip==='wander'){
     const gait=Math.max(a.blend,.42*a.turnBlend);
     pose=gait<.001?NpcSkin.pose(m.rig,'idle',a.idleTime,null,overlay):
