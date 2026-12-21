@@ -20,7 +20,7 @@ function initialize(actors,assets){
   a.walkTime=a.phase*a.walkDuration;a.idleTime=a.phase*2.4;
   a.blend=0;a.turnBlend=0;a.turnRate=0;a.turnIntent=0;a.speed=0;a.stuck=0;a.tx=a.x;a.tz=a.z;a.radius=.30;
   a.detourTime=0;a.detourYaw=a.yaw;a.avoidSide=next(a)<.5?-1:1;
-  a.progressDistance=Infinity;a.noProgress=0;a.queueTime=0;a.yieldGoal=null;a.waitingForSpace=false;
+  a.route=[];a.routeCooldown=0;a.progressDistance=Infinity;a.noProgress=0;a.queueTime=0;a.yieldGoal=null;a.waitingForSpace=false;
   a.drillDelay=.35;a.drillYaw=a.yaw;a.drillIndex=0;
  });
  return actors;
@@ -51,6 +51,25 @@ function chooseHeading(a,actors,blocked,goalYaw,distance,dt){
  }
  return null;
 }
+// Local static-obstacle bypass, invoked only after repeated lack of progress.
+// Dynamic actor collision remains in the existing forward-only steering.
+function staticClear(blocked,x,z,tx,tz){
+ const n=Math.max(1,Math.ceil(Math.hypot(tx-x,tz-z)/.22));
+ for(let i=1;i<=n;i++)if(blocked(x+(tx-x)*i/n,z+(tz-z)*i/n))return false;return true;
+}
+function findBypass(a,blocked,tx,tz){
+ const step=.52,origin=[a.x,a.z],todo=[{i:0,j:0,x:a.x,z:a.z,g:0,f:Math.hypot(tx-a.x,tz-a.z),parent:null}],best=new Map([['0,0',0]]);let visits=0;
+ while(todo.length&&visits++<240){
+  todo.sort((a,b)=>b.f-a.f);const p=todo.pop(),d=Math.hypot(tx-p.x,tz-p.z);
+  if(p.parent&&staticClear(blocked,p.x,p.z,tx,tz)){const path=[];for(let n=p;n.parent;n=n.parent)path.unshift({x:n.x,z:n.z});return path;}
+  for(const [di,dj] of [[1,0],[-1,0],[0,1],[0,-1],[1,1],[-1,1],[1,-1],[-1,-1]]){
+   const i=p.i+di,j=p.j+dj,x=origin[0]+i*step,z=origin[1]+j*step,k=i+','+j,g=p.g+Math.hypot(di,dj)*step;
+   if(Math.abs(i)>9||Math.abs(j)>9||Math.abs(x)>9.8||z< -13.8||z>11.8||g>=(best.get(k)??Infinity)||!staticClear(blocked,p.x,p.z,x,z))continue;
+   best.set(k,g);todo.push({i,j,x,z,g,f:g+Math.hypot(tx-x,tz-z),parent:p});
+  }
+ }
+ return [];
+}
 function steer(a,desired,dt){
  const error=wrap(desired-a.yaw);
  const desiredRate=clamp(error*4.8,-2.5,2.5);
@@ -66,7 +85,7 @@ function steer(a,desired,dt){
 function advance(actors,dt,blocked,drill=false,goalFor=null){
  dt=clamp(dt,0,.055);
  for(const a of actors){
-  a.idleTime+=dt;let traveled=0,yawDelta=0;
+  a.idleTime+=dt;a.routeCooldown=Math.max(0,a.routeCooldown-dt);let traveled=0,yawDelta=0;
   const external=!!goalFor,requested=external?goalFor(a):null;
   // Idle bystanders may step aside, but never interrupt another assigned job.
   if(requested)a.yieldGoal=null;
@@ -85,7 +104,7 @@ function advance(actors,dt,blocked,drill=false,goalFor=null){
   const goal=requested||a.yieldGoal;
   a.waitingForSpace=false;
   a.arrived=false;a.goalBlocked=false;
-  if(goal){if(a.tx!==goal.x||a.tz!==goal.z){a.tx=goal.x;a.tz=goal.z;a.detourTime=0;a.stuck=0;a.progressDistance=Infinity;a.noProgress=0;a.queueTime=0;}a.idleDelay=0;}
+  if(goal){if(a.tx!==goal.x||a.tz!==goal.z){a.tx=goal.x;a.tz=goal.z;a.route=[];a.routeCooldown=0;a.detourTime=0;a.stuck=0;a.progressDistance=Infinity;a.noProgress=0;a.queueTime=0;}a.idleDelay=0;}
   if(drill){
    // On a deadline, alternate quarter and half turns without translation.
    a.speed=0;
@@ -105,11 +124,17 @@ function advance(actors,dt,blocked,drill=false,goalFor=null){
    if(a.idleDelay===0)selectTarget(a,blocked);
   }else{
    const dx=a.tx-a.x,dz=a.tz-a.z,d=Math.hypot(dx,dz);
+   if(a.route.length&&Math.hypot(a.route[0].x-a.x,a.route[0].z-a.z)<.24){a.route.shift();a.progressDistance=Infinity;a.noProgress=0;a.detourTime=0;}
+   const progress=a.route.length?Math.hypot(a.route[0].x-a.x,a.route[0].z-a.z):d;
    const occupied=!!requested&&d<3.0&&actors.some(b=>b!==a&&Math.hypot(b.x-goal.x,b.z-goal.z)<a.radius+b.radius+.12);
    if(external&&goal){
-    if(d<a.progressDistance-.12){a.progressDistance=d;a.noProgress=0;}
+    if(progress<a.progressDistance-.12){a.progressDistance=progress;a.noProgress=0;}
     else a.noProgress+=dt;
-    if(a.noProgress>4.0&&!occupied){a.queueTime=1.4;a.noProgress=0;a.progressDistance=d;a.goalBlocked=true;}
+    if(!occupied&&a.noProgress>1.65&&!a.routeCooldown&&d>.8&&!staticClear(blocked,a.x,a.z,a.tx,a.tz)){
+     const route=findBypass(a,blocked,a.tx,a.tz);a.routeCooldown=3.5;
+     if(route.length){a.route=route;a.detourTime=0;a.noProgress=0;a.progressDistance=Infinity;}
+    }
+    if(a.noProgress>4.0&&!occupied){a.queueTime=1.1;a.noProgress=0;a.progressDistance=progress;a.goalBlocked=true;}
    }
    if(occupied||a.queueTime>0){
     a.waitingForSpace=true;a.speed=0;a.detourTime=0;a.turnRate=approach(a.turnRate,0,9*dt);a.turnIntent=approach(a.turnIntent,0,dt*4);
@@ -120,7 +145,7 @@ function advance(actors,dt,blocked,drill=false,goalFor=null){
     a.arrived=Math.abs(wrap((goal.yaw??a.yaw)-a.yaw))<.08;if(!requested&&a.arrived){a.yieldGoal=null;a.arrived=false;}
    }else if(d<.12&&!external){a.idleDelay=.65+next(a)*2.4;a.speed=0;}
    else{
-    const goal=Math.atan2(dx,dz),heading=chooseHeading(a,actors,blocked,goal,d,dt);
+    const waypoint=a.route[0],wx=waypoint?waypoint.x-a.x:dx,wz=waypoint?waypoint.z-a.z:dz,goal=Math.atan2(wx,wz),heading=chooseHeading(a,actors,blocked,goal,Math.hypot(wx,wz),dt);
     if(heading===null){a.speed=0;a.stuck+=dt;a.turnRate=approach(a.turnRate,0,9*dt);a.turnIntent=approach(a.turnIntent,0,dt*4);}
     else{
      yawDelta=steer(a,heading,dt);
@@ -150,5 +175,5 @@ function advance(actors,dt,blocked,drill=false,goalFor=null){
   a.walkTime+=traveled/Math.max(a.walkSpeed,.01)+Math.abs(yawDelta)*a.walkDuration/Math.PI*(1-ratio);
  }
 }
-const api={initialize,advance};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.NpcLocomotion=api;
+const api={initialize,advance,findBypass};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.NpcLocomotion=api;
 })(typeof globalThis!=='undefined'?globalThis:this);
