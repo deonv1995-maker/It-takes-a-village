@@ -67,7 +67,7 @@ def build(key,config,prior):
         xyz=np.array(m.p);low=xyz.min(0);high=xyz.max(0)
         assert abs(low[1])<.02 and abs(high[1]-prior['height'])<.04
         if lod==0:bounds={'min':low.tolist(),'max':high.tolist()}
-        data=write_glb(OUT/'models'/f'{key}-lod{lod}.glb',[m],[{'name':key+' coat','pbrMetallicRoughness':{'baseColorTexture':{'index':0},'metallicFactor':0,'roughnessFactor':.85}}],[(key+'-coat',tex,'image/jpeg')],[{'wrapS':33071,'wrapT':33071,'minFilter':9987,'magFilter':9729}],[{'source':0,'sampler':0}],'ITAV 11F.6 CC0 static animal',key,ROOT)
+        data=write_glb(OUT/'models'/f'{key}-lod{lod}.glb',[m],[{'name':key+' coat','pbrMetallicRoughness':{'baseColorTexture':{'index':0},'metallicFactor':0,'roughnessFactor':.85}}],[(key+'-coat',tex,'image/jpeg')],[{'wrapS':33071,'wrapT':33071,'minFilter':9987,'magFilter':9729}],[{'source':0,'sampler':0}],'ITAV '+config.get('introduced','11F.6')+' CC0 static animal',key,ROOT)
         data['lod']=lod;assert 0<data['triangles']<=target+4 and data['triangles']>min(target,triangles)*.88
         lods.append(data)
     lo,hi=bounds['min'],bounds['max']
@@ -85,7 +85,7 @@ if __name__=='__main__':
     for key,c in config.items():
         if args and key not in args:continue
         assets[key]=build(key,c,orig[key])
-        oldfile.write_text(json.dumps({'version':'11F.6','assets':assets},indent=2)+'\n')
+        oldfile.write_text(json.dumps({'version':'11F.7','assets':assets},indent=2)+'\n')
     # The approved horse is retained as exactly the previous release, not decimated again.
     horse=json.loads((ROOT/'art/equine-master/manifest.json').read_text())['assets']['master-horse']; horse['label']=orig['horse']['label'];horse['source']=json.loads((ROOT/'art/equine-master/manifest.json').read_text())['source'];assets['horse']=horse
-    oldfile.write_text(json.dumps({'version':'11F.6','assets':assets},indent=2)+'\n')
+    oldfile.write_text(json.dumps({'version':'11F.7','assets':assets},indent=2)+'\n')

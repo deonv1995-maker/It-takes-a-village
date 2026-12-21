@@ -201,5 +201,40 @@
     "description": "Low stocky silhouette, dark digging feet, pale head and characteristic dark facial stripes.",
     "kind": "wildlife",
     "height": 0.4818
+  },
+  "cat": {
+    "label": "Domestic cat \u2014 grey tabby",
+    "species": "cat",
+    "kind": "livestock",
+    "height": 0.37,
+    "description": "Standing long-haired tabby."
+  },
+  "dog": {
+    "label": "Domestic dog \u2014 shepherd",
+    "species": "dog",
+    "kind": "livestock",
+    "height": 0.81,
+    "description": "Standing shepherd-type dog."
+  },
+  "cougar": {
+    "label": "Cougar",
+    "species": "cougar",
+    "kind": "wildlife",
+    "height": 0.85,
+    "description": "Mid-stride pose; neutral rigging pose still required."
+  },
+  "bear": {
+    "label": "Brown bear \u2014 grizzly",
+    "species": "brown-bear",
+    "kind": "wildlife",
+    "height": 1.38,
+    "description": "Quadrupedal standing pose."
+  },
+  "squirrel": {
+    "label": "Red squirrel",
+    "species": "red-squirrel",
+    "kind": "wildlife",
+    "height": 0.3,
+    "description": "Upright resting pose."
   }
 }

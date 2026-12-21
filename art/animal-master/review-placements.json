@@ -1,0 +1,24 @@
+{
+ "livestock": {
+  "layout":[
+   {"id":"cat-1","asset":"cat","x":-6,"z":10,"yaw":1.57,"grounding":false},
+   {"id":"dog-1","asset":"dog","x":6,"z":10,"yaw":-1.57,"grounding":false}
+  ],
+  "landmarks":{
+   "cat":{"label":"Domestic cat","x":-3.8,"z":10,"yaw":-1.5707963267948966,"pitch":-0.52},
+   "dog":{"label":"Domestic dog","x":3.5,"z":10,"yaw":1.5707963267948966,"pitch":-0.35}
+  }
+ },
+ "wildlife": {
+  "layout":[
+   {"id":"cougar-1","asset":"cougar","x":-6.1,"z":-13.2,"yaw":1.57,"grounding":false},
+   {"id":"bear-1","asset":"bear","x":6.3,"z":-13.2,"yaw":-1.57,"grounding":false},
+   {"id":"squirrel-1","asset":"squirrel","x":6.1,"z":8.1,"yaw":-1.57,"grounding":false}
+  ],
+  "landmarks":{
+   "cougar":{"label":"Cougar","x":-3.3,"z":-13.2,"yaw":-1.5707963267948966,"pitch":-0.28},
+   "bear":{"label":"Brown bear","x":3.0,"z":-13.2,"yaw":1.5707963267948966,"pitch":-0.22},
+   "squirrel":{"label":"Red squirrel","x":4.4,"z":8.1,"yaw":1.5707963267948966,"pitch":-0.68}
+  }
+ }
+}

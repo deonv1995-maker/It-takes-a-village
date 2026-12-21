@@ -1,5 +1,5 @@
 {
-  "version": "11F.6",
+  "version": "11F.7",
   "assets": {
     "hen": {
       "label": "Brown hen",
@@ -1186,6 +1186,301 @@
         "url": "https://mint.gg/free-3d-models/bay-horse",
         "sha256": "47cc6fa8c44b2949723bb55b2fadb984a2b3848167ce32f85b349cfd496c2335",
         "triangles": 19526
+      }
+    },
+    "cat": {
+      "label": "Domestic cat \u2014 grey tabby",
+      "species": "cat",
+      "kind": "livestock",
+      "height": 0.37013554177610786,
+      "description": "Textured CC0 static candidate. Standing long-haired tabby.",
+      "bounds": {
+        "min": [
+          -0.07133250683546066,
+          -5.632243482978083e-05,
+          -0.24967263638973236
+        ],
+        "max": [
+          0.07135754823684692,
+          0.3700792193412781,
+          0.2498096227645874
+        ]
+      },
+      "width": 0.1426900550723076,
+      "depth": 0.49948225915431976,
+      "colliders": [],
+      "floorHeight": 0,
+      "anchors": {},
+      "model": {
+        "path": "art/animal-master/models/cat-lod0.glb",
+        "triangles": 6500,
+        "vertices": 5693,
+        "bytes": 342052,
+        "sha256": "9216b6a55dffe0246f67d7d3778f311bebca32e9ea1e72356849219b51d2d6e9",
+        "lod": 0
+      },
+      "lods": [
+        {
+          "path": "art/animal-master/models/cat-lod0.glb",
+          "triangles": 6500,
+          "vertices": 5693,
+          "bytes": 342052,
+          "sha256": "9216b6a55dffe0246f67d7d3778f311bebca32e9ea1e72356849219b51d2d6e9",
+          "lod": 0
+        },
+        {
+          "path": "art/animal-master/models/cat-lod1.glb",
+          "triangles": 2200,
+          "vertices": 2455,
+          "bytes": 173776,
+          "sha256": "abb9d934a4c0c7e2633a0d0a5ab795d26694c251f0081dd090642f5c610b1d0f",
+          "lod": 1
+        }
+      ],
+      "source": {
+        "provider": "Mint",
+        "license": "CC0-1.0",
+        "url": "https://mint.gg/free-3d-models/norwegian-forest-cat",
+        "filename": "norwegian-forest-cat.glb",
+        "sha256": "3dda7db837aec9ead9907ffa64931229bad152678a1f57f57f50b68ccfb6c0af",
+        "triangles": 19210,
+        "note": "Standing long-haired tabby."
+      }
+    },
+    "dog": {
+      "label": "Domestic dog \u2014 shepherd",
+      "species": "dog",
+      "kind": "livestock",
+      "height": 0.8103640161498333,
+      "description": "Textured CC0 static candidate. Standing shepherd-type dog.",
+      "bounds": {
+        "min": [
+          -0.1306368112564087,
+          -3.779754479182884e-05,
+          -0.46688029170036316
+        ],
+        "max": [
+          0.13043376803398132,
+          0.8103262186050415,
+          0.4673263430595398
+        ]
+      },
+      "width": 0.26107057929039,
+      "depth": 0.934206634759903,
+      "colliders": [],
+      "floorHeight": 0,
+      "anchors": {},
+      "model": {
+        "path": "art/animal-master/models/dog-lod0.glb",
+        "triangles": 9000,
+        "vertices": 6733,
+        "bytes": 400844,
+        "sha256": "127809e002e9d57141d1aa35353775c3791d7c5cc868c480ca28f9bc365899f6",
+        "lod": 0
+      },
+      "lods": [
+        {
+          "path": "art/animal-master/models/dog-lod0.glb",
+          "triangles": 9000,
+          "vertices": 6733,
+          "bytes": 400844,
+          "sha256": "127809e002e9d57141d1aa35353775c3791d7c5cc868c480ca28f9bc365899f6",
+          "lod": 0
+        },
+        {
+          "path": "art/animal-master/models/dog-lod1.glb",
+          "triangles": 3000,
+          "vertices": 3005,
+          "bytes": 200808,
+          "sha256": "0d61f81e57e94419ddcff7b093b1305164a7db3e321777570777aa3ff8a794be",
+          "lod": 1
+        }
+      ],
+      "source": {
+        "provider": "Mint",
+        "license": "CC0-1.0",
+        "url": "https://mint.gg/free-3d-models/german-shepherd-dog",
+        "filename": "german-shepherd-dog.glb",
+        "sha256": "87272e2510ffacf7e69b786211333b0acdec1a9032c40ff0eead8758f747af66",
+        "triangles": 19356,
+        "note": "Standing shepherd-type dog."
+      }
+    },
+    "cougar": {
+      "label": "Cougar",
+      "species": "cougar",
+      "kind": "wildlife",
+      "height": 0.8500000238418579,
+      "description": "Textured CC0 static candidate. Mid-stride pose; neutral rigging pose still required.",
+      "bounds": {
+        "min": [
+          -0.20081959664821625,
+          0.0,
+          -0.78123539686203
+        ],
+        "max": [
+          0.20107834041118622,
+          0.8500000238418579,
+          0.7811064720153809
+        ]
+      },
+      "width": 0.40189793705940247,
+      "depth": 1.5623418688774109,
+      "colliders": [],
+      "floorHeight": 0,
+      "anchors": {},
+      "model": {
+        "path": "art/animal-master/models/cougar-lod0.glb",
+        "triangles": 10000,
+        "vertices": 6955,
+        "bytes": 411972,
+        "sha256": "4cfff15b4242844323ce05fe9b616e15111192074e474c580479778bbb8c3d05",
+        "lod": 0
+      },
+      "lods": [
+        {
+          "path": "art/animal-master/models/cougar-lod0.glb",
+          "triangles": 10000,
+          "vertices": 6955,
+          "bytes": 411972,
+          "sha256": "4cfff15b4242844323ce05fe9b616e15111192074e474c580479778bbb8c3d05",
+          "lod": 0
+        },
+        {
+          "path": "art/animal-master/models/cougar-lod1.glb",
+          "triangles": 3299,
+          "vertices": 2887,
+          "bytes": 192796,
+          "sha256": "636e9f23b99de0c324321abeb7c1fca90ac43d32185480acea4dc5b0743dfd81",
+          "lod": 1
+        }
+      ],
+      "source": {
+        "provider": "Mint",
+        "license": "CC0-1.0",
+        "url": "https://mint.gg/free-3d-models/mountain-lion",
+        "filename": "mountain-lion.glb",
+        "sha256": "acc6f3c49195a2cf052c0498edbd48f1f226b80315461332127e2ed7559f8e6c",
+        "triangles": 19974,
+        "note": "Mid-stride pose; neutral rigging pose still required."
+      }
+    },
+    "bear": {
+      "label": "Brown bear \u2014 grizzly",
+      "species": "brown-bear",
+      "kind": "wildlife",
+      "height": 1.3801953575384687,
+      "description": "Textured CC0 static candidate. Quadrupedal standing pose.",
+      "bounds": {
+        "min": [
+          -0.4855135977268219,
+          -3.3714510209392756e-05,
+          -0.8666093945503235
+        ],
+        "max": [
+          0.48542287945747375,
+          1.3801616430282593,
+          0.8664791584014893
+        ]
+      },
+      "width": 0.9709364771842957,
+      "depth": 1.7330885529518127,
+      "colliders": [],
+      "floorHeight": 0,
+      "anchors": {},
+      "model": {
+        "path": "art/animal-master/models/bear-lod0.glb",
+        "triangles": 12000,
+        "vertices": 8928,
+        "bytes": 649960,
+        "sha256": "367dea88bcc67147538aaefc152bcf6321d49f869f5813346d8ec9977b3550a4",
+        "lod": 0
+      },
+      "lods": [
+        {
+          "path": "art/animal-master/models/bear-lod0.glb",
+          "triangles": 12000,
+          "vertices": 8928,
+          "bytes": 649960,
+          "sha256": "367dea88bcc67147538aaefc152bcf6321d49f869f5813346d8ec9977b3550a4",
+          "lod": 0
+        },
+        {
+          "path": "art/animal-master/models/bear-lod1.glb",
+          "triangles": 4000,
+          "vertices": 4047,
+          "bytes": 387188,
+          "sha256": "b8b882a809ce3d37af04c12f98f9a8bca8f93b9c80d02de170d8a893e259051a",
+          "lod": 1
+        }
+      ],
+      "source": {
+        "provider": "Mint",
+        "license": "CC0-1.0",
+        "url": "https://mint.gg/free-3d-models/grizzly-bear",
+        "filename": "grizzly-bear.glb",
+        "sha256": "a1f61dac1def8eb02f841e7ec752aa9935945abdecf1c8989f8b9e5bf690415f",
+        "triangles": 19978,
+        "note": "Quadrupedal standing pose."
+      }
+    },
+    "squirrel": {
+      "label": "Red squirrel",
+      "species": "red-squirrel",
+      "kind": "wildlife",
+      "height": 0.29995419178158045,
+      "description": "Textured CC0 static candidate. Upright resting pose.",
+      "bounds": {
+        "min": [
+          -0.07288865000009537,
+          4.582013934850693e-05,
+          -0.166049063205719
+        ],
+        "max": [
+          0.07282140105962753,
+          0.30000001192092896,
+          0.1658475399017334
+        ]
+      },
+      "width": 0.1457100510597229,
+      "depth": 0.3318966031074524,
+      "colliders": [],
+      "floorHeight": 0,
+      "anchors": {},
+      "model": {
+        "path": "art/animal-master/models/squirrel-lod0.glb",
+        "triangles": 5499,
+        "vertices": 6177,
+        "bytes": 360600,
+        "sha256": "c57fc9c9b65f17585f9ca9657e5fa068065d9d43f91020ffc69af1fe487ea84f",
+        "lod": 0
+      },
+      "lods": [
+        {
+          "path": "art/animal-master/models/squirrel-lod0.glb",
+          "triangles": 5499,
+          "vertices": 6177,
+          "bytes": 360600,
+          "sha256": "c57fc9c9b65f17585f9ca9657e5fa068065d9d43f91020ffc69af1fe487ea84f",
+          "lod": 0
+        },
+        {
+          "path": "art/animal-master/models/squirrel-lod1.glb",
+          "triangles": 1800,
+          "vertices": 2222,
+          "bytes": 164384,
+          "sha256": "b1a425585d83db19e727d0cb75b62b9bc7c6605e068a666980ac20eca07f9c92",
+          "lod": 1
+        }
+      ],
+      "source": {
+        "provider": "Mint",
+        "license": "CC0-1.0",
+        "url": "https://mint.gg/free-3d-models/red-squirrel",
+        "filename": "red-squirrel.glb",
+        "sha256": "78f39e8a2aa0ef9eac6bc5eddbace74834a14993996d8d846ba3cc7734d5d6fa",
+        "triangles": 18750,
+        "note": "Upright resting pose."
       }
     }
   }
