@@ -37,7 +37,7 @@ def build(dist):
             age=v.get('age');step=1
             if age:step=json.loads((ROOT/pack/'recipes.json').read_text())['profiles'][age]['step']
             speed=2*stride['stride']*step/(stride['stance']*duration)
-            assets[k]={'label':v['label'],'height':v['height'],'lods':lods,'walkDuration':duration,'walkSpeed':speed}
+            assets[k]={'label':v['label'],'height':v['height'],'lods':lods,'walkDuration':duration,'walkSpeed':speed,'anchors':{name:v['anchors'][name] for name in ('palm.L','palm.R')}}
     # A level demonstration yard surrounded by the existing forest and two
     # authentic cottages. Character placements remain non-solid exhibits.
     cottage=json.loads((ROOT/'art/architecture/manifest.json').read_text())['buildings']['cottage']
@@ -57,14 +57,33 @@ def build(dist):
         assert hashlib.sha256(q.read_bytes()).hexdigest()==model['sha256']
         scene['assets'][key]={**a,'model':{'url':'../equipment-models/'+src.name,'triangles':model['triangles']}}
         scene['layout'].append({'asset':key,'x':x,'z':z,'yaw':yaw,'elevation':elevation,'grounding':False})
+    props={}
+    def item_info(key):
+        a=equipment[key];model=a['model'];src=ROOT/model['path'];q=dist/'equipment-models'/src.name;q.parent.mkdir(exist_ok=True)
+        if not q.exists():shutil.copy2(src,q)
+        assert hashlib.sha256(q.read_bytes()).hexdigest()==model['sha256']
+        d,b=read_glb(src);im=d['images'][0];view=d['bufferViews'][im['bufferView']];off=view.get('byteOffset',0)
+        props[key]={'url':'../equipment-models/'+src.name,'triangles':model['triangles'],'bounds':a['bounds'],'grip':a.get('grip'),'atlas':hashlib.sha256(b[off:off+view['byteLength']]).hexdigest()}
+    # A pair of shared delivery benches, each with individually assigned
+    # resource positions. Each station's finite item shuttles between
+    # its source surface and its dedicated delivery surface.
+    depot=[(-8,9.9,math.pi/2),(8,9.9,-math.pi/2)]
+    for x,z,yaw in depot:add_equipment('workbench',x,z,yaw)
+    resource_index=0
     for station in cfg['stations']:
-        x,z,yaw=station['x'],station['z'],station['yaw']
-        add_equipment(station['asset'],x,z,yaw)
-        if station.get('prop'):add_equipment(station['prop'],x,z,yaw,station['propHeight'])
+        x,z,yaw=station['x'],station['z'],station['yaw'];add_equipment(station['asset'],x,z,yaw)
         station.update(goalX=x+math.sin(yaw)*station['offset'],goalZ=z+math.cos(yaw)*station['offset'],goalYaw=yaw+math.pi)
-    scene['activities']=cfg
+        key=station.get('prop')
+        if key:
+            item_info(key);kind='tool' if equipment[key]['kind']=='handheld' else 'resource'
+            near=.12 if kind=='tool' else .38
+            station.update(item=key,itemKind=kind,source={'x':x+math.sin(yaw)*near,'z':z+math.cos(yaw)*near,'y':station['propHeight'],'yaw':yaw,'goalX':station['goalX'],'goalZ':station['goalZ'],'goalYaw':station['goalYaw']})
+            if kind=='resource':
+                dx,dz,dyaw=depot[resource_index%2];slot=resource_index//2;zdelta=(slot-1)*.93;resource_index+=1
+                station['delivery']={'x':dx+math.sin(dyaw)*.38,'z':dz+zdelta,'y':.96,'yaw':dyaw,'goalX':dx+math.sin(dyaw)*1.18,'goalZ':dz+zdelta,'goalYaw':dyaw+math.pi}
+    scene['activities']=cfg;scene['props']=props
     page=re.sub(r'(<script id="scene-data" type="application/json">).*?(</script>)',lambda m:m[1]+json.dumps(scene,separators=(',',':'))+m[2],base,count=1,flags=re.S)
-    for a,b in [('It Takes a Village — Woodland Test','It Takes a Village — Animated NPC Yard'),('Woodland Testing Ground','Animated NPC Yard'),('Forest benchmark · Alpha 03','NPC motion benchmark · Alpha 11E.13'),('Walkable woodland test','Animated villager motion test'),('Preparing the woodland','Preparing the NPC yard'),('../previews/oak-lod0.jpg','../character-ages/previews/lineup.jpg'),('Actual oak model used in this test','Actual character lineup'),('Loading reusable environment assets. The first load may take a moment.','Loading the actual rigged characters and environment. The first load may take a moment.'),('>Tree Studio</a>','>Asset Studio</a>')]:
+    for a,b in [('It Takes a Village — Woodland Test','It Takes a Village — Animated NPC Yard'),('Woodland Testing Ground','Animated NPC Yard'),('Forest benchmark · Alpha 03','NPC motion benchmark · Alpha 11E.14'),('Walkable woodland test','Animated villager motion test'),('Preparing the woodland','Preparing the NPC yard'),('../previews/oak-lod0.jpg','../character-ages/previews/lineup.jpg'),('Actual oak model used in this test','Actual character lineup'),('Loading reusable environment assets. The first load may take a moment.','Loading the actual rigged characters and environment. The first load may take a moment.'),('>Tree Studio</a>','>Asset Studio</a>')]:
         page=page.replace(a,b)
     page=replace_once(page,'</style>','''#setting{max-width:260px;max-height:55dvh;overflow:auto}#setting summary{cursor:pointer;font-size:14px;padding:8px 0;color:#e4e8d7}#setting .row{display:flex;gap:6px}#setting .row select{min-width:0;flex:1}#setting label{font-size:13px;margin:4px 0}#setting select{min-height:42px}#setting .sub{font-size:12px;color:#c6d6c0;margin:5px 0}#hud{max-width:46vw}@media(orientation:landscape) and (max-height:650px){#hud{left:auto;right:12px;top:76px;font-size:11px;line-height:1.24;max-height:27dvh;overflow:auto}#setting{max-height:65dvh}}#controls{align-items:end}@media(max-height:650px){#setting{max-height:51dvh;padding:8px}#hud{font-size:12px}}@media(max-width:430px){#setting{width:205px}#move{width:106px;height:106px;margin:0 0 8px}}#overlay .loader{flex-shrink:0}</style>''')
     # Keep original woodland controls accessible but collapsed by default.
@@ -73,38 +92,38 @@ def build(dist):
     opts=''.join(f'<option value="{escape(k)}">{escape(v["label"])}</option>' for k,v in assets.items())
     new=f'''<label for="npc-focus">Inspect character</label><select id="npc-focus"><option value="">All villagers</option>{opts}</select><label for="npc-count">Population</label><select id="npc-count"><option value="1">1</option><option value="6">6</option><option value="11" selected>11 · unique</option><option value="22">22</option><option value="44">44 · stress test</option></select><div class="row"><select aria-label="Animation" id="npc-clip"><option value="routine">Daily activities</option><option value="wander">Wander</option><option value="turn">Turn drill</option><option value="walk">Walk in place</option><option value="idle">Idle</option></select><select aria-label="Model detail" id="npc-lod"><option value="auto">Auto LOD</option><option value="near">Near LOD</option><option value="far">Far LOD</option></select></div><label for="npc-hair">Hair colour</label><select id="npc-hair"><option value="auto">Natural variation</option><option value="black">Black</option><option value="darkBrown">Dark brown</option><option value="chestnut">Chestnut</option><option value="auburn">Auburn / red</option><option value="blonde">Golden blonde</option><option value="ashBlonde">Ash blonde</option><option value="grey">Grey</option><option value="silver">Silver</option></select><label style="display:flex;align-items:center;gap:7px"><input type="checkbox" id="npc-natural" checked> Natural gestures</label><button id="npc-pause" style="width:100%;margin-top:6px">Pause motion</button><p class="sub">Daily activities or animation tests · drag to look</p><details><summary>Environment load</summary>{original}</details>'''
     page=page[:start]+new+page[end:]
-    page=replace_once(page,'<script>\n\'use strict\';','<script src="npc_skinning.js"></script><script src="npc_locomotion.js"></script><script src="npc_expression.js"></script><script src="npc_behavior.js"></script><script src="npc_motion_pass.js"></script><script>\n\'use strict\';')
+    page=replace_once(page,'<script>\n\'use strict\';','<script src="npc_skinning.js"></script><script src="npc_locomotion.js"></script><script src="npc_expression.js"></script><script src="npc_items.js"></script><script src="npc_behavior.js"></script><script src="npc_motion_pass.js"></script><script>\n\'use strict\';')
     # Existing render context and texture loader are used; static controls and
     # render pipeline do not change outside this generated route.
     page=replace_once(page,'coverDensity=1800,density=160,px=pathX(SCENE.spawnZ??32)','coverDensity=700,density=80,px=SCENE.spawnX??pathX(SCENE.spawnZ??32)')
     page=page.replace('px=pathX(pz);','px=SCENE.spawnX??pathX(pz);')
-    page=replace_once(page,"let last=performance.now(),fps=0,hudTick=0,footY=",'''let npc;try{npc=createNpcPass(gl,SCENE.npc,tex)}catch(e){fail("NPC renderer could not initialize. Open the rendered gallery instead.");throw e}
+    page=replace_once(page,"let last=performance.now(),fps=0,hudTick=0,footY=",'''let npc;try{npc=createNpcPass(gl,SCENE.npc,tex,SCENE.props)}catch(e){fail("NPC renderer could not initialize. Open the rendered gallery instead.");throw e}
 let npcCount=11,npcFocus='',npcClip='routine',npcLod='auto',npcHair='auto',npcNatural=true,npcPaused=false,npcClock=0,npcActors=NpcLocomotion.initialize(npc.layout(npcCount,npcFocus),SCENE.npc);
 let routines=NpcBehavior.create(npcActors,SCENE.activities);
 const npcSelect=document.getElementById('npc-count'),npcFocusSelect=document.getElementById('npc-focus');
 function rebuildActors(){npcActors=NpcLocomotion.initialize(npc.layout(npcCount,npcFocus),SCENE.npc);routines=NpcBehavior.create(npcActors,SCENE.activities);npcSelect.disabled=!!npcFocus}
 npcSelect.onchange=e=>{npcCount=Number(e.target.value);rebuildActors()};
 npcFocusSelect.onchange=e=>{npcFocus=e.target.value;rebuildActors();if(npcFocus){px=0;pz=8.4;yaw=0;pitch=-.13;footY=surfaceHeight(px,pz);camY=footY+1.7}else{document.getElementById('reset').onclick()}};
-document.getElementById('npc-clip').onchange=e=>{npcClip=e.target.value;npcClock=0;if(npcClip==='turn'||npcClip==='wander'||npcClip==='routine')rebuildActors()};document.getElementById('npc-lod').onchange=e=>npcLod=e.target.value;
+document.getElementById('npc-clip').onchange=e=>{npcClip=e.target.value;npcClock=0;rebuildActors()};document.getElementById('npc-lod').onchange=e=>npcLod=e.target.value;
 document.getElementById('npc-natural').onchange=e=>npcNatural=e.target.checked;
 document.getElementById('npc-hair').onchange=e=>npcHair=e.target.value;
 document.getElementById('npc-pause').onclick=e=>{npcPaused=!npcPaused;e.currentTarget.textContent=npcPaused?'Resume motion':'Pause motion'};
-function routineHUD(){const s=routines.stats();return s.working+' working · '+s.resting+' resting<br>'+s.traveling+' walking · '+s.waiting+' waiting<br>'+s.chatting+' chatting · '+s.completed+' activities finished<br>'+(npcFocus&&npcActors[0].activity?.slot?SCENE.activities.stations.find(a=>a.id===npcActors[0].activity.slot)?.label||'Taking a break':'')+(npcFocus?'<br>':'')}
+function routineHUD(){const s=routines.stats();return s.working+' working · '+s.resting+' resting<br>'+s.traveling+' walking · '+s.waiting+' waiting<br>'+s.carrying+' carrying · '+s.transfers+' transfers<br>'+s.chatting+' chatting · '+s.completed+' activities finished<br>'+(npcFocus&&npcActors[0].activity?.slot?SCENE.activities.stations.find(a=>a.id===npcActors[0].activity.slot)?.label||'Taking a break':'')+(npcFocus?'<br>':'')}
 const baseReset=document.getElementById('reset').onclick;
 document.getElementById('reset').onclick=()=>{baseReset();npcFocus='';npcFocusSelect.value='';rebuildActors();npcClock=0};
 let last=performance.now(),fps=0,hudTick=0,footY=''')
     page=replace_once(page,'if(now-hudTick>350){hud.innerHTML=',"""if(!npcPaused){npcClock+=dt;if(npcClip==='routine'){routines.update(dt);NpcLocomotion.advance(npcActors,dt,(x,z)=>blocked(x,z,surfaceHeight(x,z)),false,routines.goal)}else if(npcClip==='turn'||(npcClip==='wander'&&!npcFocus))NpcLocomotion.advance(npcActors,dt,(x,z)=>blocked(x,z,surfaceHeight(x,z)),npcClip==='turn');}
-const npcStats=npc.draw({actors:npcActors,eye,vp,time:npcClock,clip:npcClip==='turn'||npcClip==='routine'?'wander':npcFocus&&npcClip==='wander'?'walk':npcClip,lodMode:npcLod,ground:surfaceHeight,yaw,previousProgram:program,hairOverride:npcHair,natural:npcNatural,activities:npcClip==='routine'});
+const npcStats=npc.draw({actors:npcActors,eye,vp,time:npcClock,clip:npcClip==='turn'||npcClip==='routine'?'wander':npcFocus&&npcClip==='wander'?'walk':npcClip,lodMode:npcLod,ground:surfaceHeight,yaw,previousProgram:program,hairOverride:npcHair,natural:npcNatural,activities:npcClip==='routine',itemLedger:routines.items});
 triangles+=npcStats.triangles;draws+=npcStats.draws;
 if(now-hudTick>350){hud.innerHTML=""")
     page=replace_once(page,"+' FPS</strong><br>'+visible", "+' FPS</strong><br>'+npcStats.actors+' / '+npcActors.length+' villagers submitted<br>'+npcStats.near+' near · '+npcStats.far+' far<br>'+Math.round(npcStats.triangles/1000)+'k NPC triangles<br>'+npcStats.draws+' NPC draws<br>'+(npcClip==='routine'?routineHUD():'')+visible")
     page=replace_once(page,"groundTexture=await loadGroundMaterials();document.getElementById('bar').style.width='100%';","groundTexture=await loadGroundMaterials();document.getElementById('loading').textContent='Loading rigged villagers…';await npc.loadAll((done,total)=>{document.getElementById('bar').style.width=(done/total*100)+'%'});document.getElementById('bar').style.width='100%';")
-    for name in ('npc_skinning.js','npc_locomotion.js','npc_expression.js','npc_behavior.js','npc_motion_pass.js'):shutil.copy2(ROOT/'tools'/name,out/name)
+    for name in ('npc_skinning.js','npc_locomotion.js','npc_expression.js','npc_items.js','npc_behavior.js','npc_motion_pass.js'):shutil.copy2(ROOT/'tools'/name,out/name)
     (out/'index.html').write_text(page)
     if (dist/'index.html').exists():
-        home=dist/'index.html';s=home.read_text().replace('Animated NPC Yard 11E.8</a>','Animated NPC Yard 11E.13</a>').replace('Animated NPC Yard 11E.8a</a>','Animated NPC Yard 11E.13</a>').replace('Animated NPC Yard 11E.9</a>','Animated NPC Yard 11E.13</a>').replace('Animated NPC Yard 11E.10</a>','Animated NPC Yard 11E.13</a>').replace('Animated NPC Yard 11E.11</a>','Animated NPC Yard 11E.13</a>').replace('Animated NPC Yard 11E.12</a>','Animated NPC Yard 11E.13</a>')
+        home=dist/'index.html';s=home.read_text().replace('Animated NPC Yard 11E.8</a>','Animated NPC Yard 11E.14</a>').replace('Animated NPC Yard 11E.8a</a>','Animated NPC Yard 11E.14</a>').replace('Animated NPC Yard 11E.9</a>','Animated NPC Yard 11E.14</a>').replace('Animated NPC Yard 11E.10</a>','Animated NPC Yard 11E.14</a>').replace('Animated NPC Yard 11E.11</a>','Animated NPC Yard 11E.14</a>').replace('Animated NPC Yard 11E.12</a>','Animated NPC Yard 11E.14</a>').replace('Animated NPC Yard 11E.13</a>','Animated NPC Yard 11E.14</a>')
         if 'href="npc-motion/"' not in s:
-            s=replace_once(s,'<nav class="studio-nav" aria-label="Asset studios">','<nav class="studio-nav" aria-label="Asset studios"><a href="npc-motion/">Animated NPC Yard 11E.13</a>')
+            s=replace_once(s,'<nav class="studio-nav" aria-label="Asset studios">','<nav class="studio-nav" aria-label="Asset studios"><a href="npc-motion/">Animated NPC Yard 11E.14</a>')
         home.write_text(s)
     return assets
 if __name__=='__main__':print('NPC motion assets',len(build(Path(sys.argv[1]))))
