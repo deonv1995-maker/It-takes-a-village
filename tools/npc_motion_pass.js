@@ -83,11 +83,12 @@ function createNpcPass(gl,assets,decodeTexture){
    if(natural){
     const walkWeight=clip==='wander'?a.blend:clip==='walk'?1:0;
     const walkClock=clip==='wander'?a.walkTime:time+a.phase*m.rig.clips.walk.duration;
-    overlay=NpcExpression.sample(a.expression,time,walkClock/m.rig.clips.walk.duration,walkWeight,clip==='wander'?a.speed/Math.max(.01,a.walkSpeed):1);
+    overlay=NpcExpression.sample(a.expression,time,walkClock/m.rig.clips.walk.duration,walkWeight,clip==='wander'?a.speed/Math.max(.01,a.walkSpeed):1,clip==='wander'?a.turnIntent:0);
    }
    if(clip==='wander'){
-    pose=a.blend<.001?NpcSkin.pose(m.rig,'idle',a.idleTime,null,overlay):
-      NpcSkin.pose(m.rig,'walk',a.walkTime,{clip:'idle',time:a.idleTime,weight:1-a.blend},overlay);stats.poses++;
+    const gait=Math.max(a.blend,.42*a.turnBlend);
+    pose=gait<.001?NpcSkin.pose(m.rig,'idle',a.idleTime,null,overlay):
+      NpcSkin.pose(m.rig,'walk',a.walkTime,{clip:'idle',time:a.idleTime,weight:1-gait},overlay);stats.poses++;
    }else{
     const id=a.key+':'+lod+':'+a.phase;
     pose=natural?null:poses.get(id);if(!pose){pose=NpcSkin.pose(m.rig,clip,time+a.phase*m.rig.clips[clip].duration,null,overlay);if(!natural)poses.set(id,pose);stats.poses++;}
