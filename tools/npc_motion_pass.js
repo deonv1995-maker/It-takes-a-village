@@ -100,7 +100,7 @@ function createNpcPass(gl,assets,decodeTexture,props={}){
    for(const p of m.parts){gl.uniform1f(u.uCut,p.cut);gl.bindTexture(gl.TEXTURE_2D,p.texture);gl.bindVertexArray(p.vao);gl.drawElements(gl.TRIANGLES,p.count,p.type,0);}
    stats.props++;stats.draws+=m.parts.length;stats.triangles+=m.triangles;
   }
-  if(itemLedger)for(const item of itemLedger.items.values())if(!item.held){
+  if(itemLedger)for(const item of itemLedger.items.values())if(!item.held&&item.enabled!==false){
    const s=itemLedger.surface(item);if(Math.hypot(s.x-eye[0],s.z-eye[2])<45)drawProp(item,NpcItems.identity,[s.x,s.y+ground(s.x,s.z),s.z],s.yaw);
   }
   for(const a of actors){
