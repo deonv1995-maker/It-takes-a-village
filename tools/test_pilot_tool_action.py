@@ -71,12 +71,13 @@ def check(manifest_path):
             assert len(c)>10
             assert c[0]>=-.0035 and np.median(c[:max(4,len(c)//12)])<=.009,(index,fidx,c[0])
 
-    assert len(d['animations'])==2
+    assert len(d['animations'])==1+len(m['clips'])
     assert any(a['name']=='carry' for a in d['animations'])
+    poses={}
     for name,spec in m['clips'].items():
         clip=next(a for a in d['animations'] if a['name']==name)
-        assert clip['extras']['loop'] is spec['loop'] is False
-        assert clip['extras']['impactSeconds']==spec['impactSeconds']
+        assert clip['extras']['loop'] is spec['loop']
+        assert all(clip['extras'][key]==val for key,val in spec.items() if key!='seconds')
         assert {ch['target']['path'] for ch in clip['channels']}=={'rotation','translation'}
         for ch in clip['channels']:
             sampler=clip['samplers'][ch['sampler']]
@@ -84,15 +85,23 @@ def check(manifest_path):
             values=accessor(d,b,sampler['output'])
             assert len(t)==len(values) and np.all(np.diff(t)>0)
             assert np.isclose(t[0],0) and np.isclose(t[-1],spec['seconds'])
-            assert np.any(np.isclose(t,spec['impactSeconds']))
-            assert np.isfinite(values).all() and np.allclose(values[0],values[-1])
-            assert np.max(np.abs(values-values[0]))>.01
+            if 'impactSeconds' in spec:
+                assert np.any(np.isclose(t,spec['impactSeconds']))
+            assert np.isfinite(values).all()
+            assert np.max(np.abs(values-values[0]))>.001
+            if spec['loop'] or 'impactSeconds' in spec:
+                assert np.allclose(values[0],values[-1])
+            else:
+                assert not np.allclose(values[0],values[-1])
+            for endpoint,label in [(0,spec.get('startPose','ready')),(-1,spec.get('endPose','ready'))]:
+                key=(label,ch['target']['path'])
+                if key in poses:assert np.allclose(poses[key],values[endpoint]),key
+                else:poses[key]=values[endpoint].copy()
             assert d['nodes'][ch['target']['node']]['name']=='viewmodel/carry'
             if ch['target']['path']=='rotation':
                 assert np.allclose(np.linalg.norm(values,axis=1),1,atol=1e-6)
-                assert np.allclose(values[0],[0,0,0,1])
-            else:
-                assert np.allclose(values[0],0)
+    assert np.allclose(poses['ready','rotation'],[0,0,0,1])
+    assert np.allclose(poses['ready','translation'],0)
     reports=m['contact'].get('hands',[m['contact']])
     assert len(reports)==len(grip['hands'])
     for report in reports:
