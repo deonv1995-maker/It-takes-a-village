@@ -9,6 +9,7 @@ on:
       - 'tools/npc_motion_pass.js'
       - 'tools/build_npc_motion_benchmark.py'
       - 'tools/test_npc_motion.cjs'
+      - 'tools/test_npc_relaxed.py'
       - 'tools/build_npc_*.py'
       - 'tools/build_animation.py'
       - 'tools/pilot_*.py'
@@ -38,6 +39,8 @@ jobs:
           python tools/build_npc_pilot.py
           python tools/build_npc_individuality.py
           python tools/build_npc_ages.py
+          python tools/build_npc_relaxed.py
+          python tools/test_npc_relaxed.py
       - name: Build standalone benchmark
         run: |
           python tools/build_tree_preview.py dist --hosting
