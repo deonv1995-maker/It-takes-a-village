@@ -70,6 +70,14 @@ const chat=behavior.create(pair,act);let conversed=false;
 for(let frame=0;frame<100;frame++){chat.update(.05);locomotion.advance(pair,.05,block,false,chat.goal);if(chat.stats().chatting===2)conversed=true;}
 assert(conversed,'paired resting villagers exchange nonverbal gestures');
 const loadFile=p=>{const b=fs.readFileSync(p);return b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength)};
+const propExpected=Object.fromEntries(Object.entries(scene.props).map(([key,info])=>{
+ const g=skin.glb(loadFile(path.resolve(dir,info.url))),parts=g.j.meshes[0].primitives;
+ assert.equal(parts.reduce((n,p)=>n+g.accessor(p.indices).length/3,0),info.triangles,'manifest geometry '+key);
+ assert.equal(info.atlases.length,g.j.images.length);
+ return [key,parts.map(p=>g.accessor(p.indices).length)];
+}));
+assert(propExpected['cut-log'].length===2&&propExpected.hammer.length===2&&propExpected['flax-bundle'].length===3,'multi-material regression fixtures');
+const totalPropParts=Object.values(propExpected).reduce((sum,p)=>sum+p.length,0);
 const EPS=1e-5,approximately=(a,b,e=EPS)=>a.length===b.length&&Array.from(a).every((v,i)=>Math.abs(v-b[i])<e);
 for(const [key,a] of Object.entries(models)){
  let lastRig;
@@ -81,6 +89,8 @@ for(const [key,a] of Object.entries(models)){
   const jh=rig.joints.indexOf(rig.byName['hand.R']),palm=items.point(pose.matrices.subarray(jh*16,jh*16+16),a.anchors['palm.R']);
   assert(approximately(items.point(held,scene.props[hammer.key].grip.position),palm),'hammer remains in right palm');
   assert(items.heldMatrix(skin,pose,rig,a.anchors,sample,scene.props[sample.key]).every(Number.isFinite));
+  const berries=scene.props.berries,bb=berries.bounds,heldBerries=items.heldMatrix(skin,pose,rig,a.anchors,{kind:'resource'},berries);
+  assert(approximately(items.point(heldBerries,[(bb.min[0]+bb.max[0])/2,bb.min[1],(bb.min[2]+bb.max[2])/2]),[palm[0],palm[1]+.018,palm[2]]),'small bundle rests in right palm');
   for(let j=0;j<17;j++)assert(approximately(rest.matrices.subarray(j*16,j*16+16),[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1]),'bind identity '+key);
   const expressive=skin.pose(rig,'walk',.35,null,e0),plain=skin.pose(rig,'walk',.35);
   for(const name of ['pelvis','thigh.L','shin.L','foot.L','thigh.R','shin.R','foot.R']){
@@ -113,7 +123,9 @@ for(const n of ['npc_skinning.js','npc_locomotion.js','npc_expression.js','npc_i
 vm.runInContext(source,context);
 (async()=>{
  for(let i=0;i<200&&!raf;i++)await new Promise(r=>setTimeout(r,10));assert(raf,'benchmark did not start');
- raf(1400);assert(calls.skinMatrices>0&&calls.integerAttributes===Object.keys(models).length*2+Object.keys(scene.props).length&&calls.instanced>0);assert(node('hud').innerHTML.includes('villagers submitted'));
+ raf(1400);assert(calls.skinMatrices>0&&calls.integerAttributes===Object.keys(models).length*2+totalPropParts&&calls.instanced>0);assert(node('hud').innerHTML.includes('villagers submitted'));
+ const actual=JSON.parse(vm.runInContext('JSON.stringify(Object.fromEntries([...npc.propModels].map(([k,m])=>[k,m.parts.map(p=>p.count)])))',context));
+ assert.deepEqual(actual,propExpected,'every equipment primitive uploaded');
  assert.equal(vm.runInContext('npc.models.size',context),22);assert.equal(vm.runInContext('npcActors.length',context),11);
  assert.equal(vm.runInContext('npcClip',context),'routine');assert(node('hud').innerHTML.includes('working'));
  for(let k=0;k<30;k++)raf(1410+k*12);
