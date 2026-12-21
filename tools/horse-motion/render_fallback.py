@@ -14,11 +14,12 @@ rest=np.fromfile(out/'rest.bin',dtype='<f4').reshape(-1,3);rest=rest[:,[0,2,1]];
 tree=KDTree(len(rest))
 for i,co in enumerate(rest):tree.insert(co,i)
 tree.balance();mapping=[tree.find(v.co)[1] for v in obj.data.vertices];assert max(tree.find(v.co)[2] for v in obj.data.vertices)<.001
-s,cam=studio(Vector((0,0,1.04)),3.05,(3,-.12,.24),(480,360));s.cycles.samples=8;s.cycles.use_denoising=False
+gait=json.loads((out/'gait.json').read_text());is_rear=gait['mode']=='rear'
+s,cam=studio(Vector((0,0,1.36 if is_rear else 1.04)),3.65 if is_rear else 3.05,(3,-.12,.24),(480,360));s.cycles.samples=8;s.cycles.use_denoising=False
 s.render.image_settings.file_format='PNG'
 # Track marks move at the exact same travel speed (camera follows the horse).
 mat=bpy.data.materials.new('Track marks');mat.diffuse_color=(.42,.47,.28,1);marks=[];gait=json.loads((out/'gait.json').read_text());stride=gait['stride'];frames=gait['frames']
-for j in range(-6,8):
+for j in (range(-6,8) if stride else []):
  bpy.ops.mesh.primitive_cube_add(size=1,location=(.48,j*stride,.002));m=bpy.context.object;m.scale=(.16,.025,.004);m.data.materials.append(mat);marks.append((m,j*stride))
 for i in range(frames):
  p=np.fromfile(out/f'pose-{i}.bin',dtype='<f4').reshape(-1,3)[:,[0,2,1]];p[:,1]*=-1

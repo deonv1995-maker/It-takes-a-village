@@ -1,16 +1,37 @@
-// Alpha 11F.9 — isolated equine gait evaluator, metres, glTF +Y up/+Z forward.
+// Alpha 11F.10 — isolated equine gait evaluator, metres, glTF +Y up/+Z forward.
 // The approved static mesh and gameplay remain untouched. No DOM dependencies.
 (function(root){
 'use strict';
 const TAU=2*Math.PI,clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),smooth=(a,b,v)=>{const t=clamp((v-a)/(b-a));return t*t*(3-2*t)};
-const cycle=1.18,speed=.66,duty=.66,stride=cycle*speed,half=stride*duty/2;
+// Original authored gait definitions: the reference GIFs informed timing and
+// posture, not copied animation data. Units are metres and seconds.
+const gaits={
+ walk:{cycle:1.18,speed:.76,duty:.66,lift:.115,offset:[0,.75,.5,.25],roll:.23,bob:.012,pitch:.014},
+ trot:{cycle:.78,speed:1.42,duty:.44,lift:.205,offset:[0,.5,.5,0],roll:.29,bob:.037,pitch:.021}
+};
+for(const g of Object.values(gaits)){g.stride=g.cycle*g.speed;g.half=g.stride*g.duty/2;}
+const {cycle,speed,duty,stride}=gaits.walk;
+const rearDuration=2.8;
 const legs=[
  {name:'Left hind',side:-1,front:false,offset:0,hip:[-.18,.98,-.65],joint:[-.18,.49,-.775],ankle:[-.18,.135,-.715]},
  {name:'Left fore',side:-1,front:true,offset:.75,hip:[-.15,.95,.35],joint:[-.15,.52,.313],ankle:[-.15,.135,.342]},
  {name:'Right hind',side:1,front:false,offset:.5,hip:[.18,.98,-.65],joint:[.18,.49,-.775],ankle:[.18,.135,-.715]},
  {name:'Right fore',side:1,front:true,offset:.25,hip:[.15,.95,.35],joint:[.15,.52,.313],ankle:[.15,.135,.342]}
 ];
-function foot(phase){const p=((phase%1)+1)%1;if(p<duty)return {z:half-stride*p,y:0,stance:true};const u=(p-duty)/(1-duty),w=3*u*u-2*u*u*u;return {z:-half+2*half*w-stride*(1-duty)*u*(1-u)*(1-2*u),y:.135*Math.sin(Math.PI*u)**2,stance:false};}
+function foot(phase,mode='walk'){
+ const g=gaits[mode],p=((phase%1)+1)%1;
+ if(p<g.duty){
+  const u=p/g.duty;
+  // Heel settles, flat midstance, then toe rolls away. Forward travel
+  // exactly cancels local contact-anchor motion while this foot is planted.
+  const roll=-g.roll*.36*(1-smooth(0,.20,u))+g.roll*smooth(.72,1,u);
+  return {z:g.half-g.stride*p,y:0,roll,stance:true};
+ }
+ const u=(p-g.duty)/(1-g.duty),w=3*u*u-2*u*u*u;
+ const z=-g.half+2*g.half*w-g.stride*(1-g.duty)*u*(1-u)*(1-2*u);
+ const roll=g.roll*(1-u)-g.roll*.36*u+.12*Math.sin(Math.PI*u);
+ return {z,y:g.lift*Math.sin(Math.PI*u)**1.5,roll,stance:false};
+}
 const len=(a,b)=>Math.hypot(b[1]-a[1],b[2]-a[2]);
 function ik(hip,target,a,b){
  const dy=target[1]-hip[1],dz=target[2]-hip[2],raw=Math.hypot(dy,dz),d=clamp(raw,Math.abs(a-b)+.0001,a+b-.0001),uy=dy/raw,uz=dz/raw;
@@ -23,20 +44,64 @@ function segment(a,b,c,d){
  return {co,si,dy:c[1]-a[1]*co+a[2]*si,dz:c[2]-a[1]*si-a[2]*co};
 }
 const identity={co:1,si:0,dy:0,dz:0};
-function pose(t,mode='walk',blend=mode==='walk'?1:0){
- const phase=t/cycle,walk=clamp(blend),bob=walk*(-.056+.006*Math.sin(TAU*phase*2)),out=[{...identity,dy:bob}],feet=[];
- for(const leg of legs){
-  const f=foot(phase+leg.offset),a=leg.hip,b=leg.joint,c=leg.ankle,H=[a[0],a[1]+bob,a[2]],C=[c[0],c[1]+f.y*walk,c[2]+f.z*walk];
-  let [J,K,clipping]=ik(H,C,len(a,b),len(b,c));
-  // Blend solved knee to the authored standing shape when idle.
-  J=J.map((v,i)=>v*walk+(b[i]+(i===1?bob:0))*(1-walk));
-  K=K.map((v,i)=>v*walk+C[i]*(1-walk));
-  out.push(segment(a,b,H,J),segment(b,c,J,K),{...identity,dy:K[1]-c[1],dz:K[2]-c[2]});
-  feet.push({name:leg.name,stance:f.stance,offset:K[2]-c[2],lift:K[1]-c[1],clipping:Math.abs(clipping)});
+const rotation=(y,z,theta,ty=0,tz=0)=>{const co=Math.cos(theta),si=Math.sin(theta);return {co,si,dy:y-y*co+z*si+ty,dz:z-y*si-z*co+tz}};
+const point=(p,m)=>[p[0],p[1]*m.co-p[2]*m.si+m.dy,p[1]*m.si+p[2]*m.co+m.dz];
+const vector=(p,q,a)=>{let co=Math.cos(a),si=Math.sin(a),y=q[1]-p[1],z=q[2]-p[2];return [p[0],y*co-z*si,y*si+z*co]};
+const sum=(a,b)=>a.map((x,i)=>x+b[i]);
+function hoofTarget(leg,f,w){
+ // contact point depends on roll sign; the forward toe or rear heel
+ // touches the ground. Hoof and ankle move as a rigid unit.
+ const a=leg.ankle,roll=f.roll*w,edge=roll>=0?(leg.front?.463:-.592):(leg.front?.309:-.749),pivot=[a[0],.002,edge];
+ const m=rotation(pivot[1],pivot[2],roll,f.y*w,f.z*w);
+ return {matrix:m,ankle:point(a,m),contact:point(pivot,m),roll};
+}
+function pose(t,mode='walk',blend=mode==='stand'?0:1){
+ const w=clamp(blend),g=gaits[mode],phase=g?t/g.cycle:0;
+ const rear=mode==='rear'?((t%rearDuration)+rearDuration)%rearDuration/rearDuration:0;
+ const rise=mode==='rear'?smooth(.13,.39,rear)*(1-smooth(.57,.85,rear))*w:0;
+ const crouch=mode==='rear'?(smooth(0,.11,rear)*(1-smooth(.11,.22,rear))+.55*smooth(.70,.82,rear)*(1-smooth(.82,.94,rear)))*w:0;
+ const pitch=g?g.pitch*Math.sin(TAU*phase)*w:-.65*rise;
+ let bob=g?(-.022+g.bob*Math.cos(TAU*phase*2))*w:-.085*crouch;
+ const pivot=g?[1.05,-.15]:[.98,-.65],shift=-.10*rise;
+ // Compute contacts and body offsets before both IK links. Limit root height
+ // by all active targets so neither pair teleports or stretches to reach.
+ const goals=legs.map((leg,i)=>{
+   const f=g?foot(phase+g.offset[i],mode):{y:0,z:0,roll:0,stance:true};
+   const roll=hoofTarget(leg,f,w),a=leg.hip,b=leg.joint,c=leg.ankle;
+   const body=rotation(...pivot,pitch,0,shift),hip=point(a,body);
+   // The shoulder and pelvis each advance slightly with their own limb phase.
+   if(g){hip[2]+=.023*w*Math.sin(TAU*(phase+g.offset[i]));hip[1]+=.007*w*Math.cos(TAU*(phase+g.offset[i]));}
+   if(!(rise>.005&&leg.front)){
+     const max=len(a,b)+len(b,c)-.001, dz=roll.ankle[2]-hip[2]; 
+     bob=Math.min(bob,roll.ankle[1]+Math.sqrt(Math.max(0,max*max-dz*dz))-hip[1]);
+   }
+   return {leg,f,roll,hip};
+ });
+ const body=rotation(...pivot,pitch,bob,shift),out=[body],feet=[];
+ for(const {leg,f,roll,hip} of goals){
+  const a=leg.hip,b=leg.joint,c=leg.ankle,H=[hip[0],hip[1]+bob,hip[2]];
+  let J,K,clipping,hm;
+  if(mode==='rear'&&leg.front){
+   // Separate action: fold the forelimbs as the trunk rises while the
+   // hind hooves remain in their original support positions.
+   const upper=pitch-.52*rise,lower=pitch+1.20*rise;
+   J=sum(H,vector(a,b,upper));K=sum(J,vector(b,c,lower));
+   const fk=1-smooth(0,.24,rise);
+   const [j,k]=ik(H,roll.ankle,len(a,b),len(b,c));
+   J=J.map((x,i)=>x*(1-fk)+j[i]*fk);K=K.map((x,i)=>x*(1-fk)+k[i]*fk);
+   hm=rotation(c[1],c[2],.6*rise,K[1]-c[1],K[2]-c[2]);clipping=0;
+  }else{
+   [J,K,clipping]=ik(H,roll.ankle,len(a,b),len(b,c));
+   if(w<1){J=J.map((v,i)=>v*w+b[i]*(1-w));K=K.map((v,i)=>v*w+c[i]*(1-w));}
+   hm={...roll.matrix,dy:roll.matrix.dy+K[1]-roll.ankle[1],dz:roll.matrix.dz+K[2]-roll.ankle[2]};
+  }
+  out.push(segment(a,b,H,J),segment(b,c,J,K),hm);
+  feet.push({name:leg.name,stance:f.stance&&!(leg.front&&rise>.03),offset:K[2]-c[2],lift:K[1]-c[1],contact:roll.contact,clipping:Math.abs(clipping)});
  }
- const angle=.035*Math.sin(t*1.7)+walk*.042*Math.sin(TAU*phase),pivot=[0,1.32,.43],head=segment(pivot,[0,2.0,.43],[0,1.32+bob,.43],[0,1.32+bob+Math.cos(angle),.43+Math.sin(angle)]);
- out.push(head);
- return {transforms:out,feet,bob,tail:.055*Math.sin(t*2.4)+.022*Math.sin(t*5.3)};
+ const angle=.025*Math.sin(t*1.7)+(g?(mode==='trot'?.025:.055)*Math.sin(TAU*phase):.12*rise)*w;
+ const neck=[0,1.32,.43],n=point(neck,body);
+ const head=rotation(neck[1],neck[2],angle+pitch,n[1]-neck[1],n[2]-neck[2]);out.push(head);
+ return {transforms:out,feet,bob,tail:.05*Math.sin(t*2.4)+.02*Math.sin(t*5.3)};
 }
 // Rest-space weights authored around the actual horse landmarks. All four legs
 // are independent; distal vertices never mix with the opposite limb.
@@ -67,5 +132,5 @@ function deform(src,norm,bind,pose,out,on){
   out[i]=x+tail[i/3]*pose.tail;out[i+1]=py;out[i+2]=pz;const l=Math.hypot(nx,sy,sz)||1;on[i]=nx/l;on[i+1]=sy/l;on[i+2]=sz/l;
  }
 }
-const api={cycle,speed,duty,stride,legs,foot,pose,bind,deform};if(typeof module!=='undefined')module.exports=api;else root.HorseMotion=api;
+const api={gaits,rearDuration,cycle,speed,duty,stride,legs,foot,pose,bind,deform};if(typeof module!=='undefined')module.exports=api;else root.HorseMotion=api;
 })(globalThis);

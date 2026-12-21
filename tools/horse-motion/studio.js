@@ -1,7 +1,16 @@
 'use strict';
 const $=id=>document.getElementById(id),canvas=$('canvas'),gl=canvas.getContext('webgl2',{antialias:true,alpha:false}),H=HorseMotion;
-let running=true,paused=false,mode='walk',blend=1,t=0,distance=0,azimuth=1.12,elevation=.14,detail=0,rate=1,drag=null,last=0,fps=0,lastStats=0;
-function fail(message){const status=$('status');status.hidden=false;status.replaceChildren();const title=document.createElement('h2');title.textContent='Horse motion preview';const note=document.createElement('p');note.textContent=message+' — rendered gait fallback.';const video=document.createElement('video');video.src='walk-preview.mp4';video.controls=true;video.loop=true;video.muted=true;video.playsInline=true;video.autoplay=true;video.style.cssText='width:min(96vw,720px);max-height:65vh;border-radius:12px';const link=document.createElement('a');link.href='../';link.textContent='Asset Studio';status.append(title,note,video,link);running=false;}
+let running=true,paused=false,mode='walk',requested='walk',blend=1,t=0,distance=0,azimuth=1.12,elevation=.14,detail=0,rate=1,drag=null,last=0,fps=0,lastStats=0;
+function fail(message){
+ const status=$('status');status.hidden=false;status.replaceChildren();
+ const title=document.createElement('h2');title.textContent='Horse motion previews';
+ const note=document.createElement('p');note.textContent=message+' — review the same mesh and animation as rendered clips.';
+ const controls=document.createElement('div');controls.style.cssText='display:flex;gap:8px;justify-content:center;flex-wrap:wrap';
+ const video=document.createElement('video');video.controls=true;video.loop=true;video.muted=true;video.playsInline=true;video.autoplay=true;video.style.cssText='width:min(96vw,720px);max-height:60vh;border-radius:12px';
+ const buttons={};function choose(name){for(const [key,button] of Object.entries(buttons))button.setAttribute('aria-pressed',key===name);video.src=name+'-preview.mp4';video.play().catch(()=>{});}
+ for(const name of ['walk','trot','rear']){const b=document.createElement('button');b.textContent=name[0].toUpperCase()+name.slice(1);b.onclick=()=>choose(name);buttons[name]=b;controls.append(b)}
+ const link=document.createElement('a');link.href='../';link.textContent='Asset Studio';status.append(title,note,controls,video,link);choose('walk');running=false;
+}
 function compile(type,src){const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s}
 function program(v,f){const p=gl.createProgram();gl.attachShader(p,compile(gl.VERTEX_SHADER,v));gl.attachShader(p,compile(gl.FRAGMENT_SHADER,f));gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));return p}
 const vs='#version 300 es\nprecision highp float;layout(location=0)in vec3 aPos;layout(location=1)in vec3 aNorm;layout(location=2)in vec2 aUV;uniform mat4 vp;uniform vec3 offset;uniform int kind;out vec3 pos;out vec3 norm;out vec2 uv;void main(){pos=aPos+offset;norm=aNorm;uv=aUV;if(kind==2){pos.x+=aPos.y*.42;pos.z-=aPos.y*.30;pos.y=.006;}gl_Position=vp*vec4(pos,1.);}';
@@ -26,18 +35,24 @@ async function main(){
  const ground=makeMesh(new Float32Array([-30,0,-40,30,0,-40,30,0,40,-30,0,40]),new Float32Array([0,1,0,0,1,0,0,1,0,0,1,0]),new Float32Array(8),new Uint16Array([0,2,1,0,3,2]));const models=await Promise.all([load(0),load(1)]);$('status').hidden=true;
  function draw(m,kind,offset){gl.uniform1i(u.kind,kind);gl.uniform3fv(u.offset,offset);gl.bindVertexArray(m.vao);gl.drawElements(gl.TRIANGLES,m.count,m.type,0)}
  function frame(now){if(!running)return;let dt=Math.min(.05,(now-(last||now))/1000);last=now;if(dt>0)fps=fps?fps*.92+.08/dt:1/dt;
- if(!paused){const d=dt*rate;blend+=(mode==='walk'?1-blend:-blend)*Math.min(1,d*4);t+=d;distance+=H.speed*d*blend;}
+ if(!paused){
+  const d=dt*rate;
+  if(requested!==mode){blend=Math.max(0,blend-d*3.6);if(blend===0){mode=requested;t=0}}
+  else blend=mode==='stand'?0:Math.min(1,blend+d*3.6);
+  t+=d;distance+=(H.gaits[mode]?.speed||0)*d*blend;
+  if(mode==='rear'&&t>=H.rearDuration&&requested==='rear')setMode('stand');
+ }
  const p=H.pose(t,mode,blend),m=models[detail];H.deform(m.pos,m.norm,m.bind,p,m.p,m.n);for(const [i,arr] of [[0,m.p],[1,m.n]]){gl.bindBuffer(gl.ARRAY_BUFFER,m.buffers[i]);gl.bufferSubData(gl.ARRAY_BUFFER,0,arr);}
  let dpr=Math.min(devicePixelRatio||1,1.5),w=Math.round(canvas.clientWidth*dpr),h=Math.round(canvas.clientHeight*dpr);if(w!==canvas.width||h!==canvas.height){canvas.width=w;canvas.height=h}gl.viewport(0,0,w,h);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
  // Follow the actual world-space travel; track markers remain fixed.
- const z=distance,center=[0,1.02,z],r=Math.max(4.25,4.0/Math.min(1,w/h)),eye=[r*Math.sin(azimuth)*Math.cos(elevation),center[1]+r*Math.sin(elevation),z+r*Math.cos(azimuth)*Math.cos(elevation)];
+ const z=distance,center=[0,mode==='rear'?1.29:1.02,z],r=Math.max(4.25,4.0/Math.min(1,w/h)),eye=[r*Math.sin(azimuth)*Math.cos(elevation),center[1]+r*Math.sin(elevation),z+r*Math.cos(azimuth)*Math.cos(elevation)];
  gl.uniformMatrix4fv(u.vp,false,mul(perspective(.78,w/h),look(eye,center)));draw(ground,1,[0,0,z]);gl.bindTexture(gl.TEXTURE_2D,m.texture);draw(m,2,[0,0,z]);draw(m,0,[0,0,z]);
- if(now-lastStats>200){$('stats').innerHTML='<b>'+Math.round(fps)+' FPS</b><br>'+m.count/3+' triangles<br>'+distance.toFixed(1)+' m travelled<br>'+(mode==='walk'?'Four-beat walk':'Standing');lastStats=now}requestAnimationFrame(frame);}
+ if(now-lastStats>200){$('stats').innerHTML='<b>'+Math.round(fps)+' FPS</b><br>'+m.count/3+' triangles<br>'+distance.toFixed(1)+' m travelled<br>'+(({walk:'Four-beat walk',trot:'Diagonal trot',rear:'Rearing',stand:'Standing'})[mode]);lastStats=now}requestAnimationFrame(frame);}
  requestAnimationFrame(frame);
 }
-function setMode(v){mode=v;$('walk').setAttribute('aria-pressed',v==='walk');$('stand').setAttribute('aria-pressed',v==='stand')}
-$('walk').onclick=()=>setMode('walk');$('stand').onclick=()=>setMode('stand');$('pause').onclick=()=>{paused=!paused;$('pause').textContent=paused?'Resume':'Pause';$('pause').setAttribute('aria-pressed',paused)};
+function setMode(v){requested=v;for(const key of ['walk','trot','rear','stand'])$(key).setAttribute('aria-pressed',v===key)}
+$('walk').onclick=()=>setMode('walk');$('trot').onclick=()=>setMode('trot');$('rear').onclick=()=>setMode('rear');$('stand').onclick=()=>setMode('stand');$('pause').onclick=()=>{paused=!paused;$('pause').textContent=paused?'Resume':'Pause';$('pause').setAttribute('aria-pressed',paused)};
 $('side').onclick=()=>{azimuth=Math.PI/2;elevation=.07};$('angle').onclick=()=>{azimuth=1.12;elevation=.14};$('speed').onchange=e=>rate=Number(e.target.value);$('lod').onchange=e=>detail=Number(e.target.value);
-$('reset').onclick=()=>{t=0;distance=0;blend=1;setMode('walk');if(paused)$('pause').click();azimuth=1.12;elevation=.14};
+$('reset').onclick=()=>{t=0;distance=0;blend=1;mode='walk';setMode('walk');if(paused)$('pause').click();azimuth=1.12;elevation=.14};
 canvas.onpointerdown=e=>{drag=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId)};canvas.onpointermove=e=>{if(!drag)return;azimuth-=(e.clientX-drag[0])*.009;elevation=Math.max(-.02,Math.min(.65,elevation+(e.clientY-drag[1])*.006));drag=[e.clientX,e.clientY]};canvas.onpointerup=canvas.onpointercancel=()=>drag=null;
 canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();fail('3D context lost. Reload the studio to retry.')});main().catch(e=>{console.error(e);fail('Unable to start the horse studio: '+e.message)});

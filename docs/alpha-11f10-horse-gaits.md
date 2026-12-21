@@ -1,0 +1,9 @@
+# Alpha 11F.10 — horse walk, trot and rear
+
+Preserve the approved static CC0 horse, near/far GLBs, existing NPC yard and 11F.9 review route. The new route is horse-motion-2. The supplied walk, trot and rear GIFs informed timing and anatomy only; the preview uses original procedural poses on the approved asset rather than copying reference models, textures or animation.
+
+The pure motion evaluator now defines walk (1.18 s, 0.76 m/s, 66% contact) and diagonal two-beat trot (0.78 s, 1.42 m/s, 44% contact with suspension). These deliberately slow review speeds are provisional. Toe and heel pivot, shoulder and pelvis motion, constrained body bounce, head counter-motion and tail follow-through are shared. Rear is a distinct 2.8 s action about the hindquarters with planted rear hoof targets, folded forelimbs, controlled descent and return to stand. Gait switching blends to and from stand; these transitions are not yet fully contact constrained. No canter, gallop, uneven terrain IK, rider or animal AI is implemented.
+
+Run node tools/horse-motion/test.cjs. Both LODs (12k/4k tris) pass finite deformation, unit normals, weight sums, contact anchor, reach, suspension and rear checks. Worst ground penetration is under 4.7 mm. Worst local edge stretch is 2.37x near and 1.80x far; inspect elbow/hock geometry in future polish. These checks do not guarantee natural appearance. The new native fallback clips are rendered from the same evaluator for walk, trot and rear. The review uses the existing textured GLBs, not external reference animations. Live WebGL and mobile FPS remain unverified in the build environment.
+
+To generate samples: node tools/horse-motion/render-samples.cjs (see script usage), then render_fallback.py using Blender and encode frames at their corresponding cycle duration. Install with python tools/build_horse_motion_review.py <dist>. Keep all animal approval assets unmodified until this gait pilot is reviewed.
