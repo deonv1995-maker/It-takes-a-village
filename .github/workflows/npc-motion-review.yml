@@ -1,0 +1,47 @@
+name: NPC motion yard review
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/npc-motion-review.yml'
+      - 'tools/npc_skinning.js'
+      - 'tools/npc_motion_pass.js'
+      - 'tools/build_npc_motion_benchmark.py'
+      - 'tools/test_npc_motion.cjs'
+      - 'tools/build_npc_*.py'
+      - 'tools/build_animation.py'
+      - 'tools/pilot_*.py'
+      - 'tools/forest_benchmark_template.html'
+      - 'art/npc-ages/recipes.json'
+      - 'art/characters/recipes.json'
+jobs:
+  review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install build and shader dependencies
+        run: |
+          python -m pip install numpy==1.26.4 scipy==1.13.1 pillow
+          sudo apt-get update
+          sudo apt-get install -y libegl1 libgles2 libgl1-mesa-dri blender python3-numpy
+      - name: Generate rigged assets
+        run: |
+          python tools/build_npc_pilot.py
+          python tools/build_npc_individuality.py
+          python tools/build_npc_ages.py
+      - name: Build standalone benchmark
+        run: |
+          python tools/build_tree_preview.py dist --hosting
+          python tools/build_forest_benchmark.py dist
+          python tools/build_npc_motion_benchmark.py dist
+      - name: Validate GLBs, animation and control flow
+        run: node tools/test_npc_motion.cjs dist
+      - name: Compile shaders
+        run: python tools/test_forest_shaders.py tools/npc_motion_pass.js
