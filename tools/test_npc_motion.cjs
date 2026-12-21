@@ -1,5 +1,5 @@
 const fs=require('fs'),path=require('path'),vm=require('vm'),assert=require('assert/strict');
-const skin=require('./npc_skinning.js'),locomotion=require('./npc_locomotion.js'),expression=require('./npc_expression.js'),behavior=require('./npc_behavior.js');
+const skin=require('./npc_skinning.js'),locomotion=require('./npc_locomotion.js'),expression=require('./npc_expression.js'),behavior=require('./npc_behavior.js'),items=require('./npc_items.js');
 const root=path.resolve(process.argv[2]),dir=path.join(root,'npc-motion'),html=fs.readFileSync(path.join(dir,'index.html'),'utf8');
 const ids=['forest-data','vegetation-data','ground-data','scene-data'];
 const data=Object.fromEntries(ids.map(id=>[id,html.match(new RegExp('<script id="'+id+'" type="application/json">([\\s\\S]*?)</script>'))[1]]));
@@ -43,13 +43,18 @@ const block=(x,z)=>scene.layout.some(t=>{
  const cs=Math.cos(t.yaw),sn=Math.sin(t.yaw),dx=x-t.x,dz=z-t.z,u=dx*cs-dz*sn,v=dx*sn+dz*cs;
  return (scene.assets[t.asset].colliders||[]).some(b=>Math.abs(u-b.x)<b.halfX+.30&&Math.abs(v-b.z)<b.halfZ+.30);
 });
-for(const st of act.stations){assert(!block(st.goalX,st.goalZ),'unblocked station goal '+st.id);}
+for(const st of act.stations){for(const surface of [st.source,st.delivery].filter(Boolean))assert(!block(surface.goalX,surface.goalZ),'unblocked item goal '+st.id);}
+const ledger=items.create(act), sample=[...ledger.items.values()].find(i=>i.kind==='resource');
+assert.equal(ledger.items.size,6);assert(ledger.reserve(sample.id,0));assert(!ledger.reserve(sample.id,1));assert(!ledger.pickup(sample.id,1));assert(ledger.pickup(sample.id,0));assert(!ledger.pickup(sample.id,0));
+assert(ledger.put(sample.id,0));assert.equal(sample.place,'delivery');ledger.release(sample.id,0);assert(ledger.reserve(sample.id,1));assert(ledger.pickup(sample.id,1));ledger.release(sample.id,1);assert.equal(sample.place,'delivery');assert(!sample.held);assert.equal(sample.owner,null);
 for(const n of [11,44]){
  const crowd=locomotion.initialize(Array.from({length:n},(_,i)=>({key:Object.keys(models)[i%11],x:(i%6-2.5)*2.05,z:6-Math.floor(i/6)*2.7,yaw:0,phase:(i%4)*.25})),models);
  const tasks=behavior.create(crowd,act),visited=new Set();let sawRest=false;
- for(let frame=0;frame<3200;frame++){
+ for(let frame=0;frame<4800;frame++){
   tasks.update(.05);locomotion.advance(crowd,.05,block,false,tasks.goal);
   const reserved=new Set();
+  for(const item of tasks.items.items.values()){assert.equal(item.owner,tasks.reserved.get(item.id)??null);assert(!item.held||item.owner!==null);}
+  assert.equal(tasks.items.items.size,6);
   for(const a of crowd){const state=a.activity;if(state.slot){assert(!reserved.has(state.slot));reserved.add(state.slot);assert.equal(tasks.reserved.get(state.slot),state.id);}
    if(state.state==='working'){visited.add(state.slot);assert(state.roles.includes(state.slot));assert(Math.hypot(a.x-state.goal.x,a.z-state.goal.z)<.16);}
    if(state.state==='resting')sawRest=true;
@@ -57,7 +62,7 @@ for(const n of [11,44]){
    const ov=behavior.overlay(state,frame*.05);if(ov)assert(Object.values(ov).flat().every(Number.isFinite));
   }
  }
- assert(visited.size>=5&&sawRest&&tasks.stats().completed>=5,'activity completion '+n+' '+JSON.stringify(tasks.stats())+' '+[...visited]);
+ assert(visited.size>=5&&sawRest&&tasks.stats().completed>=5&&tasks.stats().transfers>0,'activity completion '+n+' '+JSON.stringify(tasks.stats())+' '+[...visited]);
  console.log(n+' actor activity routines passed',tasks.stats(),[...visited]);
 }
 const pair=locomotion.initialize(act.rest.slice(0,2).map((r,i)=>({key:i?'elder-woman':'elder-man',x:r.x,z:r.z,yaw:r.yaw,phase:0})),models);
@@ -71,6 +76,11 @@ for(const [key,a] of Object.entries(models)){
  for(let lod=0;lod<2;lod++){
   const g=skin.glb(loadFile(path.resolve(dir,a.lods[lod].url))),rig=skin.rigOf(g),p=g.j.meshes[0].primitives[0],attr=p.attributes;assert.equal(g.accessor(p.indices).length/3,a.lods[lod].triangles);
   const rest=skin.pose(rig,null,0);
+  const hammer=[...ledger.items.values()].find(i=>i.kind==='tool'), pose=skin.pose(rig,'walk',.3);
+  const held=items.heldMatrix(skin,pose,rig,a.anchors,hammer,scene.props[hammer.key]);
+  const jh=rig.joints.indexOf(rig.byName['hand.R']),palm=items.point(pose.matrices.subarray(jh*16,jh*16+16),a.anchors['palm.R']);
+  assert(approximately(items.point(held,scene.props[hammer.key].grip.position),palm),'hammer remains in right palm');
+  assert(items.heldMatrix(skin,pose,rig,a.anchors,sample,scene.props[sample.key]).every(Number.isFinite));
   for(let j=0;j<17;j++)assert(approximately(rest.matrices.subarray(j*16,j*16+16),[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1]),'bind identity '+key);
   const expressive=skin.pose(rig,'walk',.35,null,e0),plain=skin.pose(rig,'walk',.35);
   for(const name of ['pelvis','thigh.L','shin.L','foot.L','thigh.R','shin.R','foot.R']){
@@ -99,17 +109,17 @@ const nodes={};function node(id){if(!nodes[id])nodes[id]={id,style:{},hidden:fal
 for(const [k,v] of Object.entries(data))node(k).textContent=v;
 const context={document:{getElementById:node,querySelector:node,createElement:node},window:{addEventListener:()=>{}},console,performance:{now:()=>1000},devicePixelRatio:1,requestAnimationFrame:f=>{raf=f},fetch:async u=>{calls.download++;return {ok:true,arrayBuffer:async()=>loadFile(path.resolve(dir,u))}},Blob,createImageBitmap:async()=>({width:256,height:256,close(){}}),TextDecoder,URL,setTimeout};
 vm.createContext(context);
-for(const n of ['npc_skinning.js','npc_locomotion.js','npc_expression.js','npc_behavior.js','npc_motion_pass.js'])vm.runInContext(fs.readFileSync(path.join(dir,n),'utf8'),context);
+for(const n of ['npc_skinning.js','npc_locomotion.js','npc_expression.js','npc_items.js','npc_behavior.js','npc_motion_pass.js'])vm.runInContext(fs.readFileSync(path.join(dir,n),'utf8'),context);
 vm.runInContext(source,context);
 (async()=>{
  for(let i=0;i<200&&!raf;i++)await new Promise(r=>setTimeout(r,10));assert(raf,'benchmark did not start');
- raf(1400);assert(calls.skinMatrices>0&&calls.integerAttributes===Object.keys(models).length*2&&calls.instanced>0);assert(node('hud').innerHTML.includes('villagers submitted'));
+ raf(1400);assert(calls.skinMatrices>0&&calls.integerAttributes===Object.keys(models).length*2+Object.keys(scene.props).length&&calls.instanced>0);assert(node('hud').innerHTML.includes('villagers submitted'));
  assert.equal(vm.runInContext('npc.models.size',context),22);assert.equal(vm.runInContext('npcActors.length',context),11);
  assert.equal(vm.runInContext('npcClip',context),'routine');assert(node('hud').innerHTML.includes('working'));
  for(let k=0;k<30;k++)raf(1410+k*12);
  assert(vm.runInContext('routines.reserved.size>0',context));
- const live=vm.runInContext("(()=>{const visited=new Set();for(let i=0;i<2200;i++){routines.update(.05);NpcLocomotion.advance(npcActors,.05,(x,z)=>blocked(x,z,surfaceHeight(x,z)),false,routines.goal);for(const a of npcActors)if(a.activity.state==='working')visited.add(a.activity.slot);}return {completed:routines.stats().completed,visited:visited.size}})()",context);
- assert(live.completed>=5&&live.visited>=4,'built scene routine completion '+JSON.stringify(live));console.log('Built scene daily activities passed',live);
+ const live=vm.runInContext("(()=>{const visited=new Set();for(let i=0;i<4800;i++){routines.update(.05);NpcLocomotion.advance(npcActors,.05,(x,z)=>blocked(x,z,surfaceHeight(x,z)),false,routines.goal);for(const a of npcActors)if(a.activity.state==='working')visited.add(a.activity.slot);}return {completed:routines.stats().completed,transfers:routines.stats().transfers,visited:visited.size}})()",context);
+ assert(live.completed>=5&&live.transfers>0&&live.visited>=4,'built scene routine completion '+JSON.stringify(live));console.log('Built scene daily activities passed',live);
  node('npc-clip').onchange({target:{value:'wander'}});
  assert(vm.runInContext('npcNatural&&npcActors.every(a=>a.expression)',context));
  node('npc-natural').onchange({target:{checked:false}});assert.equal(vm.runInContext('npcNatural',context),false);
