@@ -1,0 +1,11 @@
+# Alpha 11F.11 — equine gaits and feeding actions
+
+The existing approved horse meshes, NPC and animal yards and 11F.9/10 review routes remain untouched. The new route is horse-motion-3. This is an original procedural motion pilot and not a replacement rig or animal AI.
+
+Four-beat walk and diagonal trot retain their previous parameters. The three-beat left-lead canter (0.84 s, 2.45 m/s, 39% contact) and four-beat gallop (0.69 s, 3.55 m/s, 31% contact) use authored touchdown offsets, swing lift and pitch/roll/body bounce; these speeds are deliberately conservative inspection speeds rather than full-speed racing gaits. Interpolation between locomotion modes takes 1.25 seconds with an eased speed/cadence/phase-offset blend and continuous phase. Starts/stops and actions ease to/from the stationary pose; foot contact can slide during transitions. At steady speed the existing anchor guarantees nominal stance displacement cancellation. This is an approximation, not animation-matched foot locking on arbitrary terrain.
+
+Grazing and drinking add a shoulder-to-poll neck weighting path with independent head flex, planted hooves, eased lower/raise and differentiated head-height/rhythm. They preview the pose only; no grass consumption, water surface, jaw rig, trough alignment or needs simulation. Relaxed idle uses light head/tail motion. Rear is unchanged. No new third-party meshes or runtime dependencies.
+
+Run node tools/horse-motion/test.cjs. Four gait patterns, airborne phases, reach, increasing/decreasing speed interpolation, finite transforms/deformed normals, weight sums, ground penetration budget (45 mm), edge deformation budget (3x) and all eight motion modes are checked on both LODs (12k/4k tris). The higher speeds and feeding actions still require visual review; WebGL/mobile performance has not been measured in this environment. Native fallback previews are rendered from actual mesh vertices using the identical evaluator; they show individual clips, not runtime transitions. Prior walk/trot/rear videos are reused where applicable.
+
+Install with python tools/build_horse_motion_review.py <dist>. Reproduce a new video by running node tools/horse-motion/render-samples.cjs /tmp/horse-pose <mode>, then Blender render_fallback.py, encoding at frames/cycle from the generated gait.json.

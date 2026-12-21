@@ -15,7 +15,7 @@ tree=KDTree(len(rest))
 for i,co in enumerate(rest):tree.insert(co,i)
 tree.balance();mapping=[tree.find(v.co)[1] for v in obj.data.vertices];assert max(tree.find(v.co)[2] for v in obj.data.vertices)<.001
 gait=json.loads((out/'gait.json').read_text());is_rear=gait['mode']=='rear'
-s,cam=studio(Vector((0,0,1.36 if is_rear else 1.04)),3.65 if is_rear else 3.05,(3,-.12,.24),(480,360));s.cycles.samples=8;s.cycles.use_denoising=False
+s,cam=studio(Vector((0,0,1.36 if is_rear else 1.04)),3.65 if is_rear or gait['mode'] in ('graze','drink') else 3.35,(3,-.12,.24),(480,360));s.cycles.samples=6;s.cycles.use_denoising=False
 s.render.image_settings.file_format='PNG'
 # Track marks move at the exact same travel speed (camera follows the horse).
 mat=bpy.data.materials.new('Track marks');mat.diffuse_color=(.42,.47,.28,1);marks=[];gait=json.loads((out/'gait.json').read_text());stride=gait['stride'];frames=gait['frames']
