@@ -1,0 +1,239 @@
+{
+  "version": "11F.4",
+  "assets": {
+    "anatomical-horse": {
+      "label": "Bay horse \u00b7 anatomy rebuild",
+      "species": "horse",
+      "kind": "livestock",
+      "description": "Original equine silhouette with sloping crest, deep jaw, grounded stance and defined hocks, fetlocks and hooves. Static review.",
+      "bounds": {
+        "min": [
+          -0.3829824924468994,
+          0.0,
+          -1.2316830858393744
+        ],
+        "max": [
+          0.3827575147151947,
+          2.102970279469278,
+          1.5421159267425537
+        ]
+      },
+      "width": 0.7659649848937988,
+      "depth": 3.0842318534851074,
+      "height": 2.102970279469278,
+      "colliders": [],
+      "floorHeight": 0,
+      "anchors": {
+        "front.L.root": [
+          -0.175,
+          1.156,
+          0.265
+        ],
+        "front.L.upper": [
+          -0.21,
+          0.746,
+          0.33499999999999996
+        ],
+        "front.L.joint": [
+          -0.21,
+          0.526,
+          0.35
+        ],
+        "front.L.lower": [
+          -0.21,
+          0.396,
+          0.385
+        ],
+        "front.L.ankle": [
+          -0.211,
+          0.186,
+          0.385
+        ],
+        "front.L.contact": [
+          -0.211,
+          0.0,
+          0.47
+        ],
+        "hind.L.root": [
+          -0.2,
+          1.136,
+          -0.765
+        ],
+        "hind.L.upper": [
+          -0.224,
+          0.786,
+          -0.6950000000000001
+        ],
+        "hind.L.joint": [
+          -0.237,
+          0.496,
+          -0.875
+        ],
+        "hind.L.lower": [
+          -0.237,
+          0.396,
+          -0.875
+        ],
+        "hind.L.ankle": [
+          -0.238,
+          0.186,
+          -0.865
+        ],
+        "hind.L.contact": [
+          -0.238,
+          0.0,
+          -0.77
+        ],
+        "ear.L.base": [
+          -0.065,
+          1.933,
+          1.125
+        ],
+        "ear.L.tip": [
+          -0.126,
+          2.101,
+          1.18
+        ],
+        "front.R.root": [
+          0.175,
+          1.156,
+          0.355
+        ],
+        "front.R.upper": [
+          0.21,
+          0.746,
+          0.425
+        ],
+        "front.R.joint": [
+          0.21,
+          0.526,
+          0.44
+        ],
+        "front.R.lower": [
+          0.21,
+          0.396,
+          0.475
+        ],
+        "front.R.ankle": [
+          0.211,
+          0.186,
+          0.475
+        ],
+        "front.R.contact": [
+          0.211,
+          0.0,
+          0.56
+        ],
+        "hind.R.root": [
+          0.2,
+          1.136,
+          -0.6749999999999999
+        ],
+        "hind.R.upper": [
+          0.224,
+          0.786,
+          -0.605
+        ],
+        "hind.R.joint": [
+          0.237,
+          0.496,
+          -0.7849999999999999
+        ],
+        "hind.R.lower": [
+          0.237,
+          0.396,
+          -0.7849999999999999
+        ],
+        "hind.R.ankle": [
+          0.238,
+          0.186,
+          -0.7749999999999999
+        ],
+        "hind.R.contact": [
+          0.238,
+          0.0,
+          -0.6799999999999999
+        ],
+        "ear.R.base": [
+          0.065,
+          1.933,
+          1.125
+        ],
+        "ear.R.tip": [
+          0.126,
+          2.101,
+          1.18
+        ],
+        "spine": [
+          0,
+          1.186,
+          -0.15
+        ],
+        "neck": [
+          0,
+          1.456,
+          0.63
+        ],
+        "head": [
+          0,
+          1.826,
+          1.16
+        ],
+        "nose": [
+          0,
+          1.381,
+          1.468
+        ],
+        "tail": [
+          0,
+          1.346,
+          -0.99
+        ]
+      },
+      "model": {
+        "path": "art/equine-anatomy/models/anatomical-horse-lod0.glb",
+        "triangles": 15318,
+        "vertices": 7988,
+        "bytes": 543180,
+        "sha256": "f971a2ccdb436c49b31b10d040cb6784ab3c2ab5f94d9210fbcd5a5f3b5ecbda",
+        "lod": 0,
+        "anatomy": {
+          "bodyVertices": 4202,
+          "bodyTriangles": 8400,
+          "sourceVolumes": 11,
+          "method": "voxel-union-decimate"
+        }
+      },
+      "lods": [
+        {
+          "path": "art/equine-anatomy/models/anatomical-horse-lod0.glb",
+          "triangles": 15318,
+          "vertices": 7988,
+          "bytes": 543180,
+          "sha256": "f971a2ccdb436c49b31b10d040cb6784ab3c2ab5f94d9210fbcd5a5f3b5ecbda",
+          "lod": 0,
+          "anatomy": {
+            "bodyVertices": 4202,
+            "bodyTriangles": 8400,
+            "sourceVolumes": 11,
+            "method": "voxel-union-decimate"
+          }
+        },
+        {
+          "path": "art/equine-anatomy/models/anatomical-horse-lod1.glb",
+          "triangles": 5204,
+          "vertices": 2795,
+          "bytes": 254004,
+          "sha256": "65c970c2e0b92642a16e06522515f35c595110c8c8d7a206c51c19491c895e45",
+          "lod": 1,
+          "anatomy": {
+            "bodyVertices": 1552,
+            "bodyTriangles": 3100,
+            "sourceVolumes": 11,
+            "method": "voxel-union-decimate"
+          }
+        }
+      ]
+    }
+  }
+}
