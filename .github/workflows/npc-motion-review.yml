@@ -5,6 +5,7 @@ on:
     paths:
       - '.github/workflows/npc-motion-review.yml'
       - 'tools/npc_skinning.js'
+      - 'tools/npc_expression.js'
       - 'tools/npc_locomotion.js'
       - 'tools/npc_motion_pass.js'
       - 'tools/build_npc_motion_benchmark.py'
