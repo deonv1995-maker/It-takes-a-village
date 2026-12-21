@@ -78,7 +78,7 @@ def correct_grip(d, raw, hand, tool_key="stone-axe", skin_index=0):
     corrected=dict(zip(ids,(base*Rotation.from_rotvec(opt.x.reshape(3,3))).as_quat()))
     return corrected, {'before':before,'after':after,'maxJointDeltaDegrees':float(np.degrees(np.linalg.norm(opt.x.reshape(3,3),axis=1)).max())}
 
-def build(asset_key='man-axe', clip_name='chop', keys=KEYS, impact=IMPACT, out=OUT, version='11E.6a-candidate'):
+def build(asset_key='man-axe', clip_name='chop', keys=KEYS, impact=IMPACT, out=OUT, version='11E.6a-candidate', profiles=None):
     manifest = json.loads((SOURCE/'manifest.json').read_text())
     definition = manifest['assets'][asset_key]
     asset = definition['lods'][0]
@@ -101,13 +101,6 @@ def build(asset_key='man-axe', clip_name='chop', keys=KEYS, impact=IMPACT, out=O
         corrected.update(changes)
         contacts.append(report)
     contact = contacts[0] if len(contacts)==1 else {'hands':contacts}
-    # Deduplicate in the actual storage precision (glTF FLOAT), not float64.
-    times = np.unique(np.r_[np.linspace(0, keys[-1][0], 47), [k[0] for k in keys]].astype('<f4'))
-    angles, shifts = zip(*(sample(float(t), keys) for t in times))
-    rotations = Rotation.from_matrix(R.T @ Rotation.from_euler('xyz', angles, degrees=True).as_matrix() @ R).as_quat().astype('<f4')
-    translations = (np.asarray(shifts) @ R).astype('<f4')
-    rotations[[0,-1]] = [0,0,0,1]
-    translations[[0,-1]] = 0
     def append(values, kind):
         raw.extend(bytes(-len(raw)%4))
         off = len(raw); raw.extend(values.tobytes())
@@ -125,20 +118,40 @@ def build(asset_key='man-axe', clip_name='chop', keys=KEYS, impact=IMPACT, out=O
             sampler = carry['samplers'][ch['sampler']]
             count = d['accessors'][sampler['input']]['count']
             sampler['output'] = append(np.repeat(q[None,:],count,axis=0),'VEC4')
-    ta = append(times,'SCALAR')
-    clip = {'name':clip_name,'extras':{'loop':False,'impactSeconds':impact},'samplers':[],'channels':[]}
-    for path, values, kind in [('rotation',rotations,'VEC4'),('translation',translations,'VEC3')]:
-        clip['channels'].append({'sampler':len(clip['samplers']),'target':{'node':root,'path':path}})
-        clip['samplers'].append({'input':ta,'output':append(values,kind),'interpolation':'LINEAR'})
-    d['animations'].append(clip)
-    assert np.isfinite(rotations).all() and np.isfinite(translations).all()
-    assert np.allclose(np.linalg.norm(rotations,axis=1),1)
-    assert np.all(np.diff(times)>0) and np.any(np.isclose(times,impact))
-    assert np.allclose(translations[[0,-1]],0)
+    if profiles is None:
+        profiles = [(clip_name, keys, {'loop':False,'impactSeconds':impact})]
+    clips = {}
+    for name, motion, metadata in profiles:
+        # Deduplicate in the actual storage precision (glTF FLOAT).
+        times = np.unique(np.r_[np.linspace(0,motion[-1][0],47),[k[0] for k in motion]].astype('<f4'))
+        angles, shifts = zip(*(sample(float(t),motion) for t in times))
+        angles, shifts = np.array(angles), np.array(shifts)
+        angles[[0,-1]] = [motion[0][1],motion[-1][1]]
+        shifts[[0,-1]] = [motion[0][2],motion[-1][2]]
+        rotations = Rotation.from_matrix(R.T @ Rotation.from_euler('xyz',angles,degrees=True).as_matrix() @ R).as_quat().astype('<f4')
+        translations = (shifts @ R).astype('<f4')
+        # Preserve identity endpoints exactly; prior action exports remain stable.
+        for i in (0,-1):
+            if not np.any(angles[i]):rotations[i] = [0,0,0,1]
+            if not np.any(shifts[i]):translations[i] = 0
+        ta = append(times,'SCALAR')
+        clip = {'name':name,'extras':metadata,'samplers':[],'channels':[]}
+        for path,values,kind in [('rotation',rotations,'VEC4'),('translation',translations,'VEC3')]:
+            clip['channels'].append({'sampler':len(clip['samplers']),'target':{'node':root,'path':path}})
+            clip['samplers'].append({'input':ta,'output':append(values,kind),'interpolation':'LINEAR'})
+        d['animations'].append(clip)
+        assert np.isfinite(rotations).all() and np.isfinite(translations).all()
+        assert np.allclose(np.linalg.norm(rotations,axis=1),1)
+        assert np.all(np.diff(times)>0)
+        if 'impactSeconds' in metadata:
+            assert np.any(np.isclose(times,metadata['impactSeconds']))
+            assert np.allclose(translations[[0,-1]],0)
+        # Preserve previous manifest key ordering and the clip event contract.
+        clips[name]={'seconds':motion[-1][0],**{k:v for k,v in metadata.items() if k!='loop'},'loop':metadata['loop']}
     out.mkdir(parents=True,exist_ok=True)
     target = out/f'{asset_key}-lod0.glb'
     target.write_bytes(encode(d,raw))
-    (out/'manifest.json').write_text(json.dumps({'version':version,'status':'unreviewed','sourceSha256':asset['sha256'],'path':str(target.relative_to(ROOT)),'sha256':hashlib.sha256(target.read_bytes()).hexdigest(),'clips':{clip_name:{'seconds':keys[-1][0],'impactSeconds':impact,'loop':False}},'contact':contact,'limitations':['shared-root motion only','visual and runtime validation pending']},indent=2)+'\n')
+    (out/'manifest.json').write_text(json.dumps({'version':version,'status':'unreviewed','sourceSha256':asset['sha256'],'path':str(target.relative_to(ROOT)),'sha256':hashlib.sha256(target.read_bytes()).hexdigest(),'clips':clips,'contact':contact,'limitations':['shared-root motion only','visual and runtime validation pending']},indent=2)+'\n')
 
 if __name__=='__main__':
     build()
