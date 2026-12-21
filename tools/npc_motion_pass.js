@@ -40,10 +40,11 @@ function createNpcPass(gl,assets,decodeTexture,props={}){
    const info=assets[key].lods[lod],url=info.url,r=await fetch(url);if(!r.ok)throw Error('Unable to load '+url);
    const g=NpcSkin.glb(await r.arrayBuffer()),{j,accessor,bytes}=g,rig=NpcSkin.rigOf(g),p=j.meshes[0].primitives[0],a=p.attributes,mat=j.materials[p.material],image=j.images[j.textures[mat.pbrMetallicRoughness.baseColorTexture.index].source];
    if(!cache.has(info.atlas))cache.set(info.atlas,decodeTexture(bytes(image.bufferView),image.mimeType,true));const texture=await cache.get(info.atlas);
-   const vao=gl.createVertexArray();gl.bindVertexArray(vao);const pos=accessor(a.POSITION);
-   attr('aPos',pos,3);attr('aNorm',accessor(a.NORMAL),3);attr('aUV',accessor(a.TEXCOORD_0),2);attr('aColor',accessor(a.COLOR_0),3);attr('aJoint',accessor(a.JOINTS_0),4,true);attr('aWeight',accessor(a.WEIGHTS_0),4);attr('aDelta',p.targets?.[0]?.POSITION!==undefined?accessor(p.targets[0].POSITION):new Float32Array(pos.length),3);
+   const vao=gl.createVertexArray();gl.bindVertexArray(vao);const pos=accessor(a.POSITION),uv=accessor(a.TEXCOORD_0),idx=accessor(p.indices),joints=accessor(a.JOINTS_0),weights=accessor(a.WEIGHTS_0);
+   const garment=assets[key].gender==='female'?NpcGrip.repairSleeves(pos,uv,idx,joints,weights,rig,assets[key].height):{joints,weights};
+   attr('aPos',pos,3);attr('aNorm',accessor(a.NORMAL),3);attr('aUV',accessor(a.TEXCOORD_0),2);attr('aColor',accessor(a.COLOR_0),3);attr('aJoint',garment.joints,4,true);attr('aWeight',garment.weights,4);attr('aDelta',p.targets?.[0]?.POSITION!==undefined?accessor(p.targets[0].POSITION):new Float32Array(pos.length),3);
    const grip=NpcGrip.morph(pos,accessor(a.NORMAL),accessor(a.TEXCOORD_0),assets[key].anchors);attr('aGripDelta',grip.delta,3);attr('aGripNormal',grip.normalDelta,3);attr('aGripSide',grip.sideMask,1);
-   const idx=accessor(p.indices);if(idx.length!==info.triangles*3)throw Error('Triangle count mismatch');
+   if(idx.length!==info.triangles*3)throw Error('Triangle count mismatch');
    const ib=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,idx,gl.STATIC_DRAW);
    gl.bindVertexArray(null);models.set(key+':'+lod,{vao,rig,texture,count:idx.length,type:idx instanceof Uint16Array?gl.UNSIGNED_SHORT:gl.UNSIGNED_INT,triangles:idx.length/3,cut:mat.alphaCutoff??0});
  }
