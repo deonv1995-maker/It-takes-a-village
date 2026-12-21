@@ -6,6 +6,7 @@ on:
       - 'tools/build_pilot_axe_action.py'
       - 'tools/build_pilot_hammer_action.py'
       - 'tools/build_pilot_shovel_action.py'
+      - 'tools/build_pilot_torch_action.py'
       - 'tools/test_pilot_tool_action.py'
       - 'tools/pilot_grip.py'
       - '.github/workflows/pilot-axe-review.yml'
@@ -35,6 +36,9 @@ jobs:
             builder: tools/build_pilot_shovel_action.py
             variant: woman
             output: art/character-pilot-actions/shovel/woman
+          - tool: torch
+            builder: tools/build_pilot_torch_action.py
+            output: art/character-pilot-actions/torch
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
