@@ -47,12 +47,22 @@ function createNpcPass(gl,assets,decodeTexture,props={}){
  }
  async function loadProp(key){
   const info=props[key],r=await fetch(info.url);if(!r.ok)throw Error('Unable to load '+info.url);
-  const g=NpcSkin.glb(await r.arrayBuffer()),{j,accessor,bytes}=g,p=j.meshes[0].primitives[0],a=p.attributes,mat=j.materials[p.material],im=j.images[j.textures[mat.pbrMetallicRoughness.baseColorTexture.index].source];
-  if(!cache.has(info.atlas))cache.set(info.atlas,decodeTexture(bytes(im.bufferView),im.mimeType,true));const texture=await cache.get(info.atlas);
-  const vao=gl.createVertexArray();gl.bindVertexArray(vao);const pos=accessor(a.POSITION),n=pos.length/3,weights=new Float32Array(n*4);for(let i=0;i<n;i++)weights[i*4]=1;
-  attr('aPos',pos,3);attr('aNorm',accessor(a.NORMAL),3);attr('aUV',accessor(a.TEXCOORD_0),2);attr('aColor',accessor(a.COLOR_0),3);attr('aJoint',new Uint16Array(n*4),4,true);attr('aWeight',weights,4);attr('aDelta',new Float32Array(pos.length),3);
-  const idx=accessor(p.indices),ib=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,idx,gl.STATIC_DRAW);gl.bindVertexArray(null);
-  propModels.set(key,{vao,texture,count:idx.length,type:idx instanceof Uint16Array?gl.UNSIGNED_SHORT:gl.UNSIGNED_INT,triangles:idx.length/3,cut:mat.alphaCutoff??0});
+  const g=NpcSkin.glb(await r.arrayBuffer()),{j,accessor,bytes}=g,parts=[];
+  // Equipment is a multi-material mesh. Each primitive has its own geometry,
+  // material and sampler; texture sharing is keyed by image bytes AND wrapping.
+  if(!j.meshes.length||j.meshes.length!==1)throw Error('Unsupported equipment mesh '+key);
+  for(const p of j.meshes[0].primitives){
+   const a=p.attributes,mat=j.materials[p.material],t=j.textures[mat.pbrMetallicRoughness.baseColorTexture.index],im=j.images[t.source],sampler=j.samplers[t.sampler],clamp=sampler.wrapS===33071,cacheKey=info.atlases[t.source]+':'+sampler.wrapS+':'+sampler.wrapT;
+   if(!cache.has(cacheKey))cache.set(cacheKey,decodeTexture(bytes(im.bufferView),im.mimeType,clamp));
+   const texture=await cache.get(cacheKey),vao=gl.createVertexArray();gl.bindVertexArray(vao);
+   const pos=accessor(a.POSITION),n=pos.length/3,weights=new Float32Array(n*4);for(let i=0;i<n;i++)weights[i*4]=1;
+   attr('aPos',pos,3);attr('aNorm',accessor(a.NORMAL),3);attr('aUV',accessor(a.TEXCOORD_0),2);attr('aColor',accessor(a.COLOR_0),3);attr('aJoint',new Uint16Array(n*4),4,true);attr('aWeight',weights,4);attr('aDelta',new Float32Array(pos.length),3);
+   const idx=accessor(p.indices),ib=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,idx,gl.STATIC_DRAW);gl.bindVertexArray(null);
+   parts.push({vao,texture,count:idx.length,type:idx instanceof Uint8Array?gl.UNSIGNED_BYTE:idx instanceof Uint16Array?gl.UNSIGNED_SHORT:gl.UNSIGNED_INT,triangles:idx.length/3,cut:mat.alphaCutoff??0});
+  }
+  const triangles=parts.reduce((sum,p)=>sum+p.triangles,0);
+  if(triangles!==info.triangles)throw Error('Incomplete equipment geometry '+key);
+  propModels.set(key,{parts,triangles});
  }
  async function loadAll(progress){let done=0,total=Object.keys(assets).length*2+Object.keys(props).length;for(const key of Object.keys(assets))for(let lod=0;lod<2;lod++){await load(key,lod);progress(++done,total);}for(const key of Object.keys(props)){await loadProp(key);progress(++done,total);}}
  const keys=Object.keys(assets);
@@ -86,9 +96,9 @@ function createNpcPass(gl,assets,decodeTexture,props={}){
   function drawProp(item,matrix,offset,angle){
    const m=propModels.get(item.key);if(!m)return;
    propJoints.set(matrix,0);gl.uniform1f(u.uActor,0);gl.uniformMatrix4fv(u['uJoints[0]'],false,propJoints);
-   gl.uniform1f(u.uMorph,0);gl.uniform3fv(u.uOffset,offset);gl.uniform1f(u.uYaw,angle);gl.uniform1f(u.uCut,m.cut);
-   gl.bindTexture(gl.TEXTURE_2D,m.texture);gl.bindVertexArray(m.vao);gl.drawElements(gl.TRIANGLES,m.count,m.type,0);
-   stats.props++;stats.draws++;stats.triangles+=m.triangles;
+   gl.uniform1f(u.uMorph,0);gl.uniform3fv(u.uOffset,offset);gl.uniform1f(u.uYaw,angle);
+   for(const p of m.parts){gl.uniform1f(u.uCut,p.cut);gl.bindTexture(gl.TEXTURE_2D,p.texture);gl.bindVertexArray(p.vao);gl.drawElements(gl.TRIANGLES,p.count,p.type,0);}
+   stats.props++;stats.draws+=m.parts.length;stats.triangles+=m.triangles;
   }
   if(itemLedger)for(const item of itemLedger.items.values())if(!item.held){
    const s=itemLedger.surface(item);if(Math.hypot(s.x-eye[0],s.z-eye[2])<45)drawProp(item,NpcItems.identity,[s.x,s.y+ground(s.x,s.z),s.z],s.yaw);
@@ -105,7 +115,12 @@ function createNpcPass(gl,assets,decodeTexture,props={}){
     const walkClock=clip==='wander'?a.walkTime:time+a.phase*m.rig.clips.walk.duration;
     overlay=NpcExpression.sample(a.expression,time,walkClock/m.rig.clips.walk.duration,walkWeight,clip==='wander'?a.speed/Math.max(.01,a.walkSpeed):1,clip==='wander'?a.turnIntent:0);
    }
-   if(activities)overlay=NpcBehavior.merge(overlay,NpcBehavior.overlay(a.activity,time));
+   if(activities){
+    // Don't layer casual arm gestures over intentional pickup/carry/hammer poses.
+    const action=a.activity?.action,w=a.activity?.weight||0;
+    if(overlay&&action&&action!=='rest')for(const name of Object.keys(overlay))if(/^(upperArm|forearm|hand)\./.test(name))overlay[name]=overlay[name].map(v=>v*(1-w));
+    overlay=NpcBehavior.merge(overlay,NpcBehavior.overlay(a.activity,time));
+   }
    if(clip==='wander'){
     const gait=Math.max(a.blend,.42*a.turnBlend);
     pose=gait<.001?NpcSkin.pose(m.rig,'idle',a.idleTime,null,overlay):
