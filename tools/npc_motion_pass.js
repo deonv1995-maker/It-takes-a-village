@@ -1,0 +1,63 @@
+// Isolated skinned actor pass for the existing static woodland test renderer.
+// The static renderer retains camera, terrain, controls and environment state.
+function createNpcPass(gl,assets,decodeTexture){
+ const VS=`#version 300 es
+ precision highp float; precision highp int;
+ in vec3 aPos; in vec3 aNorm; in vec2 aUV; in vec3 aColor;
+ in uvec4 aJoint; in vec4 aWeight; in vec3 aDelta;
+ uniform mat4 uVP; uniform mat4 uJoints[17]; uniform vec3 uOffset; uniform float uYaw; uniform float uMorph;
+ out vec3 vN; out vec2 vUV; out vec3 vC; out vec3 vP;
+ void main(){
+ mat4 skin=aWeight.x*uJoints[aJoint.x]+aWeight.y*uJoints[aJoint.y]+aWeight.z*uJoints[aJoint.z]+aWeight.w*uJoints[aJoint.w];
+ float s=sin(uYaw),c=cos(uYaw);mat3 rot=mat3(c,0.,-s,0.,1.,0.,s,0.,c);
+ vec3 p=rot*(skin*vec4(aPos+aDelta*uMorph,1.)).xyz+uOffset;
+ vN=normalize(rot*mat3(skin)*aNorm);vUV=aUV;vC=aColor;vP=p;gl_Position=uVP*vec4(p,1.);
+ }`;
+ const FS=`#version 300 es
+ precision highp float; in vec3 vN; in vec2 vUV; in vec3 vC; in vec3 vP;
+ uniform sampler2D uTex; uniform vec3 uEye; uniform float uCut; out vec4 frag;
+ void main(){vec4 tex=texture(uTex,vUV);if(tex.a<uCut)discard;
+ vec3 n=normalize(vN);if(!gl_FrontFacing)n=-n;
+ float lit=.52+.48*max(0.,dot(n,normalize(vec3(.45,.85,.34))));
+ vec3 color=tex.rgb*vC*lit;float fog=1.-exp(-pow(length(vP-uEye)/66.,1.65));
+ frag=vec4(mix(color,vec3(.62,.70,.65),fog*.91),1.);
+ }`;
+ function shader(type,source){const s=gl.createShader(type);gl.shaderSource(s,source);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s;}
+ const program=gl.createProgram();gl.attachShader(program,shader(gl.VERTEX_SHADER,VS));gl.attachShader(program,shader(gl.FRAGMENT_SHADER,FS));gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));
+ const attrs=Object.fromEntries(['aPos','aNorm','aUV','aColor','aJoint','aWeight','aDelta'].map(k=>[k,gl.getAttribLocation(program,k)]));
+ const u=Object.fromEntries(['uVP','uJoints[0]','uOffset','uYaw','uMorph','uTex','uEye','uCut'].map(k=>[k,gl.getUniformLocation(program,k)]));
+ const cache=new Map(),models=new Map();
+ function attr(name,data,n,integer=false){const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW);const loc=attrs[name];gl.enableVertexAttribArray(loc);if(integer)gl.vertexAttribIPointer(loc,n,data instanceof Uint8Array?gl.UNSIGNED_BYTE:gl.UNSIGNED_SHORT,0,0);else gl.vertexAttribPointer(loc,n,gl.FLOAT,false,0,0);}
+ async function load(key,lod){
+   const info=assets[key].lods[lod],url=info.url,r=await fetch(url);if(!r.ok)throw Error('Unable to load '+url);
+   const g=NpcSkin.glb(await r.arrayBuffer()),{j,accessor,bytes}=g,rig=NpcSkin.rigOf(g),p=j.meshes[0].primitives[0],a=p.attributes,mat=j.materials[p.material],image=j.images[j.textures[mat.pbrMetallicRoughness.baseColorTexture.index].source];
+   if(!cache.has(info.atlas))cache.set(info.atlas,decodeTexture(bytes(image.bufferView),image.mimeType,true));const texture=await cache.get(info.atlas);
+   const vao=gl.createVertexArray();gl.bindVertexArray(vao);const pos=accessor(a.POSITION);
+   attr('aPos',pos,3);attr('aNorm',accessor(a.NORMAL),3);attr('aUV',accessor(a.TEXCOORD_0),2);attr('aColor',accessor(a.COLOR_0),3);attr('aJoint',accessor(a.JOINTS_0),4,true);attr('aWeight',accessor(a.WEIGHTS_0),4);attr('aDelta',p.targets?.[0]?.POSITION!==undefined?accessor(p.targets[0].POSITION):new Float32Array(pos.length),3);
+   const idx=accessor(p.indices);if(idx.length!==info.triangles*3)throw Error('Triangle count mismatch');
+   const ib=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,idx,gl.STATIC_DRAW);
+   gl.bindVertexArray(null);models.set(key+':'+lod,{vao,rig,texture,count:idx.length,type:idx instanceof Uint16Array?gl.UNSIGNED_SHORT:gl.UNSIGNED_INT,triangles:idx.length/3,cut:mat.alphaCutoff??0});
+ }
+ async function loadAll(progress){let done=0,total=Object.keys(assets).length*2;for(const key of Object.keys(assets))for(let lod=0;lod<2;lod++){await load(key,lod);progress(++done,total);}}
+ const keys=Object.keys(assets);
+ function layout(count,selected){const arr=[];if(selected){return [{key:selected,x:0,z:5,yaw:0,phase:0}];}
+   for(let i=0;i<count;i++){const row=Math.floor(i/6),col=i%6;arr.push({key:keys[i%keys.length],x:(col-2.5)*2.05,z:6-row*2.7,yaw:((i%3)-1)*.24,phase:(i%4)*.25});}return arr;
+ }
+ function draw({actors,eye,vp,time,clip,lodMode,ground,yaw,previousProgram}){
+  const stats={actors:0,near:0,far:0,triangles:0,draws:0,poses:0};const poses=new Map();
+  gl.useProgram(program);gl.activeTexture(gl.TEXTURE0);gl.uniform1i(u.uTex,0);gl.uniformMatrix4fv(u.uVP,false,vp);gl.uniform3fv(u.uEye,eye);
+  for(const a of actors){
+   const dx=a.x-eye[0],dz=a.z-eye[2],dist=Math.hypot(dx,dz),facing=(dx*Math.sin(yaw)-dz*Math.cos(yaw))/Math.max(.01,dist);
+   if(dist>45||(dist>6&&facing<-.28))continue;
+   const lod=lodMode==='near'?0:lodMode==='far'?1:dist<12?0:1,m=models.get(a.key+':'+lod);if(!m)continue;
+   // A given mesh/clip/phase is evaluated once per frame, not per duplicate.
+   const id=a.key+':'+lod+':'+a.phase;let pose=poses.get(id);if(!pose){pose=NpcSkin.pose(m.rig,clip, time+a.phase*m.rig.clips[clip].duration);poses.set(id,pose);stats.poses++;}
+   gl.uniformMatrix4fv(u['uJoints[0]'],false,pose.matrices);gl.uniform1f(u.uMorph,pose.morph);
+   gl.uniform3fv(u.uOffset,[a.x,ground(a.x,a.z),a.z]);gl.uniform1f(u.uYaw,a.yaw);gl.uniform1f(u.uCut,m.cut);
+   gl.bindTexture(gl.TEXTURE_2D,m.texture);gl.bindVertexArray(m.vao);gl.drawElements(gl.TRIANGLES,m.count,m.type,0);
+   stats.actors++;stats[lod?'far':'near']++;stats.triangles+=m.triangles;stats.draws++;
+  }
+  gl.bindVertexArray(null);gl.useProgram(previousProgram);return stats;
+ }
+ return {loadAll,layout,draw,models,textureCount:()=>cache.size};
+}
