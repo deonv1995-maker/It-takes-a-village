@@ -1,8 +1,8 @@
 {
-  "version":"11E.7b-candidate",
+  "version":"11E.7b1-candidate",
   "assets":{
-    "woodcutter":{"hairstyle":"swept","jaw":1.10,"nose":0.006,"cheeks":0.004,"chest":0.035,"waist":-0.035,"hip":0.01,"beard":0.70},
-    "blacksmith":{"hairstyle":"bald","jaw":1.16,"nose":0.001,"cheeks":0.006,"chest":0.075,"waist":0.05,"hip":0.035,"beard":0.83},
+    "woodcutter":{"hairstyle":"swept","jaw":1.10,"nose":0.006,"cheeks":0.004,"chest":0.035,"waist":-0.035,"hip":0.01,"beard":0.12},
+    "blacksmith":{"hairstyle":"bald","jaw":1.16,"nose":0.001,"cheeks":0.006,"chest":0.075,"waist":0.05,"hip":0.035,"beard":0.16},
     "fisher":{"hairstyle":"cap","jaw":0.91,"nose":0.009,"cheeks":-0.003,"chest":-0.045,"waist":-0.04,"hip":-0.025,"beard":0.10},
     "farmer-woman":{"hairstyle":"coiled","jaw":1.06,"nose":0.004,"cheeks":0.004,"chest":0.025,"waist":0.04,"hip":0.065,"beard":0},
     "herbalist":{"hairstyle":"short-braid","jaw":0.91,"nose":0.007,"cheeks":-0.004,"chest":-0.045,"waist":-0.035,"hip":-0.035,"beard":0},
