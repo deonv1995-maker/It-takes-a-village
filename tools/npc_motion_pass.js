@@ -67,23 +67,30 @@ function createNpcPass(gl,assets,decodeTexture){
    if(key.startsWith('elder'))return index%2?'grey':'silver';
    return adultVariation[(index%keys.length+Math.floor(index/keys.length)*2+Math.floor(index/keys.length/3))%adultVariation.length];
  }
- function layout(count,selected){const arr=[];if(selected){return [{key:selected,x:0,z:5,yaw:0,phase:0,hair:hairFor(selected,0)}];}
-   for(let i=0;i<count;i++){const row=Math.floor(i/6),col=i%6;arr.push({key:keys[i%keys.length],x:(col-2.5)*2.05,z:6-row*2.7,yaw:((i%3)-1)*.24,phase:(i%4)*.25,hair:hairFor(keys[i%keys.length],i)});}return arr;
+ function layout(count,selected){const arr=[];if(selected){return [{key:selected,x:0,z:5,yaw:0,phase:0,hair:hairFor(selected,0),expression:NpcExpression.style(selected,0)}];}
+   for(let i=0;i<count;i++){const row=Math.floor(i/6),col=i%6;arr.push({key:keys[i%keys.length],x:(col-2.5)*2.05,z:6-row*2.7,yaw:((i%3)-1)*.24,phase:(i%4)*.25,hair:hairFor(keys[i%keys.length],i),expression:NpcExpression.style(keys[i%keys.length],i)});}return arr;
  }
- function draw({actors,eye,vp,time,clip,lodMode,ground,yaw,previousProgram,hairOverride='auto'}){
+ function draw({actors,eye,vp,time,clip,lodMode,ground,yaw,previousProgram,hairOverride='auto',natural=true}){
   const stats={actors:0,near:0,far:0,triangles:0,draws:0,poses:0};const poses=new Map();
   gl.useProgram(program);gl.activeTexture(gl.TEXTURE0);gl.uniform1i(u.uTex,0);gl.uniformMatrix4fv(u.uVP,false,vp);gl.uniform3fv(u.uEye,eye);
   for(const a of actors){
    const dx=a.x-eye[0],dz=a.z-eye[2],dist=Math.hypot(dx,dz),facing=(dx*Math.sin(yaw)-dz*Math.cos(yaw))/Math.max(.01,dist);
    if(dist>45||(dist>6&&facing<-.28))continue;
    const lod=lodMode==='near'?0:lodMode==='far'?1:dist<12?0:1,m=models.get(a.key+':'+lod);if(!m)continue;
-   // A given mesh/clip/phase is evaluated once per frame, not per duplicate.
-   let pose;
+   // Variation is a small additive layer on the upper body; no extra
+   // draw, mesh, animation clip, or modification of the planted-leg goals.
+   let pose,overlay=null;
+   if(natural){
+    const walkWeight=clip==='wander'?a.blend:clip==='walk'?1:0;
+    const walkClock=clip==='wander'?a.walkTime:time+a.phase*m.rig.clips.walk.duration;
+    overlay=NpcExpression.sample(a.expression,time,walkClock/m.rig.clips.walk.duration,walkWeight,clip==='wander'?a.speed/Math.max(.01,a.walkSpeed):1);
+   }
    if(clip==='wander'){
-    pose=a.blend<.001?NpcSkin.pose(m.rig,'idle',a.idleTime):
-      NpcSkin.pose(m.rig,'walk',a.walkTime,{clip:'idle',time:a.idleTime,weight:1-a.blend});stats.poses++;
+    pose=a.blend<.001?NpcSkin.pose(m.rig,'idle',a.idleTime,null,overlay):
+      NpcSkin.pose(m.rig,'walk',a.walkTime,{clip:'idle',time:a.idleTime,weight:1-a.blend},overlay);stats.poses++;
    }else{
-    const id=a.key+':'+lod+':'+a.phase;pose=poses.get(id);if(!pose){pose=NpcSkin.pose(m.rig,clip,time+a.phase*m.rig.clips[clip].duration);poses.set(id,pose);stats.poses++;}
+    const id=a.key+':'+lod+':'+a.phase;
+    pose=natural?null:poses.get(id);if(!pose){pose=NpcSkin.pose(m.rig,clip,time+a.phase*m.rig.clips[clip].duration,null,overlay);if(!natural)poses.set(id,pose);stats.poses++;}
    }
    gl.uniformMatrix4fv(u['uJoints[0]'],false,pose.matrices);gl.uniform1f(u.uMorph,pose.morph);
    gl.uniform3fv(u.uOffset,[a.x,ground(a.x,a.z),a.z]);gl.uniform1f(u.uYaw,a.yaw);gl.uniform1f(u.uCut,m.cut);gl.uniform3fv(u.uHair,hairPalette[hairOverride]||hairPalette[a.hair]);
