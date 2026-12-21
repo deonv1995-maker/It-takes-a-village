@@ -3,6 +3,8 @@ import json,re,hashlib,shutil,sys,math
 from html import escape
 from pathlib import Path
 from build_animation import ROOT,read_glb
+from build_npc_ages import Shape
+import numpy as np
 from pilot_gait import walk_parameters
 from types import SimpleNamespace
 PACKS=[('art/npc-individuality','character-individuality'),('art/npc-ages','character-ages')]
@@ -15,6 +17,24 @@ def build(dist):
     # Use the same built terrain, environment and input code as the existing
     # studio, not a duplicate walk/controller implementation.
     assets={}
+    masters=json.loads((ROOT/'art/character-pilot/manifest.json').read_text())['assets']
+    landmarks=json.loads((ROOT/'art/npc-behavior/grip-landmarks.json').read_text())
+    profiles=json.loads((ROOT/'art/npc-ages/recipes.json').read_text())['profiles']
+    def hand_landmarks(v):
+        out={name:v['anchors'][name] for name in ('palm.L','palm.R','wrist.L','wrist.R')}
+        master=masters[v['master']]
+        if v.get('age'):
+            shape=Shape(master,profiles[v['age']],v['height'],v['age'])
+            transform=lambda p:shape(np.array([p]))[0]
+        else:transform=lambda p:np.array(p)*np.array(v['scale'])
+        for name,p in landmarks[v['master']].items():
+            if not name.startswith('finger.'):continue
+            q=transform(p);side=name.split('.')[1];palm=np.array(out['palm.'+side]);h=v['height']
+            # Same rest-hand pre-curl as the relaxed NPC asset.
+            u=np.clip((palm[1]-q[1])/(h*.052),0,1)
+            q[0]=palm[0]+(q[0]-palm[0])*(1-.14*u*u);q[1]+=h*.007*u*u;q[2]+=h*.018*u*u
+            out[name]=q.tolist()
+        return out
     relaxed=json.loads((ROOT/'art/npc-relaxed/manifest.json').read_text())['assets']
     for pack,route in PACKS:
         m=json.loads((ROOT/pack/'manifest.json').read_text())
@@ -37,7 +57,7 @@ def build(dist):
             age=v.get('age');step=1
             if age:step=json.loads((ROOT/pack/'recipes.json').read_text())['profiles'][age]['step']
             speed=2*stride['stride']*step/(stride['stance']*duration)
-            assets[k]={'label':v['label'],'height':v['height'],'lods':lods,'walkDuration':duration,'walkSpeed':speed,'anchors':{name:v['anchors'][name] for name in ('palm.L','palm.R')}}
+            assets[k]={'label':v['label'],'height':v['height'],'lods':lods,'walkDuration':duration,'walkSpeed':speed,'anchors':hand_landmarks(v)}
     # A level demonstration yard surrounded by the existing forest and two
     # authentic cottages. Character placements remain non-solid exhibits.
     cottage=json.loads((ROOT/'art/architecture/manifest.json').read_text())['buildings']['cottage']
@@ -67,7 +87,7 @@ def build(dist):
         for im in d['images']:
             view=d['bufferViews'][im['bufferView']];off=view.get('byteOffset',0)
             atlases.append(hashlib.sha256(b[off:off+view['byteLength']]).hexdigest())
-        props[key]={'url':'../equipment-models/'+src.name,'triangles':model['triangles'],'bounds':a['bounds'],'grip':a.get('grip'),'atlases':atlases,'carry': 'one-hand' if key=='berries' else 'two-hand'}
+        props[key]={'url':'../equipment-models/'+src.name,'triangles':model['triangles'],'bounds':a['bounds'],'grip':a.get('grip'),'atlases':atlases,'carry': 'one-hand' if key=='berries' else 'two-hand','gripRadius':.018 if key=='hammer' else .0}
     # A pair of shared delivery benches, each with individually assigned
     # resource positions. Each station's finite item shuttles between
     # its source surface and its dedicated delivery surface.
@@ -81,13 +101,13 @@ def build(dist):
         if key:
             item_info(key);kind='tool' if equipment[key]['kind']=='handheld' else 'resource'
             near=.22 if kind=='tool' else .58
-            station.update(item=key,itemKind=kind,source={'x':x+math.sin(yaw)*near,'z':z+math.cos(yaw)*near,'y':station['propHeight'],'yaw':yaw+math.pi,'goalX':station['goalX'],'goalZ':station['goalZ'],'goalYaw':station['goalYaw']})
+            station.update(item=key,itemKind=kind,carry=props[key]['carry'],source={'x':x+math.sin(yaw)*near,'z':z+math.cos(yaw)*near,'y':station['propHeight'],'yaw':yaw+math.pi,'goalX':station['goalX'],'goalZ':station['goalZ'],'goalYaw':station['goalYaw']})
             if kind=='resource':
                 side=0 if x<0 else 1;dx,dz,dyaw=depot[side];slot=resource_index[side];zdelta=(slot-1)*.93;resource_index[side]+=1
                 station['delivery']={'x':dx+math.sin(dyaw)*.58,'z':dz+zdelta,'y':.96,'yaw':dyaw+math.pi,'goalX':dx+math.sin(dyaw)*1.06,'goalZ':dz+zdelta,'goalYaw':dyaw+math.pi}
     scene['activities']=cfg;scene['props']=props
     page=re.sub(r'(<script id="scene-data" type="application/json">).*?(</script>)',lambda m:m[1]+json.dumps(scene,separators=(',',':'))+m[2],base,count=1,flags=re.S)
-    for a,b in [('It Takes a Village — Woodland Test','It Takes a Village — Animated NPC Yard'),('Woodland Testing Ground','Animated NPC Yard'),('Forest benchmark · Alpha 03','NPC motion benchmark · Alpha 11E.15a'),('Walkable woodland test','Animated villager motion test'),('Preparing the woodland','Preparing the NPC yard'),('../previews/oak-lod0.jpg','../character-ages/previews/lineup.jpg'),('Actual oak model used in this test','Actual character lineup'),('Loading reusable environment assets. The first load may take a moment.','Loading the actual rigged characters and environment. The first load may take a moment.'),('>Tree Studio</a>','>Asset Studio</a>')]:
+    for a,b in [('It Takes a Village — Woodland Test','It Takes a Village — Animated NPC Yard'),('Woodland Testing Ground','Animated NPC Yard'),('Forest benchmark · Alpha 03','NPC motion benchmark · Alpha 11E.15b'),('Walkable woodland test','Animated villager motion test'),('Preparing the woodland','Preparing the NPC yard'),('../previews/oak-lod0.jpg','../character-ages/previews/lineup.jpg'),('Actual oak model used in this test','Actual character lineup'),('Loading reusable environment assets. The first load may take a moment.','Loading the actual rigged characters and environment. The first load may take a moment.'),('>Tree Studio</a>','>Asset Studio</a>')]:
         page=page.replace(a,b)
     page=replace_once(page,'</style>','''#setting{max-width:260px;max-height:55dvh;overflow:auto}#setting summary{cursor:pointer;font-size:14px;padding:8px 0;color:#e4e8d7}#setting .row{display:flex;gap:6px}#setting .row select{min-width:0;flex:1}#setting label{font-size:13px;margin:4px 0}#setting select{min-height:42px}#setting .sub{font-size:12px;color:#c6d6c0;margin:5px 0}#stock-rows .stock-row{display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-bottom:1px solid #ffffff22;font-size:14px}#hud{max-width:46vw}@media(orientation:landscape) and (max-height:650px){#hud{left:auto;right:12px;top:76px;font-size:11px;line-height:1.24;max-height:27dvh;overflow:auto}#setting{max-height:65dvh}}#controls{align-items:end}@media(max-height:650px){#setting{max-height:51dvh;padding:8px}#hud{font-size:12px}}@media(max-width:430px){#setting{width:205px}#move{width:106px;height:106px;margin:0 0 8px}}#overlay .loader{flex-shrink:0}</style>''')
     # Keep original woodland controls accessible but collapsed by default.
@@ -96,7 +116,7 @@ def build(dist):
     opts=''.join(f'<option value="{escape(k)}">{escape(v["label"])}</option>' for k,v in assets.items())
     new=f'''<details id="stock-panel"><summary id="stock-summary">Village storage · 0 / {cfg['storage']['capacity']}</summary><div id="stock-rows" aria-live="off"></div><p class="sub">Source supplies are finite.</p><button id="stock-reset" type="button">Restart production</button></details><label for="npc-focus">Inspect character</label><select id="npc-focus"><option value="">All villagers</option>{opts}</select><label for="npc-count">Population</label><select id="npc-count"><option value="1">1</option><option value="6">6</option><option value="11" selected>11 · unique</option><option value="22">22</option><option value="44">44 · stress test</option></select><div class="row"><select aria-label="Animation" id="npc-clip"><option value="routine">Daily activities</option><option value="wander">Wander</option><option value="turn">Turn drill</option><option value="walk">Walk in place</option><option value="idle">Idle</option></select><select aria-label="Model detail" id="npc-lod"><option value="auto">Auto LOD</option><option value="near">Near LOD</option><option value="far">Far LOD</option></select></div><label for="npc-hair">Hair colour</label><select id="npc-hair"><option value="auto">Natural variation</option><option value="black">Black</option><option value="darkBrown">Dark brown</option><option value="chestnut">Chestnut</option><option value="auburn">Auburn / red</option><option value="blonde">Golden blonde</option><option value="ashBlonde">Ash blonde</option><option value="grey">Grey</option><option value="silver">Silver</option></select><label style="display:flex;align-items:center;gap:7px"><input type="checkbox" id="npc-natural" checked> Natural gestures</label><button id="npc-pause" style="width:100%;margin-top:6px">Pause motion</button><p class="sub">Daily activities or animation tests · drag to look</p><details><summary>Environment load</summary>{original}</details>'''
     page=page[:start]+new+page[end:]
-    page=replace_once(page,'<script>\n\'use strict\';','<script src="npc_skinning.js"></script><script src="npc_locomotion.js"></script><script src="npc_expression.js"></script><script src="npc_items.js"></script><script src="npc_economy.js"></script><script src="npc_contact.js"></script><script src="npc_behavior.js"></script><script src="npc_motion_pass.js"></script><script>\n\'use strict\';')
+    page=replace_once(page,'<script>\n\'use strict\';','<script src="npc_skinning.js"></script><script src="npc_locomotion.js"></script><script src="npc_expression.js"></script><script src="npc_grip.js"></script><script src="npc_items.js"></script><script src="npc_economy.js"></script><script src="npc_contact.js"></script><script src="npc_behavior.js"></script><script src="npc_motion_pass.js"></script><script>\n\'use strict\';')
     # Existing render context and texture loader are used; static controls and
     # render pipeline do not change outside this generated route.
     page=replace_once(page,'coverDensity=1800,density=160,px=pathX(SCENE.spawnZ??32)','coverDensity=700,density=80,px=SCENE.spawnX??pathX(SCENE.spawnZ??32)')
@@ -129,12 +149,12 @@ triangles+=npcStats.triangles;draws+=npcStats.draws;
 if(now-hudTick>350){updateStockPanel();hud.innerHTML=""")
     page=replace_once(page,"+' FPS</strong><br>'+visible", "+' FPS</strong><br>'+npcStats.actors+' / '+npcActors.length+' villagers submitted<br>'+npcStats.near+' near · '+npcStats.far+' far<br>'+Math.round(npcStats.triangles/1000)+'k NPC triangles<br>'+npcStats.draws+' NPC draws<br>'+(npcClip==='routine'?routineHUD():'')+visible")
     page=replace_once(page,"groundTexture=await loadGroundMaterials();document.getElementById('bar').style.width='100%';","groundTexture=await loadGroundMaterials();document.getElementById('loading').textContent='Loading rigged villagers…';await npc.loadAll((done,total)=>{document.getElementById('bar').style.width=(done/total*100)+'%'});document.getElementById('bar').style.width='100%';")
-    for name in ('npc_skinning.js','npc_locomotion.js','npc_expression.js','npc_items.js','npc_economy.js','npc_contact.js','npc_behavior.js','npc_motion_pass.js'):shutil.copy2(ROOT/'tools'/name,out/name)
+    for name in ('npc_skinning.js','npc_locomotion.js','npc_expression.js','npc_grip.js','npc_items.js','npc_economy.js','npc_contact.js','npc_behavior.js','npc_motion_pass.js'):shutil.copy2(ROOT/'tools'/name,out/name)
     (out/'index.html').write_text(page)
     if (dist/'index.html').exists():
-        home=dist/'index.html';s=home.read_text().replace('Animated NPC Yard 11E.15</a>','Animated NPC Yard 11E.15a</a>').replace('Animated NPC Yard 11E.14a</a>','Animated NPC Yard 11E.15a</a>').replace('Animated NPC Yard 11E.14</a>','Animated NPC Yard 11E.15a</a>').replace('Animated NPC Yard 11E.8</a>','Animated NPC Yard 11E.15a</a>').replace('Animated NPC Yard 11E.8a</a>','Animated NPC Yard 11E.15a</a>').replace('Animated NPC Yard 11E.9</a>','Animated NPC Yard 11E.15a</a>').replace('Animated NPC Yard 11E.10</a>','Animated NPC Yard 11E.15a</a>').replace('Animated NPC Yard 11E.11</a>','Animated NPC Yard 11E.15a</a>').replace('Animated NPC Yard 11E.12</a>','Animated NPC Yard 11E.15a</a>').replace('Animated NPC Yard 11E.13</a>','Animated NPC Yard 11E.15a</a>')
+        home=dist/'index.html';s=home.read_text().replace('Animated NPC Yard 11E.15a</a>','Animated NPC Yard 11E.15b</a>').replace('Animated NPC Yard 11E.15</a>','Animated NPC Yard 11E.15b</a>').replace('Animated NPC Yard 11E.14a</a>','Animated NPC Yard 11E.15b</a>').replace('Animated NPC Yard 11E.14</a>','Animated NPC Yard 11E.15b</a>').replace('Animated NPC Yard 11E.8</a>','Animated NPC Yard 11E.15b</a>').replace('Animated NPC Yard 11E.8a</a>','Animated NPC Yard 11E.15b</a>').replace('Animated NPC Yard 11E.9</a>','Animated NPC Yard 11E.15b</a>').replace('Animated NPC Yard 11E.10</a>','Animated NPC Yard 11E.15b</a>').replace('Animated NPC Yard 11E.11</a>','Animated NPC Yard 11E.15b</a>').replace('Animated NPC Yard 11E.12</a>','Animated NPC Yard 11E.15b</a>').replace('Animated NPC Yard 11E.13</a>','Animated NPC Yard 11E.15b</a>')
         if 'href="npc-motion/"' not in s:
-            s=replace_once(s,'<nav class="studio-nav" aria-label="Asset studios">','<nav class="studio-nav" aria-label="Asset studios"><a href="npc-motion/">Animated NPC Yard 11E.15a</a>')
+            s=replace_once(s,'<nav class="studio-nav" aria-label="Asset studios">','<nav class="studio-nav" aria-label="Asset studios"><a href="npc-motion/">Animated NPC Yard 11E.15b</a>')
         home.write_text(s)
     return assets
 if __name__=='__main__':print('NPC motion assets',len(build(Path(sys.argv[1]))))
