@@ -1,0 +1,205 @@
+{
+  "hen": {
+    "label": "Brown hen",
+    "species": "chicken",
+    "variant": "hen",
+    "scale": 0.88,
+    "housing": "chicken-coop",
+    "description": "Warm brown feathered hen, low comb, compact folded wings and three forward toes.",
+    "kind": "livestock",
+    "height": 0.5041
+  },
+  "rooster": {
+    "label": "Rooster",
+    "species": "chicken",
+    "variant": "rooster",
+    "housing": "chicken-coop",
+    "description": "Rust-red hackles, tall serrated comb, paired wattles and sweeping dark green tail feathers.",
+    "kind": "livestock",
+    "height": 0.6682
+  },
+  "pig-sow": {
+    "label": "Farm sow",
+    "species": "pig",
+    "variant": "sow",
+    "scale": 0.94,
+    "housing": "pigsty",
+    "description": "Rounded domestic pig with muted pink skin, floppy ears, broad rooting snout and curled tail.",
+    "kind": "livestock",
+    "height": 0.8166
+  },
+  "pig-boar": {
+    "label": "Farm boar",
+    "species": "pig",
+    "variant": "boar",
+    "scale": 1.04,
+    "housing": "pigsty",
+    "description": "Heavy male domestic pig with darker markings, broad shoulders and a curled tail.",
+    "kind": "livestock",
+    "height": 0.9035
+  },
+  "cow": {
+    "label": "Dairy cow",
+    "species": "cattle",
+    "variant": "cow",
+    "housing": "cowshed",
+    "description": "Chestnut-and-cream markings, broad muzzle, short horns and a small udder.",
+    "kind": "livestock",
+    "height": 1.6341
+  },
+  "bull": {
+    "label": "Bull",
+    "species": "cattle",
+    "variant": "bull",
+    "scale": 1.04,
+    "housing": "cowshed",
+    "description": "Dark brown bull with heavier forequarters, more prominent horns and a deep dewlap.",
+    "kind": "livestock",
+    "height": 1.7252
+  },
+  "ewe": {
+    "label": "Wool sheep",
+    "species": "sheep",
+    "variant": "ewe",
+    "housing": "sheepfold",
+    "description": "Cream fleece, rounded locks, slender dark legs and a soft drooping tail.",
+    "kind": "livestock",
+    "height": 1.0198
+  },
+  "ram": {
+    "label": "Ram",
+    "species": "sheep",
+    "variant": "ram",
+    "scale": 1.07,
+    "housing": "sheepfold",
+    "description": "Wool-coated male with a broad head and paired curling horns.",
+    "kind": "livestock",
+    "height": 1.157
+  },
+  "goat": {
+    "label": "Farm goat",
+    "species": "goat",
+    "variant": "adult",
+    "housing": "sheepfold",
+    "description": "Lean tan goat with a dark dorsal stripe, beard, swept horns and an upright tail.",
+    "kind": "livestock",
+    "height": 1.3455
+  },
+  "horse": {
+    "label": "Bay horse",
+    "species": "horse",
+    "variant": "adult",
+    "housing": "stable",
+    "description": "Bay coat, graceful arched neck, dark mane, long tail and four single hooves.",
+    "kind": "livestock",
+    "height": 2.0431
+  },
+  "donkey": {
+    "label": "Grey donkey",
+    "species": "donkey",
+    "variant": "adult",
+    "scale": 0.72,
+    "housing": "stable",
+    "description": "Grey body, pale muzzle, tall ears, short upright mane and tufted tail.",
+    "kind": "livestock",
+    "height": 1.5862
+  },
+  "red-deer-stag": {
+    "label": "Red deer \u2014 stag",
+    "species": "red-deer",
+    "variant": "stag",
+    "habitats": [
+      "woodland-edge",
+      "river-meadow"
+    ],
+    "description": "Tall stag, branching antlers, tapering legs, warm russet coat and pale rump.",
+    "kind": "wildlife",
+    "height": 2.0812
+  },
+  "red-deer-doe": {
+    "label": "Red deer \u2014 doe",
+    "species": "red-deer",
+    "variant": "doe",
+    "scale": 0.9,
+    "habitats": [
+      "woodland-edge",
+      "river-meadow"
+    ],
+    "description": "Antlerless deer with a slender neck, rounded haunches and softer tawny coat.",
+    "kind": "wildlife",
+    "height": 1.479
+  },
+  "brown-hare": {
+    "label": "Brown hare",
+    "species": "brown-hare",
+    "variant": "adult",
+    "habitats": [
+      "meadow",
+      "woodland-floor"
+    ],
+    "description": "Long, swept ears, folded powerful hind legs and mottled brown fur.",
+    "kind": "wildlife",
+    "height": 0.7732
+  },
+  "european-rabbit": {
+    "label": "European rabbit",
+    "species": "european-rabbit",
+    "variant": "adult",
+    "scale": 0.7,
+    "habitats": [
+      "meadow",
+      "woodland-edge"
+    ],
+    "description": "Compact grey-brown rabbit with rounded shorter ears, folded hind legs and a soft pale tail.",
+    "kind": "wildlife",
+    "height": 0.4343
+  },
+  "red-fox": {
+    "label": "Red fox",
+    "species": "red-fox",
+    "variant": "adult",
+    "habitats": [
+      "woodland-edge",
+      "scrub"
+    ],
+    "description": "Pointed muzzle, dark stocking feet, cream underside and a broad white-tipped tail.",
+    "kind": "wildlife",
+    "height": 0.8173
+  },
+  "grey-wolf": {
+    "label": "Grey wolf",
+    "species": "grey-wolf",
+    "variant": "adult",
+    "habitats": [
+      "deep-woodland",
+      "upland"
+    ],
+    "description": "Broad chest, long muzzle, upright ears and a tapered grey tail.",
+    "kind": "wildlife",
+    "height": 1.122
+  },
+  "wild-boar": {
+    "label": "Wild boar",
+    "species": "wild-boar",
+    "variant": "adult",
+    "habitats": [
+      "deep-woodland",
+      "woodland-floor"
+    ],
+    "description": "Heavy shoulders, dark bristled back, cloven hooves, broad snout and curved tusks.",
+    "kind": "wildlife",
+    "height": 1.0328
+  },
+  "badger": {
+    "label": "Badger",
+    "species": "badger",
+    "variant": "adult",
+    "habitats": [
+      "woodland-floor",
+      "scrub"
+    ],
+    "description": "Low stocky silhouette, dark digging feet, pale head and characteristic dark facial stripes.",
+    "kind": "wildlife",
+    "height": 0.4818
+  }
+}

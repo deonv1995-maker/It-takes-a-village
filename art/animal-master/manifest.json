@@ -1,0 +1,1192 @@
+{
+  "version": "11F.6",
+  "assets": {
+    "hen": {
+      "label": "Brown hen",
+      "species": "chicken",
+      "variant": "hen",
+      "scale": 0.88,
+      "housing": "chicken-coop",
+      "description": "Textured CC0 static candidate. ",
+      "kind": "livestock",
+      "width": 0.20337235927581787,
+      "depth": 0.456500843167305,
+      "height": 0.504193958331598,
+      "bounds": {
+        "min": [
+          -0.10179153829813004,
+          -9.393363143317401e-05,
+          -0.2284286916255951
+        ],
+        "max": [
+          0.10158082097768784,
+          0.5041000247001648,
+          0.2280721515417099
+        ]
+      },
+      "colliders": [],
+      "floorHeight": 0,
+      "anchors": {},
+      "model": {
+        "path": "art/animal-master/models/hen-lod0.glb",
+        "triangles": 5998,
+        "vertices": 6001,
+        "bytes": 349868,
+        "sha256": "25abac663d5b4c492ad187718809eeb558ae2bd6203a9b26043174150750f7b3",
+        "lod": 0
+      },
+      "lods": [
+        {
+          "path": "art/animal-master/models/hen-lod0.glb",
+          "triangles": 5998,
+          "vertices": 6001,
+          "bytes": 349868,
+          "sha256": "25abac663d5b4c492ad187718809eeb558ae2bd6203a9b26043174150750f7b3",
+          "lod": 0
+        },
+        {
+          "path": "art/animal-master/models/hen-lod1.glb",
+          "triangles": 2000,
+          "vertices": 2411,
+          "bytes": 167916,
+          "sha256": "902e7ffca60a24cb178aa156b2107efdde50346ea69e776e6ae95b31a7929b48",
+          "lod": 1
+        }
+      ],
+      "source": {
+        "provider": "Mint",
+        "license": "CC0-1.0",
+        "url": "https://mint.gg/free-3d-models/brown-hen",
+        "filename": "brown-hen.glb",
+        "sha256": "b96a6402aa7fa3b53598f6a2b01c2765d3aa63ef9cfe19e89e101b3f75796330",
+        "triangles": 19944,
+        "note": ""
+      }
+    },
+    "rooster": {
+      "label": "Rooster",
+      "species": "chicken",
+      "variant": "rooster",
+      "housing": "chicken-coop",
+      "description": "Textured CC0 static candidate. ",
+      "kind": "livestock",
+      "width": 0.2370879203081131,
+      "depth": 0.5428411662578583,
+      "height": 0.6684870726676309,
+      "bounds": {
+        "min": [
+          -0.11853740364313126,
+          -8.85135741555132e-05,
+          -0.27122658491134644
+        ],
+        "max": [
+          0.11855051666498184,
+          0.6683985590934753,
+          0.27161458134651184
+        ]
+      },
+      "colliders": [],
+      "floorHeight": 0,
+      "anchors": {},
+      "model": {
+        "path": "art/animal-master/models/rooster-lod0.glb",
+        "triangles": 6999,
+        "vertices": 8070,
+        "bytes": 470164,
+        "sha256": "6a61705d06da98282d71a1651b5742a36ceccfde2a9d0fdab4b88caffd06df53",
+        "lod": 0
+      },
+      "lods": [
+        {
+          "path": "art/animal-master/models/rooster-lod0.glb",
+          "triangles": 6999,
+          "vertices": 8070,
+          "bytes": 470164,
+          "sha256": "6a61705d06da98282d71a1651b5742a36ceccfde2a9d0fdab4b88caffd06df53",
+          "lod": 0
+        },
+        {
+          "path": "art/animal-master/models/rooster-lod1.glb",
+          "triangles": 2399,
+          "vertices": 3100,
+          "bytes": 223880,
+          "sha256": "56fc4a3122df4bc106b89a9dfe0fe4b7896a1bb44df7a0486c47387a8d97db65",
+          "lod": 1
+        }
+      ],
+      "source": {
+        "provider": "Mint",
+        "license": "CC0-1.0",
+        "url": "https://mint.gg/free-3d-models/rooster",
+        "filename": "rooster.glb",
+        "sha256": "6df03edf1e414b51536cfd1876d63e76ef6b92093cbd17f2b77af8b0d3dc111a",
+        "triangles": 19992,
+        "note": ""
+      }
+    },
+    "pig-sow": {
+      "label": "Farm sow",
+      "species": "pig",
+      "variant": "sow",
+      "scale": 0.94,
+      "housing": "pigsty",
+      "description": "Textured CC0 static candidate. ",
+      "kind": "livestock",
+      "width": 0.5316949188709259,
+      "depth": 1.1685113906860352,
+      "height": 0.816316182124865,
+      "bounds": {
+        "min": [
+          -0.265637069940567,
+          4.5662414777325466e-05,
+          -0.5839821100234985
+        ],
+        "max": [
+          0.2660578489303589,
+          0.8163618445396423,
+          0.5845292806625366
+        ]
+      },
+      "colliders": [],
+      "floorHeight": 0,
+      "anchors": {},
+      "model": {
+        "path": "art/animal-master/models/pig-sow-lod0.glb",
+        "triangles": 8999,
+        "vertices": 7478,
+        "bytes": 426296,
+        "sha256": "3a16ab9a0f6c23ed88fa542f14256f0938e54c02748533a98eaa7ce36a4378d4",
+        "lod": 0
+      },
+      "lods": [
+        {
+          "path": "art/animal-master/models/pig-sow-lod0.glb",
+          "triangles": 8999,
+          "vertices": 7478,
+          "bytes": 426296,
+          "sha256": "3a16ab9a0f6c23ed88fa542f14256f0938e54c02748533a98eaa7ce36a4378d4",
+          "lod": 0
+        },
+        {
+          "path": "art/animal-master/models/pig-sow-lod1.glb",
+          "triangles": 3000,
+          "vertices": 3282,
+          "bytes": 205672,
+          "sha256": "40e073dbc5f9dfc60e01761453e6e89b92c5de79318dc52a93fb851af63ff990",
+          "lod": 1
+        }
+      ],
+      "source": {
+        "provider": "Mint",
+        "license": "CC0-1.0",
+        "url": "https://mint.gg/free-3d-models/mother-sow-pig",
+        "filename": "mother-sow-pig.glb",
+        "sha256": "06c90c6fd0bfcd53cf6403ee15386ea96e363e7c2c00d5d387a1bb61332026b6",
+        "triangles": 19922,
+        "note": ""
+      }
+    },
+    "pig-boar": {
+      "label": "Farm boar",
+      "species": "pig",
+      "variant": "boar",
+      "scale": 1.04,
+      "housing": "pigsty",
+      "description": "Textured CC0 static candidate. ",
+      "kind": "livestock",
+      "width": 0.47110797464847565,
+      "depth": 1.3354560136795044,
+      "height": 0.9036438842740608,
+      "bounds": {
+        "min": [
+          -0.2357892096042633,
+          -0.0001438637700630352,
+          -0.6675296425819397
+        ],
+        "max": [
+          0.23531876504421234,
+          0.9035000205039978,
+          0.6679263710975647
+        ]
+      },
+      "colliders": [],
+      "floorHeight": 0,
+      "anchors": {},
+      "model": {
+        "path": "art/animal-master/models/pig-boar-lod0.glb",
+        "triangles": 8999,
+        "vertices": 7307,
+        "bytes": 611968,
+        "sha256": "ae27ec1ba09f61cd54bd9c86e64930e23ae830dd286488dd7e91862ac4c90e5c",
+        "lod": 0
+      },
+      "lods": [
+        {
+          "path": "art/animal-master/models/pig-boar-lod0.glb",
+          "triangles": 8999,
+          "vertices": 7307,
+          "bytes": 611968,
+          "sha256": "ae27ec1ba09f61cd54bd9c86e64930e23ae830dd286488dd7e91862ac4c90e5c",
+          "lod": 0
+        },
+        {
+          "path": "art/animal-master/models/pig-boar-lod1.glb",
+          "triangles": 3000,
+          "vertices": 3273,
+          "bytes": 398476,
+          "sha256": "cdd65c8122b02eb980c96b9d233ebc21db08d7240af24a216cbcc59093a7cb56",
+          "lod": 1
+        }
+      ],
+      "source": {
+        "provider": "Mint",
+        "license": "CC0-1.0",
+        "url": "https://mint.gg/free-3d-models/farm-boar",
+        "filename": "farm-boar.glb",
+        "sha256": "7bf36a848c786e26922be13ac66fe171467430b0e7833d61900e5e95421619e0",
+        "triangles": 19928,
+        "note": ""
+      }
+    },
+    "cow": {
+      "label": "Dairy cow",
+      "species": "cattle",
+      "variant": "cow",
+      "housing": "cowshed",
+      "description": "Textured CC0 static candidate. ",
+      "kind": "livestock",
+      "width": 0.7651224434375763,
+      "depth": 2.2528607845306396,
+      "height": 1.6341541551737464,
+      "bounds": {
+        "min": [
+          -0.38267597556114197,
+          -5.419484659796581e-05,
+          -1.1266024112701416
+        ],
+        "max": [
+          0.3824464678764343,
+          1.6340999603271484,
+          1.126258373260498
+        ]
+      },
+      "colliders": [],
+      "floorHeight": 0,
+      "anchors": {},
+      "model": {
+        "path": "art/animal-master/models/cow-lod0.glb",
+        "triangles": 12000,
+        "vertices": 8294,
+        "bytes": 526488,
+        "sha256": "4ede721ee135fa9ec20571a605a811a7d60ea6e9fdc901757e368902169ce620",
+        "lod": 0
+      },
+      "lods": [
+        {
+          "path": "art/animal-master/models/cow-lod0.glb",
+          "triangles": 12000,
+          "vertices": 8294,
+          "bytes": 526488,
+          "sha256": "4ede721ee135fa9ec20571a605a811a7d60ea6e9fdc901757e368902169ce620",
+          "lod": 0
+        },
+        {
+          "path": "art/animal-master/models/cow-lod1.glb",
+          "triangles": 4000,
+          "vertices": 3514,
+          "bytes": 268168,
+          "sha256": "a4597388d8e49fbbc34d79a6f81cfbcc26912a1641fb308afc361a245afeaf95",
+          "lod": 1
+        }
+      ],
+      "source": {
+        "provider": "Mint",
+        "license": "CC0-1.0",
+        "url": "https://mint.gg/free-3d-models/dairy-cow",
+        "filename": "dairy-cow.glb",
+        "sha256": "8d62195b458fdb46b902e7fb6dcd4361e726e0979b567e0cddddeb64d689b430",
+        "triangles": 18850,
+        "note": ""
+      }
+    },
+    "bull": {
+      "label": "Bull",
+      "species": "cattle",
+      "variant": "bull",
+      "scale": 1.04,
+      "housing": "cowshed",
+      "description": "Textured CC0 static candidate. ",
+      "kind": "livestock",
+      "width": 0.886688768863678,
+      "depth": 1.9524909853935242,
+      "height": 1.725250198131107,
+      "bounds": {
+        "min": [
+          -0.44349539279937744,
+          -5.014110138290562e-05,
+          -0.9762864708900452
+        ],
+        "max": [
+          0.44319337606430054,
+          1.7252000570297241,
+          0.976204514503479
+        ]
+      },
+      "colliders": [],
+      "floorHeight": 0,
+      "anchors": {},
+      "model": {
+        "path": "art/animal-master/models/bull-lod0.glb",
+        "triangles": 11999,
+        "vertices": 9163,
+        "bytes": 536756,
+        "sha256": "daaedca0f5be822b370446a15f2300472b0a3c9dd40239757ed551a9eb01496d",
+        "lod": 0
+      },
+      "lods": [
+        {
+          "path": "art/animal-master/models/bull-lod0.glb",
+          "triangles": 11999,
+          "vertices": 9163,
+          "bytes": 536756,
+          "sha256": "daaedca0f5be822b370446a15f2300472b0a3c9dd40239757ed551a9eb01496d",
+          "lod": 0
+        },
+        {
+          "path": "art/animal-master/models/bull-lod1.glb",
+          "triangles": 4000,
+          "vertices": 4129,
+          "bytes": 267260,
+          "sha256": "458d88ad7d40c33377ae414757f004bee0a42538cec1c8bc8de4ba372de19119",
+          "lod": 1
+        }
+      ],
+      "source": {
+        "provider": "Mint",
+        "license": "CC0-1.0",
+        "url": "https://mint.gg/free-3d-models/bull",
+        "filename": "bull.glb",
+        "sha256": "5f2693e9f396e2d801c34c14d751b4f5346d772359c6891090fe026151f56dfa",
+        "triangles": 19456,
+        "note": ""
+      }
+    },
+    "ewe": {
+      "label": "Wool sheep",
+      "species": "sheep",
+      "variant": "ewe",
+      "housing": "sheepfold",
+      "description": "Textured CC0 static candidate. ",
+      "kind": "livestock",
+      "width": 0.5310646593570709,
+      "depth": 1.1014707684516907,
+      "height": 1.0202962125913473,
+      "bounds": {
+        "min": [
+          -0.26541373133659363,
+          -0.00015449181955773383,
+          -0.5506131052970886
+        ],
+        "max": [
+          0.2656509280204773,
+          1.0201417207717896,
+          0.550857663154602
+        ]
+      },
+      "colliders": [],
+      "floorHeight": 0,
+      "anchors": {},
+      "model": {
+        "path": "art/animal-master/models/ewe-lod0.glb",
+        "triangles": 8499,
+        "vertices": 6759,
+        "bytes": 468852,
+        "sha256": "13ee31f4f96bcfcfd792323942d03b9232f89e04c2e973f8c7b27dfc38812d8f",
+        "lod": 0
+      },
+      "lods": [
+        {
+          "path": "art/animal-master/models/ewe-lod0.glb",
+          "triangles": 8499,
+          "vertices": 6759,
+          "bytes": 468852,
+          "sha256": "13ee31f4f96bcfcfd792323942d03b9232f89e04c2e973f8c7b27dfc38812d8f",
+          "lod": 0
+        },
+        {
+          "path": "art/animal-master/models/ewe-lod1.glb",
+          "triangles": 2799,
+          "vertices": 2938,
+          "bytes": 266524,
+          "sha256": "689d4b59089979dfbc0f0ae2e71d60d6da03ada7a4162f4c2c5e8a337ff9dd3b",
+          "lod": 1
+        }
+      ],
+      "source": {
+        "provider": "Mint",
+        "license": "CC0-1.0",
+        "url": "https://mint.gg/free-3d-models/black-faced-sheep",
+        "filename": "black-faced-sheep.glb",
+        "sha256": "868958f2e36abc31126bea993c7d4409d0753dc8f012636040928dbb3c688fe8",
+        "triangles": 19970,
+        "note": ""
+      }
+    },
+    "ram": {
+      "label": "Ram",
+      "species": "sheep",
+      "variant": "ram",
+      "scale": 1.07,
+      "housing": "sheepfold",
+      "description": "Textured CC0 static candidate. ",
+      "kind": "livestock",
+      "width": 0.6690059304237366,
+      "depth": 1.0762336254119873,
+      "height": 1.1572530198864115,
+      "bounds": {
+        "min": [
+          -0.334654301404953,
+          3.588907202356495e-05,
+          -0.5381338000297546
+        ],
+        "max": [
+          0.33435162901878357,
+          1.157288908958435,
+          0.5380998253822327
+        ]
+      },
+      "colliders": [],
+      "floorHeight": 0,
+      "anchors": {},
+      "model": {
+        "path": "art/animal-master/models/ram-lod0.glb",
+        "triangles": 9999,
+        "vertices": 8251,
+        "bytes": 574232,
+        "sha256": "656bbee5417a243c0b6c494e947fdd15df3133ee2bcae2d59e8777f4607eb128",
+        "lod": 0
+      },
+      "lods": [
+        {
+          "path": "art/animal-master/models/ram-lod0.glb",
+          "triangles": 9999,
+          "vertices": 8251,
+          "bytes": 574232,
+          "sha256": "656bbee5417a243c0b6c494e947fdd15df3133ee2bcae2d59e8777f4607eb128",
+          "lod": 0
+        },
+        {
+          "path": "art/animal-master/models/ram-lod1.glb",
+          "triangles": 3300,
+          "vertices": 3642,
+          "bytes": 331240,
+          "sha256": "33679da031dda022c62ea49cc09129d88e29cb900377ffc328a6e547b5062a41",
+          "lod": 1
+        }
+      ],
+      "source": {
+        "provider": "Mint",
+        "license": "CC0-1.0",
+        "url": "https://mint.gg/free-3d-models/ram-curled-horns",
+        "filename": "ram-curled-horns.glb",
+        "sha256": "c08c9bb9b8029454475652481842fd7444fb07bcb523be55d9012859a39b3b8d",
+        "triangles": 19312,
+        "note": ""
+      }
+    },
+    "goat": {
+      "label": "Farm goat",
+      "species": "goat",
+      "variant": "adult",
+      "housing": "sheepfold",
+      "description": "Textured CC0 static candidate. ",
+      "kind": "livestock",
+      "width": 0.4350694566965103,
+      "depth": 1.4739678502082825,
+      "height": 1.3454999923706055,
+      "bounds": {
+        "min": [
+          -0.2170923352241516,
+          0.0,
+          -0.7365400195121765
+        ],
+        "max": [
+          0.2179771214723587,
+          1.3454999923706055,
+          0.737427830696106
+        ]
+      },
+      "colliders": [],
+      "floorHeight": 0,
+      "anchors": {},
+      "model": {
+        "path": "art/animal-master/models/goat-lod0.glb",
+        "triangles": 9000,
+        "vertices": 6558,
+        "bytes": 430892,
+        "sha256": "3f20f03bcc19e349328d6841ae7e31d4ba35dd2122f7eec5522c6356a95459dc",
+        "lod": 0
+      },
+      "lods": [
+        {
+          "path": "art/animal-master/models/goat-lod0.glb",
+          "triangles": 9000,
+          "vertices": 6558,
+          "bytes": 430892,
+          "sha256": "3f20f03bcc19e349328d6841ae7e31d4ba35dd2122f7eec5522c6356a95459dc",
+          "lod": 0
+        },
+        {
+          "path": "art/animal-master/models/goat-lod1.glb",
+          "triangles": 3000,
+          "vertices": 2837,
+          "bytes": 231184,
+          "sha256": "8ded667e73e5f1f9e450f05068398b6dbba360e5dd7eec73cebb23a6280e172f",
+          "lod": 1
+        }
+      ],
+      "source": {
+        "provider": "Mint",
+        "license": "CC0-1.0",
+        "url": "https://mint.gg/free-3d-models/farm-goat",
+        "filename": "farm-goat.glb",
+        "sha256": "b1d1bf8008595690f8d826eb398cc79b89e899d147e495b65fe768380ab5a8cf",
+        "triangles": 19414,
+        "note": ""
+      }
+    },
+    "donkey": {
+      "label": "Grey donkey",
+      "species": "donkey",
+      "variant": "adult",
+      "scale": 0.72,
+      "housing": "stable",
+      "description": "Textured CC0 static candidate. ",
+      "kind": "livestock",
+      "width": 0.4929124265909195,
+      "depth": 1.6817644834518433,
+      "height": 1.586053484628792,
+      "bounds": {
+        "min": [
+          -0.24638143181800842,
+          0.00014651422679889947,
+          -0.8408822417259216
+        ],
+        "max": [
+          0.24653099477291107,
+          1.5861999988555908,
+          0.8408822417259216
+        ]
+      },
+      "colliders": [],
+      "floorHeight": 0,
+      "anchors": {},
+      "model": {
+        "path": "art/animal-master/models/donkey-lod0.glb",
+        "triangles": 10999,
+        "vertices": 8007,
+        "bytes": 527964,
+        "sha256": "a61e526b1a158edc3a760a5c315f45647054e73f0aeb45a0985c966bcc243ae4",
+        "lod": 0
+      },
+      "lods": [
+        {
+          "path": "art/animal-master/models/donkey-lod0.glb",
+          "triangles": 10999,
+          "vertices": 8007,
+          "bytes": 527964,
+          "sha256": "a61e526b1a158edc3a760a5c315f45647054e73f0aeb45a0985c966bcc243ae4",
+          "lod": 0
+        },
+        {
+          "path": "art/animal-master/models/donkey-lod1.glb",
+          "triangles": 3699,
+          "vertices": 3622,
+          "bytes": 291220,
+          "sha256": "2efdd4491f46c1871285c2675f626b1d7ae9467852a89e243c0eafcfbb09446d",
+          "lod": 1
+        }
+      ],
+      "source": {
+        "provider": "Mint",
+        "license": "CC0-1.0",
+        "url": "https://mint.gg/free-3d-models/donkey",
+        "filename": "donkey.glb",
+        "sha256": "2f67d3de3c4a01b046c38ea35cc513f1c4e5ad5f45b06de4ad76a60374b1ecbe",
+        "triangles": 18756,
+        "note": ""
+      }
+    },
+    "red-deer-stag": {
+      "label": "Red deer \u2014 stag",
+      "species": "red-deer",
+      "variant": "stag",
+      "habitats": [
+        "woodland-edge",
+        "river-meadow"
+      ],
+      "description": "Textured CC0 static candidate. Rearing pose; visual candidate only, not a neutral locomotion mesh.",
+      "kind": "wildlife",
+      "width": 0.8753609955310822,
+      "depth": 1.2173867225646973,
+      "height": 2.0813268455967773,
+      "bounds": {
+        "min": [
+          -0.4374884068965912,
+          -0.00012696118210442364,
+          -0.6085578203201294
+        ],
+        "max": [
+          0.43787258863449097,
+          2.081199884414673,
+          0.6088289022445679
+        ]
+      },
+      "colliders": [],
+      "floorHeight": 0,
+      "anchors": {},
+      "model": {
+        "path": "art/animal-master/models/red-deer-stag-lod0.glb",
+        "triangles": 12000,
+        "vertices": 9863,
+        "bytes": 696060,
+        "sha256": "951426524994f1c0f226b97595d997bcd7191711463d49af36666d1d20db15be",
+        "lod": 0
+      },
+      "lods": [
+        {
+          "path": "art/animal-master/models/red-deer-stag-lod0.glb",
+          "triangles": 12000,
+          "vertices": 9863,
+          "bytes": 696060,
+          "sha256": "951426524994f1c0f226b97595d997bcd7191711463d49af36666d1d20db15be",
+          "lod": 0
+        },
+        {
+          "path": "art/animal-master/models/red-deer-stag-lod1.glb",
+          "triangles": 4000,
+          "vertices": 4533,
+          "bytes": 413536,
+          "sha256": "8a1533eaf639dbb24abab3e4994a02554ea6ddeb847f0bb7fce7c8c8fe06d3a9",
+          "lod": 1
+        }
+      ],
+      "source": {
+        "provider": "Mint",
+        "license": "CC0-1.0",
+        "url": "https://mint.gg/free-3d-models/red-deer-stag",
+        "filename": "red-deer-stag.glb",
+        "sha256": "d4132f2ebb3c75053ab4a18a0c90929921bbebb2baec0aa2d43a8ebb019881cb",
+        "triangles": 19480,
+        "note": "Rearing pose; visual candidate only, not a neutral locomotion mesh."
+      }
+    },
+    "red-deer-doe": {
+      "label": "Red deer \u2014 doe",
+      "species": "red-deer",
+      "variant": "doe",
+      "scale": 0.9,
+      "habitats": [
+        "woodland-edge",
+        "river-meadow"
+      ],
+      "description": "Textured CC0 static candidate. ",
+      "kind": "wildlife",
+      "width": 0.4343152642250061,
+      "depth": 1.3794194459915161,
+      "height": 1.4789999723434448,
+      "bounds": {
+        "min": [
+          -0.21722295880317688,
+          0.0,
+          -0.6897097229957581
+        ],
+        "max": [
+          0.21709230542182922,
+          1.4789999723434448,
+          0.6897097229957581
+        ]
+      },
+      "colliders": [],
+      "floorHeight": 0,
+      "anchors": {},
+      "model": {
+        "path": "art/animal-master/models/red-deer-doe-lod0.glb",
+        "triangles": 11000,
+        "vertices": 7581,
+        "bytes": 558856,
+        "sha256": "3b728dfe99b3a6828c06828f7a6e7df90eef3cf494582268d215acfbe44a1e6f",
+        "lod": 0
+      },
+      "lods": [
+        {
+          "path": "art/animal-master/models/red-deer-doe-lod0.glb",
+          "triangles": 11000,
+          "vertices": 7581,
+          "bytes": 558856,
+          "sha256": "3b728dfe99b3a6828c06828f7a6e7df90eef3cf494582268d215acfbe44a1e6f",
+          "lod": 0
+        },
+        {
+          "path": "art/animal-master/models/red-deer-doe-lod1.glb",
+          "triangles": 3699,
+          "vertices": 3217,
+          "bytes": 323056,
+          "sha256": "4903d3347ad55f508c386dad02606f110838abbc16306cae47df1d6941e264a6",
+          "lod": 1
+        }
+      ],
+      "source": {
+        "provider": "Mint",
+        "license": "CC0-1.0",
+        "url": "https://mint.gg/free-3d-models/red-deer-hind",
+        "filename": "red-deer-hind.glb",
+        "sha256": "960285673ad0a247879ff9206e1a2089144ef0100e0fa6f5adf043cc01def88f",
+        "triangles": 19096,
+        "note": ""
+      }
+    },
+    "brown-hare": {
+      "label": "Brown hare",
+      "species": "brown-hare",
+      "variant": "adult",
+      "habitats": [
+        "meadow",
+        "woodland-floor"
+      ],
+      "description": "Textured CC0 static candidate. Upright resting pose",
+      "kind": "wildlife",
+      "width": 0.25746849179267883,
+      "depth": 0.593806117773056,
+      "height": 0.773563485199702,
+      "bounds": {
+        "min": [
+          -0.12865018844604492,
+          -4.6651417505927384e-05,
+          -0.29673418402671814
+        ],
+        "max": [
+          0.1288183033466339,
+          0.773516833782196,
+          0.2970719337463379
+        ]
+      },
+      "colliders": [],
+      "floorHeight": 0,
+      "anchors": {},
+      "model": {
+        "path": "art/animal-master/models/brown-hare-lod0.glb",
+        "triangles": 6499,
+        "vertices": 5190,
+        "bytes": 323024,
+        "sha256": "d353872f4a571cbebbf9499249cabea1b2f4a01e5db919eea98c43c0c4109f86",
+        "lod": 0
+      },
+      "lods": [
+        {
+          "path": "art/animal-master/models/brown-hare-lod0.glb",
+          "triangles": 6499,
+          "vertices": 5190,
+          "bytes": 323024,
+          "sha256": "d353872f4a571cbebbf9499249cabea1b2f4a01e5db919eea98c43c0c4109f86",
+          "lod": 0
+        },
+        {
+          "path": "art/animal-master/models/brown-hare-lod1.glb",
+          "triangles": 2100,
+          "vertices": 2204,
+          "bytes": 165240,
+          "sha256": "784b8e4744ee130e2e5b6ecfab38c9a9c5f77589b11a298875e1842d90ed87f2",
+          "lod": 1
+        }
+      ],
+      "source": {
+        "provider": "Mint",
+        "license": "CC0-1.0",
+        "url": "https://mint.gg/free-3d-models/european-brown-hare",
+        "filename": "european-brown-hare.glb",
+        "sha256": "3203ee659018cb5997156b177dee1e6ddfff94e1db2ebe8f5e6be89d30ad36fa",
+        "triangles": 19610,
+        "note": "Upright resting pose"
+      }
+    },
+    "european-rabbit": {
+      "label": "European rabbit",
+      "species": "european-rabbit",
+      "variant": "adult",
+      "scale": 0.7,
+      "habitats": [
+        "meadow",
+        "woodland-edge"
+      ],
+      "description": "Textured CC0 static candidate. Cottontail visual stand-in; European rabbit species-specific mesh still needed.",
+      "kind": "wildlife",
+      "width": 0.1818949654698372,
+      "depth": 0.4606916457414627,
+      "height": 0.43457047708216123,
+      "bounds": {
+        "min": [
+          -0.0909162387251854,
+          2.165071782656014e-05,
+          -0.2304350882768631
+        ],
+        "max": [
+          0.0909787267446518,
+          0.4345921277999878,
+          0.2302565574645996
+        ]
+      },
+      "colliders": [],
+      "floorHeight": 0,
+      "anchors": {},
+      "model": {
+        "path": "art/animal-master/models/european-rabbit-lod0.glb",
+        "triangles": 6000,
+        "vertices": 4862,
+        "bytes": 302856,
+        "sha256": "8221b879016ad08a60edf045800bc8e8df3489a4d69bed3d9881bc29b74d2a0c",
+        "lod": 0
+      },
+      "lods": [
+        {
+          "path": "art/animal-master/models/european-rabbit-lod0.glb",
+          "triangles": 6000,
+          "vertices": 4862,
+          "bytes": 302856,
+          "sha256": "8221b879016ad08a60edf045800bc8e8df3489a4d69bed3d9881bc29b74d2a0c",
+          "lod": 0
+        },
+        {
+          "path": "art/animal-master/models/european-rabbit-lod1.glb",
+          "triangles": 2000,
+          "vertices": 2047,
+          "bytes": 154996,
+          "sha256": "f14b0749f7c6000081e21e4f1668df4452ce2a0dee1bdf7775c2dc7d0c279073",
+          "lod": 1
+        }
+      ],
+      "source": {
+        "provider": "Mint",
+        "license": "CC0-1.0",
+        "url": "https://mint.gg/free-3d-models/cottontail-rabbit",
+        "filename": "cottontail-rabbit.glb",
+        "sha256": "a8c59008566740d56f7a4e30be1603aefd2219d2e4125fd8476f7d96339e78e3",
+        "triangles": 19530,
+        "note": "Cottontail visual stand-in; European rabbit species-specific mesh still needed."
+      }
+    },
+    "red-fox": {
+      "label": "Red fox",
+      "species": "red-fox",
+      "variant": "adult",
+      "habitats": [
+        "woodland-edge",
+        "scrub"
+      ],
+      "description": "Textured CC0 static candidate. ",
+      "kind": "wildlife",
+      "width": 0.2874737083911896,
+      "depth": 1.0521513223648071,
+      "height": 0.8170308694679989,
+      "bounds": {
+        "min": [
+          -0.143789604306221,
+          7.323171303141862e-05,
+          -0.5260991454124451
+        ],
+        "max": [
+          0.14368410408496857,
+          0.8171041011810303,
+          0.5260521769523621
+        ]
+      },
+      "colliders": [],
+      "floorHeight": 0,
+      "anchors": {},
+      "model": {
+        "path": "art/animal-master/models/red-fox-lod0.glb",
+        "triangles": 8500,
+        "vertices": 6135,
+        "bytes": 364696,
+        "sha256": "83b679b2a41c41ce3807f3e260fee4b00152da185414931112608c1440707c71",
+        "lod": 0
+      },
+      "lods": [
+        {
+          "path": "art/animal-master/models/red-fox-lod0.glb",
+          "triangles": 8500,
+          "vertices": 6135,
+          "bytes": 364696,
+          "sha256": "83b679b2a41c41ce3807f3e260fee4b00152da185414931112608c1440707c71",
+          "lod": 0
+        },
+        {
+          "path": "art/animal-master/models/red-fox-lod1.glb",
+          "triangles": 2798,
+          "vertices": 2532,
+          "bytes": 171948,
+          "sha256": "66efce2d055c91ffe3c2f6f62040146c887c33310445722c8ab4ea1d676e00ba",
+          "lod": 1
+        }
+      ],
+      "source": {
+        "provider": "Mint",
+        "license": "CC0-1.0",
+        "url": "https://mint.gg/free-3d-models/red-fox",
+        "filename": "red-fox.glb",
+        "sha256": "e8f2ba85d8eab8d468e0c2e0adad13c6845276c60f52c43c887041303ba870ab",
+        "triangles": 19718,
+        "note": ""
+      }
+    },
+    "grey-wolf": {
+      "label": "Grey wolf",
+      "species": "grey-wolf",
+      "variant": "adult",
+      "habitats": [
+        "deep-woodland",
+        "upland"
+      ],
+      "description": "Textured CC0 static candidate. ",
+      "kind": "wildlife",
+      "width": 0.404402419924736,
+      "depth": 1.6168516278266907,
+      "height": 1.1218827833872638,
+      "bounds": {
+        "min": [
+          -0.2021518349647522,
+          0.00011719563190126792,
+          -0.808536171913147
+        ],
+        "max": [
+          0.20225058495998383,
+          1.121999979019165,
+          0.8083154559135437
+        ]
+      },
+      "colliders": [],
+      "floorHeight": 0,
+      "anchors": {},
+      "model": {
+        "path": "art/animal-master/models/grey-wolf-lod0.glb",
+        "triangles": 9999,
+        "vertices": 7803,
+        "bytes": 606652,
+        "sha256": "83f4f1849e80018ea92f7a04f3caf04609c3b267441663c02964f050aeb373aa",
+        "lod": 0
+      },
+      "lods": [
+        {
+          "path": "art/animal-master/models/grey-wolf-lod0.glb",
+          "triangles": 9999,
+          "vertices": 7803,
+          "bytes": 606652,
+          "sha256": "83f4f1849e80018ea92f7a04f3caf04609c3b267441663c02964f050aeb373aa",
+          "lod": 0
+        },
+        {
+          "path": "art/animal-master/models/grey-wolf-lod1.glb",
+          "triangles": 3299,
+          "vertices": 3475,
+          "bytes": 376016,
+          "sha256": "2bffc00d09b8dc8fb2a968cf88fd03200e50ebf81b027dab28be4950507b422e",
+          "lod": 1
+        }
+      ],
+      "source": {
+        "provider": "Mint",
+        "license": "CC0-1.0",
+        "url": "https://mint.gg/free-3d-models/gray-wolf",
+        "filename": "gray-wolf.glb",
+        "sha256": "d1406aaa131ce0f1df333f97f3b42ec08e78f0d697a2da44c7e9b03e6d3e3e33",
+        "triangles": 19450,
+        "note": ""
+      }
+    },
+    "wild-boar": {
+      "label": "Wild boar",
+      "species": "wild-boar",
+      "variant": "adult",
+      "habitats": [
+        "deep-woodland",
+        "woodland-floor"
+      ],
+      "description": "Textured CC0 static candidate. ",
+      "kind": "wildlife",
+      "width": 0.47925980389118195,
+      "depth": 1.5135782957077026,
+      "height": 1.0330202806944726,
+      "bounds": {
+        "min": [
+          -0.23978812992572784,
+          0.0001154910569312051,
+          -0.7567891478538513
+        ],
+        "max": [
+          0.2394716739654541,
+          1.0331357717514038,
+          0.7567891478538513
+        ]
+      },
+      "colliders": [],
+      "floorHeight": 0,
+      "anchors": {},
+      "model": {
+        "path": "art/animal-master/models/wild-boar-lod0.glb",
+        "triangles": 9499,
+        "vertices": 7234,
+        "bytes": 567496,
+        "sha256": "810a4cdec6f78b7f88b0726a18ec80818f80ed122284326672aedb9d1178fcfa",
+        "lod": 0
+      },
+      "lods": [
+        {
+          "path": "art/animal-master/models/wild-boar-lod0.glb",
+          "triangles": 9499,
+          "vertices": 7234,
+          "bytes": 567496,
+          "sha256": "810a4cdec6f78b7f88b0726a18ec80818f80ed122284326672aedb9d1178fcfa",
+          "lod": 0
+        },
+        {
+          "path": "art/animal-master/models/wild-boar-lod1.glb",
+          "triangles": 3200,
+          "vertices": 3273,
+          "bytes": 355412,
+          "sha256": "7ff6472f659a1ba29df5a8bf855bf38c6253bb82cf94de4c86c8b0389ef432b1",
+          "lod": 1
+        }
+      ],
+      "source": {
+        "provider": "Mint",
+        "license": "CC0-1.0",
+        "url": "https://mint.gg/free-3d-models/wild-boar",
+        "filename": "wild-boar.glb",
+        "sha256": "7b0a5b2a02b54ff356dad8936289fb12259dd20697e3e1ba8626032f0f5b40a1",
+        "triangles": 19102,
+        "note": ""
+      }
+    },
+    "badger": {
+      "label": "Badger",
+      "species": "badger",
+      "variant": "adult",
+      "habitats": [
+        "woodland-floor",
+        "scrub"
+      ],
+      "description": "Textured CC0 static candidate. ",
+      "kind": "wildlife",
+      "width": 0.3623131811618805,
+      "depth": 1.0449532270431519,
+      "height": 0.4822012604599877,
+      "bounds": {
+        "min": [
+          -0.18126878142356873,
+          1.2475120456656441e-05,
+          -0.5226521492004395
+        ],
+        "max": [
+          0.18104439973831177,
+          0.48221373558044434,
+          0.5223010778427124
+        ]
+      },
+      "colliders": [],
+      "floorHeight": 0,
+      "anchors": {},
+      "model": {
+        "path": "art/animal-master/models/badger-lod0.glb",
+        "triangles": 6500,
+        "vertices": 5415,
+        "bytes": 321120,
+        "sha256": "dfb552b82538f33a872c387a966ca0296455a1b49e7b27331531f0790077a32c",
+        "lod": 0
+      },
+      "lods": [
+        {
+          "path": "art/animal-master/models/badger-lod0.glb",
+          "triangles": 6500,
+          "vertices": 5415,
+          "bytes": 321120,
+          "sha256": "dfb552b82538f33a872c387a966ca0296455a1b49e7b27331531f0790077a32c",
+          "lod": 0
+        },
+        {
+          "path": "art/animal-master/models/badger-lod1.glb",
+          "triangles": 2100,
+          "vertices": 2275,
+          "bytes": 156556,
+          "sha256": "77708e03d11234cfddbc828c709c34bc489471f85b27349520731b8a452e1ea7",
+          "lod": 1
+        }
+      ],
+      "source": {
+        "provider": "Mint",
+        "license": "CC0-1.0",
+        "url": "https://mint.gg/free-3d-models/european-badger",
+        "filename": "european-badger.glb",
+        "sha256": "908971d79370ecf40045fa03be7674e15a2a1ea812fe73424154e11f2a102220",
+        "triangles": 19426,
+        "note": ""
+      }
+    },
+    "horse": {
+      "label": "Bay horse",
+      "species": "horse",
+      "kind": "livestock",
+      "description": "Imported CC0 candidate, normalized and reduced for static mobile review. Not yet rigged.",
+      "bounds": {
+        "min": [
+          -0.32581180334091187,
+          4.2858409869950265e-06,
+          -1.1159121990203857
+        ],
+        "max": [
+          0.32546213269233704,
+          2.0799999237060547,
+          1.115963339805603
+        ]
+      },
+      "width": 0.6512739360332489,
+      "depth": 2.2318755388259888,
+      "height": 2.0799956378650677,
+      "colliders": [],
+      "floorHeight": 0,
+      "anchors": {},
+      "model": {
+        "path": "art/equine-master/models/master-horse-lod0.glb",
+        "triangles": 12000,
+        "vertices": 9461,
+        "bytes": 707656,
+        "sha256": "5d04d79c2eb50e0b27958f15000b6da5573ee33edb36ac77fe4feaff482ed168",
+        "lod": 0
+      },
+      "lods": [
+        {
+          "path": "art/equine-master/models/master-horse-lod0.glb",
+          "triangles": 12000,
+          "vertices": 9461,
+          "bytes": 707656,
+          "sha256": "5d04d79c2eb50e0b27958f15000b6da5573ee33edb36ac77fe4feaff482ed168",
+          "lod": 0
+        },
+        {
+          "path": "art/equine-master/models/master-horse-lod1.glb",
+          "triangles": 4000,
+          "vertices": 4401,
+          "bytes": 437012,
+          "sha256": "9ca5f693f812f786799eb0477a6924b12cb7b8d3ca0b9bb05ee19c991d5424db",
+          "lod": 1
+        }
+      ],
+      "source": {
+        "name": "Mint Bay Horse",
+        "license": "CC0-1.0",
+        "url": "https://mint.gg/free-3d-models/bay-horse",
+        "sha256": "47cc6fa8c44b2949723bb55b2fadb984a2b3848167ce32f85b349cfd496c2335",
+        "triangles": 19526
+      }
+    }
+  }
+}

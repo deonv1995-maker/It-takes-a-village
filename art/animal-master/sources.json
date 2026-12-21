@@ -1,0 +1,20 @@
+{
+ "hen":{"slug":"brown-hen","near":6000,"far":2000,"forward":1},
+ "rooster":{"slug":"rooster","near":7000,"far":2400,"forward":1},
+ "pig-sow":{"slug":"mother-sow-pig","near":9000,"far":3000,"forward":1},
+ "pig-boar":{"slug":"farm-boar","near":9000,"far":3000,"forward":1},
+ "cow":{"slug":"dairy-cow","near":12000,"far":4000,"forward":1},
+ "bull":{"slug":"bull","near":12000,"far":4000,"forward":1},
+ "ewe":{"slug":"black-faced-sheep","near":8500,"far":2800,"forward":1},
+ "ram":{"slug":"ram-curled-horns","near":10000,"far":3300,"forward":1},
+ "goat":{"slug":"farm-goat","near":9000,"far":3000,"forward":1},
+ "donkey":{"slug":"donkey","near":11000,"far":3700,"forward":1},
+ "red-deer-stag":{"slug":"red-deer-stag","near":12000,"far":4000,"forward":1,"note":"Rearing pose; visual candidate only, not a neutral locomotion mesh."},
+ "red-deer-doe":{"slug":"red-deer-hind","near":11000,"far":3700,"forward":1},
+ "brown-hare":{"slug":"european-brown-hare","near":6500,"far":2100,"forward":1,"note":"Upright resting pose"},
+ "european-rabbit":{"slug":"cottontail-rabbit","near":6000,"far":2000,"forward":1,"note":"Cottontail visual stand-in; European rabbit species-specific mesh still needed."},
+ "red-fox":{"slug":"red-fox","near":8500,"far":2800,"forward":1},
+ "grey-wolf":{"slug":"gray-wolf","near":10000,"far":3300,"forward":1},
+ "wild-boar":{"slug":"wild-boar","near":9500,"far":3200,"forward":1},
+ "badger":{"slug":"european-badger","near":6500,"far":2100,"forward":1}
+}
