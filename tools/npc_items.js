@@ -3,7 +3,7 @@
 (function(root){
 'use strict';
 function create(config){
- const items=new Map(config.stations.filter(s=>s.item).map(s=>[s.id,{id:s.id,key:s.item,kind:s.itemKind,source:s.source,delivery:s.delivery||s.source,place:'source',owner:null,held:false,transfers:0}]));
+ const items=new Map(config.stations.filter(s=>s.item).map(s=>[s.id,{id:s.id,key:s.item,kind:s.itemKind,source:s.source,delivery:s.delivery||s.source,place:'source',enabled:s.production?.supply!==0||s.itemKind==='tool',owner:null,held:false,transfers:0}]));
  function get(id){return items.get(id);}
  function reserve(id,owner){const i=get(id);if(!i||i.owner!==null)return false;i.owner=owner;return true;}
  function pickup(id,owner){const i=get(id);if(!i||i.owner!==owner||i.held)return false;i.held=true;return true;}
