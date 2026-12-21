@@ -1,9 +1,18 @@
 const fs=require('fs'),path=require('path'),vm=require('vm'),assert=require('assert/strict');
-const skin=require('./npc_skinning.js');
+const skin=require('./npc_skinning.js'),locomotion=require('./npc_locomotion.js');
 const root=path.resolve(process.argv[2]),dir=path.join(root,'npc-motion'),html=fs.readFileSync(path.join(dir,'index.html'),'utf8');
 const ids=['forest-data','vegetation-data','ground-data','scene-data'];
 const data=Object.fromEntries(ids.map(id=>[id,html.match(new RegExp('<script id="'+id+'" type="application/json">([\\s\\S]*?)</script>'))[1]]));
 const scene=JSON.parse(data['scene-data']),models=scene.npc;
+// Verify deterministic crowd locomotion independently of the WebGL mock.
+const actors=Array.from({length:44},(_,i)=>({key:Object.keys(models)[i%11],x:(i%6-2.5)*2.05,z:6-Math.floor(i/6)*2.7,yaw:0,phase:(i%4)*.25}));
+locomotion.initialize(actors,models);const start=actors.map(a=>[a.x,a.z]);
+for(let frame=0;frame<900;frame++){
+ locomotion.advance(actors,1/60,(x,z)=>Math.hypot(x-2,z-2)<.8);
+ for(let i=0;i<actors.length;i++){const a=actors[i];assert(Number.isFinite(a.yaw)&&a.blend>=0&&a.blend<=1);for(let j=i+1;j<actors.length;j++)assert(Math.hypot(a.x-actors[j].x,a.z-actors[j].z)>=.60-1e-6);}
+}
+assert(actors.filter((a,i)=>Math.hypot(a.x-start[i][0],a.z-start[i][1])>.25).length>=38);
+console.log('44-actor deterministic steering passed');
 const loadFile=p=>{const b=fs.readFileSync(p);return b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength)};
 const EPS=1e-5,approximately=(a,b,e=EPS)=>a.length===b.length&&Array.from(a).every((v,i)=>Math.abs(v-b[i])<e);
 for(const [key,a] of Object.entries(models)){
@@ -13,7 +22,8 @@ for(const [key,a] of Object.entries(models)){
   const rest=skin.pose(rig,null,0);
   for(let j=0;j<17;j++)assert(approximately(rest.matrices.subarray(j*16,j*16+16),[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1]),'bind identity '+key);
   const a0=skin.pose(rig,'walk',0),a1=skin.pose(rig,'walk',rig.clips.walk.duration*.29),end=skin.pose(rig,'walk',rig.clips.walk.duration);
-  assert(approximately(a0.matrices,end.matrices),'loop seam');assert(!approximately(a0.matrices,a1.matrices),'walk moves');
+  assert(approximately(a0.matrices,end.matrices),'loop seam');
+  const mixed=skin.pose(rig,'walk',.3,{clip:'idle',time:.41,weight:1});assert(approximately(mixed.matrices,skin.pose(rig,'idle',.41).matrices));assert(!approximately(a0.matrices,a1.matrices),'walk moves');
   const p0=g.accessor(attr.POSITION),j=g.accessor(attr.JOINTS_0),w=g.accessor(attr.WEIGHTS_0),delta=p.targets?g.accessor(p.targets[0].POSITION):null;
   assert.equal(a0.morph,p.targets?1:0);assert.equal(skin.pose(rig,'idle',0).morph,0);
   // Verify a distributed sample returns original position at rest, and
@@ -31,20 +41,27 @@ const nodes={};function node(id){if(!nodes[id])nodes[id]={id,style:{},hidden:fal
 for(const [k,v] of Object.entries(data))node(k).textContent=v;
 const context={document:{getElementById:node,querySelector:node,createElement:node},window:{addEventListener:()=>{}},console,performance:{now:()=>1000},devicePixelRatio:1,requestAnimationFrame:f=>{raf=f},fetch:async u=>{calls.download++;return {ok:true,arrayBuffer:async()=>loadFile(path.resolve(dir,u))}},Blob,createImageBitmap:async()=>({width:256,height:256,close(){}}),TextDecoder,URL,setTimeout};
 vm.createContext(context);
-for(const n of ['npc_skinning.js','npc_motion_pass.js'])vm.runInContext(fs.readFileSync(path.join(dir,n),'utf8'),context);
+for(const n of ['npc_skinning.js','npc_locomotion.js','npc_motion_pass.js'])vm.runInContext(fs.readFileSync(path.join(dir,n),'utf8'),context);
 vm.runInContext(source,context);
 (async()=>{
  for(let i=0;i<200&&!raf;i++)await new Promise(r=>setTimeout(r,10));assert(raf,'benchmark did not start');
  raf(1400);assert(calls.skinMatrices>0&&calls.integerAttributes===Object.keys(models).length*2&&calls.instanced>0);assert(node('hud').innerHTML.includes('villagers submitted'));
  assert.equal(vm.runInContext('npc.models.size',context),22);assert.equal(vm.runInContext('npcActors.length',context),11);
- node('npc-count').onchange({target:{value:'44'}});raf(1800);assert.equal(vm.runInContext('npcActors.length',context),44);assert(node('hud').innerHTML.includes('/ 44 villagers'));
- node('npc-lod').onchange({target:{value:'far'}});raf(2200);assert(node('hud').innerHTML.includes('0 near'));
- node('npc-lod').onchange({target:{value:'near'}});raf(2600);assert(node('hud').innerHTML.includes('· 0 far'));
- node('npc-pause').onclick({currentTarget:node('npc-pause')});let before=vm.runInContext('npcClock',context);raf(3000);assert.equal(vm.runInContext('npcClock',context),before);
- node('npc-pause').onclick({currentTarget:node('npc-pause')});raf(3400);assert(vm.runInContext('npcClock',context)>before);
- node('npc-focus').onchange({target:{value:'village-child'}});raf(3800);assert.equal(vm.runInContext('npcActors.length',context),1);assert.equal(vm.runInContext('npcActors[0].key',context),'village-child');assert(node('npc-count').disabled);
- node('npc-clip').onchange({target:{value:'idle'}});raf(4200);assert.equal(vm.runInContext('npcClip',context),'idle');
- node('reset').onclick();raf(4600);assert.equal(vm.runInContext('npcActors.length',context),44);assert.equal(vm.runInContext('px',context),0);
+ assert(vm.runInContext("new Set(npcActors.map(a=>a.hair)).size>=7",context));
+ assert(vm.runInContext("npcActors.every(a=>npc.hairPalette[a.hair])",context));
+ node('npc-hair').onchange({target:{value:'auburn'}});assert.equal(vm.runInContext('npcHair',context),'auburn');
+ node('npc-hair').onchange({target:{value:'auto'}});
+ node('npc-count').onchange({target:{value:'44'}});raf(1800);
+ const starts=vm.runInContext('npcActors.map(a=>[a.x,a.z])',context);for(let k=0;k<90;k++)raf(1810+k*25);
+ assert(vm.runInContext('npcActors.some(a=>a.blend>0)',context));
+ assert(vm.runInContext('npcActors.some(a=>a.walkTime>a.phase*SCENE.npc[a.key].walkDuration)',context));assert.equal(vm.runInContext('npcActors.length',context),44);assert(vm.runInContext("new Set(npcActors.filter(a=>a.key==='woodcutter').map(a=>a.hair)).size>=3",context));assert(node('hud').innerHTML.includes('/ 44 villagers'));
+ node('npc-lod').onchange({target:{value:'far'}});raf(4500);assert(node('hud').innerHTML.includes('0 near'));
+ node('npc-lod').onchange({target:{value:'near'}});raf(4900);assert(node('hud').innerHTML.includes('· 0 far'));
+ node('npc-pause').onclick({currentTarget:node('npc-pause')});let before=vm.runInContext('npcClock',context);raf(5300);assert.equal(vm.runInContext('npcClock',context),before);
+ node('npc-pause').onclick({currentTarget:node('npc-pause')});raf(5700);assert(vm.runInContext('npcClock',context)>before);
+ node('npc-focus').onchange({target:{value:'village-child'}});raf(6100);assert.equal(vm.runInContext('npcActors.length',context),1);assert.equal(vm.runInContext('npcActors[0].key',context),'village-child');assert(node('npc-count').disabled);
+ node('npc-clip').onchange({target:{value:'idle'}});raf(6500);assert.equal(vm.runInContext('npcClip',context),'idle');
+ node('reset').onclick();raf(6900);assert.equal(vm.runInContext('npcActors.length',context),44);assert(vm.runInContext("new Set(npcActors.filter(a=>a.key==='woodcutter').map(a=>a.hair)).size>=3",context));assert.equal(vm.runInContext('px',context),0);
  assert(vm.runInContext('npcActors.every(a=>Math.abs(surfaceHeight(a.x,a.z))<.001)',context));
  console.log('Mocked browser control/draw flow passed',calls,node('hud').innerHTML);
 })().catch(e=>{console.error(e);process.exit(1)});
