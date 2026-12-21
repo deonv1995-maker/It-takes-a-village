@@ -1,0 +1,11 @@
+{
+  "version": "11E.7a-candidate",
+  "assets": {
+    "woodcutter": {"master":"pilot-man","layer":"vest"},
+    "blacksmith": {"master":"pilot-man","layer":"apron"},
+    "fisher": {"master":"pilot-man","layer":"none"},
+    "farmer-woman": {"master":"pilot-woman","layer":"existing-apron"},
+    "herbalist": {"master":"pilot-woman","layer":"existing-apron"},
+    "seamstress": {"master":"pilot-woman","layer":"existing-apron"}
+  }
+}
