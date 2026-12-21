@@ -1,6 +1,6 @@
 // Isolated skinned actor pass for the existing static woodland test renderer.
 // The static renderer retains camera, terrain, controls and environment state.
-function createNpcPass(gl,assets,decodeTexture){
+function createNpcPass(gl,assets,decodeTexture,props={}){
  const VS=`#version 300 es
  precision highp float; precision highp int;
  in vec3 aPos; in vec3 aNorm; in vec2 aUV; in vec3 aColor;
@@ -15,14 +15,14 @@ function createNpcPass(gl,assets,decodeTexture){
  }`;
  const FS=`#version 300 es
  precision highp float; in vec3 vN; in vec2 vUV; in vec3 vC; in vec3 vP;
- uniform sampler2D uTex; uniform vec3 uHair; uniform vec3 uEye; uniform float uCut; out vec4 frag;
+ uniform sampler2D uTex; uniform float uActor; uniform vec3 uHair; uniform vec3 uEye; uniform float uCut; out vec4 frag;
  void main(){vec4 tex=texture(uTex,vUV);if(tex.a<uCut)discard;
  vec3 n=normalize(vN);if(!gl_FrontFacing)n=-n;
  float lit=.52+.48*max(0.,dot(n,normalize(vec3(.45,.85,.34))));
  vec3 pigment=tex.rgb*vC;
  // Hair and eyebrows share the dedicated atlas tile. Retain the original
  // strand variation but use the actor's pigment instead of the dark master.
- if(vUV.x>.5 && vUV.x<.75 && vUV.y<.25){
+ if(uActor>.5 && vUV.x>.5 && vUV.x<.75 && vUV.y<.25){
    float detail=dot(tex.rgb,vec3(.299,.587,.114));
    pigment=uHair*clamp(.56+detail*2.6,.56,1.35);
  }
@@ -32,8 +32,8 @@ function createNpcPass(gl,assets,decodeTexture){
  function shader(type,source){const s=gl.createShader(type);gl.shaderSource(s,source);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s;}
  const program=gl.createProgram();gl.attachShader(program,shader(gl.VERTEX_SHADER,VS));gl.attachShader(program,shader(gl.FRAGMENT_SHADER,FS));gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));
  const attrs=Object.fromEntries(['aPos','aNorm','aUV','aColor','aJoint','aWeight','aDelta'].map(k=>[k,gl.getAttribLocation(program,k)]));
- const u=Object.fromEntries(['uVP','uJoints[0]','uOffset','uYaw','uMorph','uTex','uHair','uEye','uCut'].map(k=>[k,gl.getUniformLocation(program,k)]));
- const cache=new Map(),models=new Map();
+ const u=Object.fromEntries(['uVP','uJoints[0]','uOffset','uYaw','uMorph','uTex','uActor','uHair','uEye','uCut'].map(k=>[k,gl.getUniformLocation(program,k)]));
+ const cache=new Map(),models=new Map(),propModels=new Map();
  function attr(name,data,n,integer=false){const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW);const loc=attrs[name];gl.enableVertexAttribArray(loc);if(integer)gl.vertexAttribIPointer(loc,n,data instanceof Uint8Array?gl.UNSIGNED_BYTE:gl.UNSIGNED_SHORT,0,0);else gl.vertexAttribPointer(loc,n,gl.FLOAT,false,0,0);}
  async function load(key,lod){
    const info=assets[key].lods[lod],url=info.url,r=await fetch(url);if(!r.ok)throw Error('Unable to load '+url);
@@ -45,7 +45,16 @@ function createNpcPass(gl,assets,decodeTexture){
    const ib=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,idx,gl.STATIC_DRAW);
    gl.bindVertexArray(null);models.set(key+':'+lod,{vao,rig,texture,count:idx.length,type:idx instanceof Uint16Array?gl.UNSIGNED_SHORT:gl.UNSIGNED_INT,triangles:idx.length/3,cut:mat.alphaCutoff??0});
  }
- async function loadAll(progress){let done=0,total=Object.keys(assets).length*2;for(const key of Object.keys(assets))for(let lod=0;lod<2;lod++){await load(key,lod);progress(++done,total);}}
+ async function loadProp(key){
+  const info=props[key],r=await fetch(info.url);if(!r.ok)throw Error('Unable to load '+info.url);
+  const g=NpcSkin.glb(await r.arrayBuffer()),{j,accessor,bytes}=g,p=j.meshes[0].primitives[0],a=p.attributes,mat=j.materials[p.material],im=j.images[j.textures[mat.pbrMetallicRoughness.baseColorTexture.index].source];
+  if(!cache.has(info.atlas))cache.set(info.atlas,decodeTexture(bytes(im.bufferView),im.mimeType,true));const texture=await cache.get(info.atlas);
+  const vao=gl.createVertexArray();gl.bindVertexArray(vao);const pos=accessor(a.POSITION),n=pos.length/3,weights=new Float32Array(n*4);for(let i=0;i<n;i++)weights[i*4]=1;
+  attr('aPos',pos,3);attr('aNorm',accessor(a.NORMAL),3);attr('aUV',accessor(a.TEXCOORD_0),2);attr('aColor',accessor(a.COLOR_0),3);attr('aJoint',new Uint16Array(n*4),4,true);attr('aWeight',weights,4);attr('aDelta',new Float32Array(pos.length),3);
+  const idx=accessor(p.indices),ib=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,idx,gl.STATIC_DRAW);gl.bindVertexArray(null);
+  propModels.set(key,{vao,texture,count:idx.length,type:idx instanceof Uint16Array?gl.UNSIGNED_SHORT:gl.UNSIGNED_INT,triangles:idx.length/3,cut:mat.alphaCutoff??0});
+ }
+ async function loadAll(progress){let done=0,total=Object.keys(assets).length*2+Object.keys(props).length;for(const key of Object.keys(assets))for(let lod=0;lod<2;lod++){await load(key,lod);progress(++done,total);}for(const key of Object.keys(props)){await loadProp(key);progress(++done,total);}}
  const keys=Object.keys(assets);
  // Stable appearance identities independent of animation or LOD. Palette
  // values are RGB in the existing renderer's colour space.
@@ -70,9 +79,20 @@ function createNpcPass(gl,assets,decodeTexture){
  function layout(count,selected){const arr=[];if(selected){return [{key:selected,x:0,z:5,yaw:0,phase:0,hair:hairFor(selected,0),expression:NpcExpression.style(selected,0)}];}
    for(let i=0;i<count;i++){const row=Math.floor(i/6),col=i%6;arr.push({key:keys[i%keys.length],x:(col-2.5)*2.05,z:6-row*2.7,yaw:((i%3)-1)*.24,phase:(i%4)*.25,hair:hairFor(keys[i%keys.length],i),expression:NpcExpression.style(keys[i%keys.length],i)});}return arr;
  }
- function draw({actors,eye,vp,time,clip,lodMode,ground,yaw,previousProgram,hairOverride='auto',natural=true,activities=false}){
-  const stats={actors:0,near:0,far:0,triangles:0,draws:0,poses:0};const poses=new Map();
+ function draw({actors,eye,vp,time,clip,lodMode,ground,yaw,previousProgram,hairOverride='auto',natural=true,activities=false,itemLedger=null}){
+  const stats={actors:0,near:0,far:0,triangles:0,draws:0,poses:0,props:0};const poses=new Map();
   gl.useProgram(program);gl.activeTexture(gl.TEXTURE0);gl.uniform1i(u.uTex,0);gl.uniformMatrix4fv(u.uVP,false,vp);gl.uniform3fv(u.uEye,eye);
+  const propJoints=new Float32Array(17*16);
+  function drawProp(item,matrix,offset,angle){
+   const m=propModels.get(item.key);if(!m)return;
+   propJoints.set(matrix,0);gl.uniform1f(u.uActor,0);gl.uniformMatrix4fv(u['uJoints[0]'],false,propJoints);
+   gl.uniform1f(u.uMorph,0);gl.uniform3fv(u.uOffset,offset);gl.uniform1f(u.uYaw,angle);gl.uniform1f(u.uCut,m.cut);
+   gl.bindTexture(gl.TEXTURE_2D,m.texture);gl.bindVertexArray(m.vao);gl.drawElements(gl.TRIANGLES,m.count,m.type,0);
+   stats.props++;stats.draws++;stats.triangles+=m.triangles;
+  }
+  if(itemLedger)for(const item of itemLedger.items.values())if(!item.held){
+   const s=itemLedger.surface(item);if(Math.hypot(s.x-eye[0],s.z-eye[2])<45)drawProp(item,NpcItems.identity,[s.x,s.y+ground(s.x,s.z),s.z],s.yaw);
+  }
   for(const a of actors){
    const dx=a.x-eye[0],dz=a.z-eye[2],dist=Math.hypot(dx,dz),facing=(dx*Math.sin(yaw)-dz*Math.cos(yaw))/Math.max(.01,dist);
    if(dist>45||(dist>6&&facing<-.28))continue;
@@ -94,12 +114,13 @@ function createNpcPass(gl,assets,decodeTexture){
     const id=a.key+':'+lod+':'+a.phase;
     pose=natural?null:poses.get(id);if(!pose){pose=NpcSkin.pose(m.rig,clip,time+a.phase*m.rig.clips[clip].duration,null,overlay);if(!natural)poses.set(id,pose);stats.poses++;}
    }
-   gl.uniformMatrix4fv(u['uJoints[0]'],false,pose.matrices);gl.uniform1f(u.uMorph,pose.morph);
+   gl.uniform1f(u.uActor,1);gl.uniformMatrix4fv(u['uJoints[0]'],false,pose.matrices);gl.uniform1f(u.uMorph,pose.morph);
    gl.uniform3fv(u.uOffset,[a.x,ground(a.x,a.z),a.z]);gl.uniform1f(u.uYaw,a.yaw);gl.uniform1f(u.uCut,m.cut);gl.uniform3fv(u.uHair,hairPalette[hairOverride]||hairPalette[a.hair]);
    gl.bindTexture(gl.TEXTURE_2D,m.texture);gl.bindVertexArray(m.vao);gl.drawElements(gl.TRIANGLES,m.count,m.type,0);
    stats.actors++;stats[lod?'far':'near']++;stats.triangles+=m.triangles;stats.draws++;
+   if(itemLedger&&activities&&a.activity?.slot){const item=itemLedger.get(a.activity.slot);if(item?.held&&item.owner===a.activity.id)drawProp(item,NpcItems.heldMatrix(NpcSkin,pose,m.rig,assets[a.key].anchors,item,props[item.key]),[a.x,ground(a.x,a.z),a.z],a.yaw);}
   }
   gl.bindVertexArray(null);gl.useProgram(previousProgram);return stats;
  }
- return {loadAll,layout,draw,models,hairPalette,textureCount:()=>cache.size};
+ return {loadAll,layout,draw,models,propModels,hairPalette,textureCount:()=>cache.size};
 }
