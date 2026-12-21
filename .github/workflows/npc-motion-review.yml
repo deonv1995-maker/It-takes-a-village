@@ -5,6 +5,7 @@ on:
     paths:
       - '.github/workflows/npc-motion-review.yml'
       - 'tools/npc_skinning.js'
+      - 'tools/npc_locomotion.js'
       - 'tools/npc_motion_pass.js'
       - 'tools/build_npc_motion_benchmark.py'
       - 'tools/test_npc_motion.cjs'
@@ -13,6 +14,7 @@ on:
       - 'tools/pilot_*.py'
       - 'tools/forest_benchmark_template.html'
       - 'art/npc-ages/recipes.json'
+      - 'art/npc-individuality/recipes.json'
       - 'art/characters/recipes.json'
 jobs:
   review:
