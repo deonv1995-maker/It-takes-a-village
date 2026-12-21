@@ -1,0 +1,239 @@
+{
+  "version": "11F.3",
+  "assets": {
+    "chestnut-horse": {
+      "label": "Bay horse \u00b7 detail refinement",
+      "species": "horse",
+      "kind": "livestock",
+      "description": "Original bay horse with refined head anatomy, detailed eyes, muzzle, individually sculpted mane locks and shaded coat. Static review.",
+      "bounds": {
+        "min": [
+          -0.35841402411460876,
+          0.0,
+          -1.2752951718277643
+        ],
+        "max": [
+          0.3595319390296936,
+          2.0574966922302,
+          1.4164689779281616
+        ]
+      },
+      "width": 0.7190638780593872,
+      "depth": 2.8329379558563232,
+      "height": 2.0574966922302,
+      "colliders": [],
+      "floorHeight": 0,
+      "anchors": {
+        "front.L.root": [
+          -0.19,
+          1.121,
+          0.46499999999999997
+        ],
+        "front.L.upper": [
+          -0.205,
+          0.961,
+          0.45499999999999996
+        ],
+        "front.L.joint": [
+          -0.206,
+          0.601,
+          0.475
+        ],
+        "front.L.lower": [
+          -0.206,
+          0.421,
+          0.495
+        ],
+        "front.L.ankle": [
+          -0.206,
+          0.156,
+          0.515
+        ],
+        "front.L.contact": [
+          -0.205,
+          0.0010000000000000009,
+          0.57
+        ],
+        "hind.L.root": [
+          -0.2,
+          1.131,
+          -0.725
+        ],
+        "hind.L.upper": [
+          -0.215,
+          0.901,
+          -0.625
+        ],
+        "hind.L.joint": [
+          -0.235,
+          0.551,
+          -0.8250000000000001
+        ],
+        "hind.L.lower": [
+          -0.235,
+          0.441,
+          -0.855
+        ],
+        "hind.L.ankle": [
+          -0.235,
+          0.141,
+          -0.8150000000000001
+        ],
+        "hind.L.contact": [
+          -0.235,
+          0.0010000000000000009,
+          -0.765
+        ],
+        "ear.L.base": [
+          -0.064,
+          1.881,
+          0.835
+        ],
+        "ear.L.tip": [
+          -0.116,
+          2.056,
+          0.798
+        ],
+        "front.R.root": [
+          0.19,
+          1.121,
+          0.525
+        ],
+        "front.R.upper": [
+          0.205,
+          0.961,
+          0.515
+        ],
+        "front.R.joint": [
+          0.206,
+          0.601,
+          0.535
+        ],
+        "front.R.lower": [
+          0.206,
+          0.421,
+          0.555
+        ],
+        "front.R.ankle": [
+          0.206,
+          0.156,
+          0.5750000000000001
+        ],
+        "front.R.contact": [
+          0.205,
+          0.0010000000000000009,
+          0.63
+        ],
+        "hind.R.root": [
+          0.2,
+          1.131,
+          -0.6649999999999999
+        ],
+        "hind.R.upper": [
+          0.215,
+          0.901,
+          -0.565
+        ],
+        "hind.R.joint": [
+          0.235,
+          0.551,
+          -0.765
+        ],
+        "hind.R.lower": [
+          0.235,
+          0.441,
+          -0.7949999999999999
+        ],
+        "hind.R.ankle": [
+          0.235,
+          0.141,
+          -0.755
+        ],
+        "hind.R.contact": [
+          0.235,
+          0.0010000000000000009,
+          -0.705
+        ],
+        "ear.R.base": [
+          0.064,
+          1.881,
+          0.835
+        ],
+        "ear.R.tip": [
+          0.116,
+          2.056,
+          0.798
+        ],
+        "spine": [
+          0,
+          1.131,
+          0
+        ],
+        "neck": [
+          0,
+          1.441,
+          0.58
+        ],
+        "head": [
+          0,
+          1.856,
+          0.86
+        ],
+        "nose": [
+          0,
+          1.421,
+          1.342
+        ],
+        "tail": [
+          0,
+          1.2910000000000001,
+          -0.94
+        ]
+      },
+      "model": {
+        "path": "art/equine-refinement/models/chestnut-horse-lod0.glb",
+        "triangles": 16778,
+        "vertices": 8788,
+        "bytes": 754864,
+        "sha256": "beafcbf24893c0e0a090ec180c8de31ed4e0de68676f0a193d22ffb916e67c50",
+        "lod": 0,
+        "anatomy": {
+          "bodyVertices": 4752,
+          "bodyTriangles": 9500,
+          "sourceVolumes": 12,
+          "method": "voxel-union-decimate"
+        }
+      },
+      "lods": [
+        {
+          "path": "art/equine-refinement/models/chestnut-horse-lod0.glb",
+          "triangles": 16778,
+          "vertices": 8788,
+          "bytes": 754864,
+          "sha256": "beafcbf24893c0e0a090ec180c8de31ed4e0de68676f0a193d22ffb916e67c50",
+          "lod": 0,
+          "anatomy": {
+            "bodyVertices": 4752,
+            "bodyTriangles": 9500,
+            "sourceVolumes": 12,
+            "method": "voxel-union-decimate"
+          }
+        },
+        {
+          "path": "art/equine-refinement/models/chestnut-horse-lod1.glb",
+          "triangles": 5570,
+          "vertices": 3026,
+          "bytes": 434080,
+          "sha256": "1d405655dc805a616096ba2eec71341585b31d71d905eba9ddffccb3b49831dd",
+          "lod": 1,
+          "anatomy": {
+            "bodyVertices": 1602,
+            "bodyTriangles": 3200,
+            "sourceVolumes": 12,
+            "method": "voxel-union-decimate"
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,7 @@
+# Alpha 11F.3 — animal / NPC quality comparison
+
+The latest woodcutter from the animated NPC yard is the visual reference for texture, anatomy and detail. Keep stable animation and livestock systems unchanged. This branch of the art review adds an original bay horse sculpt with a refined jaw, higher head carriage, shaped muzzle and eyes, differentiated hooves, layered mane and tapered tail, subtle regional coat shading and a high-resolution neutral coat atlas. One GLB material per LOD remains compatible with the established instanced renderer, no change to the renderer or NPC simulation.
+
+The independent review gallery shows matched images from actual GLBs and the exact current woodcutter's rest-pose model at native scale. The walkable yard compares the 11F.2 horse, the 11F.3 horse and that current woodcutter. The near model is 16,778 triangles and the far model is 5,570. These are a close-inspection pilot budget, not a herd-performance target. The static comparison is not a claim of final quality parity; additional face and coat refinement, mobile device FPS measurements, a rig and species-specific locomotion are still required. Do not mass-produce the rest of the animals until this art gate is met.
+
+Build: `python tools/build_equine_refinement.py`; `blender -b -t 4 --python-exit-code 1 --python tools/render_equine_refinement.py -- <studio-dist>`; `python tools/build_equine_review.py <studio-dist>`; `node tools/test_forest_benchmark.cjs <studio-dist> equine-refinement`.
