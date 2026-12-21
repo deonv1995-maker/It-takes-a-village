@@ -1,0 +1,50 @@
+const fs=require('fs'),path=require('path'),vm=require('vm'),assert=require('assert/strict');
+const skin=require('./npc_skinning.js');
+const root=path.resolve(process.argv[2]),dir=path.join(root,'npc-motion'),html=fs.readFileSync(path.join(dir,'index.html'),'utf8');
+const ids=['forest-data','vegetation-data','ground-data','scene-data'];
+const data=Object.fromEntries(ids.map(id=>[id,html.match(new RegExp('<script id="'+id+'" type="application/json">([\\s\\S]*?)</script>'))[1]]));
+const scene=JSON.parse(data['scene-data']),models=scene.npc;
+const loadFile=p=>{const b=fs.readFileSync(p);return b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength)};
+const EPS=1e-5,approximately=(a,b,e=EPS)=>a.length===b.length&&Array.from(a).every((v,i)=>Math.abs(v-b[i])<e);
+for(const [key,a] of Object.entries(models)){
+ let lastRig;
+ for(let lod=0;lod<2;lod++){
+  const g=skin.glb(loadFile(path.resolve(dir,a.lods[lod].url))),rig=skin.rigOf(g),p=g.j.meshes[0].primitives[0],attr=p.attributes;assert.equal(g.accessor(p.indices).length/3,a.lods[lod].triangles);
+  const rest=skin.pose(rig,null,0);
+  for(let j=0;j<17;j++)assert(approximately(rest.matrices.subarray(j*16,j*16+16),[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1]),'bind identity '+key);
+  const a0=skin.pose(rig,'walk',0),a1=skin.pose(rig,'walk',rig.clips.walk.duration*.29),end=skin.pose(rig,'walk',rig.clips.walk.duration);
+  assert(approximately(a0.matrices,end.matrices),'loop seam');assert(!approximately(a0.matrices,a1.matrices),'walk moves');
+  const p0=g.accessor(attr.POSITION),j=g.accessor(attr.JOINTS_0),w=g.accessor(attr.WEIGHTS_0),delta=p.targets?g.accessor(p.targets[0].POSITION):null;
+  assert.equal(a0.morph,p.targets?1:0);assert.equal(skin.pose(rig,'idle',0).morph,0);
+  // Verify a distributed sample returns original position at rest, and
+  // animated weighted positions are finite and move inside a sane envelope.
+  let moved=0;for(let k=0;k<p0.length/3;k+=19){const pos=Array.from(p0.subarray(k*3,k*3+3)),joints=j.subarray(k*4,k*4+4),weights=w.subarray(k*4,k*4+4),d=delta?Array.from(delta.subarray(k*3,k*3+3)):[0,0,0];
+   assert(approximately(pos,skin.skinPoint(pos,joints,weights,rest.matrices),2e-5));const q=skin.skinPoint(pos,joints,weights,a1.matrices,d,a1.morph);assert(q.every(Number.isFinite)&&Math.hypot(...q)<4);if(!approximately(pos,q,1e-3))moved++;
+  }assert(moved>20);
+  if(lastRig){assert.deepEqual(rig.nodes,lastRig.nodes);assert(approximately(skin.pose(lastRig,'walk',.31).matrices,skin.pose(rig,'walk',.31).matrices));}lastRig=rig;
+ }
+ console.log('GLB and skin evaluation passed',key);
+}
+const source=html.split('<script>').at(-1).split('</script>')[0],calls={draw:0,instanced:0,download:0,skinMatrices:0,integerAttributes:0};let attrs=0,raf;
+const gl=new Proxy({}, {get(_,k){if(k==='getShaderParameter'||k==='getProgramParameter')return ()=>true;if(k==='getAttribLocation')return ()=>attrs++;if(k==='uniformMatrix4fv')return (_,trans,data)=>{if(data?.length===272)calls.skinMatrices++};if(k==='vertexAttribIPointer')return ()=>calls.integerAttributes++;if(k==='drawElements')return ()=>calls.draw++;if(k==='drawElementsInstanced')return ()=>calls.instanced++;if(k==='createShader'||k==='createProgram'||k==='createVertexArray'||k==='createBuffer'||k==='createTexture'||k==='getUniformLocation')return ()=>({});if(typeof k==='string'&&k.match(/^[A-Z_0-9]+$/))return 1;return ()=>{}}});
+const nodes={};function node(id){if(!nodes[id])nodes[id]={id,style:{},hidden:false,clientWidth:400,clientHeight:780,textContent:'',classList:{toggle:()=>{}},innerHTML:'',getContext:()=>gl,addEventListener:(k,f)=>{nodes[id]['on'+k]=f},append:()=>{},setPointerCapture:()=>{},getBoundingClientRect:()=>({left:0,top:0,width:125,height:125})};return nodes[id]}
+for(const [k,v] of Object.entries(data))node(k).textContent=v;
+const context={document:{getElementById:node,querySelector:node,createElement:node},window:{addEventListener:()=>{}},console,performance:{now:()=>1000},devicePixelRatio:1,requestAnimationFrame:f=>{raf=f},fetch:async u=>{calls.download++;return {ok:true,arrayBuffer:async()=>loadFile(path.resolve(dir,u))}},Blob,createImageBitmap:async()=>({width:256,height:256,close(){}}),TextDecoder,URL,setTimeout};
+vm.createContext(context);
+for(const n of ['npc_skinning.js','npc_motion_pass.js'])vm.runInContext(fs.readFileSync(path.join(dir,n),'utf8'),context);
+vm.runInContext(source,context);
+(async()=>{
+ for(let i=0;i<200&&!raf;i++)await new Promise(r=>setTimeout(r,10));assert(raf,'benchmark did not start');
+ raf(1400);assert(calls.skinMatrices>0&&calls.integerAttributes===Object.keys(models).length*2&&calls.instanced>0);assert(node('hud').innerHTML.includes('villagers submitted'));
+ assert.equal(vm.runInContext('npc.models.size',context),22);assert.equal(vm.runInContext('npcActors.length',context),11);
+ node('npc-count').onchange({target:{value:'44'}});raf(1800);assert.equal(vm.runInContext('npcActors.length',context),44);assert(node('hud').innerHTML.includes('/ 44 villagers'));
+ node('npc-lod').onchange({target:{value:'far'}});raf(2200);assert(node('hud').innerHTML.includes('0 near'));
+ node('npc-lod').onchange({target:{value:'near'}});raf(2600);assert(node('hud').innerHTML.includes('· 0 far'));
+ node('npc-pause').onclick({currentTarget:node('npc-pause')});let before=vm.runInContext('npcClock',context);raf(3000);assert.equal(vm.runInContext('npcClock',context),before);
+ node('npc-pause').onclick({currentTarget:node('npc-pause')});raf(3400);assert(vm.runInContext('npcClock',context)>before);
+ node('npc-focus').onchange({target:{value:'village-child'}});raf(3800);assert.equal(vm.runInContext('npcActors.length',context),1);assert.equal(vm.runInContext('npcActors[0].key',context),'village-child');assert(node('npc-count').disabled);
+ node('npc-clip').onchange({target:{value:'idle'}});raf(4200);assert.equal(vm.runInContext('npcClip',context),'idle');
+ node('reset').onclick();raf(4600);assert.equal(vm.runInContext('npcActors.length',context),44);assert.equal(vm.runInContext('px',context),0);
+ assert(vm.runInContext('npcActors.every(a=>Math.abs(surfaceHeight(a.x,a.z))<.001)',context));
+ console.log('Mocked browser control/draw flow passed',calls,node('hud').innerHTML);
+})().catch(e=>{console.error(e);process.exit(1)});
