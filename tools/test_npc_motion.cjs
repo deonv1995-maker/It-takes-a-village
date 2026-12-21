@@ -7,12 +7,20 @@ const scene=JSON.parse(data['scene-data']),models=scene.npc;
 // Verify deterministic crowd locomotion independently of the WebGL mock.
 const actors=Array.from({length:44},(_,i)=>({key:Object.keys(models)[i%11],x:(i%6-2.5)*2.05,z:6-Math.floor(i/6)*2.7,yaw:0,phase:(i%4)*.25}));
 locomotion.initialize(actors,models);const start=actors.map(a=>[a.x,a.z]);
+let forwardCount=0;
 for(let frame=0;frame<900;frame++){
+ const previous=actors.map(a=>[a.x,a.z,a.yaw]);
  locomotion.advance(actors,1/60,(x,z)=>Math.hypot(x-2,z-2)<.8);
- for(let i=0;i<actors.length;i++){const a=actors[i];assert(Number.isFinite(a.yaw)&&a.blend>=0&&a.blend<=1);for(let j=i+1;j<actors.length;j++)assert(Math.hypot(a.x-actors[j].x,a.z-actors[j].z)>=.60-1e-6);}
+ for(let i=0;i<actors.length;i++){const a=actors[i];assert(Number.isFinite(a.yaw)&&a.blend>=0&&a.blend<=1&&a.turnBlend>=0&&a.turnBlend<=1&&Math.abs(a.turnRate)<=2.5+1e-7);
+  const [x,z,oldYaw]=previous[i],dx=a.x-x,dz=a.z-z,d=Math.hypot(dx,dz);if(d>1e-7){forwardCount++;assert((dx*Math.sin(a.yaw)+dz*Math.cos(a.yaw))/d>.99999,'no lateral sliding');}
+  const delta=Math.atan2(Math.sin(a.yaw-oldYaw),Math.cos(a.yaw-oldYaw));assert(Math.abs(delta)<=2.5/60+1e-6,'bounded turn rate');for(let j=i+1;j<actors.length;j++)assert(Math.hypot(a.x-actors[j].x,a.z-actors[j].z)>=.60-1e-6);}
 }
 assert(actors.filter((a,i)=>Math.hypot(a.x-start[i][0],a.z-start[i][1])>.25).length>=38);
-console.log('44-actor deterministic steering passed');
+assert(forwardCount>1000);
+const drill=locomotion.initialize([{key:'woodcutter',x:0,z:0,yaw:0,phase:0}],models),a=drill[0],oldTime=a.walkTime;let maxBlend=0,turned=0;
+for(let i=0;i<720;i++){const before=a.yaw;locomotion.advance(drill,1/60,()=>false,true);assert.equal(a.x,0);assert.equal(a.z,0);turned+=Math.abs(Math.atan2(Math.sin(a.yaw-before),Math.cos(a.yaw-before)));maxBlend=Math.max(maxBlend,a.turnBlend);}
+assert(turned>Math.PI*2&&maxBlend>.8&&a.walkTime>oldTime+a.walkDuration&&a.drillIndex>=4,'turn steps and repeated turn test');
+console.log('44-actor forward-only steering, angular cap and turn drill passed');
 const first=expression.style('woodcutter',0),second=expression.style('woodcutter',11);
 assert.deepEqual(first,expression.style('woodcutter',0));assert.notDeepEqual(first,second);
 const e0=expression.sample(first,1,.3,1),e1=expression.sample(first,2.3,1.3,1);
@@ -87,7 +95,12 @@ vm.runInContext(source,context);
  node('npc-pause').onclick({currentTarget:node('npc-pause')});raf(5700);assert(vm.runInContext('npcClock',context)>before);
  node('npc-focus').onchange({target:{value:'village-child'}});raf(6100);assert.equal(vm.runInContext('npcActors.length',context),1);assert.equal(vm.runInContext('npcActors[0].key',context),'village-child');assert(node('npc-count').disabled);
  node('npc-clip').onchange({target:{value:'idle'}});raf(6500);assert.equal(vm.runInContext('npcClip',context),'idle');
- node('reset').onclick();raf(6900);assert.equal(vm.runInContext('npcActors.length',context),44);assert(vm.runInContext("new Set(npcActors.filter(a=>a.key==='woodcutter').map(a=>a.hair)).size>=3",context));assert.equal(vm.runInContext('px',context),0);
+ node('npc-clip').onchange({target:{value:'turn'}});const point=vm.runInContext('JSON.stringify([npcActors[0].x,npcActors[0].z])',context);
+ for(let k=0;k<80;k++)raf(6510+k*25);
+ assert.equal(vm.runInContext('JSON.stringify([npcActors[0].x,npcActors[0].z])',context),point);
+ assert(vm.runInContext('npcActors[0].drillIndex>=1&&npcActors[0].walkTime>0',context));
+ node('npc-clip').onchange({target:{value:'idle'}});
+ node('reset').onclick();raf(8800);assert.equal(vm.runInContext('npcActors.length',context),44);assert(vm.runInContext("new Set(npcActors.filter(a=>a.key==='woodcutter').map(a=>a.hair)).size>=3",context));assert.equal(vm.runInContext('px',context),0);
  assert(vm.runInContext('npcActors.every(a=>Math.abs(surfaceHeight(a.x,a.z))<.001)',context));
  console.log('Mocked browser control/draw flow passed',calls,node('hud').innerHTML);
 })().catch(e=>{console.error(e);process.exit(1)});
