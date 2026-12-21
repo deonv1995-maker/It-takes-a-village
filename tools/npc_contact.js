@@ -44,8 +44,28 @@ function solveArm(skin,items,pose,rig,side,anchor,target,weight){
  rotateAt(elbow,sub(after,elbow),sub(newP,elbow),[ej,hj]);
  return len(sub(items.point(mat(hj),anchor),target));
 }
+function reachOrientedHand(skin,items,pose,rig,side,anchor,wrist,frame,forward,normal,target,weight){
+ if(weight<.0001)return;
+ const j=rig.joints.indexOf(rig.byName['hand.'+side]),m=pose.matrices.subarray(j*16,j*16+16);
+ const f=frame.forward,n=frame.normal,c=cross(f,n),df=unit(sub(forward,scale(normal,dot(forward,normal)))),dn=unit(normal),dc=cross(df,dn);
+ const from=[f,n,c],to=[df,dn,dc],rot=new Float32Array(16);rot[15]=1;
+ for(let col=0;col<3;col++)for(let row=0;row<3;row++)rot[col*4+row]=to.reduce((v,axis,i)=>v+axis[row]*from[i][col],0);
+ // Solve to the wrist, not the palm. This prevents an oriented hand from
+ // drifting off the forearm or stretching the wrist seam.
+ const turn=skin.transform([0,0,0],skin.slerp(matrixQ(m),matrixQ(rot),weight)),offset=items.point(turn,sub(anchor,wrist));
+ solveArm(skin,items,pose,rig,side,wrist,sub(target,offset),weight);
+ const p=items.point(m,wrist),translation=sub(p,items.point(turn,wrist));turn[12]=translation[0];turn[13]=translation[1];turn[14]=translation[2];pose.matrices.set(turn,j*16);
+}
+function gripTarget(info,anchors,side,tool=false){
+ const b=info.bounds,mid=(b.min[0]+b.max[0])*.5,depth=(b.min[2]+b.max[2])*.5;
+ if(tool)return info.grip.position;
+ if(info.carry==='one-hand')return [mid,b.min[1]-.025,depth-.015];
+ const spread=Math.min((b.max[0]-b.min[0])*.38,Math.max(Math.abs(anchors['palm.R'][0]),.16)*.80);
+ return [mid+(side==='L'?1:-1)*spread,b.min[1]-.018,depth-(b.max[2]-b.min[2])*.20];
+}
 function contact(skin,items,pose,rig,anchors,item,info,a,ground){
  const t=a.activity;if(!t||!item)return null;
+ const Grip=typeof NpcGrip!=='undefined'?NpcGrip:require('./npc_grip.js');
  const action=t.action,phase=t.contactTime??0;
  const carry=items.heldMatrix(skin,pose,rig,anchors,item,info);let matrix=carry,w=0;
  if(action==='pickup'){
@@ -57,16 +77,18 @@ function contact(skin,items,pose,rig,anchors,item,info,a,ground){
   matrix=blendRigid(skin,carry,table,smooth(phase/timing.release));
   w=phase<timing.release?1:1-smooth((phase-timing.release)/(timing.placeEnd-timing.release));
  }else if(action==='carry'&&item.kind==='resource')w=1;
- else return item.held?carry:null;
- const b=info.bounds,mid=(b.min[0]+b.max[0])*.5,depth=(b.min[2]+b.max[2])*.5;
- if(item.kind==='tool'||info.carry==='one-hand'){
-  const grip=item.kind==='tool'?info.grip.position:[mid,b.min[1]-.018,depth];
-  solveArm(skin,items,pose,rig,'R',anchors['palm.R'],items.point(matrix,grip),w);
- }else{
-  const spread=Math.min((b.max[0]-b.min[0])*.38,Math.max(Math.abs(anchors['palm.R'][0]),.16)*.80);
-  for(const side of ['L','R'])solveArm(skin,items,pose,rig,side,anchors['palm.'+side],items.point(matrix,[mid+(side==='L'?1:-1)*spread,b.min[1]-.015,depth]),w);
+ else {if(item.held&&item.kind==='tool')pose.grip=[0,1];return item.held?carry:null;}
+ const tool=item.kind==='tool',single=tool||info.carry==='one-hand',sides=single?['R']:['L','R'];
+ // Smooth finger closure just before lift, and release after the prop is supported.
+ const close=action==='pickup'?smooth((phase-timing.contact*.54)/(timing.contact*.46)):action==='place'?1-smooth((phase-timing.release)/(timing.placeEnd-timing.release)):1;
+ const strength=tool?1:info.carry==='one-hand'?.82:.62;
+ pose.grip=[single?0:close*strength,close*strength];
+ const axis=i=>unit(Array.from(matrix.subarray(i*4,i*4+3)));
+ for(const side of sides){
+  const f=Grip.frame(anchors,side),anchor=Grip.anchor(anchors,side,info,tool),normal=tool?scale(axis(1),-1):axis(1),forward=tool?scale(cross(normal,axis(0)),Math.sign(dot(cross(f.forward,f.normal),f.across))||1):axis(2);
+  reachOrientedHand(skin,items,pose,rig,side,anchor,anchors['wrist.'+side],f,forward,normal,items.point(matrix,gripTarget(info,anchors,side,tool)),w);
  }
  return item.held?matrix:null;
 }
-const api={timing,smooth,solveArm,contact,surfaceMatrix,blendRigid};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.NpcContact=api;
+const api={timing,smooth,solveArm,contact,surfaceMatrix,blendRigid,gripTarget};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.NpcContact=api;
 })(typeof globalThis!=='undefined'?globalThis:this);
