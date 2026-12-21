@@ -1,0 +1,43 @@
+name: NPC pilot review
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/npc-pilot-review.yml'
+      - 'art/npc-pilot/recipes.json'
+      - 'art/characters/recipes.json'
+      - 'art/character-pilot/**'
+      - 'tools/build_npc_pilot.py'
+      - 'tools/test_npc_pilot.py'
+      - 'tools/render_npc_pilot.py'
+      - 'tools/build_animation.py'
+      - 'tools/pilot_rig.py'
+      - 'tools/pilot_gait.py'
+      - 'tools/garment_fit.py'
+      - 'tools/character_geometry.py'
+      - 'tools/animal_preview.py'
+jobs:
+  review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install review tools
+        run: |
+          python -m pip install numpy==1.26.4 scipy==1.13.1 pillow
+          sudo apt-get update
+          sudo apt-get install -y blender
+      - name: Generate profession candidates
+        run: python tools/build_npc_pilot.py
+      - name: Verify GLB geometry and rig
+        run: python tools/test_npc_pilot.py
+      - name: Import and render candidates in Blender
+        run: blender -b -t 4 --python-exit-code 1 -P tools/render_npc_pilot.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: npc-pilot-11e7a-candidate
+          path: art/npc-pilot/
+          if-no-files-found: error
