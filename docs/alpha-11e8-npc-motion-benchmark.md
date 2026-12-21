@@ -27,3 +27,29 @@ joint/morph parity), and exercise the generated page through a mocked WebGL
 draw loop and controls. Native GLES shader compilation is separate. Mobile
 visual quality, actual FPS and thermal performance require physical-device
 review; mocked FPS is not a benchmark.
+
+## Alpha 11E.9 — appearance and natural movement
+
+Device report: approximately 90 FPS for 11 villagers and 75 FPS for the
+44-actor stress scenario on the owner's phone (uncontrolled field test).
+The original hair multiplier only darkened the shared master. The yard now
+uses a deterministic actor pigment palette over the original hair tile
+texture, preserving strand detail and leaving clothes/skin unchanged. It
+contains black, dark brown, chestnut, auburn, golden and ash blonde, grey and
+silver; elders naturally use grey/silver. A preview override lets reviewers
+compare the same model across pigments. No extra models, texture downloads
+or draw calls are required. Existing mesh styles (swept, bald, cap, coiled and
+braided) are retained; additional hairstyle geometry remains future asset work.
+Woodcutter and blacksmith stubble were reduced from .70/.83 to .12/.16 in the
+individuality recipe and rebuilt at both LODs, with new native preview renders.
+
+Default Wander mode moves actors around a deterministic bounded yard, picks
+individual destinations and breaks, turns at a limited rate, avoids collision
+using existing static obstacles and actor separation, and advances gait time
+from distance traveled and the source stride/duration. Idle/walk transitions
+blend local TRS before hierarchical skinning. Inspect mode keeps a single actor
+in place; explicit Walk in place and Idle are retained. Pause stops steering
+and animation. This is yard-only steering, not final village navigation or job AI.
+Automated tests cover 44-agent movement and separation, individual focus,
+pause, original clips, blend endpoints, and both LODs. Actual animation
+quality and mobile FPS remain device-review items.
