@@ -62,10 +62,13 @@ function steer(a,desired,dt){
  a.turnIntent=approach(a.turnIntent,clamp(error/.75,-1,1),dt*4);
  return delta;
 }
-function advance(actors,dt,blocked,drill=false){
+function advance(actors,dt,blocked,drill=false,goalFor=null){
  dt=clamp(dt,0,.055);
  for(const a of actors){
   a.idleTime+=dt;let traveled=0,yawDelta=0;
+  const external=!!goalFor,goal=external?goalFor(a):null;
+  a.arrived=false;a.goalBlocked=false;
+  if(goal){if(a.tx!==goal.x||a.tz!==goal.z){a.tx=goal.x;a.tz=goal.z;a.detourTime=0;a.stuck=0;}a.idleDelay=0;}
   if(drill){
    // On a deadline, alternate quarter and half turns without translation.
    a.speed=0;
@@ -77,13 +80,18 @@ function advance(actors,dt,blocked,drill=false){
     yawDelta=steer(a,a.drillYaw,dt);
     if(Math.abs(wrap(a.drillYaw-a.yaw))<.025&&Math.abs(a.turnRate)<.15)a.drillDelay=.9;
    }
+  }else if(external&&!goal){
+   a.speed=0;a.turnRate=approach(a.turnRate,0,9*dt);a.turnIntent=approach(a.turnIntent,0,dt*4);
   }else if(a.idleDelay>0){
    a.idleDelay=Math.max(0,a.idleDelay-dt);
    a.speed=approach(a.speed,0,3*dt);a.turnRate=approach(a.turnRate,0,9*dt);a.turnIntent=approach(a.turnIntent,0,dt*4);
    if(a.idleDelay===0)selectTarget(a,blocked);
   }else{
    const dx=a.tx-a.x,dz=a.tz-a.z,d=Math.hypot(dx,dz);
-   if(d<.12){a.idleDelay=.65+next(a)*2.4;a.speed=0;}
+   if(d<.15&&external){
+    a.speed=0;yawDelta=steer(a,goal.yaw??a.yaw,dt);
+    a.arrived=Math.abs(wrap((goal.yaw??a.yaw)-a.yaw))<.08;
+   }else if(d<.12){a.idleDelay=.65+next(a)*2.4;a.speed=0;}
    else{
     const goal=Math.atan2(dx,dz),heading=chooseHeading(a,actors,blocked,goal,d,dt);
     if(heading===null){a.speed=0;a.stuck+=dt;a.turnRate=approach(a.turnRate,0,9*dt);a.turnIntent=approach(a.turnIntent,0,dt*4);}
@@ -102,7 +110,7 @@ function advance(actors,dt,blocked,drill=false){
       else{a.speed=0;a.detourTime=0;a.stuck+=dt;}
      }else if(err<.5)a.stuck+=dt;
     }
-    if(a.stuck>.80){a.stuck=0;selectTarget(a,blocked);}
+    if(a.stuck>.80){a.stuck=0;if(external)a.goalBlocked=true;else selectTarget(a,blocked);}
    }
   }
   // Speed-based walk blend rather than binary moving/stopped. A stationary
