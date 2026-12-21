@@ -18,6 +18,12 @@ function point(m,p){return [m[0]*p[0]+m[4]*p[1]+m[8]*p[2]+m[12],m[1]*p[0]+m[5]*p
 function heldMatrix(skin,pose,rig,anchors,item,info){
  const hand=side=>pose.matrices.subarray(rig.joints.indexOf(rig.byName['hand.'+side])*16,rig.joints.indexOf(rig.byName['hand.'+side])*16+16);
  const L=hand('L'),R=hand('R'),lp=point(L,anchors['palm.L']),rp=point(R,anchors['palm.R']);
+ if(info.carry==='one-hand'&&item.kind==='resource'){
+  const b=info.bounds,mid=(b.min[0]+b.max[0])*.5,depth=(b.min[2]+b.max[2])*.5;
+  // Small loose bundles sit upright on the right palm, not in mid-air
+  // between widely spaced hands; use the same model-space base as placement.
+  return translation(rp[0]-mid,rp[1]+.018-b.min[1],rp[2]-depth);
+ }
  if(item.kind==='tool'){
   // Rotate the authored handle (+X) to the hand's forward direction.
   const grip=info.grip.position,rot=[0,0,1,0,0,1,0,0,-1,0,0,0,0,0,0,1];
@@ -29,7 +35,7 @@ function heldMatrix(skin,pose,rig,anchors,item,info){
  let z=[-x[2],0,x[0]],zl=Math.hypot(...z)||1;z=z.map(v=>v/zl);
  const y=[z[1]*x[2]-z[2]*x[1],z[2]*x[0]-z[0]*x[2],z[0]*x[1]-z[1]*x[0]];
  const c=lp.map((v,i)=>(v+rp[i])*.5),b=info.bounds,mid=(b.min[0]+b.max[0])*.5,depth=(b.min[2]+b.max[2])*.5;
- return skin.mul([x[0],x[1],x[2],0,y[0],y[1],y[2],0,z[0],z[1],z[2],0,c[0],c[1]+.025,c[2]+.035,1],translation(-mid,-b.min[1],-depth));
+ return skin.mul([x[0],x[1],x[2],0,y[0],y[1],y[2],0,z[0],z[1],z[2],0,c[0],c[1]+.025,c[2]+.012,1],translation(-mid,-b.min[1],-depth));
 }
 const api={create,heldMatrix,point,identity:ID};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.NpcItems=api;
 })(typeof globalThis!=='undefined'?globalThis:this);
